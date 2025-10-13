@@ -1,0 +1,83 @@
+import Image from "next/image";
+import React from "react";
+import CountStats from "./count-stats";
+
+const CompanyStory = () => {
+  return (
+    <main className="max-w-7xl xl:mx-auto mx-4 space-y-16">
+      <section className="grid grid-cols-2 items-center gap-8 ">
+        <div className="space-y-4">
+          <h3 className="uppercase font-semibold text-primarymain">About Us</h3>
+          <h2 className="font-semibold text-4xl leading-[1.2]">
+            Building Digital{" "}
+            <span className="text-gradient italic font-serif">Solutions</span>{" "}
+            That Matter
+          </h2>
+          <div className=" text-lg text-lighttext space-y-4">
+            <p>
+              At Nepal Tech , we are a team of innovators, strategists, and
+              problem-solvers dedicated to transforming ideas into powerful
+              digital solutions. Founded with a passion for technology and
+              creativity, we specialize in delivering high-quality IT services
+              that empower businesses to grow in the digital era. From web and
+              mobile app development to cloud solutions, AI integration, and
+              digital transformation consulting, we craft tailored solutions
+              that combine innovation with functionality.
+            </p>
+          </div>
+        </div>
+        <figure>
+          <Image
+            src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170"
+            width={1000}
+            height={1000}
+            alt="logo"
+            className="w-full h-full object-cover"
+          />
+        </figure>
+      </section>
+
+      <CountStats />
+
+      <section className="grid items-center grid-cols-2 gap-8 ">
+        <figure>
+          <Image
+            src="https://images.unsplash.com/photo-1615627121117-e3278bc8b1db?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1074"
+            width={1000}
+            height={1000}
+            alt="logo"
+            className="w-full h-full object-cover"
+          />
+        </figure>
+        <div className="space-y-4">
+          <h3 className="uppercase font-semibold text-primarymain">
+            Our Mission
+          </h3>
+          <h2 className="font-semibold text-4xl leading-[1.2]">
+            Your {""}
+            <span className="text-gradient italic font-serif">Success</span> is
+            Our Mission
+          </h2>
+          <div className=" text-lg text-lighttext space-y-4">
+            <p>
+              Our mission is to help organizations enhance efficiency,
+              scalability, and user experience through smart technology. We
+              believe in long-term partnerships built on trust, transparency,
+              and measurable results. With a strong focus on innovation and
+              excellence, Nepal Tech continues to lead businesses toward a
+              smarter, more connected future
+            </p>
+            <p>
+              {" "}
+              We aim to bridge the gap between ideas and execution — helping
+              organizations harness the power of modern technology to enhance
+              efficiency, connectivity, and growth.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+};
+
+export default CompanyStory;

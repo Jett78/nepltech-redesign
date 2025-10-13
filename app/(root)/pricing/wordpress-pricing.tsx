@@ -1,0 +1,99 @@
+import { Icon } from "@iconify/react";
+import React from "react";
+const WordpressPricing = () => {
+  return (
+    <div className="grid grid-cols-3 gap-10 mt-12">
+      {plans.map((plan, index) => (
+        <div key={index} className="p-6 rounded-md border">
+          <div className="flex flex-col items-center justify-center space-y-2">
+            <h2 className="  font-bold text-2xl">{plan.title}</h2>
+            <p className="text-4xl font-bold text-gradient ">{plan.subtitle}</p>
+            <p className="font-medium ">{plan.description}</p>
+          </div>
+          <ul className="mt-10 space-y-3">
+            {plan.features.map((feature, index) => (
+              <li key={index} className="  text-base flex items-center gap-4">
+                <span className="p-1 bg-green-200 rounded-full">
+                  {" "}
+                  <Icon icon="hugeicons:tick-01" width="16" height="16" />
+                </span>
+                <p className="text-lighttext text-base">{feature}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export default WordpressPricing;
+
+const plans = [
+  {
+    title: "Basic plan",
+    subtitle: "40,000",
+    description: "Best for Personal Use.",
+    features: [
+      "Access to all basic features",
+      "Basic reporting and analytics",
+      "Up to 10 individual users",
+      "20 GB individual data storage",
+      "Basic chat and email support",
+      "Customizable dashboard layout",
+      "Access to community forums",
+      "Monthly performance summary reports",
+      "Secure cloud backup",
+      "Integration with Google Workspace",
+      "Single device access",
+      "Email notifications and alerts",
+      "SSL encryption for data protection",
+    ],
+  },
+  {
+    title: "Enterprise plan",
+    subtitle: "120,000",
+    description: "Best for Large Business.",
+    features: [
+      "Advanced custom fields and data mapping",
+      "Audit log and complete data history",
+      "Unlimited individual users",
+      "Unlimited data storage",
+      "Personalized + priority service",
+      "Dedicated success manager",
+      "Enterprise-grade security and compliance",
+      "Custom workflow automation",
+      "Advanced API access and integrations",
+      "Custom SLA and uptime guarantee",
+      "24/7 premium support with live agents",
+      "Integration with enterprise tools (SAP, Salesforce)",
+      "SSO (Single Sign-On) and advanced authentication",
+      "Real-time monitoring and performance analytics",
+      "Tailored onboarding and employee training",
+      "Data migration assistance",
+      "Advanced custom reporting and dashboards",
+    ],
+  },
+  {
+    title: "Business plan",
+    subtitle: "80,000",
+    description: "Best for Medium Business.",
+    features: [
+      "200+ integrations",
+      "Advanced reporting and analytics",
+      "Up to 20 individual users",
+      "40 GB individual data storage",
+      "Priority chat and email support",
+      "Multi-device access",
+      "Team collaboration tools",
+      "Task and project management features",
+      "Role-based access control",
+      "Monthly and quarterly insights reports",
+      "Integration with Slack and Trello",
+      "Custom branding options",
+      "Advanced data export capabilities",
+      "Enhanced cloud security",
+      "Dedicated account manager",
+    ],
+  },
+];

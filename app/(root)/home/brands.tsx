@@ -1,0 +1,112 @@
+import Image from "next/image";
+import React from "react";
+
+const Brands = () => {
+  return (
+    <div className="max-w-7xl xl:mx-auto mx-4">
+      <div className="flex flex-col justify-center items-center">
+        <h2 className="text-4xl font-bold">
+          Trusted by Leading {""}
+          <span className="text-gradient italic font-serif">Brands</span>{" "}
+        </h2>
+        <p className="font-medium text-lighttext mt-2">
+          We’re proud to have collaborated with a diverse range of
+          brands—helping them bring their ideas to life through innovative
+          design, technology, and creativity.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-6 gap-6 my-16">
+        {brandsdata.map((item, index) => (
+          <div key={index} className="bg-zinc-50 px-4 py-2 rounded-md">
+            <Image
+              src={item.img}
+              height={300}
+              width={300}
+              alt="brand"
+              className="w-26 mx-auto h-20 object-contain"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default Brands;
+
+const brandsdata = [
+  {
+    img: "/brands/la.webp",
+  },
+  {
+    img: "/brands/biolife.webp",
+  },
+  {
+    img: "/brands/katunje.webp",
+  },
+  {
+    img: "/brands/garment.webp",
+  },
+  {
+    img: "/brands/young.webp",
+  },
+  {
+    img: "/brands/news.webp",
+  },
+  {
+    img: "/brands/korean.webp",
+  },
+  {
+    img: "/brands/ehealthy.png",
+  },
+  {
+    img: "/brands/ascend.png",
+  },
+  {
+    img: "/brands/evive.png",
+  },
+  {
+    img: "/brands/la.webp",
+  },
+  {
+    img: "/brands/biolife.webp",
+  },
+  {
+    img: "/brands/katunje.webp",
+  },
+  {
+    img: "/brands/garment.webp",
+  },
+  {
+    img: "/brands/young.webp",
+  },
+  {
+    img: "/brands/news.webp",
+  },
+  {
+    img: "/brands/korean.webp",
+  },
+  {
+    img: "/brands/ehealthy.png",
+  },
+  {
+    img: "/brands/ascend.png",
+  },
+  {
+    img: "/brands/evive.png",
+  },
+  {
+    img: "/brands/korean.webp",
+  },
+  {
+    img: "/brands/ehealthy.png",
+  },
+  {
+    img: "/brands/ascend.png",
+  },
+  {
+    img: "/brands/evive.png",
+  },
+
+];
