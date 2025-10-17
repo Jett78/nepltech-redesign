@@ -6,8 +6,8 @@ import React from "react";
 const ContactInfo = () => {
   return (
     <main className="my-16 space-y-20">
-      <section className="grid grid-cols-6 gap-8 ">
-        <div className="col-span-2 space-y-8">
+      <section className="grid grid-cols-7 gap-8 ">
+        <div className="col-span-3 space-y-8">
           <Image
             src="https://images.unsplash.com/photo-1507206130118-b5907f817163?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687"
             width={1000}

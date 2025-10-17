@@ -7,9 +7,9 @@ import React from "react";
 const Footer = () => {
   const currentYear = new Date().getFullYear();
   return (
-    <footer className="relative   bg-white">
-      <div className="absolute z-[0] pointer-events-none top-0 h-full w-full bg-[radial-gradient(#6767671f_1px,#f3f3f311_1px)] bg-[size:8px_8px]" />
-      {/* <div className="absolute inset-0 z-[0] pointer-events-none h-full w-full  bg-[linear-gradient(to_right,#e4e4e4_1px,transparent_1px),linear-gradient(to_bottom,#e4e4e4_1px,transparent_1px)] bg-[size:6rem_4rem]"></div>{" "} */}
+    <footer className="relative   ">
+      <div className="bg-gradient-to-br from-primarymain/5 via-secondarymain/5 to-transparent absolute inset-0" />
+
       <div className="relative z-[1] max-w-7xl xl:mx-auto mx-4 mb-4 mt-8">
         <section className="flex justify-between items-center">
           <Link href="/">

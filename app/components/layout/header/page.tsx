@@ -46,19 +46,24 @@ const Header = () => {
           />
         </Link>
 
-        <nav className="flex items-center gap-10">
+        <nav className="flex items-center gap-10 overflow-hidden">
           {navdata.map((item, index) => (
             <div key={index}>
-              <Link href={item.path}>
-                <h2
-                  className={`font-medium text-lighttext  text-sm  ${
-                    item.path === pathname
-                      ? "text-primarymain navbarhover active"
-                      : "hover:text-secondarymain hover:scale-105  ease-in-out duration-500"
-                  }`}
+              <Link href={item.path} className="group relative ">
+                <span
+                  className={`${
+                    item.path === pathname ? "text-primarymain " : ""
+                  } font-medium   text-sm block transition-transform duration-300 group-hover:-translate-y-full`}
                 >
                   {item.name}
-                </h2>
+                </span>
+                <span
+                  className={`${
+                    item.path === pathname ? "text-primarymain " : ""
+                  } font-medium   text-sm absolute top-full left-0 transition-transform duration-300 group-hover:-translate-y-full`}
+                >
+                  {item.name}
+                </span>
               </Link>
             </div>
           ))}
@@ -67,7 +72,7 @@ const Header = () => {
         <ElectricBorder
           color="#29eb1c"
           speed={1}
-          chaos={0.2}
+          chaos={0.1}
           thickness={2}
           style={{ borderRadius: 20 }}
           className=" ease-in-out duration-300 cursor-pointer hover:bg-green-500 hover:text-white "

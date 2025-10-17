@@ -31,10 +31,10 @@ const Hero = () => {
         <ElectricBorder
           color="#D71F2B"
           speed={1}
-          chaos={0.2}
+          chaos={0.1}
           thickness={2}
           style={{ borderRadius: 20 }}
-          className=" ease-in-out duration-300 cursor-pointer  hover:bg-primarymain hover:text-white  bg-white"
+          className=" ease-in-out duration-300 cursor-pointer bg-primarymain hover:bg-primarymain text-white  "
         >
           <div
             className="px-8 py-2 font-medium text-sm"
