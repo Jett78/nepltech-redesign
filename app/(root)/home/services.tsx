@@ -1,3 +1,4 @@
+import { HoverEffect } from "@/components/ui/card-hover-effect";
 import { Icon } from "@iconify/react";
 import React from "react";
 
@@ -7,7 +8,7 @@ const Services = () => {
       <div className="flex flex-col justify-center items-center">
         <h2 className="text-4xl font-bold">
           We provide {""}
-          <span className="text-gradient italic font-serif">
+          <span className="text-gradient  font-serif">
             Best IT Services
           </span>{" "}
           for you
@@ -18,22 +19,7 @@ const Services = () => {
         </p>
       </div>
 
-      <section className="grid grid-cols-2 gap-6 mt-16">
-        {servicesdata.map((item, index) => (
-          <div key={index}>
-            <div className="p-6 shadow-sm rounded-md flex flex-col gap-4 border">
-              <p
-                className="w-fit rounded-full p-3 text-white"
-                style={{ backgroundColor: item.Color }}
-              >
-                {item.icon}
-              </p>
-              <h2 className="font-semibold text-xl">{item.title}</h2>
-              <p className="  text-lighttext">{item.description}</p>
-            </div>
-          </div>
-        ))}
-      </section>
+      <HoverEffect items={servicesdata} />
     </div>
   );
 };

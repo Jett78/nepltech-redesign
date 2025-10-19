@@ -1,4 +1,3 @@
-import ElectricBorder from "@/components/ElectricBorder";
 import { Icon } from "@iconify/react";
 import React from "react";
 
@@ -12,22 +11,10 @@ const Cta = () => {
           Ready to Transform your Scheduling?
         </h2>
         <p>We are ready to help you achieve your goals</p>
-        <ElectricBorder
-          color="#29eb1c"
-          speed={1}
-          chaos={0.1}
-          thickness={2}
-          style={{ borderRadius: 20 }}
-          className="w-fit ease-in-out duration-300 cursor-pointer bg-green-500 hover:bg-green-600 text-white"
-        >
-          <div
-            className="px-6 py-2 flex items-center gap-2 text-sm font-medium"
-            style={{ margin: "6px 0 0", opacity: 0.9 }}
-          >
-            <Icon icon="lets-icons:arrow-right" width="24" height="24" /> Get
-            Started
-          </div>
-        </ElectricBorder>
+        <button className="rounded-full bg-green-500 px-4 py-2 text-white text-sm font-medium flex items-center gap-2">
+          <Icon icon="stash:arrow-right-duotone" width="24" height="24" />
+          Contact Now
+        </button>
       </div>
     </div>
   );

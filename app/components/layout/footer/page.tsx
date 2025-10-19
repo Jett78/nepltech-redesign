@@ -7,10 +7,9 @@ import React from "react";
 const Footer = () => {
   const currentYear = new Date().getFullYear();
   return (
-    <footer className="relative   ">
-      <div className="bg-gradient-to-br from-primarymain/5 via-secondarymain/5 to-transparent absolute inset-0" />
+    <footer className="relative  border-t bg-white">
 
-      <div className="relative z-[1] max-w-7xl xl:mx-auto mx-4 mb-4 mt-8">
+      <div className="relative z-[1] max-w-6xl xl:mx-auto mx-4 mb-4 mt-8">
         <section className="flex justify-between items-center">
           <Link href="/">
             <Image src="/logo/logo.png" width={100} height={100} alt="logo" />
@@ -40,7 +39,7 @@ const Footer = () => {
 
         <section className="grid grid-cols-4 gap-6 my-12">
           <div>
-            <h2 className="font-semibold text-xl text-secondarymain">
+            <h2 className="font-semibold text-xl text-gradient font-serif">
               Quick Links
             </h2>
             <div className="space-y-4 mt-8 ">
@@ -54,7 +53,7 @@ const Footer = () => {
             </div>
           </div>
           <div>
-            <h2 className="font-semibold text-xl text-secondarymain">
+            <h2 className="font-semibold text-xl text-gradient font-serif">
               Services
             </h2>
             <div className="space-y-4 mt-8 ">
@@ -66,7 +65,7 @@ const Footer = () => {
             </div>
           </div>
           <div>
-            <h2 className="font-semibold text-xl text-secondarymain">
+            <h2 className="font-semibold text-xl text-gradient font-serif">
               Company
             </h2>
             <div className="space-y-4 mt-8">
@@ -80,7 +79,7 @@ const Footer = () => {
             </div>
           </div>
           <div>
-            <h2 className="font-semibold text-xl text-secondarymain">
+            <h2 className="font-semibold text-xl text-gradient font-serif">
               Connect with us
             </h2>
             <div className="space-y-4 mt-8 ">

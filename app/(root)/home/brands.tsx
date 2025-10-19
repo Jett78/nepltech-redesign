@@ -7,7 +7,7 @@ const Brands = () => {
       <div className="flex flex-col justify-center items-center">
         <h2 className="text-4xl font-bold">
           Trusted by Leading {""}
-          <span className="text-gradient italic font-serif">Brands</span>{" "}
+          <span className="text-gradient  font-serif">Brands</span>{" "}
         </h2>
         <p className="font-medium text-lighttext mt-2">
           We’re proud to have collaborated with a diverse range of
@@ -18,7 +18,7 @@ const Brands = () => {
 
       <div className="grid grid-cols-6 gap-6 my-16">
         {brandsdata.map((item, index) => (
-          <div key={index} className="bg-zinc-50 px-4 py-2 rounded-md">
+          <div key={index} className="bg-white ease-in-out duration-100 hover:scale-105 px-4 py-2 rounded-md">
             <Image
               src={item.img}
               height={300}

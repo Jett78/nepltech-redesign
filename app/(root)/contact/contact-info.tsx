@@ -1,4 +1,3 @@
-import ElectricBorder from "@/components/ElectricBorder";
 import { Icon } from "@iconify/react";
 import Image from "next/image";
 import React from "react";
@@ -67,7 +66,7 @@ const ContactInfo = () => {
         <div className="col-span-4 h-fit sticky top-20">
           <h2 className="text-3xl font-semibold">
             Fill Out This{" "}
-            <span className="text-gradient font-serif italic">Form</span>
+            <span className="text-gradient font-serif ">Form</span>
           </h2>
           <p className="text-lighttext">
             You can expect to hear from us within two business days.
@@ -83,7 +82,7 @@ const ContactInfo = () => {
                 name=""
                 id=""
                 placeholder="John Doe"
-                className="p-3 border-b outline-none"
+                className="p-3 border-b outline-none bg-white"
               />
             </div>
             <div className="flex flex-col gap-2">
@@ -95,7 +94,7 @@ const ContactInfo = () => {
                 name=""
                 id=""
                 placeholder="john@gmail.com"
-                className="p-3 border-b outline-none"
+                className="p-3 border-b outline-none bg-white"
               />
             </div>
             <div className="flex flex-col gap-2">
@@ -107,7 +106,7 @@ const ContactInfo = () => {
                 name=""
                 id=""
                 placeholder="9800000000"
-                className="p-3 border-b outline-none"
+                className="p-3 border-b outline-none bg-white"
               />
             </div>
             <div className="flex flex-col gap-2">
@@ -118,25 +117,14 @@ const ContactInfo = () => {
                 name=""
                 id=""
                 placeholder="Hello, i would like to know more about your services"
-                className="p-3 border-b outline-none"
+                className="p-3 border-b outline-none bg-white"
               />
             </div>
 
-            <ElectricBorder
-              color="#29eb1c"
-              speed={1}
-              chaos={0.2}
-              thickness={2}
-              style={{ borderRadius: 20 }}
-              className="w-fit ease-in-out duration-300 cursor-pointer hover:bg-green-500 hover:text-white "
-            >
-              <div
-                className="px-6 py-2 flex items-center gap-2 text-sm font-medium"
-                style={{ margin: "6px 0 0", opacity: 0.9 }}
-              >
-                Submit
-              </div>
-            </ElectricBorder>
+            <button className="rounded-full bg-secondarymain/80 hover:bg-secondarymain ease-in-out duration-200 px-4 py-2 text-white text-sm font-medium flex items-center gap-2">
+              <Icon icon="stash:arrow-right-duotone" width="24" height="24" />
+              Submit
+            </button>
           </form>
         </div>
       </section>

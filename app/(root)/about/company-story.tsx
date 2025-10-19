@@ -10,7 +10,7 @@ const CompanyStory = () => {
           <h3 className="uppercase font-semibold text-primarymain">About Us</h3>
           <h2 className="font-semibold text-4xl leading-[1.2]">
             Building Digital{" "}
-            <span className="text-gradient italic font-serif">Solutions</span>{" "}
+            <span className="text-gradient  font-serif">Solutions</span>{" "}
             That Matter
           </h2>
           <div className=" text-lg text-lighttext space-y-4">
@@ -55,7 +55,7 @@ const CompanyStory = () => {
           </h3>
           <h2 className="font-semibold text-4xl leading-[1.2]">
             Your {""}
-            <span className="text-gradient italic font-serif">Success</span> is
+            <span className="text-gradient  font-serif">Success</span> is
             Our Mission
           </h2>
           <div className=" text-lg text-lighttext space-y-4">

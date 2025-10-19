@@ -3,7 +3,7 @@ import React from "react";
 
 const Openings = () => {
   return (
-    <div className="max-w-7xl xl:mx-auto mx-4">
+    <div className="max-w-6xl xl:mx-auto mx-4">
       <div className="flex flex-col justify-center items-center">
         <h2 className="font-semibold text-4xl ">
           Current <span className="text-gradient font-serif">Openings</span>

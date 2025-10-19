@@ -1,4 +1,4 @@
-import Image from "next/image";
+import PortfolioCard from "@/app/components/cards/portfolio-card";
 import React from "react";
 
 const Works = () => {
@@ -6,20 +6,8 @@ const Works = () => {
     <div className="max-w-7xl xl:mx-auto mx-4">
       <div className="grid grid-cols-3 gap-8 my-12">
         {workdata.map((item, index) => (
-          <div key={index} className="relative">
-            <figure className="relative group overflow-hidden">
-              <Image
-                src={item.img}
-                width={1000}
-                height={1000}
-                alt="logo"
-                className="w-full h-full object-cover rounded-md"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent rounded-md hidden group-hover:block ease-in-out duration-300" />
-              <div className="absolute bottom-4 left-4 translate-y-20 group-hover:translate-y-0 ease-in-out duration-300">
-                <h2 className="text-xl font-medium text-white"> {item.name}</h2>{" "}
-              </div>
-            </figure>
+          <div key={index}>
+            <PortfolioCard item={item} />
           </div>
         ))}
       </div>
