@@ -1,0 +1,32 @@
+import { Portfolio } from "@/types/portfolio";
+import { Icon } from "@iconify/react";
+import Image from "next/image";
+import React from "react";
+
+const PortfolioCard = ({ item }: { item: Portfolio }) => {
+  return (
+    <div className="border bg-white p-3 rounded-md group cursor-pointer">
+      <figure className="overflow-hidden rounded-md">
+        <Image
+          src={item.img}
+          width={1000}
+          height={1000}
+          alt="logo"
+          className="w-full h-60 object-cover rounded-md group-hover:scale-110 ease-in-out duration-300"
+        />
+      </figure>
+
+      <div className="mt-4 mx-2 flex justify-between">
+        <header>
+          <h2 className="font-medium text-base">{item.name}</h2>
+          <p className="text-lighttext text-xs font-medium">#Web Development</p>
+        </header>
+        <span className="rounded-full bg-green-400 group-hover:bg-green-600 ease-in-out duration-300 text-white p-2 h-fit w-fit ">
+          <Icon icon="mynaui:link-solid" width="16" height="16" />
+        </span>
+      </div>
+    </div>
+  );
+};
+
+export default PortfolioCard;

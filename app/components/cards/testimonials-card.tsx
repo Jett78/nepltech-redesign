@@ -1,0 +1,33 @@
+import { Testimonial } from "@/types/testimonials";
+import { Icon } from "@iconify/react";
+import Image from "next/image";
+import React from "react";
+
+const TestimonialCard = ({ item }: { item: Testimonial }) => {
+  return (
+    <div className="relative bg-white z-[1] flex flex-col items-center justify-center text-center space-y-8 p-12 border rounded-md  ">
+      <Icon
+        icon="icon-park-outline:quote"
+        width="48"
+        height="48"
+        className="mx-auto"
+      />
+      <p className=" mx-auto text-lg text-lighttext">{item.message}</p>
+      <div className="space-y-2">
+        <Image
+          src={item.avatar}
+          alt="avatar"
+          width={100}
+          height={100}
+          className="h-20 w-20 mx-auto rounded-full object-cover"
+        />
+        <h2 className="text-lg font-medium ">{item.name}</h2>
+        <p className="font-medium text-primarymain">{item.company}</p>
+      </div>
+
+      <div className="absolute z-[0] pointer-events-none top-0 h-full w-full bg-[radial-gradient(#6767671f_1px,#f3f3f311_1px)] bg-[size:8px_8px]" />
+    </div>
+  );
+};
+
+export default TestimonialCard;
