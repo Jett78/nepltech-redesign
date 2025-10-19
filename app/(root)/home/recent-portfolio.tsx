@@ -12,7 +12,7 @@ const RecentPortfolio = () => {
   const settings = {
     infinite: true,
     speed: 800,
-    slidesToShow: 3,
+    slidesToShow: 4,
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 2000,
@@ -24,7 +24,7 @@ const RecentPortfolio = () => {
       {
         breakpoint: 1200,
         settings: {
-          slidesToShow: 3,
+          slidesToShow:4,
           slidesToScroll: 3,
           infinite: true,
           dots: true,
@@ -65,69 +65,63 @@ const RecentPortfolio = () => {
   };
 
   return (
-    <main className="bg-white py-14">
-      <div className="max-w-7xl xl:mx-auto mx-4">
-        <div className="flex flex-col justify-center items-center">
-          <h2 className="font-semibold text-4xl ">
-            <span className="text-gradient font-serif">Recent Works</span>
-          </h2>
-          <p className="font-medium text-lighttext mt-2">
-            Prices may vary depending on the scope of work and complexity of the
-            project.
-          </p>
-        </div>
+    <div className="max-w-7xl xl:mx-auto mx-4">
+      <div className="flex flex-col justify-center items-center">
+        <h2 className="font-semibold text-4xl ">
+          <span className="text-gradient font-serif">Recent Works</span>
+        </h2>
+        <p className="font-medium text-lighttext mt-2">
+          Prices may vary depending on the scope of work and complexity of the
+          project.
+        </p>
+      </div>
 
-        <section className="my-16">
-          {workdata.length > 4 ? (
-            <div className="relative">
-              <Slider {...settings} ref={sliderRef} className=" my-4">
-                {workdata.map((item, index) => (
-                  <div key={index} className="px-4">
-                    <PortfolioCard item={item} />
-                  </div>
-                ))}{" "}
-              </Slider>
-
-              <div className="absolute top-1/2 -translate-y-1/2 -left-2">
-                <button
-                  onClick={handlePrev}
-                  className="cursor-pointer rounded-full  bg-secondarymain/50 shadow-sm  hover:bg-primarymain/50 text-white hover:text-white border-primarymain p-3 hover:scale-110 ease-in-out duration-300   text-lg"
-                >
-                  <Icon icon="iconamoon:arrow-left-2-light" />
-                </button>
-              </div>
-              <div className="absolute top-1/2 -translate-y-1/2 -right-2">
-                <button
-                  onClick={handleNext}
-                  className="cursor-pointer rounded-full  bg-secondarymain/50 shadow-sm  hover:bg-primarymain/50 text-white hover:text-white border-primarymain p-3 hover:scale-110 ease-in-out duration-300   text-lg"
-                >
-                  <Icon icon="iconamoon:arrow-right-2-light" />
-                </button>
-              </div>
-
-              <Link href="/contact">
-                <button className="w-fit mt-10 mx-auto rounded-full bg-secondarymain/80 hover:bg-secondarymain ease-in-out duration-200 px-4 py-2 text-white text-sm font-medium flex items-center gap-2">
-                  <Icon
-                    icon="stash:arrow-right-duotone"
-                    width="24"
-                    height="24"
-                  />{" "}
-                  See More
-                </button>
-              </Link>
-            </div>
-          ) : (
-            <div className="grid grid-cols-4 gap-6">
+      <section className="my-16">
+        {workdata.length > 4 ? (
+          <div className="relative">
+            <Slider {...settings} ref={sliderRef} className=" my-4">
               {workdata.map((item, index) => (
-                <div key={index}>
+                <div key={index} className="px-2">
                   <PortfolioCard item={item} />
                 </div>
-              ))}
+              ))}{" "}
+            </Slider>
+
+            <div className="absolute top-1/2 -translate-y-1/2 -left-2">
+              <button
+                onClick={handlePrev}
+                className="cursor-pointer rounded-full  bg-secondarymain/50 shadow-sm  hover:bg-primarymain/50 text-white hover:text-white border-primarymain p-3 hover:scale-110 ease-in-out duration-300   text-lg"
+              >
+                <Icon icon="iconamoon:arrow-left-2-light" />
+              </button>
             </div>
-          )}
-        </section>
-      </div>
-    </main>
+            <div className="absolute top-1/2 -translate-y-1/2 -right-2">
+              <button
+                onClick={handleNext}
+                className="cursor-pointer rounded-full  bg-secondarymain/50 shadow-sm  hover:bg-primarymain/50 text-white hover:text-white border-primarymain p-3 hover:scale-110 ease-in-out duration-300   text-lg"
+              >
+                <Icon icon="iconamoon:arrow-right-2-light" />
+              </button>
+            </div>
+
+            <Link href="/contact">
+              <button className="w-fit mt-10 mx-auto rounded-full bg-secondarymain/80 hover:bg-secondarymain ease-in-out duration-200 px-4 py-2 text-white text-sm font-medium flex items-center gap-2">
+                <Icon icon="stash:arrow-right-duotone" width="24" height="24" />{" "}
+                See More
+              </button>
+            </Link>
+          </div>
+        ) : (
+          <div className="grid grid-cols-4 gap-6">
+            {workdata.map((item, index) => (
+              <div key={index}>
+                <PortfolioCard item={item} />
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
   );
 };
 

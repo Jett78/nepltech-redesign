@@ -4,7 +4,7 @@ import React from "react";
 
 const Services = () => {
   return (
-    <div id="next-section" className=" max-w-7xl xl:mx-auto mx-4 pt-14">
+    <div id="next-section" className=" max-w-7xl xl:mx-auto mx-4 pt-8">
       <div className="flex flex-col justify-center items-center">
         <h2 className="text-4xl font-bold">
           We provide {""}

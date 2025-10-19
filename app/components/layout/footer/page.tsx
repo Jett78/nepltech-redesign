@@ -7,96 +7,101 @@ import React from "react";
 const Footer = () => {
   const currentYear = new Date().getFullYear();
   return (
-    <footer className="relative  border-t bg-white">
+    <footer className="relative  border-t bg-secondarymain text-white">
+      <div className="relative z-[1] max-w-7xl xl:mx-auto mx-4 mb-4 mt-8">
+        <section className="grid grid-cols-3 gap-6 my-12">
+          <div>
+            <Link href="/">
+              <Image src="/logo/logo.png" width={100} height={100} alt="logo" />
+            </Link>
 
-      <div className="relative z-[1] max-w-6xl xl:mx-auto mx-4 mb-4 mt-8">
-        <section className="flex justify-between items-center">
-          <Link href="/">
-            <Image src="/logo/logo.png" width={100} height={100} alt="logo" />
-          </Link>
+            <p>
+              Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sequi
+              tempore quibusdam ab error asperiores consectetur accusantium
+              cumque saepe aliquam neque quod maiores, delectus cupiditate
+              pariatur accusamus! Optio velit quo beatae!
+            </p>
 
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-1">
-              <Icon icon="fluent:call-48-regular" width="24" height="24" />
-              <span className="font-medium text-sm text-primarymain">
-                +977-9898989898
-              </span>
+            <div className="flex flex-col my-6 gap-2">
+              <div className="flex items-center gap-1">
+                <Icon icon="fluent:call-48-regular" width="24" height="24" />
+                <span className="font-medium text-sm ">+977-9898989898</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <Icon icon="mdi-light:email" width="24" height="24" />{" "}
+                <span className="font-medium text-sm ">
+                  nepaltech@gmail.com
+                </span>
+              </div>
+              <div className="flex items-center gap-1">
+                <Icon icon="humbleicons:location" width="24" height="24" />{" "}
+                <span className="font-medium text-sm ">
+                  kumaripati,lalitpur
+                </span>
+              </div>
             </div>
-            <div className="flex items-center gap-1">
-              <Icon icon="mdi-light:email" width="24" height="24" />{" "}
-              <span className="font-medium text-sm text-primarymain">
-                nepaltech@gmail.com
-              </span>
-            </div>
-            <div className="flex items-center gap-1">
-              <Icon icon="humbleicons:location" width="24" height="24" />{" "}
-              <span className="font-medium text-sm text-primarymain">
-                kumaripati,lalitpur
-              </span>
-            </div>
-          </div>
-        </section>
 
-        <section className="grid grid-cols-4 gap-6 my-12">
-          <div>
-            <h2 className="font-semibold text-xl text-gradient font-serif">
-              Quick Links
-            </h2>
-            <div className="space-y-4 mt-8 ">
-              {navdata.map((item, index) => (
-                <div key={index}>
-                  <Link href={item.path}>
-                    <h2 className="font-medium text-lighttext ">{item.name}</h2>
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div>
-            <h2 className="font-semibold text-xl text-gradient font-serif">
-              Services
-            </h2>
-            <div className="space-y-4 mt-8 ">
-              {servicesdata.map((item, index) => (
-                <div key={index}>
-                  <h2 className="font-medium text-lighttext ">{item.name}</h2>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div>
-            <h2 className="font-semibold text-xl text-gradient font-serif">
-              Company
-            </h2>
-            <div className="space-y-4 mt-8">
-              {companydata.map((item, index) => (
-                <div key={index}>
-                  <Link href={item.path}>
-                    <h2 className="font-medium text-lighttext">{item.name}</h2>
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div>
-            <h2 className="font-semibold text-xl text-gradient font-serif">
-              Connect with us
-            </h2>
-            <div className="space-y-4 mt-8 ">
+            <div className=" flex gap-2 ">
               {connectdata.map((item, index) => (
                 <div key={index}>
                   <Link href={item.path} className="flex items-center gap-2">
-                    <span className="text-zinc-500">{item.icon}</span>
-                    <h2 className="font-medium text-lighttext">{item.name}</h2>
+                    <span className="">{item.icon}</span>
                   </Link>
                 </div>
               ))}
             </div>
           </div>
+
+          <div className="flex justify-between gap-8">
+            <div>
+              <h2 className="font-semibold text-xl text-white ">
+                Quick Links
+              </h2>
+              <div className="space-y-4 mt-8 ">
+                {navdata.map((item, index) => (
+                  <div key={index}>
+                    <Link href={item.path}>
+                      <h2 className="font-medium  ">{item.name}</h2>
+                    </Link>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h2 className="font-semibold text-xl text-white ">
+                Services
+              </h2>
+              <div className="space-y-4 mt-8 ">
+                {servicesdata.map((item, index) => (
+                  <div key={index}>
+                    <h2 className="font-medium  ">{item.name}</h2>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28237.4372563045!2d85.26903907431641!3d27.78884310000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb1f001dcf200f%3A0xca48ca5d9313fbe4!2sMystic%20Nepal%20Adventure%20(p.).Ltd!5e0!3m2!1sen!2snp!4v1741168743483!5m2!1sen!2snp"
+              loading="lazy"
+              height="full"
+              className="w-full h-[50vh] mx-auto rounded-lg shadow-md"
+            ></iframe>
+          </div>
         </section>
 
-        <div className="flex justify-center items-center border-t pt-4">
-          <p className="font-medium text-primarymain">
+        <div className="flex justify-between items-center border-t pt-4">
+          <div className="flex gap-4">
+            {companydata.map((item, index) => (
+              <div key={index}>
+                <Link href={item.path}>
+                  <h2 className="font-medium text-sm ">{item.name}</h2>
+                </Link>
+              </div>
+            ))}
+          </div>
+          <p className="font-medium text-sm text-white">
             Copyright © {currentYear} Nepaltech. All rights reserved.
           </p>
         </div>
@@ -152,7 +157,7 @@ const connectdata = [
 
 const servicesdata = [
   {
-    name: "Web Design/ Development",
+    name: "Web Development",
   },
   {
     name: "App Development",

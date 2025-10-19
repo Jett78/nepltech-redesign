@@ -17,8 +17,8 @@ const Homemain = () => {
         <Services />
         <CountStats />
         {/* <TechStack /> */}
-        <Brands />
         <RecentPortfolio />
+        <Brands />
         <Testimonials />
         <Cta />
       </div>
