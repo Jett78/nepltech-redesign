@@ -17,7 +17,7 @@ body {
 }
 
 .text-gradient {
-  @apply bg-clip-text text-transparent bg-gradient-to-r w-fit from-primarymain via-[#652D90] to-[#1C85C7];
+  @apply bg-clip-text text-transparent bg-gradient-to-r w-fit from-primarymain  to-[#1882c4];
 }
 
 /* hover to display underline in navlinks */
