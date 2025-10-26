@@ -18,11 +18,11 @@ const Hero = () => {
       <div className="relative z-[2] w-[60%] mx-auto space-y-8 flex flex-col items-center">
         <h2 className="text-zinc-900 font-bold text-5xl  text-center leading-[1.3]">
           Your Premier{" "}
-          <span className="text-gradient font-serif font-extrabold tracking-wide">
+          <span className="text-gradient   tracking-wide">
             Digital
           </span>{" "}
           Solutions Partner for IT{" "}
-          <span className="text-gradient font-serif  tracking-wide">
+          <span className="text-gradient   tracking-wide">
             Excellence
           </span>
           .

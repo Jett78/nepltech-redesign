@@ -10,7 +10,7 @@ const WhoWeAre = () => {
         <h3 className="uppercase font-semibold text-primarymain">Who we are</h3>
         <h2 className="font-semibold text-4xl leading-[1.2]">
           Building Digital{" "}
-          <span className="text-gradient  font-serif">Solutions</span> That
+          <span className="text-gradient  ">Solutions</span> That
           Matter
         </h2>
         <div className=" text-lg text-lighttext space-y-4">

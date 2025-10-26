@@ -30,7 +30,7 @@ const Testimonials = () => {
       <div className="flex flex-col justify-center items-center">
         <h2 className="text-4xl font-bold">
           What Our {""}
-          <span className="text-gradient  font-serif">Clients</span> Have to Say
+          <span className="text-gradient  ">Clients</span> Have to Say
         </h2>
         <p className="font-medium text-lighttext mt-2">
           Hear from some of our satisfied clients who have been experienced
@@ -49,7 +49,7 @@ const Testimonials = () => {
         <div className="absolute top-1/2 -translate-y-1/2 -left-2">
           <button
             onClick={handlePrev}
-            className="cursor-pointer rounded-full  bg-secondarymain/50 shadow-sm  hover:bg-primarymain/50 text-white hover:text-white border-primarymain p-3 hover:scale-110 ease-in-out duration-300   text-lg"
+            className="cursor-pointer rounded-full  bg-primarymain/50 shadow-sm   text-white hover:text-white border-primarymain p-3 hover:scale-110 ease-in-out duration-300   text-lg"
           >
             <Icon icon="iconamoon:arrow-left-2-light" />
           </button>
@@ -57,7 +57,7 @@ const Testimonials = () => {
         <div className="absolute top-1/2 -translate-y-1/2 -right-2">
           <button
             onClick={handleNext}
-            className="cursor-pointer rounded-full  bg-secondarymain/50 shadow-sm  hover:bg-primarymain/50 text-white hover:text-white border-primarymain p-3 hover:scale-110 ease-in-out duration-300   text-lg"
+            className="cursor-pointer rounded-full  bg-primarymain/50 shadow-sm   text-white hover:text-white border-primarymain p-3 hover:scale-110 ease-in-out duration-300   text-lg"
           >
             <Icon icon="iconamoon:arrow-right-2-light" />
           </button>

@@ -3,7 +3,7 @@ import React from "react";
 
 const Brands = () => {
   return (
-    <main className="bg-secondarymain relative py-12">
+    <main className="bg-secondarymain relative py-16">
       <div className="absolute z-[0] pointer-events-none top-0 h-full w-full bg-[radial-gradient(#6767671f_1px,#f3f3f311_1px)] bg-[size:8px_8px]" />
 
       <div className="max-w-7xl xl:mx-auto mx-4 relative z-[1]">
@@ -18,7 +18,7 @@ const Brands = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-6 gap-6 my-16">
+        <div className="grid grid-cols-6 gap-6 mt-16">
           {brandsdata.map((item, index) => (
             <div
               key={index}
@@ -70,7 +70,7 @@ const brandsdata = [
     img: "/brands/ascend.png",
   },
   {
-    img: "/brands/evive.png",
+    img: "/brands/biolife.webp",
   },
   {
     img: "/brands/la.webp",
@@ -100,7 +100,7 @@ const brandsdata = [
     img: "/brands/ascend.png",
   },
   {
-    img: "/brands/evive.png",
+    img: "/brands/biolife.webp",
   },
   {
     img: "/brands/korean.webp",
@@ -112,6 +112,6 @@ const brandsdata = [
     img: "/brands/ascend.png",
   },
   {
-    img: "/brands/evive.png",
+    img: "/brands/biolife.webp",
   },
 ];

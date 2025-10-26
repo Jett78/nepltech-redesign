@@ -17,7 +17,7 @@ const CountStats = () => {
               className="flex flex-col items-center justify-center gap-4 bg-white border border-zinc-100 rounded-md  md:p-8 p-2"
             >
               <h2
-                className="lg:text-4xl md:text-3xl sm:text-2xl text-xl font-bold text-gradient"
+                className="lg:text-4xl md:text-3xl sm:text-2xl text-xl font-bold text-black"
                 ref={ref}
               >
                 {" "}
@@ -30,7 +30,7 @@ const CountStats = () => {
                   />
                 )}
               </h2>
-              <p className="font-medium md:text-base text-xs text-center">
+              <p className="font-medium text-lighttext md:text-base text-xs text-center">
                 {item.text}
               </p>
             </div>

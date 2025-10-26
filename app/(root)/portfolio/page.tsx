@@ -10,9 +10,9 @@ const page = () => {
         <div className="flex flex-col justify-center items-center">
           <h2 className="font-semibold text-4xl ">
             Some of Our{" "}
-            <span className="text-gradient font-serif">Recent Work</span>
+            <span className="text-gradient ">Recent Work</span>
           </h2>
-          <p className="mt-2">
+          <p className="font-medium text-lighttext mt-2">
             Prices may vary depending on the scope of work and complexity of the
             project.
           </p>

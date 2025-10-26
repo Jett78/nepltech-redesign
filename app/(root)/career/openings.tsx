@@ -6,9 +6,9 @@ const Openings = () => {
     <div className="max-w-6xl xl:mx-auto mx-4">
       <div className="flex flex-col justify-center items-center">
         <h2 className="font-semibold text-4xl ">
-          Current <span className="text-gradient font-serif">Openings</span>
+          Current <span className="text-gradient ">Openings</span>
         </h2>
-        <p className="mt-2">
+        <p className="font-medium text-lighttext mt-2">
           Do you think you are a good fit? Apply now. We would love to meet you.
         </p>
       </div>
@@ -25,7 +25,9 @@ const Openings = () => {
                 <Icon icon="uit:bag" width="24" height="24" />
               </span>
               <div>
-                <h2 className="text-xl font-semibold text-zinc-900">{job.title}</h2>
+                <h2 className="text-xl font-semibold text-zinc-900">
+                  {job.title}
+                </h2>
                 <p className="text-lighttext">
                   We are looking for a talented and motivated individual to join
                   our team.

@@ -6,7 +6,7 @@ import React from "react";
 
 const BlogsCard = ({ item }: { item: Blog }) => {
   return (
-    <div className="flex gap-4 items-center p-4 bg-gradient-to-tr from-primarymain/5 to-secondarymain/5 hover:bg-white ease-in-out duration-300 border rounded-md group">
+    <div className="flex gap-4 items-center p-4 bg-gradient-to-tr from-primarymain/5 to-secondarymain/5 hover:bg-white ease-in-out duration-300  rounded-md group">
       <Image
         src={item.image}
         alt="avatar"

@@ -4,13 +4,13 @@ import CountStats from "./count-stats";
 
 const CompanyStory = () => {
   return (
-    <main className="max-w-7xl xl:mx-auto mx-4 space-y-16">
-      <section className="grid grid-cols-2 items-center gap-8 ">
+    <main className=" space-y-16">
+      <section className="max-w-7xl xl:mx-auto mx-4 grid grid-cols-2 items-center gap-8 ">
         <div className="space-y-4">
           <h3 className="uppercase font-semibold text-primarymain">About Us</h3>
           <h2 className="font-semibold text-4xl leading-[1.2]">
             Building Digital{" "}
-            <span className="text-gradient  font-serif">Solutions</span>{" "}
+            <span className="text-gradient  ">Solutions</span>{" "}
             That Matter
           </h2>
           <div className=" text-lg text-lighttext space-y-4">
@@ -39,7 +39,7 @@ const CompanyStory = () => {
 
       <CountStats />
 
-      <section className="grid items-center grid-cols-2 gap-8 ">
+      <section className="max-w-7xl xl:mx-auto mx-4 grid items-center grid-cols-2 gap-8 ">
         <figure>
           <Image
             src="https://images.unsplash.com/photo-1615627121117-e3278bc8b1db?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1074"
@@ -55,7 +55,7 @@ const CompanyStory = () => {
           </h3>
           <h2 className="font-semibold text-4xl leading-[1.2]">
             Your {""}
-            <span className="text-gradient  font-serif">Success</span> is
+            <span className="text-gradient  ">Success</span> is
             Our Mission
           </h2>
           <div className=" text-lg text-lighttext space-y-4">

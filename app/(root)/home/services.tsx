@@ -8,14 +8,11 @@ const Services = () => {
       <div className="flex flex-col justify-center items-center">
         <h2 className="text-4xl font-bold">
           We provide {""}
-          <span className="text-gradient  font-serif">
-            Best IT Services
-          </span>{" "}
-          for you
+          <span className="text-gradient  ">Best IT Services</span>
         </h2>
         <p className="font-medium text-lighttext mt-2">
           We are a purpose-driven company offering cost-effective marketing
-          tools for ambitious individuals and teams, guided by our core values.
+          tools for ambitious individuals and teams.
         </p>
       </div>
 

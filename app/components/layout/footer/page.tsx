@@ -7,7 +7,7 @@ import React from "react";
 const Footer = () => {
   const currentYear = new Date().getFullYear();
   return (
-    <footer className="relative  border-t bg-secondarymain text-white">
+    <footer className="relative  bg-secondarymain text-white">
       <div className="relative z-[1] max-w-7xl xl:mx-auto mx-4 mb-4 mt-8">
         <section className="grid grid-cols-3 gap-6 my-12">
           <div>
@@ -15,7 +15,7 @@ const Footer = () => {
               <Image src="/logo/logo.png" width={100} height={100} alt="logo" />
             </Link>
 
-            <p>
+            <p className="text-white/80 mt-4 ">
               Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sequi
               tempore quibusdam ab error asperiores consectetur accusantium
               cumque saepe aliquam neque quod maiores, delectus cupiditate
@@ -25,19 +25,15 @@ const Footer = () => {
             <div className="flex flex-col my-6 gap-2">
               <div className="flex items-center gap-1">
                 <Icon icon="fluent:call-48-regular" width="24" height="24" />
-                <span className="font-medium text-sm ">+977-9898989898</span>
+                <span className=" text-sm ">+977-9898989898</span>
               </div>
               <div className="flex items-center gap-1">
                 <Icon icon="mdi-light:email" width="24" height="24" />{" "}
-                <span className="font-medium text-sm ">
-                  nepaltech@gmail.com
-                </span>
+                <span className=" text-sm ">nepaltech@gmail.com</span>
               </div>
               <div className="flex items-center gap-1">
                 <Icon icon="humbleicons:location" width="24" height="24" />{" "}
-                <span className="font-medium text-sm ">
-                  kumaripati,lalitpur
-                </span>
+                <span className=" text-sm ">kumaripati,lalitpur</span>
               </div>
             </div>
 
@@ -54,27 +50,27 @@ const Footer = () => {
 
           <div className="flex justify-between gap-8">
             <div>
-              <h2 className="font-semibold text-xl text-white ">
-                Quick Links
-              </h2>
+              <h2 className="font-semibold text-xl text-white ">Quick Links</h2>
               <div className="space-y-4 mt-8 ">
                 {navdata.map((item, index) => (
                   <div key={index}>
                     <Link href={item.path}>
-                      <h2 className="font-medium  ">{item.name}</h2>
+                      <h2 className=" text-white/80 text-sm font-medium ease-in-out duration-200 hover:text-white hover:scale-105">
+                        {item.name}
+                      </h2>
                     </Link>
                   </div>
                 ))}
               </div>
             </div>
             <div>
-              <h2 className="font-semibold text-xl text-white ">
-                Services
-              </h2>
+              <h2 className="font-semibold text-xl text-white ">Services</h2>
               <div className="space-y-4 mt-8 ">
                 {servicesdata.map((item, index) => (
                   <div key={index}>
-                    <h2 className="font-medium  ">{item.name}</h2>
+                    <h2 className="text-white/80  text-sm font-medium">
+                      {item.name}
+                    </h2>
                   </div>
                 ))}
               </div>
@@ -90,18 +86,21 @@ const Footer = () => {
             ></iframe>
           </div>
         </section>
-
-        <div className="flex justify-between items-center border-t pt-4">
-          <div className="flex gap-4">
+      </div>
+      <div className="  bg-zinc-950 py-3">
+        <div className="max-w-7xl xl:mx-auto mx-4 flex justify-between items-center">
+          <div className="flex gap-8 ">
             {companydata.map((item, index) => (
               <div key={index}>
                 <Link href={item.path}>
-                  <h2 className="font-medium text-sm ">{item.name}</h2>
+                  <h2 className=" text-sm ease-in-out duration-200 text-white/80 hover:text-white hover:scale-105">
+                    {item.name}
+                  </h2>
                 </Link>
               </div>
             ))}
           </div>
-          <p className="font-medium text-sm text-white">
+          <p className=" text-sm text-white/80">
             Copyright © {currentYear} Nepaltech. All rights reserved.
           </p>
         </div>

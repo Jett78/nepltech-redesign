@@ -24,7 +24,7 @@ const RecentPortfolio = () => {
       {
         breakpoint: 1200,
         settings: {
-          slidesToShow:4,
+          slidesToShow: 4,
           slidesToScroll: 3,
           infinite: true,
           dots: true,
@@ -68,7 +68,8 @@ const RecentPortfolio = () => {
     <div className="max-w-7xl xl:mx-auto mx-4">
       <div className="flex flex-col justify-center items-center">
         <h2 className="font-semibold text-4xl ">
-          <span className="text-gradient font-serif">Recent Works</span>
+          Recent
+          <span className="text-gradient "> Works</span>
         </h2>
         <p className="font-medium text-lighttext mt-2">
           Prices may vary depending on the scope of work and complexity of the
@@ -79,7 +80,7 @@ const RecentPortfolio = () => {
       <section className="my-16">
         {workdata.length > 4 ? (
           <div className="relative">
-            <Slider {...settings} ref={sliderRef} className=" my-4">
+            <Slider {...settings} ref={sliderRef} className=" my-20">
               {workdata.map((item, index) => (
                 <div key={index} className="px-2">
                   <PortfolioCard item={item} />
@@ -90,7 +91,7 @@ const RecentPortfolio = () => {
             <div className="absolute top-1/2 -translate-y-1/2 -left-2">
               <button
                 onClick={handlePrev}
-                className="cursor-pointer rounded-full  bg-secondarymain/50 shadow-sm  hover:bg-primarymain/50 text-white hover:text-white border-primarymain p-3 hover:scale-110 ease-in-out duration-300   text-lg"
+                className="cursor-pointer rounded-full  bg-primarymain/50 shadow-sm   text-white hover:text-white border-primarymain p-3 hover:scale-110 ease-in-out duration-300   text-lg"
               >
                 <Icon icon="iconamoon:arrow-left-2-light" />
               </button>
@@ -98,7 +99,7 @@ const RecentPortfolio = () => {
             <div className="absolute top-1/2 -translate-y-1/2 -right-2">
               <button
                 onClick={handleNext}
-                className="cursor-pointer rounded-full  bg-secondarymain/50 shadow-sm  hover:bg-primarymain/50 text-white hover:text-white border-primarymain p-3 hover:scale-110 ease-in-out duration-300   text-lg"
+                className="cursor-pointer rounded-full  bg-primarymain/50 shadow-sm   text-white hover:text-white border-primarymain p-3 hover:scale-110 ease-in-out duration-300   text-lg"
               >
                 <Icon icon="iconamoon:arrow-right-2-light" />
               </button>

@@ -34,7 +34,7 @@ const Header = () => {
         showNavbar ? "translate-y-0" : "-translate-y-full"
       }`}
     >
-      <div className="max-w-4xl bg-white/90 backdrop-filter backdrop-blur-sm bg-opacity-10 mt-4 p-2 rounded-full border border-primarymain/20  xl:mx-auto mx-4 w-full flex justify-between items-center">
+      <div className="max-w-4xl bg-white backdrop-filter backdrop-blur-sm bg-opacity-10 mt-4 p-2 rounded-full border border-primarymain/20  xl:mx-auto mx-4 w-full flex justify-between items-center">
         <Link href="/">
           <Image
             src="/logo/logo.png"
@@ -67,9 +67,8 @@ const Header = () => {
             </div>
           ))}
         </nav>
-        <button className="rounded-full bg-green-500 px-4 py-2 text-white text-sm font-medium flex items-center gap-2">
+        <button className="rounded-full bg-green-500 hover:bg-green-400 px-2 cursor-pointer hover:scale-110 ease-in-out duration-200 py-2 text-white text-sm font-medium flex items-center gap-2">
           <Icon icon="logos:whatsapp-icon" width="24" height="24" />
-          Whatsapp
         </button>
       </div>
     </main>

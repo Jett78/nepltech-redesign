@@ -63,10 +63,10 @@ const ContactInfo = () => {
             </button>
           </div>
         </div>
-        <div className="col-span-4 h-fit sticky top-20">
+        <div className="col-span-4 h-fit sticky top-26">
           <h2 className="text-3xl font-semibold">
             Fill Out This{" "}
-            <span className="text-gradient font-serif ">Form</span>
+            <span className="text-gradient  ">Form</span>
           </h2>
           <p className="text-lighttext">
             You can expect to hear from us within two business days.
@@ -81,8 +81,7 @@ const ContactInfo = () => {
                 type="text"
                 name=""
                 id=""
-                placeholder="John Doe"
-                className="p-3 border-b outline-none bg-white"
+                className="p-3 outline-none bg-white  rounded-md  focus:border-blue-400 focus:ring-1 focus:ring-blue-200"
               />
             </div>
             <div className="flex flex-col gap-2">
@@ -93,8 +92,7 @@ const ContactInfo = () => {
                 type="email"
                 name=""
                 id=""
-                placeholder="john@gmail.com"
-                className="p-3 border-b outline-none bg-white"
+                className="p-3 outline-none bg-white  rounded-md  focus:border-blue-400 focus:ring-1 focus:ring-blue-200"
               />
             </div>
             <div className="flex flex-col gap-2">
@@ -105,8 +103,7 @@ const ContactInfo = () => {
                 type="number"
                 name=""
                 id=""
-                placeholder="9800000000"
-                className="p-3 border-b outline-none bg-white"
+                className="p-3 outline-none bg-white  rounded-md  focus:border-blue-400 focus:ring-1 focus:ring-blue-200"
               />
             </div>
             <div className="flex flex-col gap-2">
@@ -116,8 +113,8 @@ const ContactInfo = () => {
               <textarea
                 name=""
                 id=""
-                placeholder="Hello, i would like to know more about your services"
-                className="p-3 border-b outline-none bg-white"
+                rows={8}
+                className="p-3 outline-none bg-white  rounded-md  focus:border-blue-400 focus:ring-1 focus:ring-blue-200"
               />
             </div>
 

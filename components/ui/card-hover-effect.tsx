@@ -47,7 +47,7 @@ export const HoverEffect = ({
               />
             )}
           </AnimatePresence>
-          <div className="p-6 relative z-[2] bg-white ease-in-out duration-300  rounded-md flex flex-col gap-4 border">
+          <div className="p-6 relative z-[2] bg-white ease-in-out duration-300  rounded-md flex flex-col gap-4 border border-primarymain/20">
             <p
               className="w-fit p-4 rounded-full  text-white"
               style={{ backgroundColor: item.Color }}
