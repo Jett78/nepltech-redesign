@@ -3,22 +3,22 @@ import React from "react";
 
 const Brands = () => {
   return (
-    <main className="bg-secondarymain relative py-16">
+    <main className="bg-secondarymain relative md:py-16 py-8">
       <div className="absolute z-[0] pointer-events-none top-0 h-full w-full bg-[radial-gradient(#6767671f_1px,#f3f3f311_1px)] bg-[size:8px_8px]" />
 
       <div className="max-w-7xl xl:mx-auto mx-4 relative z-[1]">
         <div className="flex flex-col justify-center items-center">
-          <h2 className="text-4xl text-white font-bold">
+          <h2 className="lg:text-4xl sm:text-3xl text-2xl font-bold text-center text-white">
             Trusted by Leading {""}
             <span className="  ">Brands</span>{" "}
           </h2>
-          <p className="font-medium text-white/80 mt-2">
+          <p className=" text-white/80 mt-2 text-center sm:text-base text-sm">
             We’re proud to have collaborated with a diverse range of
             brands—helping them bring their ideas to life.
           </p>
         </div>
 
-        <div className="grid grid-cols-6 gap-6 mt-16">
+        <div className="grid md:grid-cols-6 sm:grid-cols-5 grid-cols-3 gap-6 md:mt-16 mt-8">
           {brandsdata.map((item, index) => (
             <div
               key={index}

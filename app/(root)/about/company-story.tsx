@@ -5,16 +5,17 @@ import CountStats from "./count-stats";
 const CompanyStory = () => {
   return (
     <main className=" space-y-16">
-      <section className="max-w-7xl xl:mx-auto mx-4 grid grid-cols-2 items-center gap-8 ">
-        <div className="space-y-4">
-          <h3 className="uppercase font-semibold text-primarymain">About Us</h3>
-          <h2 className="font-semibold text-4xl leading-[1.2]">
-            Building Digital{" "}
-            <span className="text-gradient  ">Solutions</span>{" "}
+      <section className="max-w-7xl xl:mx-auto mx-4 grid md:grid-cols-2 items-center gap-8 ">
+        <div className="space-y-3">
+          <h3 className="uppercase font-semibold text-primarymain md:text-base text-sm">
+            About Us
+          </h3>
+          <h2 className="font-semibold lg:text-4xl sm:text-3xl text-2xl leading-[1.2]">
+            Building Digital <span className="text-gradient  ">Solutions</span>{" "}
             That Matter
           </h2>
-          <div className=" text-lg text-lighttext space-y-4">
-            <p>
+          <div className="  text-lighttext space-y-4 sm:text-lg text-base">
+            <p className="leading-[1.5]">
               At Nepal Tech , we are a team of innovators, strategists, and
               problem-solvers dedicated to transforming ideas into powerful
               digital solutions. Founded with a passion for technology and
@@ -26,7 +27,7 @@ const CompanyStory = () => {
             </p>
           </div>
         </div>
-        <figure>
+        <figure className="h-full w-full">
           <Image
             src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170"
             width={1000}
@@ -39,8 +40,8 @@ const CompanyStory = () => {
 
       <CountStats />
 
-      <section className="max-w-7xl xl:mx-auto mx-4 grid items-center grid-cols-2 gap-8 ">
-        <figure>
+      <section className="max-w-7xl xl:mx-auto mx-4 grid md:grid-cols-2 items-center gap-8 ">
+        <figure className="h-full w-full">
           <Image
             src="https://images.unsplash.com/photo-1615627121117-e3278bc8b1db?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1074"
             width={1000}
@@ -50,16 +51,15 @@ const CompanyStory = () => {
           />
         </figure>
         <div className="space-y-4">
-          <h3 className="uppercase font-semibold text-primarymain">
+          <h3 className="uppercase font-semibold text-primarymain md:text-base text-sm">
             Our Mission
           </h3>
-          <h2 className="font-semibold text-4xl leading-[1.2]">
+          <h2 className="font-semibold lg:text-4xl sm:text-3xl text-2xl leading-[1.2]">
             Your {""}
-            <span className="text-gradient  ">Success</span> is
-            Our Mission
+            <span className="text-gradient  ">Success</span> is Our Mission
           </h2>
-          <div className=" text-lg text-lighttext space-y-4">
-            <p>
+          <div className="  text-lighttext space-y-4 sm:text-lg text-base">
+            <p className="leading-[1.5]">
               Our mission is to help organizations enhance efficiency,
               scalability, and user experience through smart technology. We
               believe in long-term partnerships built on trust, transparency,
@@ -67,7 +67,7 @@ const CompanyStory = () => {
               excellence, Nepal Tech continues to lead businesses toward a
               smarter, more connected future
             </p>
-            <p>
+            <p className="leading-[1.5]">
               {" "}
               We aim to bridge the gap between ideas and execution — helping
               organizations harness the power of modern technology to enhance

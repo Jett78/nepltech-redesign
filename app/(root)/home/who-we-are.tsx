@@ -5,16 +5,16 @@ import React from "react";
 
 const WhoWeAre = () => {
   return (
-    <section className="max-w-7xl xl:mx-auto mx-4 grid grid-cols-2 items-center gap-8 ">
-      <div className="space-y-4">
-        <h3 className="uppercase font-semibold text-primarymain">Who we are</h3>
-        <h2 className="font-semibold text-4xl leading-[1.2]">
+    <section className="max-w-7xl xl:mx-auto mx-4 grid md:grid-cols-2 items-center gap-8 ">
+      <div className=" space-y-3">
+        <h3 className="uppercase font-semibold text-primarymain md:text-base text-sm">Who we are</h3>
+        <h2 className="font-semibold lg:text-4xl sm:text-3xl text-2xl leading-[1.2]">
           Building Digital{" "}
           <span className="text-gradient  ">Solutions</span> That
           Matter
         </h2>
-        <div className=" text-lg text-lighttext space-y-4">
-          <p>
+        <div className="  text-lighttext space-y-4 sm:text-lg text-base">
+          <p className="leading-[1.5]">
             At Nepal Tech , we are a team of innovators, strategists, and
             problem-solvers dedicated to transforming ideas into powerful
             digital solutions. Founded with a passion for technology and
@@ -33,7 +33,7 @@ const WhoWeAre = () => {
           </button>
         </Link>
       </div>
-      <figure>
+      <figure className="h-full w-full">
         <Image
           src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170"
           width={1000}

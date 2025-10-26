@@ -8,8 +8,8 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
   return (
     <footer className="relative  bg-secondarymain text-white">
-      <div className="relative z-[1] max-w-7xl xl:mx-auto mx-4 mb-4 mt-8">
-        <section className="grid grid-cols-3 gap-6 my-12">
+      <div className="relative z-[1] max-w-7xl xl:mx-auto mx-4 mb-4 md:mt-8 mt-4">
+        <section className="grid lg:grid-cols-3 gap-x-6 gap-y-10 md:my-12 my-8">
           <div>
             <Link href="/">
               <Image src="/logo/logo.png" width={100} height={100} alt="logo" />
@@ -50,8 +50,8 @@ const Footer = () => {
 
           <div className="flex justify-between gap-8">
             <div>
-              <h2 className="font-semibold text-xl text-white ">Quick Links</h2>
-              <div className="space-y-4 mt-8 ">
+              <h2 className="font-semibold sm:text-xl text-lg text-white ">Quick Links</h2>
+              <div className="space-y-4 sm:mt-8 mt-4 ">
                 {navdata.map((item, index) => (
                   <div key={index}>
                     <Link href={item.path}>
@@ -64,8 +64,8 @@ const Footer = () => {
               </div>
             </div>
             <div>
-              <h2 className="font-semibold text-xl text-white ">Services</h2>
-              <div className="space-y-4 mt-8 ">
+              <h2 className="font-semibold sm:text-xl text-lg text-white ">Services</h2>
+              <div className="space-y-4 sm:mt-8 mt-4 ">
                 {servicesdata.map((item, index) => (
                   <div key={index}>
                     <h2 className="text-white/80  text-sm font-medium">
@@ -88,19 +88,19 @@ const Footer = () => {
         </section>
       </div>
       <div className="  bg-zinc-950 py-3">
-        <div className="max-w-7xl xl:mx-auto mx-4 flex justify-between items-center">
-          <div className="flex gap-8 ">
+        <div className="max-w-7xl xl:mx-auto mx-4 flex flex-wrap sm:justify-between justify-center space-y-2 items-center">
+          <div className="flex md:gap-8 gap-2">
             {companydata.map((item, index) => (
               <div key={index}>
                 <Link href={item.path}>
-                  <h2 className=" text-sm ease-in-out duration-200 text-white/80 hover:text-white hover:scale-105">
+                  <h2 className=" sm:text-sm text-xs ease-in-out duration-200 text-white/80 hover:text-white hover:scale-105">
                     {item.name}
                   </h2>
                 </Link>
               </div>
             ))}
           </div>
-          <p className=" text-sm text-white/80">
+          <p className="text-center sm:text-sm text-xs text-white/80">
             Copyright © {currentYear} Nepaltech. All rights reserved.
           </p>
         </div>
@@ -119,10 +119,7 @@ const companydata = [
     name: "Privacy Policy",
     path: "/",
   },
-  {
-    name: "Cookie Policy",
-    path: "/",
-  },
+ 
   {
     name: "Support",
     path: "/",

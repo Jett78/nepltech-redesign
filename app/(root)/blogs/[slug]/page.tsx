@@ -10,14 +10,14 @@ const page = () => {
         alt="avatar"
         width={1000}
         height={1000}
-        className="w-full h-[60vh] object-cover "
+        className="w-full lg:h-[60vh] md:h-[50vh] h-[40vh] object-cover "
       />
 
-      <div className="bg-white mb-20 -mt-40 space-y-4 relative max-w-4xl shadow-sm border mx-auto px-20 py-10">
+      <div className="bg-white mb-20 md:-mt-40 -mt-20 space-y-4 relative max-w-sm lg:max-w-4xl md:max-w-2xl sm:max-w-lg shadow-sm border mx-auto lg:px-20 md:px-16 px-4 sm:py-10 py-4">
         <p className="text-center text-sm text-secondarymain font-medium">
           Apr 21 , 2025
         </p>
-        <h2 className="text-center text-4xl font-semibold">
+        <h2 className="text-center md:text-4xl sm:text-3xl text-2xl font-semibold">
           How to Build a Scalable Frontend Architecture
         </h2>
         <Image

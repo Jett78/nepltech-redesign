@@ -6,13 +6,13 @@ import React from "react";
 
 const BlogsCard = ({ item }: { item: Blog }) => {
   return (
-    <div className="flex gap-4 items-center p-4 bg-gradient-to-tr from-primarymain/5 to-secondarymain/5 hover:bg-white ease-in-out duration-300  rounded-md group">
+    <div className="flex flex-wrap sm:flex-nowrap gap-4 items-center p-4 bg-gradient-to-tr from-primarymain/5 to-secondarymain/5 hover:bg-white ease-in-out duration-300  rounded-md group">
       <Image
         src={item.image}
         alt="avatar"
         width={1000}
         height={1000}
-        className="w-52 h-40 object-cover rounded-md  "
+        className="sm:w-52 w-full h-40 object-cover rounded-md  "
       />
       <div className="space-y-2">
         <p className="text-xs text-secondarymain">{item.date}</p>

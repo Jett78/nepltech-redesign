@@ -19,7 +19,7 @@ export const HoverEffect = ({
   return (
     <div
       className={cn(
-        "grid grid-cols-1 md:grid-cols-2  lg:grid-cols-2  my-16 ",
+        "grid grid-cols-1 md:grid-cols-2  lg:grid-cols-2  md:my-16 my-8 ",
         className
       )}
     >
@@ -47,14 +47,14 @@ export const HoverEffect = ({
               />
             )}
           </AnimatePresence>
-          <div className="p-6 relative z-[2] bg-white ease-in-out duration-300  rounded-md flex flex-col gap-4 border border-primarymain/20">
+          <div className="sm:p-6 p-4 relative z-[2] bg-white ease-in-out duration-300  rounded-md flex flex-col gap-4 border border-primarymain/20">
             <p
               className="w-fit p-4 rounded-full  text-white"
               style={{ backgroundColor: item.Color }}
             >
               {item.icon}
             </p>
-            <h2 className="font-semibold text-xl">{item.title}</h2>
+            <h2 className="font-semibold sm:text-xl text-lg">{item.title}</h2>
             <p className="  text-lighttext">{item.description}</p>
           </div>
         </div>

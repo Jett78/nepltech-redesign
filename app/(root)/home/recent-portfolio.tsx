@@ -67,20 +67,20 @@ const RecentPortfolio = () => {
   return (
     <div className="max-w-7xl xl:mx-auto mx-4">
       <div className="flex flex-col justify-center items-center">
-        <h2 className="font-semibold text-4xl ">
+        <h2 className="lg:text-4xl sm:text-3xl text-2xl font-bold text-center">
           Recent
           <span className="text-gradient "> Works</span>
         </h2>
-        <p className="font-medium text-lighttext mt-2">
+        <p className=" text-lighttext mt-2 text-center sm:text-base text-sm">
           Prices may vary depending on the scope of work and complexity of the
           project.
         </p>
       </div>
 
-      <section className="my-16">
+      <section className="md:my-16 my-8">
         {workdata.length > 4 ? (
           <div className="relative">
-            <Slider {...settings} ref={sliderRef} className=" my-20">
+            <Slider {...settings} ref={sliderRef} className=" md:my-20 my-10">
               {workdata.map((item, index) => (
                 <div key={index} className="px-2">
                   <PortfolioCard item={item} />
@@ -105,7 +105,7 @@ const RecentPortfolio = () => {
               </button>
             </div>
 
-            <Link href="/contact">
+            <Link href="/portfolio">
               <button className="w-fit mt-10 mx-auto rounded-full bg-secondarymain/80 hover:bg-secondarymain ease-in-out duration-200 px-4 py-2 text-white text-sm font-medium flex items-center gap-2">
                 <Icon icon="stash:arrow-right-duotone" width="24" height="24" />{" "}
                 See More

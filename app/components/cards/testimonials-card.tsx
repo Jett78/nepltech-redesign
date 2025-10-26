@@ -5,14 +5,14 @@ import React from "react";
 
 const TestimonialCard = ({ item }: { item: Testimonial }) => {
   return (
-    <div className="relative bg-white z-[1] flex flex-col items-center justify-center text-center space-y-8 p-12 border rounded-md  ">
+    <div className="relative bg-white z-[1] flex flex-col items-center justify-center text-center md:space-y-8 space-y-4 lg:p-12 md:p-8 p-4 border rounded-md  ">
       <Icon
         icon="icon-park-outline:quote"
         width="48"
         height="48"
         className="mx-auto"
       />
-      <p className=" mx-auto text-lg text-lighttext">{item.message}</p>
+      <p className=" mx-auto md:text-lg  text-lighttext">{item.message}</p>
       <div className="space-y-2">
         <Image
           src={item.avatar}

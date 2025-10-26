@@ -4,7 +4,7 @@ import Cta from "../home/cta";
 
 const page = () => {
   return (
-    <div className="mt-32">
+    <div className="lg:mt-32  mt-26">
       <Openings />
       <Cta />
     </div>

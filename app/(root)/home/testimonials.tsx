@@ -15,6 +15,16 @@ const Testimonials = () => {
     speed: 500,
     slidesToShow: 2,
     slidesToScroll: 1,
+    arrows: false,
+    responsive: [
+      {
+        breakpoint: 600,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+        },
+      },
+    ],
   };
 
   const handleNext = () => {
@@ -28,16 +38,16 @@ const Testimonials = () => {
   return (
     <div className="max-w-7xl xl:mx-auto mx-4">
       <div className="flex flex-col justify-center items-center">
-        <h2 className="text-4xl font-bold">
+        <h2 className="lg:text-4xl sm:text-3xl text-2xl font-bold text-center">
           What Our {""}
           <span className="text-gradient  ">Clients</span> Have to Say
         </h2>
-        <p className="font-medium text-lighttext mt-2">
+        <p className=" text-lighttext mt-2 text-center sm:text-base text-sm">
           Hear from some of our satisfied clients who have been experienced
         </p>
       </div>
 
-      <div className="my-16 relative">
+      <div className="md:my-16 my-8 relative">
         <Slider {...settings} ref={sliderRef}>
           {testimonialsdata.map((item, index) => (
             <div key={index} className="px-4">

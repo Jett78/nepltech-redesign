@@ -3,14 +3,12 @@ import React from "react";
 
 const Works = () => {
   return (
-    <div className="max-w-7xl xl:mx-auto mx-4">
-      <div className="grid grid-cols-3 gap-8 my-12">
-        {workdata.map((item, index) => (
-          <div key={index}>
-            <PortfolioCard item={item} />
-          </div>
-        ))}
-      </div>
+    <div className="grid lg:grid-cols-3 sm:grid-cols-2 gap-8 my-12">
+      {workdata.map((item, index) => (
+        <div key={index}>
+          <PortfolioCard item={item} />
+        </div>
+      ))}
     </div>
   );
 };

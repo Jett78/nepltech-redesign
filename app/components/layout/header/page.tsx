@@ -5,11 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import MobileSliderNav from "./mobile-slider-nav";
 
 const Header = () => {
   const [showNavbar, setShowNavbar] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
   const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -34,7 +36,7 @@ const Header = () => {
         showNavbar ? "translate-y-0" : "-translate-y-full"
       }`}
     >
-      <div className="max-w-4xl bg-white backdrop-filter backdrop-blur-sm bg-opacity-10 mt-4 p-2 rounded-full border border-primarymain/20  xl:mx-auto mx-4 w-full flex justify-between items-center">
+      <div className="lg:max-w-4xl md:max-w-2xl  w-full bg-white backdrop-filter backdrop-blur-sm bg-opacity-10 md:mt-4 p-2  md:rounded-full border border-primarymain/20  mx-auto  flex justify-between items-center">
         <Link href="/">
           <Image
             src="/logo/logo.png"
@@ -45,7 +47,7 @@ const Header = () => {
           />
         </Link>
 
-        <nav className="flex items-center gap-10 overflow-hidden">
+        <nav className="sm:flex hidden items-center md:gap-10 gap-8  overflow-hidden">
           {navdata.map((item, index) => (
             <div key={index}>
               <Link href={item.path} className="group relative ">
@@ -67,9 +69,33 @@ const Header = () => {
             </div>
           ))}
         </nav>
-        <button className="rounded-full bg-green-500 hover:bg-green-400 px-2 cursor-pointer hover:scale-110 ease-in-out duration-200 py-2 text-white text-sm font-medium flex items-center gap-2">
+        <button className="sm:flex hidden  rounded-full bg-green-500 hover:bg-green-400 px-2 cursor-pointer hover:scale-110 ease-in-out duration-200 py-2 text-white text-sm font-medium  items-center gap-2">
           <Icon icon="logos:whatsapp-icon" width="24" height="24" />
         </button>
+
+        <div onClick={() => setIsOpen(true)} className="sm:hidden block">
+          <Icon icon="system-uicons:menu-hamburger" width="32" height="32" />
+        </div>
+
+        <div
+          className={`${
+            isOpen ? "translate-x-0" : "-translate-x-full"
+          }  bg-white z-[11] h-screen  overflow-y-scroll w-60 p-2 fixed top-0 left-0 ease-in-out duration-500 sm:hidden`}
+        >
+          <div className="flex-1 overflow-y-scroll ">
+            <MobileSliderNav setIsOpen={setIsOpen} />
+          </div>
+        </div>
+
+        {isOpen && (
+          <div
+            onClick={() => {
+              setIsOpen(false);
+            }}
+            className={`fixed sm:hidden h-screen  inset-0 backdrop-blur-xl bg-black/10 z-[1]"
+             `}
+          />
+        )}
       </div>
     </main>
   );

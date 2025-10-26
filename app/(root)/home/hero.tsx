@@ -1,6 +1,7 @@
 "use client";
 import Threads from "@/app/components/ui/threads";
 import { Icon } from "@iconify/react";
+import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
@@ -12,22 +13,29 @@ const Hero = () => {
     }
   };
   return (
-    <div className="relative bg-white h-screen flex flex-col justify-center items-center">
+    <div className="relative bg-white md:h-screen h-[70vh] flex flex-col justify-center items-center">
       {/* checkbox */}
-      <div className="absolute z-[0] pointer-events-none top-0 h-full w-full bg-[radial-gradient(#4343431f_1px,#b7b7b711_1px)] bg-[size:8px_8px]" />
-      <div className="relative z-[2] w-[60%] mx-auto space-y-8 flex flex-col items-center">
-        <h2 className="text-zinc-900 font-bold text-5xl  text-center leading-[1.3]">
+      {/* <div className="absolute z-[0] pointer-events-none top-0 h-full w-full bg-[radial-gradient(#4343431f_1px,#b7b7b711_1px)] bg-[size:8px_8px]" /> */}
+
+      <figure className="absolute inset-0 h-full w-full  opacity-10 z-[0] pointer-events-none">
+        <Image
+          src="https://images.unsplash.com/photo-1556740714-a8395b3bf30f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170"
+          alt="backgorund-image"
+          width={1000}
+          height={1000}
+          className="object-cover h-full w-full"
+        />
+      </figure>
+
+
+      <div className="relative z-[2] lg:w-[60%] w-[85%] mx-auto md:space-y-8 space-y-6 flex flex-col items-center">
+        <h2 className="text-zinc-900 font-bold lg:text-5xl sm:text-4xl text-3xl  text-center leading-[1.3]">
           Your Premier{" "}
-          <span className="text-gradient   tracking-wide">
-            Digital
-          </span>{" "}
+          <span className="text-gradient   tracking-wide">Digital</span>{" "}
           Solutions Partner for IT{" "}
-          <span className="text-gradient   tracking-wide">
-            Excellence
-          </span>
-          .
+          <span className="text-gradient   tracking-wide">Excellence</span>.
         </h2>
-        <p className="font-medium text-lighttext text-center w-[70%] mx-auto">
+        <p className="font-medium text-black/70 text-center lg:w-[70%] mx-auto md:text-base text-sm">
           Digital Target is focused solely on direct response. Where Technology
           Pumps Through Our Veins, Fueling Direct Response Excellence.
         </p>
@@ -39,8 +47,8 @@ const Hero = () => {
         </Link>
       </div>
       <div
-        className="opacity-60"
-        style={{ width: "100%", height: "700px", position: "absolute" }}
+        className="opacity-60 md:block hidden"
+        style={{ width: "100%", height: "650px", position: "absolute" }}
       >
         <Threads
           amplitude={1.8}

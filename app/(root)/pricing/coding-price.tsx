@@ -2,12 +2,12 @@ import { Icon } from "@iconify/react";
 import React from "react";
 const CodingPricing = () => {
   return (
-    <div className="grid grid-cols-3 gap-10 mt-12">
+    <div className="grid md:grid-cols-3 sm:grid-cols-2 gap-10 mt-12">
       {plans.map((plan, index) => (
-        <div key={index} className="p-6 rounded-md border bg-zinc-50">
+        <div key={index} className="p-6 rounded-md border border-primarymain/20 bg-white">
           <div className="flex flex-col items-center justify-center space-y-2">
             <h2 className="  font-bold text-2xl">{plan.title}</h2>
-            <p className="text-4xl font-bold text-gradient ">{plan.subtitle}</p>
+            <p className="text-4xl font-bold  ">{plan.subtitle}</p>
             <p className="font-medium ">{plan.description}</p>
           </div>
           <ul className="mt-10 space-y-3">

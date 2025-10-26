@@ -12,7 +12,7 @@ const Homemain = () => {
   return (
     <div>
       <Hero />
-      <div className="space-y-26 mt-16">
+      <div className="lg:space-y-26 md:space-y-16 space-y-10 mt-16">
         <WhoWeAre />
         <Services />
         <CountStats />

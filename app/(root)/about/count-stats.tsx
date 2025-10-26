@@ -6,15 +6,15 @@ import { useInView } from "react-intersection-observer";
 const CountStats = () => {
   const { ref, inView } = useInView({ triggerOnce: true });
   return (
-    <main className='bg-[url("https://images.unsplash.com/photo-1556740714-a8395b3bf30f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170")]  bg-fixed bg-cover h-[50vh] relative'>
+    <main className='bg-[url("https://images.unsplash.com/photo-1556740714-a8395b3bf30f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170")]  bg-fixed bg-cover md:h-[50vh] h-[40vh] relative'>
       <div className="bg-gradient-to-br from-black via-black/50 to-transparent absolute inset-0" />
 
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2  w-7xl">
-        <div className="grid lg:grid-cols-4 gap-8 grid-cols-2  rounded-lg">
+      <div className="absolute max-w-7xl w-full xl:mx-auto px-4 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2  ">
+        <div className="grid lg:grid-cols-4 md:gap-8 gap-4 grid-cols-2  rounded-lg">
           {details.map((item, index) => (
             <div
               key={index}
-              className="flex flex-col items-center justify-center gap-4 bg-white border border-zinc-100 rounded-md  md:p-8 p-2"
+              className="flex flex-col items-center justify-center md:gap-4 gap-2 bg-white border border-zinc-100 rounded-md  md:p-8 p-2"
             >
               <h2
                 className="lg:text-4xl md:text-3xl sm:text-2xl text-xl font-bold text-black"

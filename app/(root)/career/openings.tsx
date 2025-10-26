@@ -5,27 +5,27 @@ const Openings = () => {
   return (
     <div className="max-w-6xl xl:mx-auto mx-4">
       <div className="flex flex-col justify-center items-center">
-        <h2 className="font-semibold text-4xl ">
+        <h2 className="lg:text-4xl sm:text-3xl text-2xl font-bold text-center">
           Current <span className="text-gradient ">Openings</span>
         </h2>
-        <p className="font-medium text-lighttext mt-2">
+        <p className=" text-lighttext mt-2 text-center sm:text-base text-sm">
           Do you think you are a good fit? Apply now. We would love to meet you.
         </p>
       </div>
 
-      <div className="my-12">
+      <div className="md:my-12 my-8">
         {vacancy.map((job, index) => (
           <div
             key={index}
-            className="border-y p-6 flex justify-between items-center"
+            className="border-y md:p-6 p-4 flex flex-wrap gap-4 justify-between items-center"
           >
-            <div className="flex items-center gap-4  p-2">
+            <div className="flex flex-wrap items-center gap-4  p-2">
               <span className="p-2 rounded-full bg-green-200 text-zinc-700">
                 {" "}
                 <Icon icon="uit:bag" width="24" height="24" />
               </span>
               <div>
-                <h2 className="text-xl font-semibold text-zinc-900">
+                <h2 className="sm:text-xl text-lg font-semibold text-zinc-900">
                   {job.title}
                 </h2>
                 <p className="text-lighttext">
