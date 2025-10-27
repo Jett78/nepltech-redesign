@@ -2,7 +2,9 @@ import React from 'react'
 
 const Loading = () => {
   return (
-    <div>Loading</div>
+    <div className='h-screen flex justify-center items-center'>
+      <span className='loader'></span>
+    </div>
   )
 }
 
