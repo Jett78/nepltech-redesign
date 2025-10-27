@@ -5,6 +5,47 @@ import BlogsCard from "@/app/components/cards/blogs-card";
 import { Icon } from "@iconify/react";
 import Link from "next/link";
 
+export const metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SERVER_URL ?? "http://nepaltechinnov.com/"
+  ),
+
+  keywords: [
+    "nepal tech",
+    "nepaltech innov",
+    "nepal tech innovations",
+    "best",
+    "leading IT Company",
+    "best tech company",
+    "It Company in Nepal",
+    "best web development company",
+  ],
+
+  title: {
+    default: `Trending Tech Blogs`,
+    template: `%s | ${process.env.NEXT_PUBLIC_APP_NAME}`,
+  },
+  description: `${process.env.NEXT_PUBLIC_APP_DESCRIPTION}`,
+  openGraph: {
+    description: `${process.env.NEXT_PUBLIC_APP_DESCRIPTION}`,
+    title: `${process.env.NEXT_PUBLIC_APP_NAME}`,
+    type: "website",
+    url: `${process.env.NEXT_PUBLIC_SERVER_URL}/blogs`,
+    site_name: `${process.env.NEXT_PUBLIC_APP_NAME}`,
+    images: [
+      {
+        url: "/logo/logo.png",
+        width: 800,
+        height: 600,
+        alt: "Nepal Tech Innovations Logo",
+      },
+    ],
+  },
+  icons: {
+    icon: "/logo/logo.png",
+  },
+};
+
 const page = () => {
   return (
     <main className=" lg:mt-32  mt-26">
@@ -19,7 +60,9 @@ const page = () => {
                 <h2 className="sm:text-3xl text-2xl font-semibold text-black/80">
                   {item.title}
                 </h2>
-                <p className="text-lighttext sm:text-lg text-base ">{item.description}</p>
+                <p className="text-lighttext sm:text-lg text-base ">
+                  {item.description}
+                </p>
                 <Link href={`/blogs/${item.slug}`}>
                   <button className="font-medium text-primarymain hover:text-secondarymain hover:scale-105 ease-in-out duration-200 underline flex cursor-pointer">
                     Read More
