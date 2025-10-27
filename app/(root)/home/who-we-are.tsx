@@ -14,7 +14,7 @@ const WhoWeAre = () => {
           initial={{ x: -80, opacity: 0 }}
           whileInView={{ x: 0, opacity: 1 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          viewport={{ once: true, amount: 0.4 }}
+          viewport={{ once: true, amount: 0.2 }}
         >
           <h3 className="uppercase font-semibold text-primarymain md:text-base text-sm">
             Who we are

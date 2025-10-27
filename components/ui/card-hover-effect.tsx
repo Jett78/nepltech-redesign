@@ -46,7 +46,7 @@ export const HoverEffect = ({
       variants={containerVariants}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.4 }}
+      viewport={{ once: true, amount: 0.2 }}
       className={cn(
         "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 md:my-16 my-8",
         className
