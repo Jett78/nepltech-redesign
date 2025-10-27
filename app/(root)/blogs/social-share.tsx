@@ -21,6 +21,7 @@ const SocialShare = ({ slug, title }: { slug: string; title: string }) => {
     <main className="flex items-center gap-2 ">
       <div className="flex gap-2">
         <button
+          name="social-icon"
           onClick={() => openSocialShare(socialLinks.FACEBOOK)}
           aria-label="Share on Facebook"
         >
@@ -34,6 +35,7 @@ const SocialShare = ({ slug, title }: { slug: string; title: string }) => {
         </button>
 
         <button
+          name="social-icon"
           onClick={() => openSocialShare(socialLinks.TWITTER)}
           aria-label="Share on Twitter"
         >
@@ -47,6 +49,7 @@ const SocialShare = ({ slug, title }: { slug: string; title: string }) => {
         </button>
 
         <button
+          name="social-icon"
           onClick={() => openSocialShare(socialLinks.WHATSAPP)}
           aria-label="Share on WhatsApp"
         >

@@ -37,7 +37,10 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
             </h2>
           </div>
 
-          <button className="bg-red-500 hover:bg-red-600 ease-in-out duration-500 text-white text-sm font-medium w-fit py-2 px-6 rounded-md  ">
+          <button
+            name="logout"
+            className="bg-red-500 hover:bg-red-600 ease-in-out duration-500 text-white text-sm font-medium w-fit py-2 px-6 rounded-md  "
+          >
             Logout
           </button>
         </div>

@@ -35,7 +35,7 @@ const Openings = () => {
               </div>
             </div>
 
-            <button className="font-medium text-secondarymain underline flex cursor-pointer">
+            <button name="apply-now" className="font-medium text-secondarymain underline flex cursor-pointer">
               Apply Now
               <span>
                 <Icon

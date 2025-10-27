@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import { Icon } from "@iconify/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -36,7 +36,10 @@ const WhoWeAre = () => {
         </div>
 
         <Link href="/about">
-          <button className="rounded-full bg-secondarymain/80 hover:bg-secondarymain ease-in-out duration-200 px-4 py-2 text-white text-sm font-medium flex items-center gap-2">
+          <button
+            name="know-more"
+            className="rounded-full bg-secondarymain/80 hover:bg-secondarymain ease-in-out duration-200 px-4 py-2 text-white text-sm font-medium flex items-center gap-2"
+          >
             <Icon icon="stash:arrow-right-duotone" width="24" height="24" />
             Know More
           </button>

@@ -11,7 +11,7 @@ const Cta = () => {
           Ready to Transform your Scheduling?
         </h2>
         <p>We are ready to help you achieve your goals</p>
-        <button className="rounded-full bg-green-500 px-4 py-2 text-white text-sm font-medium flex items-center gap-2">
+        <button name="contact-now" className="rounded-full bg-green-500 px-4 py-2 text-white text-sm font-medium flex items-center gap-2">
           <Icon icon="stash:arrow-right-duotone" width="24" height="24" />
           Contact Now
         </button>

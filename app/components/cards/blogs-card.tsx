@@ -21,7 +21,10 @@ const BlogsCard = ({ item }: { item: Blog }) => {
           {item.description}
         </p>
         <Link href={`/blogs/${item.slug}`}>
-          <button className="font-medium text-sm text-primarymain hover:text-secondarymain hover:scale-105 ease-in-out duration-200 underline flex cursor-pointer">
+          <button
+            name="read-more"
+            className="font-medium text-sm text-primarymain hover:text-secondarymain hover:scale-105 ease-in-out duration-200 underline flex cursor-pointer"
+          >
             Read More
             <span>
               <Icon

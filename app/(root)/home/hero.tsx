@@ -27,7 +27,6 @@ const Hero = () => {
         />
       </figure>
 
-
       <div className="relative z-[2] lg:w-[60%] w-[85%] mx-auto md:space-y-8 space-y-6 flex flex-col items-center">
         <h2 className="text-zinc-900 font-bold lg:text-5xl sm:text-4xl text-3xl  text-center leading-[1.3]">
           Your Premier{" "}
@@ -40,7 +39,10 @@ const Hero = () => {
           Pumps Through Our Veins, Fueling Direct Response Excellence.
         </p>
         <Link href="/contact">
-          <button className="rounded-full bg-secondarymain/80 hover:bg-secondarymain ease-in-out duration-200 px-4 py-2 text-white text-sm font-medium flex items-center gap-2">
+          <button
+            name="get-a-quote"
+            className="rounded-full bg-secondarymain/80 hover:bg-secondarymain ease-in-out duration-200 px-4 py-2 text-white text-sm font-medium flex items-center gap-2"
+          >
             <Icon icon="stash:arrow-right-duotone" width="24" height="24" /> Get
             a Quote
           </button>
@@ -58,6 +60,7 @@ const Hero = () => {
       </div>
       <div className="z-[2] absolute left-1/2 -translate-x-1/2 bottom-5  ">
         <button
+          name="scroll-to-service"
           onClick={handleScroll}
           className="bg-white hover:bg=zinc-100 hover:scale-110 cursor-pointer  ease-in-out duration-300  p-2 rounded-full border shadow-sm"
         >

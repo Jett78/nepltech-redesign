@@ -54,7 +54,10 @@ const MobileSliderNav = ({
         ))}
       </nav>
 
-      <button className="rounded-full bg-green-500 hover:bg-green-400  cursor-pointer hover:scale-110 ease-in-out duration-200 py-2 px-4 text-white text-sm font-medium flex items-center gap-2">
+      <button
+        name="whatsapp"
+        className="rounded-full bg-green-500 hover:bg-green-400  cursor-pointer hover:scale-110 ease-in-out duration-200 py-2 px-4 text-white text-sm font-medium flex items-center gap-2"
+      >
         <Icon icon="logos:whatsapp-icon" width="24" height="24" />
         Whastapp
       </button>

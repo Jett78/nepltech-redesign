@@ -58,6 +58,7 @@ const Testimonials = () => {
 
         <div className="absolute top-1/2 -translate-y-1/2 -left-2">
           <button
+            name="prev-arrow"
             onClick={handlePrev}
             className="cursor-pointer rounded-full  bg-primarymain/50 shadow-sm   text-white hover:text-white border-primarymain p-3 hover:scale-110 ease-in-out duration-300   text-lg"
           >
@@ -66,6 +67,7 @@ const Testimonials = () => {
         </div>
         <div className="absolute top-1/2 -translate-y-1/2 -right-2">
           <button
+            name="next-arrow"
             onClick={handleNext}
             className="cursor-pointer rounded-full  bg-primarymain/50 shadow-sm   text-white hover:text-white border-primarymain p-3 hover:scale-110 ease-in-out duration-300   text-lg"
           >
