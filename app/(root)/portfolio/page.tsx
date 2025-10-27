@@ -23,9 +23,11 @@ export const metadata = {
     default: `Portfolio , Recent Works`,
     template: `%s | ${process.env.NEXT_PUBLIC_APP_NAME}`,
   },
-  description: "Explore Nepal Tech Innovations’ portfolio showcasing successful web development, app design, and digital marketing projects delivered for clients across various industries.",
+  description:
+    "Explore Nepal Tech Innovations’ portfolio showcasing successful web development, app design, and digital marketing projects delivered for clients across various industries.",
   openGraph: {
-    description: "Explore Nepal Tech Innovations’ portfolio showcasing successful web development, app design, and digital marketing projects delivered for clients across various industries.",
+    description:
+      "Explore Nepal Tech Innovations’ portfolio showcasing successful web development, app design, and digital marketing projects delivered for clients across various industries.",
     title: `${process.env.NEXT_PUBLIC_APP_NAME}`,
     type: "website",
     url: `${process.env.NEXT_PUBLIC_SERVER_URL}/portfolio`,
@@ -41,6 +43,9 @@ export const metadata = {
   },
   icons: {
     icon: "/logo/logo.png",
+  },
+  alternates: {
+    canonical: `${process.env.NEXT_PUBLIC_SERVER_URL}/portfolio`,
   },
 };
 

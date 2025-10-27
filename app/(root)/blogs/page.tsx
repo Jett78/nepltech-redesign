@@ -25,9 +25,11 @@ export const metadata = {
     default: `Trending Tech Blogs`,
     template: `%s | ${process.env.NEXT_PUBLIC_APP_NAME}`,
   },
-  description: "Read expert insights, tech updates, and digital marketing tips from Nepal Tech Innovations. Stay informed with the latest trends in web development, design, and technology.",
+  description:
+    "Read expert insights, tech updates, and digital marketing tips from Nepal Tech Innovations. Stay informed with the latest trends in web development, design, and technology.",
   openGraph: {
-    description: "Read expert insights, tech updates, and digital marketing tips from Nepal Tech Innovations. Stay informed with the latest trends in web development, design, and technology.",
+    description:
+      "Read expert insights, tech updates, and digital marketing tips from Nepal Tech Innovations. Stay informed with the latest trends in web development, design, and technology.",
     title: `${process.env.NEXT_PUBLIC_APP_NAME}`,
     type: "website",
     url: `${process.env.NEXT_PUBLIC_SERVER_URL}/blogs`,
@@ -43,6 +45,9 @@ export const metadata = {
   },
   icons: {
     icon: "/logo/logo.png",
+  },
+  alternates: {
+    canonical: `${process.env.NEXT_PUBLIC_SERVER_URL}/blogs`,
   },
 };
 

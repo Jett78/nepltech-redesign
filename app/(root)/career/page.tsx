@@ -43,6 +43,9 @@ export const metadata = {
   icons: {
     icon: "/logo/logo.png",
   },
+  alternates: {
+    canonical: `${process.env.NEXT_PUBLIC_SERVER_URL}/career`,
+  },
 };
 
 const page = () => {
