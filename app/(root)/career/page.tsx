@@ -22,9 +22,11 @@ export const metadata = {
     default: `Join Us | Explore Career Opportunities`,
     template: `%s | ${process.env.NEXT_PUBLIC_APP_NAME}`,
   },
-  description: `${process.env.NEXT_PUBLIC_APP_DESCRIPTION}`,
+  description:
+    "Join the Nepal Tech Innovations team and be part of a creative, forward-thinking environment where you can grow your career in web development, software engineering, digital marketing, and design.",
   openGraph: {
-    description: `${process.env.NEXT_PUBLIC_APP_DESCRIPTION}`,
+    description:
+      "Join the Nepal Tech Innovations team and be part of a creative, forward-thinking environment where you can grow your career in web development, software engineering, digital marketing, and design.",
     title: `${process.env.NEXT_PUBLIC_APP_NAME}`,
     type: "website",
     url: `${process.env.NEXT_PUBLIC_SERVER_URL}/career`,

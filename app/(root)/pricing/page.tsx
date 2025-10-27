@@ -22,9 +22,9 @@ export const metadata = {
     default: `Pricing Plans | Digital Marketing Packages`,
     template: `%s | ${process.env.NEXT_PUBLIC_APP_NAME}`,
   },
-  description: `${process.env.NEXT_PUBLIC_APP_DESCRIPTION}`,
+  description: "Discover affordable and transparent pricing plans from Nepal Tech Innovations. Get the best value for web development, app creation, software solutions, and digital marketing services.",
   openGraph: {
-    description: `${process.env.NEXT_PUBLIC_APP_DESCRIPTION}`,
+    description: "Discover affordable and transparent pricing plans from Nepal Tech Innovations. Get the best value for web development, app creation, software solutions, and digital marketing services.",
     title: `${process.env.NEXT_PUBLIC_APP_NAME}`,
     type: "website",
     url: `${process.env.NEXT_PUBLIC_SERVER_URL}/pricing`,

@@ -21,9 +21,11 @@ export const metadata = {
     default: `Contact Us | Get in Touch`,
     template: `%s | ${process.env.NEXT_PUBLIC_APP_NAME}`,
   },
-  description: `${process.env.NEXT_PUBLIC_APP_DESCRIPTION}`,
+  description:
+    "Get in touch with Nepal Tech Innovations today. Let’s discuss your next project and see how our expert team can help you build and grow your digital presence.",
   openGraph: {
-    description: `${process.env.NEXT_PUBLIC_APP_DESCRIPTION}`,
+    description:
+      "Get in touch with Nepal Tech Innovations today. Let’s discuss your next project and see how our expert team can help you build and grow your digital presence.",
     title: `${process.env.NEXT_PUBLIC_APP_NAME}`,
     type: "website",
     url: `${process.env.NEXT_PUBLIC_SERVER_URL}/contact`,
