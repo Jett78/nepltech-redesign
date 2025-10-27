@@ -16,7 +16,14 @@ const Testimonials = () => {
     slidesToShow: 2,
     slidesToScroll: 1,
     arrows: false,
+    mobileFirst: true,
     responsive: [
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 2,
+        },
+      },
       {
         breakpoint: 600,
         settings: {

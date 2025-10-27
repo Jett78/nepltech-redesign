@@ -1,7 +1,6 @@
 "use client";
 import PortfolioCard from "@/app/components/cards/portfolio-card";
 import { Icon } from "@iconify/react";
-import { div } from "motion/react-client";
 import Link from "next/link";
 import React, { useRef } from "react";
 import Slider from "react-slick";
@@ -17,17 +16,16 @@ const RecentPortfolio = () => {
     autoplay: true,
     autoplaySpeed: 2000,
     centerMode: true,
-    dots: false,
     arrows: false,
     centerPadding: "0px",
+    mobileFirst: true,
+
     responsive: [
       {
         breakpoint: 1200,
         settings: {
           slidesToShow: 4,
           slidesToScroll: 3,
-          infinite: true,
-          dots: true,
         },
       },
       {
@@ -35,7 +33,6 @@ const RecentPortfolio = () => {
         settings: {
           slidesToShow: 3,
           slidesToScroll: 2,
-          initialSlide: 2,
         },
       },
       {
@@ -43,7 +40,6 @@ const RecentPortfolio = () => {
         settings: {
           slidesToShow: 2,
           slidesToScroll: 2,
-          initialSlide: 2,
         },
       },
       {
