@@ -4,20 +4,23 @@ const CodingPricing = () => {
   return (
     <div className="grid md:grid-cols-3 sm:grid-cols-2 gap-10 mt-12">
       {plans.map((plan, index) => (
-        <div key={index} className="p-6 rounded-md border border-primarymain/20 bg-white">
+        <div
+          key={index}
+          className="p-6 rounded-md border border-primarymain/20 bg-white shadow-sm"
+        >
           <div className="flex flex-col items-center justify-center space-y-2">
             <h2 className="  font-bold text-2xl">{plan.title}</h2>
             <p className="text-4xl font-bold  ">{plan.subtitle}</p>
-            <p className="font-medium ">{plan.description}</p>
+            <p className="font-medium text-lighttext">{plan.description}</p>
           </div>
-          <ul className="mt-10 space-y-3">
+          <ul className="mt-10 space-y-4">
             {plan.features.map((feature, index) => (
-              <li key={index} className="  text-base flex items-center gap-4">
-                <span className="p-1 bg-green-200 rounded-full">
+              <li key={index} className="  text-base flex items-center gap-2">
+                <span className="p-1 bg-green-500 text-white rounded-full">
                   {" "}
-                  <Icon icon="hugeicons:tick-01" width="16" height="16" />
+                  <Icon icon="hugeicons:tick-01" width="14" height="14" />{" "}
                 </span>
-                <p className="text-lighttext text-base">{feature}</p>
+                <p className="font-medium tracking-wide text-sm">{feature}</p>
               </li>
             ))}
           </ul>

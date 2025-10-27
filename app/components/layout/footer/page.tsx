@@ -50,7 +50,9 @@ const Footer = () => {
 
           <div className="flex justify-between gap-8">
             <div>
-              <h2 className="font-semibold sm:text-xl text-lg text-white ">Quick Links</h2>
+              <h2 className="font-semibold sm:text-xl text-lg text-white ">
+                Quick Links
+              </h2>
               <div className="space-y-4 sm:mt-8 mt-4 ">
                 {navdata.map((item, index) => (
                   <div key={index}>
@@ -64,7 +66,9 @@ const Footer = () => {
               </div>
             </div>
             <div>
-              <h2 className="font-semibold sm:text-xl text-lg text-white ">Services</h2>
+              <h2 className="font-semibold sm:text-xl text-lg text-white ">
+                Services
+              </h2>
               <div className="space-y-4 sm:mt-8 mt-4 ">
                 {servicesdata.map((item, index) => (
                   <div key={index}>
@@ -87,8 +91,8 @@ const Footer = () => {
           </div>
         </section>
       </div>
-      <div className="  bg-zinc-950 py-3">
-        <div className="max-w-7xl xl:mx-auto mx-4 flex flex-wrap sm:justify-between justify-center space-y-2 items-center">
+      <div className="  bg-zinc-950 py-2">
+        <div className="max-w-7xl xl:mx-auto mx-4 flex flex-wrap gap-2  sm:justify-between justify-center  ">
           <div className="flex md:gap-8 gap-2">
             {companydata.map((item, index) => (
               <div key={index}>
@@ -119,7 +123,7 @@ const companydata = [
     name: "Privacy Policy",
     path: "/",
   },
- 
+
   {
     name: "Support",
     path: "/",
