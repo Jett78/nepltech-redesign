@@ -15,6 +15,31 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+
+  async redirects() {
+    return [
+      {
+        source: "/careers",
+        destination: "/career",
+        permanent: true,
+      },
+      {
+        source: "/blog",
+        destination: "/blogs",
+        permanent: true,
+      },
+      {
+        source: "/contact_us",
+        destination: "/contact",
+        permanent: true,
+      },
+      {
+        source: "/packages",
+        destination: "/pricing",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
