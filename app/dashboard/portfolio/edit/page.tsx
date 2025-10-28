@@ -43,7 +43,7 @@ const PortfolioEdit = () => {
         </BreadcrumbList>
       </Breadcrumb>
 
-      <form className=" p-6 space-y-8 border  border-primarymain/20 rounded-md mt-10">
+      <form className="bg-white p-6 space-y-8 border  border-primarymain/20 rounded-md mt-10">
         <section className="grid md:grid-cols-3 md:gap-8 gap-4">
           <div className="space-y-3">
             <Label>Project Name</Label>
