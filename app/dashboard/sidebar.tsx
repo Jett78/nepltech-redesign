@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button";
+import { Icon } from "@iconify/react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -7,14 +9,14 @@ const Sidebar = () => {
   const pathname = usePathname();
   return (
     <main>
-      <nav>
+      <nav className="space-y-2 mb-8">
         {navitems.map((item, index) => (
           <Link
             href={item.path}
             key={index}
             className={`${
               pathname === item.path
-                ? "bg-primarymain    text-white "
+                ? "bg-secondarymain    text-white "
                 : "hover:bg-zinc-100 "
             } flex  items-center gap-2 p-2`}
           >
@@ -32,6 +34,11 @@ const Sidebar = () => {
           </Link>
         ))}
       </nav>
+
+      <Button className="bg-primarymain">
+        <Icon icon="ic:round-logout" width="24" height="24" />
+        Logout
+      </Button>
     </main>
   );
 };
@@ -47,27 +54,32 @@ const navitems = [
   {
     title: "Portfolio",
     path: "/dashboard/portfolio",
-    icon: "/icons/customer.png",
+    icon: "/icons/portfolio.png",
   },
   {
     title: "Brands",
     path: "/dashboard/brands",
-    icon: "/icons/certificate.png",
+    icon: "/icons/brand.png",
   },
 
   {
     title: "Careers",
     path: "/dashboard/careers",
-    icon: "/icons/certificate.png",
+    icon: "/icons/career.png",
   },
   {
     title: "pricing",
     path: "/dashboard/pricing",
-    icon: "/icons/certificate.png",
+    icon: "/icons/price.png",
+  },
+  {
+    title: "Blogs",
+    path: "/dashboard/blogs",
+    icon: "/icons/blog.png",
   },
   {
     title: "Inbox",
     path: "/dashboard/inbox",
-    icon: "/icons/certificate.png",
+    icon: "/icons/gmail.png",
   },
 ];

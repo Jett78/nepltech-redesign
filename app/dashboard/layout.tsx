@@ -30,23 +30,14 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
       {/* main content section */}
       <section className="!overflow-y-scroll lg:col-span-10 col-span-full">
         {/* user profile icon */}
-        <div className="h-16 bg-white border flex justify-between px-4 items-center">
-          <div className="flex items-center gap-2">
-            <h2 className="md:text-lg font-bold text-secondarymain">
-              Admin Dashboard
-            </h2>
-          </div>
-
-          <button
-            name="logout"
-            className="bg-red-500 hover:bg-red-600 ease-in-out duration-500 text-white text-sm font-medium w-fit py-2 px-6 rounded-md  "
-          >
-            Logout
-          </button>
+        <div className=" bg-white border  px-4 py-4">
+          <h2 className="md:text-lg  font-semibold  tracking-wide text-center ">
+            Admin Dashboard
+          </h2>
         </div>
 
         {/* main content */}
-        <div className="p-4">{children}</div>
+        <div className="p-4 ">{children}</div>
       </section>
     </main>
   );
