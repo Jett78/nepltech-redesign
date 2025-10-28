@@ -46,7 +46,7 @@ const TechStack = () => {
             <span className="text-primarymain  ">Tech Stack </span>{" "}
             for Your Business..
           </h2>
-          <p className="font-medium text-lighttext mt-2">
+          <p className="font-medium mt-2">
             We use the latest technology stack to develop custom, scalable
             solutions that meet your unique needs. Our adaptability to evolving
             trends ensures we consistently deliver exceptional results for your

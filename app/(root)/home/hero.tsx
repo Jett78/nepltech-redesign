@@ -34,7 +34,7 @@ const Hero = () => {
           Solutions Partner for IT{" "}
           <span className="text-secondarymain   ">Excellence</span>.
         </h2>
-        <p className="font-medium text-black/70 text-center lg:w-[70%] mx-auto md:text-base text-xs">
+        <p className="font-medium text-black/70 text-center lg:w-[70%] mx-auto md:text-base text-xs leading-[1.8]">
           Digital Target is focused solely on direct response. Where Technology
           Pumps Through Our Veins, Fueling Direct Response Excellence.
         </p>

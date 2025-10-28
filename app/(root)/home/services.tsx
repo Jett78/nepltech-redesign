@@ -10,7 +10,7 @@ const Services = () => {
           We provide {""}
           <span className="text-primarymain  ">Best IT Services</span>
         </h2>
-        <p className=" text-lighttext mt-2 text-center sm:text-sm text-xs">
+        <p className="  mt-2 text-center sm:text-sm text-xs">
           We are a purpose-driven company offering cost-effective marketing
           tools for ambitious individuals and teams.
         </p>

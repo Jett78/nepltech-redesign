@@ -9,24 +9,19 @@ const Testimonials = () => {
   const sliderRef = useRef<Slider | null>(null);
 
   const settings = {
-    dots: true,
+    dots: false,
     infinite: true,
     speed: 500,
-    slidesToShow: 2,
-    slidesToScroll: 1,
     arrows: false,
-    mobileFirst: true,
     autoplay: true,
     autoplaySpeed: 2000,
+    pauseOnHover: false,
+    mobileFirst: true,
+    slidesToShow: 2,
+    slidesToScroll: 1,
     responsive: [
       {
-        breakpoint: 1024,
-        settings: {
-          slidesToShow: 2,
-        },
-      },
-      {
-        breakpoint: 600,
+        breakpoint: 768,
         settings: {
           slidesToShow: 1,
           slidesToScroll: 1,
@@ -42,7 +37,7 @@ const Testimonials = () => {
           What Our {""}
           <span className="text-primarymain  ">Clients</span> Have to Say
         </h2>
-        <p className=" text-lighttext mt-2 text-center sm:text-sm text-xs">
+        <p className=" mt-2 text-center sm:text-sm text-xs">
           Hear from some of our satisfied clients who have been experienced
         </p>
       </div>

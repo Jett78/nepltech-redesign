@@ -14,7 +14,7 @@ const CountStats = () => {
           {details.map((item, index) => (
             <div
               key={index}
-              className="flex flex-col items-center justify-center md:gap-4 gap-2 bg-white border border-zinc-100 rounded-md  md:p-8 p-2"
+              className="flex flex-col items-center justify-center md:gap-4 gap-2 bg-white border border-zinc-100 rounded-md  md:p-8 p-4"
             >
               <h2
                 className="lg:text-4xl md:text-3xl sm:text-2xl text-xl font-bold text-black"

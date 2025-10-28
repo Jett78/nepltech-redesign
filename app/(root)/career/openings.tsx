@@ -8,7 +8,7 @@ const Openings = () => {
         <h2 className=" sm:text-3xl text-xl font-bold text-center">
           Current <span className="text-primarymain ">Openings</span>
         </h2>
-        <p className=" text-lighttext mt-2 text-center sm:text-sm text-xs">
+        <p className=" mt-2 text-center sm:text-sm text-xs">
           Do you think you are a good fit? Apply now. We would love to meet you.
         </p>
       </div>

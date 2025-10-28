@@ -55,7 +55,7 @@ const Pricing = () => {
             {" "}
             <span className="text-primarymain ">Digital Marketting </span>Packages
           </h2>
-          <p className=" text-lighttext mt-2 text-center sm:text-base text-sm">
+          <p className=" mt-2 text-center sm:text-base text-sm">
             Prices may vary depending on the scope of work and complexity of the
             project.
           </p>

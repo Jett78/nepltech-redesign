@@ -22,8 +22,8 @@ const CompanyStory = () => {
             Building Digital <span className="text-primarymain  ">Solutions</span>{" "}
             That Matter
           </h2>
-          <div className="  text-lighttext space-y-4 sm:text-base text-sm">
-            <p className="leading-[1.5]">
+          <div className="   space-y-4 sm:text-base text-sm">
+            <p className="leading-[1.8]">
               At Nepal Tech , we are a team of innovators, strategists, and
               problem-solvers dedicated to transforming ideas into powerful
               digital solutions. Founded with a passion for technology and
@@ -72,8 +72,8 @@ const CompanyStory = () => {
             Your {""}
             <span className="text-primarymain  ">Success</span> is Our Mission
           </h2>
-          <div className="  text-lighttext space-y-4 sm:text-base text-sm">
-            <p className="leading-[1.5]">
+          <div className="   space-y-4 sm:text-base text-sm">
+            <p className="leading-[1.8]">
               Our mission is to help organizations enhance efficiency,
               scalability, and user experience through smart technology. We
               believe in long-term partnerships built on trust, transparency,
@@ -81,7 +81,7 @@ const CompanyStory = () => {
               excellence, Nepal Tech continues to lead businesses toward a
               smarter, more connected future
             </p>
-            <p className="leading-[1.5]">
+            <p className="leading-[1.8]">
               {" "}
               We aim to bridge the gap between ideas and execution — helping
               organizations harness the power of modern technology to enhance
