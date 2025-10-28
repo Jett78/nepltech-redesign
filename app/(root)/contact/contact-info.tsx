@@ -16,12 +16,12 @@ const ContactInfo = () => {
           />
 
           <div className="flex flex-col  gap-4">
-            <h2 className="md:text-3xl text-2xl font-semibold">Get in Touch</h2>
+            <h2 className="md:text-xl text-lg font-semibold">Get in Touch</h2>
             <div className="flex items-center gap-2">
               <span className="p-2 rounded-full bg-green-200">
                 <Icon icon="fluent:call-48-regular" width="24" height="24" />
               </span>
-              <span className="font-medium text-base text-zinc-800">
+              <span className="font-medium text-sm text-zinc-800">
                 +977-9898989898
               </span>
             </div>
@@ -29,7 +29,7 @@ const ContactInfo = () => {
               <span className="p-2 rounded-full bg-green-200">
                 <Icon icon="mdi-light:email" width="24" height="24" />{" "}
               </span>
-              <span className="font-medium text-base text-zinc-800">
+              <span className="font-medium text-sm text-zinc-800">
                 nepaltech@gmail.com
               </span>
             </div>
@@ -37,21 +37,21 @@ const ContactInfo = () => {
               <span className="p-2 rounded-full bg-green-200">
                 <Icon icon="humbleicons:location" width="24" height="24" />{" "}
               </span>
-              <span className="font-medium text-base text-zinc-800">
+              <span className="font-medium text-sm text-zinc-800">
                 kumaripati,lalitpur
               </span>
             </div>
-            <p className="md:text-base text-sm ">
+            <p className="md:text-sm text-xs ">
               {" "}
               We are available Sunday through Friday during working hours.
             </p>
           </div>
 
           <div className="space-y-4">
-            <h2 className="md:text-3xl text-2xl  font-semibold">
+            <h2 className="md:text-xl text-lg  font-semibold">
               Looking for Job?
             </h2>
-            <p className="md:text-base text-sm ">
+            <p className="md:text-sm text-xs ">
               We are looking for a talented and motivated individual to join our
               team.
             </p>
@@ -69,10 +69,10 @@ const ContactInfo = () => {
           </div>
         </div>
         <div className="col-span-4 h-fit sticky top-26">
-          <h2 className="md:text-3xl text-2xl font-semibold">
-            Fill Out This <span className="text-gradient  ">Form</span>
+          <h2 className=" md:text-2xl text-xl font-semibold">
+            Fill Out This <span className="text-primarymain  ">Form</span>
           </h2>
-          <p className="text-lighttext sm:text-base text-sm mt-2">
+          <p className="text-lighttext sm:text-sm text-xs mt-2">
             You can expect to hear from us within two business days.
           </p>
 
@@ -124,7 +124,7 @@ const ContactInfo = () => {
 
             <button
               name="submit-contact-form"
-              className="rounded-full bg-secondarymain/80 hover:bg-secondarymain ease-in-out duration-200 px-4 py-2 text-white text-sm font-medium flex items-center gap-2"
+              className="rounded-full bg-green-500 hover:bg-secondarymain ease-in-out duration-300 px-4 py-2 text-white text-sm font-medium flex items-center gap-2"
             >
               <Icon icon="stash:arrow-right-duotone" width="24" height="24" />
               Submit

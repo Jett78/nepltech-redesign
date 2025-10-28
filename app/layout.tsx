@@ -1,11 +1,10 @@
-import { Jost } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import "./globals.css";
 
-
-const jost = Jost({
+const montserrat = Montserrat({
   subsets: ["latin"],
   weight: ["100", "300", "400", "500", "700", "900"],
-  variable: "--font-jost",
+  variable: "--font-montserrat",
   display: "swap",
 });
 
@@ -15,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={jost.variable}>
+    <html lang="en" className={montserrat.variable}>
       <body className={` antialiased`}>{children}</body>
     </html>
   );

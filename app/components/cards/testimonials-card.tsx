@@ -12,7 +12,7 @@ const TestimonialCard = ({ item }: { item: Testimonial }) => {
         height="48"
         className="mx-auto text-secondarymain"
       />
-      <p className=" mx-auto md:text-lg  ">{item.message}</p>
+      <p className=" mx-auto md:text-base text-sm  ">{item.message}</p>
       <div className="space-y-2">
         <Image
           src={item.avatar}

@@ -53,7 +53,7 @@ const Pricing = () => {
         <div className="flex flex-col justify-center items-center">
           <h2 className="lg:text-4xl sm:text-3xl text-2xl font-bold text-center">
             {" "}
-            <span className="text-gradient ">Digital Marketting </span>Packages
+            <span className="text-primarymain ">Digital Marketting </span>Packages
           </h2>
           <p className=" text-lighttext mt-2 text-center sm:text-base text-sm">
             Prices may vary depending on the scope of work and complexity of the

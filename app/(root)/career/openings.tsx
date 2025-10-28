@@ -5,10 +5,10 @@ const Openings = () => {
   return (
     <div className="max-w-6xl xl:mx-auto mx-4">
       <div className="flex flex-col justify-center items-center">
-        <h2 className="lg:text-4xl sm:text-3xl text-2xl font-bold text-center">
-          Current <span className="text-gradient ">Openings</span>
+        <h2 className=" sm:text-3xl text-2xl font-bold text-center">
+          Current <span className="text-primarymain ">Openings</span>
         </h2>
-        <p className=" text-lighttext mt-2 text-center sm:text-base text-sm">
+        <p className=" text-lighttext mt-2 text-center sm:text-sm text-xs">
           Do you think you are a good fit? Apply now. We would love to meet you.
         </p>
       </div>
@@ -25,17 +25,20 @@ const Openings = () => {
                 <Icon icon="uit:bag" width="24" height="24" />
               </span>
               <div>
-                <h2 className="sm:text-xl text-lg font-semibold text-zinc-900">
+                <h2 className="sm:text-lg text-base font-semibold text-zinc-900">
                   {job.title}
                 </h2>
-                <p className="text-lighttext">
+                <p className="text-lighttext text-sm">
                   We are looking for a talented and motivated individual to join
                   our team.
                 </p>
               </div>
             </div>
 
-            <button name="apply-now" className="font-medium text-secondarymain underline flex cursor-pointer">
+            <button
+              name="apply-now"
+              className="font-medium text-secondarymain underline flex cursor-pointer"
+            >
               Apply Now
               <span>
                 <Icon

@@ -15,7 +15,7 @@ const Footer = () => {
               <Image src="/logo/logo.png" width={100} height={100} alt="logo" />
             </Link>
 
-            <p className="text-white/80 mt-4 ">
+            <p className="text-white/80 my-6 text-sm leading-[1.8] ">
               Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sequi
               tempore quibusdam ab error asperiores consectetur accusantium
               cumque saepe aliquam neque quod maiores, delectus cupiditate
@@ -25,15 +25,15 @@ const Footer = () => {
             <div className="flex flex-col my-6 gap-2">
               <div className="flex items-center gap-1">
                 <Icon icon="fluent:call-48-regular" width="24" height="24" />
-                <span className=" text-sm ">+977-9898989898</span>
+                <span className="font-medium text-xs ">+977-9841474147</span>
               </div>
               <div className="flex items-center gap-1">
                 <Icon icon="mdi-light:email" width="24" height="24" />{" "}
-                <span className=" text-sm ">nepaltech@gmail.com</span>
+                <span className="font-medium text-xs ">nepaltech@gmail.com</span>
               </div>
               <div className="flex items-center gap-1">
                 <Icon icon="humbleicons:location" width="24" height="24" />{" "}
-                <span className=" text-sm ">kumaripati,lalitpur</span>
+                <span className="font-medium text-xs ">kumaripati,lalitpur</span>
               </div>
             </div>
 
@@ -50,14 +50,14 @@ const Footer = () => {
 
           <div className="flex justify-between gap-8">
             <div>
-              <h2 className="font-semibold sm:text-xl text-lg text-white ">
+              <h2 className="font-semibold sm:text-lg text-base text-white ">
                 Quick Links
               </h2>
               <div className="space-y-4 sm:mt-8 mt-4 ">
                 {navdata.map((item, index) => (
                   <div key={index}>
                     <Link href={item.path}>
-                      <h2 className=" text-white/80 text-sm font-medium ease-in-out duration-200 hover:text-white hover:scale-105">
+                      <h2 className=" text-white/80 text-xs font-medium ease-in-out duration-200 hover:text-white hover:scale-105">
                         {item.name}
                       </h2>
                     </Link>
@@ -66,13 +66,13 @@ const Footer = () => {
               </div>
             </div>
             <div>
-              <h2 className="font-semibold sm:text-xl text-lg text-white ">
+              <h2 className="font-semibold sm:text-lg text-base text-white ">
                 Services
               </h2>
               <div className="space-y-4 sm:mt-8 mt-4 ">
                 {servicesdata.map((item, index) => (
                   <div key={index}>
-                    <h2 className="text-white/80  text-sm font-medium">
+                    <h2 className="text-white/80  text-xs font-medium">
                       {item.name}
                     </h2>
                   </div>
@@ -97,14 +97,14 @@ const Footer = () => {
             {companydata.map((item, index) => (
               <div key={index}>
                 <Link href={item.path}>
-                  <h2 className=" sm:text-sm text-xs ease-in-out duration-200 text-white/80 hover:text-white hover:scale-105">
+                  <h2 className="  text-xs ease-in-out duration-200 text-white/80 hover:text-white hover:scale-105">
                     {item.name}
                   </h2>
                 </Link>
               </div>
             ))}
           </div>
-          <p className="text-center sm:text-sm text-xs text-white/80">
+          <p className="text-center  text-xs text-white/80">
             Copyright © {currentYear} Nepaltech. All rights reserved.
           </p>
         </div>

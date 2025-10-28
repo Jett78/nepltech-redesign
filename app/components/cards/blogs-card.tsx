@@ -6,34 +6,36 @@ import React from "react";
 
 const BlogsCard = ({ item }: { item: Blog }) => {
   return (
-    <div className="flex flex-wrap sm:flex-nowrap gap-4 items-center p-4 bg-gradient-to-tr from-primarymain/5 to-secondarymain/5 hover:bg-white ease-in-out duration-300  rounded-md group">
-      <Image
-        src={item.image}
-        alt="avatar"
-        width={1000}
-        height={1000}
-        className="sm:w-52 w-full h-40 object-cover rounded-md  "
-      />
-      <div className="space-y-2">
-        <p className="text-xs text-secondarymain">{item.date}</p>
-        <h2 className="text-lg font-semibold text-black/80">{item.title}</h2>
-        <p className="text-lighttext line-clamp-2 text-sm">
-          {item.description}
-        </p>
+    <div className="relative group cursor-pointer">
+      <figure className="overflow-hidden rounded-md">
+        <Image
+          src={item.image}
+          alt="avatar"
+          width={1000}
+          height={1000}
+          className="md:h-80 h-60 object-cover   brightness-50 group-hover:brightness-75 group-hover:scale-110 ease-in-out duration-300 w-full"
+        />
+      </figure>
+      <div className="space-y-2 w-[90%] absolute left-4 top-4 flex flex-col justify-between md:h-72 h-52">
+        <div className="space-y-4">
+          <p className="sm:text-sm text-xs font-medium text-white ">{item.date}</p>
+          <h2 className=" font-semibold text-white group-hover:underline sm:text-lg text-sm">{item.title}</h2>
+        </div>
+
         <Link href={`/blogs/${item.slug}`}>
           <button
             name="read-more"
-            className="font-medium text-sm text-primarymain hover:text-secondarymain hover:scale-105 ease-in-out duration-200 underline flex cursor-pointer"
+            className="text-white font-medium sm:text-sm text-xs  hover:scale-105 ease-in-out duration-200  flex items-center gap-2 cursor-pointer"
           >
-            Read More
-            <span>
+            <span className="p-1 text-black rounded-full bg-white  ">
               <Icon
                 icon="stash:arrow-up-duotone"
-                width="24"
-                height="24"
-                className="rotate-45"
+                width="14"
+                height="14"
+                className="rotate-45 group-hover:rotate-90 ease-in-out  duration-300"
               />
             </span>
+            Read More
           </button>
         </Link>
       </div>

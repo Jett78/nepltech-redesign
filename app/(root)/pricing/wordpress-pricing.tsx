@@ -7,7 +7,7 @@ const WordpressPricing = () => {
         <div key={index} className="p-6 rounded-md border">
           <div className="flex flex-col items-center justify-center space-y-2">
             <h2 className="  font-bold text-2xl">{plan.title}</h2>
-            <p className="text-4xl font-bold text-gradient ">{plan.subtitle}</p>
+            <p className="text-4xl font-bold text-primarymain ">{plan.subtitle}</p>
             <p className="font-medium ">{plan.description}</p>
           </div>
           <ul className="mt-10 space-y-3">

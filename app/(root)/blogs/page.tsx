@@ -62,10 +62,10 @@ const page = () => {
                 <p className="text-sm font-medium text-secondarymain">
                   {item.date}
                 </p>
-                <h2 className="sm:text-3xl text-2xl font-semibold text-black/80">
+                <h2 className="sm:text-2xl text-xl font-semibold text-black/80">
                   {item.title}
                 </h2>
-                <p className="text-lighttext sm:text-lg text-base ">
+                <p className="text-lighttext sm:text-base text-sm ">
                   {item.description}
                 </p>
                 <Link href={`/blogs/${item.slug}`}>
@@ -95,7 +95,7 @@ const page = () => {
 
         <div className="my-16">
           <h2 className="font-semibold text-xl ">Trending Blogs</h2>
-          <div className="mt-10 grid lg:grid-cols-2 gap-6">
+          <div className="mt-10 grid sm:grid-cols-2 gap-6">
             {blogs.map((item, index) => (
               <div key={index}>
                 <BlogsCard item={item} />

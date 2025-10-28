@@ -30,9 +30,9 @@ const Hero = () => {
       <div className="relative z-[2] lg:w-[60%] w-[85%] mx-auto md:space-y-8 space-y-6 flex flex-col items-center">
         <h2 className="text-zinc-900 font-bold lg:text-5xl sm:text-4xl text-3xl  text-center leading-[1.3]">
           Your Premier{" "}
-          <span className="text-gradient   tracking-wide">Digital</span>{" "}
+          <span className="text-primarymain   ">Digital</span>{" "}
           Solutions Partner for IT{" "}
-          <span className="text-gradient   tracking-wide">Excellence</span>.
+          <span className="text-secondarymain   ">Excellence</span>.
         </h2>
         <p className="font-medium text-black/70 text-center lg:w-[70%] mx-auto md:text-base text-sm">
           Digital Target is focused solely on direct response. Where Technology
@@ -41,7 +41,7 @@ const Hero = () => {
         <Link href="/contact">
           <button
             name="get-a-quote"
-            className="rounded-full bg-secondarymain/80 hover:bg-secondarymain ease-in-out duration-200 px-4 py-2 text-white text-sm font-medium flex items-center gap-2"
+            className="rounded-full bg-black hover:bg-secondarymain ease-in-out duration-200 px-4 py-2 text-white text-sm font-medium flex items-center gap-2"
           >
             <Icon icon="stash:arrow-right-duotone" width="24" height="24" /> Get
             a Quote

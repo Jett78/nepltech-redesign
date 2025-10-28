@@ -15,14 +15,14 @@ const CompanyStory = () => {
           transition={{ duration: 0.5, ease: "easeOut" }}
           viewport={{ once: true, amount: 0.4 }}
         >
-          <h3 className="uppercase font-semibold text-primarymain md:text-base text-sm">
+          <h3 className="uppercase font-semibold text-primarymain  text-sm">
             About Us
           </h3>
-          <h2 className="font-semibold lg:text-4xl sm:text-3xl text-2xl leading-[1.2]">
-            Building Digital <span className="text-gradient  ">Solutions</span>{" "}
+          <h2 className="font-semibold  lg:text-4xl sm:text-3xl text-2xl leading-[1.2]">
+            Building Digital <span className="text-primarymain  ">Solutions</span>{" "}
             That Matter
           </h2>
-          <div className="  text-lighttext space-y-4 sm:text-lg text-base">
+          <div className="  text-lighttext space-y-4 sm:text-base text-sm">
             <p className="leading-[1.5]">
               At Nepal Tech , we are a team of innovators, strategists, and
               problem-solvers dedicated to transforming ideas into powerful
@@ -65,14 +65,14 @@ const CompanyStory = () => {
           viewport={{ once: true, amount: 0.4 }}
           className="space-y-4"
         >
-          <h3 className="uppercase font-semibold text-primarymain md:text-base text-sm">
+          <h3 className="uppercase font-semibold text-primarymain  text-sm">
             Our Mission
           </h3>
-          <h2 className="font-semibold lg:text-4xl sm:text-3xl text-2xl leading-[1.2]">
+          <h2 className="font-semibold  lg:text-4xl sm:text-3xl text-2xl leading-[1.2]">
             Your {""}
-            <span className="text-gradient  ">Success</span> is Our Mission
+            <span className="text-primarymain  ">Success</span> is Our Mission
           </h2>
-          <div className="  text-lighttext space-y-4 sm:text-lg text-base">
+          <div className="  text-lighttext space-y-4 sm:text-base text-sm">
             <p className="leading-[1.5]">
               Our mission is to help organizations enhance efficiency,
               scalability, and user experience through smart technology. We

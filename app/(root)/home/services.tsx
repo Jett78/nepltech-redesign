@@ -6,11 +6,11 @@ const Services = () => {
   return (
     <div id="next-section" className=" max-w-7xl xl:mx-auto mx-4 pt-8">
       <div className="flex flex-col justify-center items-center">
-        <h2 className="lg:text-4xl sm:text-3xl text-2xl font-bold text-center">
+        <h2 className=" sm:text-3xl text-2xl font-bold text-center">
           We provide {""}
-          <span className="text-gradient  ">Best IT Services</span>
+          <span className="text-primarymain  ">Best IT Services</span>
         </h2>
-        <p className=" text-lighttext mt-2 text-center sm:text-base text-sm">
+        <p className=" text-lighttext mt-2 text-center sm:text-sm text-xs">
           We are a purpose-driven company offering cost-effective marketing
           tools for ambitious individuals and teams.
         </p>

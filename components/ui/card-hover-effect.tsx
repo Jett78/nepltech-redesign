@@ -85,8 +85,8 @@ export const HoverEffect = ({
             >
               {item.icon}
             </p>
-            <h2 className="font-semibold sm:text-xl text-lg">{item.title}</h2>
-            <p className="text-lighttext">{item.description}</p>
+            <h2 className="font-semibold text-lg">{item.title}</h2>
+            <p className="text-lighttext text-sm">{item.description}</p>
           </div>
         </motion.div>
       ))}

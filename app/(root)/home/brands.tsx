@@ -10,7 +10,7 @@ const Brands = () => {
       opacity: 1,
       transition: {
         staggerChildren: 0.1,
-        delayChildren: 0.2,
+        delayChildren: 0.1,
       },
     },
   };
@@ -22,7 +22,7 @@ const Brands = () => {
       scale: 1,
       y: 0,
       transition: {
-        duration: 0.4,
+        duration: 0.2,
         ease: "easeOut",
       },
     },
@@ -34,11 +34,11 @@ const Brands = () => {
 
       <div className="max-w-7xl xl:mx-auto mx-4 relative z-[1]">
         <div className="flex flex-col justify-center items-center">
-          <h2 className="lg:text-4xl sm:text-3xl text-2xl font-bold text-center text-white">
+          <h2 className=" sm:text-3xl text-2xl font-bold text-center text-white">
             Trusted by Leading {""}
             <span className="  ">Brands</span>{" "}
           </h2>
-          <p className=" text-white/80 mt-2 text-center sm:text-base text-sm">
+          <p className=" text-white/80 mt-2 text-center sm:text-sm text-xs">
             We’re proud to have collaborated with a diverse range of
             brands—helping them bring their ideas to life.
           </p>

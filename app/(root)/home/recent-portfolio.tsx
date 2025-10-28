@@ -63,11 +63,11 @@ const RecentPortfolio = () => {
   return (
     <div className="max-w-7xl xl:mx-auto mx-4">
       <div className="flex flex-col justify-center items-center">
-        <h2 className="lg:text-4xl sm:text-3xl text-2xl font-bold text-center">
+        <h2 className=" sm:text-3xl text-2xl font-bold text-center">
           Recent
-          <span className="text-gradient "> Works</span>
+          <span className="text-primarymain "> Works</span>
         </h2>
-        <p className=" text-lighttext mt-2 text-center sm:text-base text-sm">
+        <p className=" text-lighttext mt-2 text-center sm:text-sm text-xs">
           Prices may vary depending on the scope of work and complexity of the
           project.
         </p>
@@ -104,7 +104,7 @@ const RecentPortfolio = () => {
             </div>
 
             <Link href="/portfolio">
-              <button className="w-fit mt-10 mx-auto rounded-full bg-secondarymain/80 hover:bg-secondarymain ease-in-out duration-200 px-4 py-2 text-white text-sm font-medium flex items-center gap-2">
+              <button className="w-fit mt-10 mx-auto rounded-full bg-green-500 hover:bg-secondarymain ease-in-out duration-200 px-4 py-2 text-white text-sm font-medium flex items-center gap-2">
                 <Icon icon="stash:arrow-right-duotone" width="24" height="24" />{" "}
                 See More
               </button>

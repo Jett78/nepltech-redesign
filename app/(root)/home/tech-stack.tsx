@@ -43,7 +43,7 @@ const TechStack = () => {
         <div className="space-y-4">
           <h2 className="text-4xl font-bold">
             We Use Latest{" "}
-            <span className="text-gradient  ">Tech Stack </span>{" "}
+            <span className="text-primarymain  ">Tech Stack </span>{" "}
             for Your Business..
           </h2>
           <p className="font-medium text-lighttext mt-2">

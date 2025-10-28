@@ -45,11 +45,11 @@ const Testimonials = () => {
   return (
     <div className="max-w-7xl xl:mx-auto mx-4">
       <div className="flex flex-col justify-center items-center">
-        <h2 className="lg:text-4xl sm:text-3xl text-2xl font-bold text-center">
+        <h2 className=" sm:text-3xl text-2xl font-bold text-center">
           What Our {""}
-          <span className="text-gradient  ">Clients</span> Have to Say
+          <span className="text-primarymain  ">Clients</span> Have to Say
         </h2>
-        <p className=" text-lighttext mt-2 text-center sm:text-base text-sm">
+        <p className=" text-lighttext mt-2 text-center sm:text-sm text-xs">
           Hear from some of our satisfied clients who have been experienced
         </p>
       </div>
