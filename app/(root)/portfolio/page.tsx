@@ -54,7 +54,7 @@ const page = () => {
     <div className="lg:mt-32  mt-26 md:space-y-20 space-y-10">
       <div className="max-w-7xl xl:mx-auto mx-4">
         <div className="flex flex-col justify-center items-center">
-          <h2 className=" sm:text-3xl text-2xl font-bold text-center">
+          <h2 className=" sm:text-3xl text-xl font-bold text-center">
             Some of Our <span className="text-primarymain ">Recent Work</span>
           </h2>
           <p className=" text-lighttext mt-2 text-center sm:text-sm text-xs">

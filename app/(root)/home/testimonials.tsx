@@ -4,7 +4,6 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
 import TestimonialCard from "@/app/components/cards/testimonials-card";
-import { Icon } from "@iconify/react";
 
 const Testimonials = () => {
   const sliderRef = useRef<Slider | null>(null);
@@ -17,6 +16,8 @@ const Testimonials = () => {
     slidesToScroll: 1,
     arrows: false,
     mobileFirst: true,
+    autoplay: true,
+    autoplaySpeed: 2000,
     responsive: [
       {
         breakpoint: 1024,
@@ -34,18 +35,10 @@ const Testimonials = () => {
     ],
   };
 
-  const handleNext = () => {
-    sliderRef.current?.slickNext();
-  };
-
-  const handlePrev = () => {
-    sliderRef.current?.slickPrev();
-  };
-
   return (
     <div className="max-w-7xl xl:mx-auto mx-4">
       <div className="flex flex-col justify-center items-center">
-        <h2 className=" sm:text-3xl text-2xl font-bold text-center">
+        <h2 className=" sm:text-3xl text-xl font-bold text-center">
           What Our {""}
           <span className="text-primarymain  ">Clients</span> Have to Say
         </h2>
@@ -62,25 +55,6 @@ const Testimonials = () => {
             </div>
           ))}
         </Slider>
-
-        <div className="absolute top-1/2 -translate-y-1/2 -left-2">
-          <button
-            name="prev-arrow"
-            onClick={handlePrev}
-            className="cursor-pointer rounded-full  bg-primarymain/50 shadow-sm   text-white hover:text-white border-primarymain p-3 hover:scale-110 ease-in-out duration-300   text-lg"
-          >
-            <Icon icon="iconamoon:arrow-left-2-light" />
-          </button>
-        </div>
-        <div className="absolute top-1/2 -translate-y-1/2 -right-2">
-          <button
-            name="next-arrow"
-            onClick={handleNext}
-            className="cursor-pointer rounded-full  bg-primarymain/50 shadow-sm   text-white hover:text-white border-primarymain p-3 hover:scale-110 ease-in-out duration-300   text-lg"
-          >
-            <Icon icon="iconamoon:arrow-right-2-light" />
-          </button>
-        </div>
       </div>
     </div>
   );

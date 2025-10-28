@@ -28,13 +28,13 @@ const Hero = () => {
       </figure>
 
       <div className="relative z-[2] lg:w-[60%] w-[85%] mx-auto md:space-y-8 space-y-6 flex flex-col items-center">
-        <h2 className="text-zinc-900 font-bold lg:text-5xl sm:text-4xl text-3xl  text-center leading-[1.3]">
+        <h2 className="text-zinc-900 font-bold lg:text-5xl sm:text-4xl text-2xl  text-center leading-[1.3]">
           Your Premier{" "}
           <span className="text-primarymain   ">Digital</span>{" "}
           Solutions Partner for IT{" "}
           <span className="text-secondarymain   ">Excellence</span>.
         </h2>
-        <p className="font-medium text-black/70 text-center lg:w-[70%] mx-auto md:text-base text-sm">
+        <p className="font-medium text-black/70 text-center lg:w-[70%] mx-auto md:text-base text-xs">
           Digital Target is focused solely on direct response. Where Technology
           Pumps Through Our Veins, Fueling Direct Response Excellence.
         </p>

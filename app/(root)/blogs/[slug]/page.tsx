@@ -17,7 +17,7 @@ const page = () => {
         <p className="text-center text-sm text-secondarymain font-medium">
           Apr 21 , 2025
         </p>
-        <h2 className="text-center md:text-4xl sm:text-3xl text-2xl font-semibold">
+        <h2 className="text-center md:text-3xl sm:text-2xl text-xl font-semibold">
           How to Build a Scalable Frontend Architecture
         </h2>
         <Image

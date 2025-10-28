@@ -19,7 +19,7 @@ const WhoWeAre = () => {
           <h3 className="uppercase font-semibold text-primarymain md:text-base text-sm">
             Who we are
           </h3>
-          <h2 className="font-semibold lg:text-4xl sm:text-3xl text-2xl leading-[1.2]">
+          <h2 className="font-semibold lg:text-4xl sm:text-3xl text-xl leading-[1.2]">
             Building Digital <span className="text-primarymain  ">Solutions</span>{" "}
             That Matter
           </h2>
