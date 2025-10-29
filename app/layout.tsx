@@ -15,6 +15,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={montserrat.variable}>
+      <head>
+        <meta
+          name="google-site-verification"
+          content="EadohFQ6tDSp4vaQKIPHGJYkSwxgT7azGZrt49_cOAg"
+        />
+      </head>
       <body className={` antialiased`}>{children}</body>
     </html>
   );
