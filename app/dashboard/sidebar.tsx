@@ -18,7 +18,7 @@ const Sidebar = () => {
               pathname === item.path
                 ? "bg-secondarymain    text-white "
                 : "hover:bg-zinc-100 "
-            } flex  items-center gap-2 p-2`}
+            } flex  items-center rounded-md gap-2 p-2`}
           >
             <div className="bg-white p-1 rounded-full">
               {" "}
@@ -30,15 +30,17 @@ const Sidebar = () => {
                 className="h-5 w-5"
               />
             </div>
-            <h2 className="font-medium text-xs ">{item.title}</h2>
+            <h2 className="font-medium text-xs capitalize ">{item.title}</h2>
           </Link>
         ))}
       </nav>
 
-      <Button className="bg-primarymain">
-        <Icon icon="ic:round-logout" width="24" height="24" />
-        Logout
-      </Button>
+      <Link href="/">
+        <Button className="bg-primarymain">
+          <Icon icon="ic:round-logout" width="24" height="24" />
+          Logout
+        </Button>
+      </Link>
     </main>
   );
 };

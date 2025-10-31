@@ -1,17 +1,25 @@
 "use client";
 import Image from "next/image";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Sidebar from "./sidebar";
+import { usePathname } from "next/navigation";
+import { Icon } from "@iconify/react";
 
 type AdminLayoutProps = {
   children: React.ReactNode;
 };
 const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
+  const pathname = usePathname();
+  const [openSidebar, setOpenSidebar] = useState(false);
+
+  useEffect(() => {
+    setOpenSidebar(false);
+  }, [pathname]);
   return (
-    <main className="grid grid-cols-12 bg-zinc-50/50">
-      <section className="bg-white border-r shadow-sm col-span-2 lg:block hidden h-fit min-h-screen sticky top-0">
+    <main className="grid grid-cols-12 bg-zinc-50/50 relative">
+      <aside className="bg-white border-r shadow-sm col-span-2 lg:block hidden h-fit min-h-screen sticky top-0">
         {/* company logo */}
-        <div className="h-16 bg-[#F7F7F7] border flex justify-center items-center">
+        <div className="h-16  border-b flex justify-center items-center">
           <Image
             src="/logo/logo.png"
             alt="logo"
@@ -25,13 +33,35 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
         <div className="space-y-1 p-2">
           <Sidebar />
         </div>
-      </section>
+      </aside>
 
-      {/* main content section */}
+      {/* small screen sidebar */}
+      <div className="xl:hidden fixed z-[10]">
+        <div
+          className={`${
+            openSidebar ? "translate-x-0" : "-translate-x-full"
+          } ease-in-out duration-300 fixed z-[8] top-0 bg-white p-2 pt-6  h-screen overflow-y-scroll w-60 left-0 `}
+        >
+          <Sidebar />
+        </div>
+
+        {openSidebar && (
+          <div
+            onClick={() => setOpenSidebar(false)}
+            className="fixed h-screen inset-0 bg-black/40 backdrop-blur-sm z-[5] "
+          />
+        )}
+      </div>
+
       <section className="!overflow-y-scroll lg:col-span-10 col-span-full">
-        {/* user profile icon */}
-        <div className=" bg-white border  px-4 py-4">
-          <h2 className="md:text-lg  font-semibold  tracking-wide text-center ">
+        <div className="flex items-center gap-2 bg-white border  px-4 py-5">
+          <span
+            className="lg:hidden block"
+            onClick={() => setOpenSidebar(!openSidebar)}
+          >
+            <Icon icon="pajamas:hamburger" width="16" height="16" />
+          </span>
+          <h2 className=" text-sm  font-semibold  tracking-wide  ">
             Admin Dashboard
           </h2>
         </div>

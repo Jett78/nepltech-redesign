@@ -1,61 +1,89 @@
 import { Button } from "@/components/ui/button";
 import { Icon } from "@iconify/react";
 import React from "react";
-
 import Link from "next/link";
 import Image from "next/image";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
-const page = () => {
+const Page = () => {
   return (
     <div>
+      {/* Header */}
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-black text-base font-semibold">Blogs</h2>
-        <Link href="/dashboard/brands/add">
+        <h2 className="text-secondarymain text-base font-semibold">Blogs</h2>
+        <Link href="/dashboard/blogs/add">
           <Button>
-            <Icon icon="gridicons:add" width="24" height="24" />
-            Add Blogs
+            <Icon icon="gridicons:add" width="22" height="22" />
+            Add Blog
           </Button>
         </Link>
       </div>
 
-      <div className="grid md:grid-cols-3 md:gap-8 gap-4">
-        <div className="relative group cursor-pointer">
-          <figure className="overflow-hidden rounded-md">
+      {/* Cards Grid */}
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Blog Card */}
+        <div className="relative group overflow-hidden rounded-xl shadow-md hover:shadow-lg transition-all duration-300 border bg-white">
+          {/* Image */}
+          <div className="relative overflow-hidden">
             <Image
-              src="https://images.unsplash.com/photo-1663524789641-ac21f6ee2301?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170"
-              alt="avatar"
+              src="https://images.unsplash.com/photo-1663524789641-ac21f6ee2301?ixlib=rb-4.1.0&auto=format&fit=crop&q=80&w=1170"
+              alt="Blog"
               width={1000}
               height={1000}
-              className="md:h-80 h-60 object-cover   brightness-50 group-hover:brightness-75 group-hover:scale-110 ease-in-out duration-300 w-full"
+              className="w-full h-52 object-cover rounded-t-xl group-hover:scale-105 transition-transform duration-500"
             />
-          </figure>
-          <div className="space-y-2 w-[90%] absolute left-4 top-4 flex flex-col justify-between md:h-72 h-52">
-            <div className="space-y-4">
-              <p className="sm:text-sm text-xs font-medium text-white ">
-                22025-7-8
-              </p>
-              <h2 className=" font-semibold text-white group-hover:underline sm:text-lg text-sm">
-                {" "}
-                How to Build a Scalable Frontend Architecture
-              </h2>
-            </div>
+          </div>
 
-            <Link href={`/blogs/`}>
-              <button
-                name="read-more"
-                className="text-white font-medium sm:text-sm text-xs  hover:scale-105 ease-in-out duration-200  flex items-center gap-2 cursor-pointer"
-              >
-                <span className="p-1 text-black rounded-full bg-white  ">
-                  <Icon
-                    icon="stash:arrow-up-duotone"
-                    width="14"
-                    height="14"
-                    className="rotate-45 group-hover:rotate-90 ease-in-out  duration-300"
-                  />
-                </span>
-                Read More
-              </button>
+          {/* Blog Info */}
+          <div className="p-4 ">
+            <h3 className="font-semibold text-gray-900 text-base leading-tight line-clamp-2">
+              How to Build a Scalable Frontend Architecture
+            </h3>
+          </div>
+
+          <div className=" flex justify-end items-start p-3 gap-2">
+            <Link href={`/dashboard/blogs/edit`}>
+              <Icon
+                icon="lucide:edit"
+                width="20"
+                height="20"
+                className="text-blue-500 cursor-pointer"
+              />{" "}
             </Link>
+
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Icon
+                  icon="ant-design:delete-outlined"
+                  width="20"
+                  height="20"
+                  className="text-red-500 cursor-pointer"
+                />
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This action cannot be undone. This will permanently remove
+                    the blog from your dashboard.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction>Continue</AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
           </div>
         </div>
       </div>
@@ -63,4 +91,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;

@@ -11,40 +11,13 @@ import {
 } from "recharts";
 import { Pie, PieChart } from "recharts";
 
-const Analysis = ({ isAnimationActive = true }: { isAnimationActive?: boolean }) => {
+const Analysis = ({
+  isAnimationActive = true,
+}: {
+  isAnimationActive?: boolean;
+}) => {
   return (
-    <div className="grid grid-cols-2 mt-4 shadow-sm bg-white p-6 rounded-md">
-      <LineChart
-        style={{
-          width: "100%",
-          maxWidth: "700px",
-          height: "100%",
-          maxHeight: "70vh",
-          aspectRatio: 1.618,
-        }}
-        responsive
-        data={data}
-        margin={{
-          top: 5,
-          right: 0,
-          left: 0,
-          bottom: 5,
-        }}
-      >
-        <CartesianGrid strokeDasharray="3 3" />
-        <XAxis dataKey="name" />
-        <YAxis width="auto" />
-        <Tooltip />
-        <Legend />
-        <Line
-          type="monotone"
-          dataKey="pv"
-          stroke="#8884d8"
-          activeDot={{ r: 8 }}
-        />
-        <Line type="monotone" dataKey="uv" stroke="#82ca9d" />
-      </LineChart>
-
+    <div className="grid md:grid-cols-2 gap-8 mt-4 shadow-sm bg-white p-6 rounded-md">
       <PieChart
         style={{
           width: "100%",
@@ -76,6 +49,36 @@ const Analysis = ({ isAnimationActive = true }: { isAnimationActive?: boolean })
           isAnimationActive={isAnimationActive}
         />
       </PieChart>
+      <LineChart
+        style={{
+          width: "100%",
+          maxWidth: "700px",
+          height: "100%",
+          maxHeight: "70vh",
+          aspectRatio: 1.618,
+        }}
+        responsive
+        data={data}
+        margin={{
+          top: 5,
+          right: 0,
+          left: 0,
+          bottom: 5,
+        }}
+      >
+        <CartesianGrid strokeDasharray="3 3" />
+        <XAxis dataKey="name" />
+        <YAxis width="auto" />
+        <Tooltip />
+        <Legend />
+        <Line
+          type="monotone"
+          dataKey="pv"
+          stroke="#8884d8"
+          activeDot={{ r: 8 }}
+        />
+        <Line type="monotone" dataKey="uv" stroke="#82ca9d" />
+      </LineChart>
     </div>
   );
 };

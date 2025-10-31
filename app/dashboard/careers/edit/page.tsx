@@ -59,10 +59,14 @@ const CareersEdit = () => {
       </Breadcrumb>
 
       <form className="bg-white p-6 space-y-8 border  border-primarymain/20 rounded-md mt-10">
-        <section className="grid">
+        <section className="grid md:grid-cols-2 md:gap-8 gap-4">
           <div className="space-y-3">
             <Label>Job Title</Label>
             <Input name="title" placeholder="Graphics Designer" />
+          </div>
+          <div className="space-y-3">
+            <Label>No. of Positions</Label>
+            <Input name="title" placeholder="8" />
           </div>
         </section>
 

@@ -1,3 +1,4 @@
+"use client";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@iconify/react";
 import React from "react";
@@ -12,21 +13,34 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import Link from "next/link";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 const page = () => {
+  // Example data
+  const packages = [
+    {
+      id: 1,
+      type: "Digital Marketing",
+      name: "Business Plan",
+      price: "50,000",
+      createdAt: "Jan 2 2025",
+    },
+    {
+      id: 2,
+      type: "Web Development",
+      name: "Starter Plan",
+      price: "30,000",
+      createdAt: "Feb 10 2025",
+    },
+  ];
+
   return (
     <div>
+      {/* Header */}
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-black text-base font-semibold">Packages</h2>
+        <h2 className="text-secondarymain text-base font-semibold">Packages</h2>
         <Link href="/dashboard/pricing/add">
           <Button>
             <Icon icon="gridicons:add" width="24" height="24" />
@@ -35,41 +49,50 @@ const page = () => {
         </Link>
       </div>
 
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Package Type</TableHead>
-            <TableHead>Package Name</TableHead>
-            <TableHead>Package Price</TableHead>
-            <TableHead>Created Date</TableHead>
+      {/* Card Layout */}
+      <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
+        {packages.map((pkg) => (
+          <Card
+            key={pkg.id}
+            className="shadow-sm hover:shadow-md transition-all duration-300 border border-gray-200 rounded-md"
+          >
+            <CardHeader >
+              <CardTitle className="text-lg font-semibold flex justify-between items-center">
+                <span className="md:text-base text-sm">{pkg.name}</span>
+                <Badge className="bg-blue-500 text-white rounded-md">{pkg.type}</Badge>
+              </CardTitle>
+            </CardHeader>
 
-            <TableHead>Actions</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          <TableRow>
-            <TableCell>Digital Marketting </TableCell>
-            <TableCell>Business Plan </TableCell>
+            <CardContent className="text-sm text-gray-600 space-y-2">
+              <div className="flex justify-between">
+                <span className="font-medium text-gray-800">
+                  Package Price:
+                </span>
+                <span className="text-gray-700">Rs. {pkg.price}</span>
+              </div>
 
-            <TableCell>50,000</TableCell>
-            <TableCell>Jan 2 2025</TableCell>
-            <TableCell>
-              <div className="flex items-center gap-2">
-                <Link href={`/dashboard/careers/edit`}>
+              <div className="flex justify-between">
+                <span className="font-medium text-gray-800">Created:</span>
+                <span>{pkg.createdAt}</span>
+              </div>
+
+              {/* Actions */}
+              <div className="flex justify-end items-center gap-3 pt-3 border-t mt-3">
+                <Link href={`/dashboard/pricing/edit`}>
                   <Icon
                     icon="lucide:edit"
                     width="20"
                     height="20"
-                    className="text-blue-500"
+                    className="text-blue-500 cursor-pointer"
                   />
                 </Link>
                 <AlertDialog>
-                  <AlertDialogTrigger>
+                  <AlertDialogTrigger asChild>
                     <Icon
                       icon="ant-design:delete-outlined"
                       width="20"
                       height="20"
-                      className="text-red-500"
+                      className="text-red-500 cursor-pointer"
                     />
                   </AlertDialogTrigger>
                   <AlertDialogContent>
@@ -78,8 +101,8 @@ const page = () => {
                         Are you absolutely sure?
                       </AlertDialogTitle>
                       <AlertDialogDescription>
-                        This action cannot be undone. This will permanently
-                        remove your data from our servers.
+                        This action cannot be undone. It will permanently remove
+                        this package.
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
@@ -89,10 +112,10 @@ const page = () => {
                   </AlertDialogContent>
                 </AlertDialog>
               </div>
-            </TableCell>
-          </TableRow>
-        </TableBody>
-      </Table>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
     </div>
   );
 };

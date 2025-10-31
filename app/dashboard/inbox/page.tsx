@@ -25,7 +25,7 @@ import Link from "next/link";
 const page = () => {
   return (
     <div>
-      <h2 className="text-black text-base font-semibold mb-6">Inbox</h2>
+      <h2 className="text-secondarymain text-base font-semibold mb-6">Inbox</h2>
       <Table>
         <TableHeader>
           <TableRow>

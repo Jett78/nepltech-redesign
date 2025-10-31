@@ -12,23 +12,32 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+
 import Link from "next/link";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
+const portfolios = [
+  {
+    id: 1,
+    name: "La Cosmetics",
+    image: "/logo/logo.png",
+    isActive: true,
+    createdAt: "Oct 12 2025",
+  },
+  {
+    id: 2,
+    name: "Mountain Trekkers",
+    image: "/logo/logo.png",
+    isActive: false,
+    createdAt: "Sep 20 2025",
+  },
+];
 
 const page = () => {
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-black text-base font-semibold">Brands</h2>
+        <h2 className="text-secondarymain text-base font-semibold">Brands</h2>
         <Link href="/dashboard/brands/add">
           <Button>
             <Icon icon="gridicons:add" width="24" height="24" />
@@ -37,73 +46,76 @@ const page = () => {
         </Link>
       </div>
 
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Name</TableHead>
-            <TableHead>Image</TableHead>
-            <TableHead>Is Active</TableHead>
-
-            <TableHead>Actions</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          <TableRow>
-            <TableCell>La Cosmetics</TableCell>
-            <TableCell>
+      <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        {portfolios.map((item) => (
+          <div
+            key={item.id}
+            className="hover:shadow-md transition-all duration-200 border p-4 bg-white shadow-sm border-gray-100 rounded-md"
+          >
+            <div className="flex  gap-4">
               <Image
-                src="/logo/logo.png"
-                alt="portfolio image"
-                width={100}
-                height={100}
-                className="h-14 sm:w-20 min-w-14 object-contain"
+                src={item.image}
+                alt={item.name}
+                width={400}
+                height={250}
+                className="w-16 h-16 object-contain "
               />
-            </TableCell>
 
-            <TableCell>
-              {" "}
-              <Badge className="bg-green-500">Yes</Badge>
-            </TableCell>
-            <TableCell>
-              <div className="flex items-center gap-2">
-                <Link href={`/dashboard/brands/edit`}>
-                  <Icon
-                    icon="lucide:edit"
-                    width="20"
-                    height="20"
-                    className="text-blue-500"
-                  />
-                </Link>
-                <AlertDialog>
-                  <AlertDialogTrigger>
-                    <Icon
-                      icon="ant-design:delete-outlined"
-                      width="20"
-                      height="20"
-                      className="text-red-500"
-                    />
-                  </AlertDialogTrigger>
-                  <AlertDialogContent>
-                    <AlertDialogHeader>
-                      <AlertDialogTitle>
-                        Are you absolutely sure?
-                      </AlertDialogTitle>
-                      <AlertDialogDescription>
-                        This action cannot be undone. This will permanently
-                        remove your data from our servers.
-                      </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                      <AlertDialogCancel>Cancel</AlertDialogCancel>
-                      <AlertDialogAction>Continue</AlertDialogAction>
-                    </AlertDialogFooter>
-                  </AlertDialogContent>
-                </AlertDialog>
+              <div className="space-y-3 w-full">
+                <h2 className="text-sm font-medium line-clamp-1">
+                  {item.name}
+                </h2>
+                <div className="flex  items-center justify-between gap-2">
+                  <Badge
+                    className={`${
+                      item.isActive ? "bg-green-500" : "bg-red-400"
+                    } text-white `}
+                  >
+                    {item.isActive ? "Active" : "Inactive"}
+                  </Badge>
+
+                  {/* Actions */}
+                  <div className="flex  items-center gap-1  ">
+                    <Link href={`/dashboard/brands/edit`}>
+                      <Icon
+                        icon="lucide:edit"
+                        width="20"
+                        height="20"
+                        className="text-blue-500 cursor-pointer"
+                      />
+                    </Link>
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Icon
+                          icon="ant-design:delete-outlined"
+                          width="20"
+                          height="20"
+                          className="text-red-500 cursor-pointer"
+                        />
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>
+                            Are you absolutely sure?
+                          </AlertDialogTitle>
+                          <AlertDialogDescription>
+                            This action cannot be undone. It will permanently
+                            remove this package.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                          <AlertDialogAction>Continue</AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                  </div>
+                </div>
               </div>
-            </TableCell>
-          </TableRow>
-        </TableBody>
-      </Table>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 };
