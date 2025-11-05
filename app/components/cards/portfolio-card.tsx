@@ -8,7 +8,7 @@ const PortfolioCard = ({ item }: { item: Portfolio }) => {
     <div className="border bg-white p-3 rounded-md group cursor-pointer">
       <figure className="overflow-hidden rounded-md">
         <Image
-          src={item.img}
+          src={item.imageUrl}
           width={1000}
           height={1000}
           alt="logo"
@@ -18,7 +18,7 @@ const PortfolioCard = ({ item }: { item: Portfolio }) => {
 
       <div className="mt-4 mx-2 flex justify-between">
         <header>
-          <h2 className="font-medium text-base">{item.name}</h2>
+          <h2 className="font-medium text-base">{item.title}</h2>
           <p className="text-lighttext text-xs font-medium">#Web Development</p>
         </header>
         <span className="rounded-full bg-secondarymain group-hover:bg-primarymain ease-in-out duration-300 text-white p-1 h-fit w-fit ">
