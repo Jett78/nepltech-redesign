@@ -1,7 +1,69 @@
 const BASE_URL =
-  process.env.NEXT_PUBLIC_SERVER_API || "https://api.lacosmeticsnepal.com/v1";
+  process.env.NEXT_PUBLIC_SERVER_API || "http://localhost:3005/v1";
 const withBase = (path: string) => `${BASE_URL}${path}`;
+
 export const API_ROUTES = {
+  
+  AUTH: {
+    SUPERADMIN_LOGIN: withBase("/auth/login"),
+  },
+
+  BLOG: {
+    CREATE_BLOG: withBase("/blog/create-blog"),
+    FETCH_ALL_BLOG: withBase("/blog/fetch-all-blogs"),
+    FETCH_BLOG_BY_SLUG: withBase("/blog/fetch-blog-by-slug"),
+    UPDATE_BLOG_BY_ID: withBase("/blog/update-blog/:id"),
+    DELETE_BLOG: withBase("/blog/delete-blog"),
+  },
+
+  PORTFOLIO: {
+    CREATE_PORTFOLIO: withBase("/portfolio/create-portfolio"),
+    FETCH_ALL_PORTFOLIO: withBase("/portfolio/fetch-all-portfolio"),
+    FETCH_PORTFOLIO_BY_ID: withBase("/portfolio/fetch-portfolio-by-id"),
+    UPDATE_PORTFOLIO_BY_ID: withBase("/portfolio/update-portfolio"),
+    DELETE_PORTFOLIO: withBase("/portfolio/delete-portfolio"),
+  },
+
+  BRAND: {
+    CREATE_BRAND: withBase("/brand/create-brand"),
+    FETCH_ALL_BRAND: withBase("/brand/fetch-all-brand"),
+    FETCH_BRAND_BY_ID: withBase("/brand/fetch-brand-by-id"),
+    UPDATE_BRAND_BY_ID: withBase("/brand/update-brand"),
+    DELETE_BRAND: withBase("/brand/delete-brand"),
+  },
+
+  PRICING: {
+    CREATE_PACKAGE: withBase("/pricing/create-package"),
+    FETCH_ALL_PACKAGE: withBase("/pricing/fetch-all-packages"),
+    FETCH_PACKAGE_BY_ID: withBase("/pricing/fetch-package-by-id"),
+    UPDATE_PACKAGE_BY_ID: withBase("/pricing/update-package"),
+    DELETE_PACKAGE: withBase("/pricing/delete-package"),
+  },
+
+  CAREER: {
+    CREATE_CAREER: withBase("/career/create-career"),
+    APPLY_JOB: withBase("/career/apply"),
+    FETCH_ALL_CAREER: withBase("/career/fetch-all-careers"),
+    FETCH_CAREER_BY_ID: withBase("/career/fetch-career-by-id"),
+    UPDATE_CAREER_BY_ID: withBase("/career/update-career"),
+    DELETE_CAREER: withBase("/career/delete-career"),
+  },
+
+  TESTIMONIAL: {
+    CREATE_TESTIMONIAL: withBase("/testimonial/create-testimonial"),
+    FETCH_ALL_TESTIMONIAL: withBase("/testimonial/fetch-all-testimonials"),
+    FETCH_TESTIMONIAL_BY_ID: withBase(
+      "/testimonial/fetch-testimonial-by-id"
+    ),
+    UPDATE_TESTIMONIAL_BY_ID: withBase("/testimonial/update-testimonial"),
+    DELETE_TESTIMONIAL: withBase("/testimonial/delete-testimonial"),
+  },
+  CONTACT: {
+    CREATE_CONTACT: withBase("/contact/add-contact"),
+    FETCH_ALL_CONTACT: withBase("/contact/fetch-all-contact"),
+    DELETE_CONTACT: withBase("/contact/delete-contact"),
+  },
+
   S3: {
     S3_UPLOAD: withBase("/upload"),
   },
