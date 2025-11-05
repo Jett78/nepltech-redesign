@@ -50,7 +50,7 @@ const page = () => {
         {portfolios.map((item) => (
           <div
             key={item.id}
-            className="hover:shadow-md transition-all duration-200 border p-4 bg-white shadow-sm border-gray-100 rounded-md"
+            className="hover:shadow-sm transition-all duration-200  p-4 bg-white  rounded-md"
           >
             <div className="flex  gap-4">
               <Image

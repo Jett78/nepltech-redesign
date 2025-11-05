@@ -55,9 +55,9 @@ const page = () => {
         {jobs.map((job) => (
           <Card
             key={job.id}
-            className="shadow-sm hover:shadow-md transition-all duration-300 border border-gray-200 rounded-md"
+            className=" hover:shadow-sm transition-all duration-300  rounded-md"
           >
-            <CardHeader >
+            <CardHeader>
               <CardTitle className="text-lg font-semibold flex justify-between items-start">
                 <span className="md:text-base text-sm">{job.title}</span>
                 <Badge

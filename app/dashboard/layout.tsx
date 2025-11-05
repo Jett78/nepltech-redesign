@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Sidebar from "./sidebar";
 import { usePathname } from "next/navigation";
 import { Icon } from "@iconify/react";
+import { Toaster } from "react-hot-toast";
 
 type AdminLayoutProps = {
   children: React.ReactNode;
@@ -17,9 +18,10 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   }, [pathname]);
   return (
     <main className="grid grid-cols-12 bg-zinc-50/50 relative">
-      <aside className="bg-white border-r shadow-sm col-span-2 lg:block hidden h-fit min-h-screen sticky top-0">
+      <Toaster position="bottom-right" reverseOrder={false}  />
+      <aside className="bg-white border-r col-span-2 lg:block hidden h-fit min-h-screen sticky top-0">
         {/* company logo */}
-        <div className="h-16  border-b flex justify-center items-center">
+        <div className="h-16   flex justify-center items-center">
           <Image
             src="/logo/logo.png"
             alt="logo"
@@ -54,7 +56,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
       </div>
 
       <section className="!overflow-y-scroll lg:col-span-10 col-span-full">
-        <div className="flex items-center gap-2 bg-white border  px-4 py-5">
+        <div className="flex items-center gap-2 bg-white   px-4 py-5">
           <span
             className="lg:hidden block"
             onClick={() => setOpenSidebar(!openSidebar)}

@@ -54,7 +54,7 @@ const page = () => {
         {packages.map((pkg) => (
           <Card
             key={pkg.id}
-            className="shadow-sm hover:shadow-md transition-all duration-300 border border-gray-200 rounded-md"
+            className=" hover:shadow-sm  transition-all duration-300  rounded-md"
           >
             <CardHeader >
               <CardTitle className="text-lg font-semibold flex justify-between items-center">
