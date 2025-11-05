@@ -1,4 +1,10 @@
 export interface Portfolio {
-  img: string;
-  name: string;
+  id: string;
+  imageUrl: string;
+  title: string;
+  description: string;
+  projectLink: string;
+  isPublished: boolean;
+  createdAt: string;
+  updatedAt: string;
 }
