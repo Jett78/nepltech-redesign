@@ -1,15 +1,12 @@
-import { Button } from "@/components/ui/button";
+"use client";
 import { Icon } from "@iconify/react";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   AlertDialog,
-  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
-  AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import {
@@ -20,70 +17,87 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import Link from "next/link";
+import { Contact } from "@/types/contact";
+import { contactService } from "@/services/inbox-service";
+import { Label } from "@/components/ui/label";
+import NoData from "../no-data";
 
-const page = () => {
+const InoxPage = () => {
+  const [inbox, setInbox] = React.useState<Contact[]>([]);
+  const [selectedMessage, setSelectedMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchInbox = async () => {
+      const inbox: Contact[] = await contactService.fetchAllInbox();
+      setInbox(inbox);
+    };
+
+    fetchInbox();
+  }, []);
+
   return (
     <div>
       <h2 className="text-secondarymain text-base font-semibold mb-6">Inbox</h2>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Name</TableHead>
-            <TableHead>Email</TableHead>
-            <TableHead>Contact</TableHead>
 
-            <TableHead>Message</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          <TableRow>
-            <TableCell>La Cosmetics</TableCell>
-            <TableCell>admin@gmail.com</TableCell>
+      {inbox.length > 0 ? (
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Full Name</TableHead>
+              <TableHead>Email</TableHead>
+              <TableHead>Contact</TableHead>
+              <TableHead>Address</TableHead>
+              <TableHead>Message</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {inbox.map((item) => (
+              <TableRow key={item.id}>
+                <TableCell>{item.name}</TableCell>
+                <TableCell>{item.email}</TableCell>
+                <TableCell>{item.phone.slice(0, 15)}</TableCell>
+                <TableCell>{item.address}</TableCell>
 
-            <TableCell> 9841454747</TableCell>
-            <TableCell>
-              <div className="flex items-center gap-2">
-                <Link href={`/dashboard/brands/edit`}>
-                  <Icon
-                    icon="lucide:edit"
-                    width="20"
-                    height="20"
-                    className="text-blue-500"
-                  />
-                </Link>
-                <AlertDialog>
-                  <AlertDialogTrigger>
-                    <Icon
-                      icon="ant-design:delete-outlined"
-                      width="20"
-                      height="20"
-                      className="text-red-500"
-                    />
-                  </AlertDialogTrigger>
-                  <AlertDialogContent>
-                    <AlertDialogHeader>
-                      <AlertDialogTitle>
-                        Are you absolutely sure?
-                      </AlertDialogTitle>
-                      <AlertDialogDescription>
-                        This action cannot be undone. This will permanently
-                        remove your data from our servers.
-                      </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                      <AlertDialogCancel>Cancel</AlertDialogCancel>
-                      <AlertDialogAction>Continue</AlertDialogAction>
-                    </AlertDialogFooter>
-                  </AlertDialogContent>
-                </AlertDialog>
-              </div>
-            </TableCell>
-          </TableRow>
-        </TableBody>
-      </Table>
+                <TableCell>
+                  <div className="flex items-center gap-2">
+                    <AlertDialog>
+                      <AlertDialogTrigger
+                        onClick={() => setSelectedMessage(item.message)}
+                      >
+                        <Icon
+                          icon="iconamoon:eye-light"
+                          width="24"
+                          height="24"
+                          className="text-primarymain"
+                        />
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogDescription className="space-y-4">
+                            <Label>Message</Label>
+                            <div className="whitespace-pre-line my-4 border rounded-md p-4">
+                              {selectedMessage}
+                            </div>
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogCancel className="bg-primarymain hover:bg-primarymain/90 hover:text-white  text-white">
+                          Cancel
+                        </AlertDialogCancel>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                  </div>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      ) : (
+        <div>
+          <NoData />
+        </div>
+      )}
     </div>
   );
 };
 
-export default page;
+export default InoxPage;

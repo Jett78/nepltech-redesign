@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Brand } from "@/types/brand";
 import { brandService } from "@/services/brand-service";
 import DashboardBrandCard from "@/app/components/cards/dashboard-cards/dashboard-brand-card";
+import NoData from "../no-data";
 
 const page = async () => {
   const brand: Brand[] = await brandService.fetchAllBrand();
@@ -21,11 +22,17 @@ const page = async () => {
         </Link>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-        {brand.map((brand) => (
-          <DashboardBrandCard key={brand.id} brand={brand} />
-        ))}
-      </div>
+      {brand.length > 0 ? (
+        <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          {brand.map((brand) => (
+            <DashboardBrandCard key={brand.id} brand={brand} />
+          ))}
+        </div>
+      ) : (
+        <div>
+          <NoData />
+        </div>
+      )}
     </div>
   );
 };

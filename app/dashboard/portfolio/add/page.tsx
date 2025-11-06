@@ -1,12 +1,5 @@
-import React from "react";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import React, { useState } from "react";
+
 import {
   Select,
   SelectContent,
@@ -14,34 +7,30 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import Link from "next/link";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import BreadCrumbs from "@/app/components/ui/bread-crumb";
+import { useRouter } from "next/navigation";
 
 const PortfolioAdd = () => {
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({
+    title: "",
+    imageUrl: "",
+    description: "",
+    projectLink: "",
+  });
+  const [errors, setErrors] = useState({
+    title: "",
+    imageUrl: "",
+    description: "",
+    projectLink: "",
+  });
   return (
     <div>
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href="/dashboard">Dashboard</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href="/dashboard/portfolio">Portfolio</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage className="text-green-500">Add</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+      <BreadCrumbs path="portfolio" page="Add" />
 
       <form className="bg-white p-6 space-y-8 border  border-primarymain/20 rounded-md mt-10">
         <section className="grid md:grid-cols-3 md:gap-8 gap-4">

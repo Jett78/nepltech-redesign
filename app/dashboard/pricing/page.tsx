@@ -5,6 +5,7 @@ import Link from "next/link";
 import { pricingService } from "@/services/pricing-service";
 import { Pricing } from "@/types/pricing";
 import DashboardPackageCard from "@/app/components/cards/dashboard-cards/dashboard-package-card";
+import NoData from "../no-data";
 
 const page = async () => {
   const pricing: Pricing[] = await pricingService.fetchAllPackages();
@@ -22,12 +23,17 @@ const page = async () => {
         </Link>
       </div>
 
-      {/* Card Layout */}
-      <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
-        {pricing.map((pkg) => (
-          <DashboardPackageCard key={pkg.id} pkg={pkg} />
-        ))}
-      </div>
+      {pricing.length > 0 ? (
+        <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          {pricing.map((pkg) => (
+            <DashboardPackageCard key={pkg.id} pkg={pkg} />
+          ))}
+        </div>
+      ) : (
+        <div>
+          <NoData />
+        </div>
+      )}
     </div>
   );
 };
