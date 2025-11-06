@@ -1,8 +1,8 @@
 export interface Blog {
-  id: string;
+  id?: string;
   title: string;
-  slug: string;
+  slug?: string;
   description: string;
-  date: string;
+  date?: string;
   image: string;
 }
