@@ -17,6 +17,7 @@ import Link from "next/link";
 import { Icon } from "@iconify/react";
 import { Pricing } from "@/types/pricing";
 import toast from "react-hot-toast";
+import moment from "moment";
 import { pricingService } from "@/services/pricing-service";
 
 type Props = {
@@ -54,7 +55,7 @@ const DashboardPackageCard = ({ pkg }: Props) => {
 
         <div className="flex justify-between">
           <span className="font-medium text-gray-800">Created:</span>
-          <span>{pkg.createdAt}</span>
+          <span> {moment(pkg.createdAt).format("MMM Do YYYY")}</span>
         </div>
 
         {/* Actions */}
