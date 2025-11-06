@@ -12,7 +12,7 @@ export const API_ROUTES = {
     CREATE_BLOG: withBase("/blog/create-blog"),
     FETCH_ALL_BLOG: withBase("/blog/fetch-all-blogs"),
     FETCH_BLOG_BY_SLUG: withBase("/blog/fetch-blog-by-slug"),
-    UPDATE_BLOG_BY_ID: withBase("/blog/update-blog/:id"),
+    UPDATE_BLOG_BY_ID: withBase("/blog/update-blog"),
     DELETE_BLOG: withBase("/blog/delete-blog"),
   },
 
@@ -51,7 +51,7 @@ export const API_ROUTES = {
 
   TESTIMONIAL: {
     CREATE_TESTIMONIAL: withBase("/testimonial/create-testimonial"),
-    FETCH_ALL_TESTIMONIAL: withBase("/testimonial/fetch-all-testimonials"),
+    FETCH_ALL_TESTIMONIAL: withBase("/testimonial/fetch-all-testimonial"),
     FETCH_TESTIMONIAL_BY_ID: withBase(
       "/testimonial/fetch-testimonial-by-id"
     ),

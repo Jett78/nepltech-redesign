@@ -53,7 +53,7 @@ const DashboardBlogCard = ({ blog }: { blog: Blog }) => {
         </div>
 
         <div className=" flex justify-end items-start p-3 gap-2">
-          <Link href={`/dashboard/blogs/edit`}>
+          <Link href={`/dashboard/blogs/edit/${blog.slug}`}>
             <Icon
               icon="lucide:edit"
               width="20"
