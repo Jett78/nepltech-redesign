@@ -8,6 +8,7 @@ const ReactQuill = dynamic(() => import("react-quill-new"), { ssr: false });
 type texteditor = {
   name: string;
   value?: string;
+  onChange: (e: any) => void;
   className: string;
 };
 
@@ -24,12 +25,21 @@ const modules = {
   },
 };
 
-const ReactQuillEditor = ({ value, className }: texteditor) => {
+const ReactQuillEditor = ({ name, value, className, onChange }: texteditor) => {
+  const handleQuillChange = (val: string) => {
+    onChange({
+      target: {
+        name,
+        value: val,
+      },
+    });
+  };
   return (
     <ReactQuill
       theme="snow"
       value={value}
       modules={modules}
+      onChange={handleQuillChange}
       className={className}
     />
   );
