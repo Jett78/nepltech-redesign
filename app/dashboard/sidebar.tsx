@@ -70,7 +70,7 @@ const navitems = [
     icon: "/icons/career.png",
   },
   {
-    title: "pricing",
+    title: "Packages",
     path: "/dashboard/pricing",
     icon: "/icons/price.png",
   },
@@ -78,6 +78,11 @@ const navitems = [
     title: "Blogs",
     path: "/dashboard/blogs",
     icon: "/icons/blog.png",
+  },
+  {
+    title: "Testimonials",
+    path: "/dashboard/testimonials",
+    icon: "/icons/testimonial.png",
   },
   {
     title: "Inbox",
