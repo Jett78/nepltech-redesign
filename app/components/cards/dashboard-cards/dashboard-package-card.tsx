@@ -27,7 +27,7 @@ type Props = {
 const DashboardPackageCard = ({ pkg }: Props) => {
   const handleDelete = async () => {
     try {
-      await pricingService.deletePackage(pkg.id);
+      await pricingService.deletePackage(pkg?.id || "");
       toast.success("Package deleted successfully");
     } catch (error) {
       if (error instanceof Error) toast.error(error.message);
@@ -60,7 +60,7 @@ const DashboardPackageCard = ({ pkg }: Props) => {
 
         {/* Actions */}
         <div className="flex justify-end items-center gap-3 pt-3 border-t mt-3">
-          <Link href={`/dashboard/pricing/edit`}>
+          <Link href={`/dashboard/pricing/edit/${pkg.id}`}>
             <Icon
               icon="lucide:edit"
               width="20"

@@ -1,18 +1,18 @@
 export interface Feature {
-  id: string;
+  id?: string;
   title: string;
-  description: string | null;
-  pricingPlanId: string;
+  description?: string | null;
+  pricingPlanId?: string;
 }
 
 export interface Pricing {
-  id: string;
+  id?: string;
   name: string;
   serviceCategory: string;
   description: string;
   price: number;
-  createdAt: string;
-  updatedAt: string;
-  isActive: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+  isActive?: boolean;
   features: Feature[];
 }

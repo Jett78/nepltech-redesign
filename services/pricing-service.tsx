@@ -12,6 +12,16 @@ export class pricingService {
     const fetchPackage = res.package.packages;
     return fetchPackage;
   }
+  static async fetchById(id: string) {
+    const fetchById = await apiClient(
+      `${API_ROUTES.PRICING.FETCH_PACKAGE_BY_ID}/${id}`,
+      {
+        method: "GET",
+      }
+    );
+
+    return fetchById;
+  }
 
   static async createPackage(payload: Pricing) {
     const token = Cookies.get("token");
