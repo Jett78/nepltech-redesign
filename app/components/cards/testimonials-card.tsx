@@ -1,4 +1,4 @@
-import { Testimonial } from "@/types/testimonials";
+import { Testimonial } from "@/types/testimonial";
 import { Icon } from "@iconify/react";
 import Image from "next/image";
 import React from "react";
@@ -22,7 +22,7 @@ const TestimonialCard = ({ item }: { item: Testimonial }) => {
           className="h-20 w-20 mx-auto rounded-full object-cover"
         />
         <h2 className="md:text-lg text-sm  font-medium ">{item.name}</h2>
-        <p className="font-medium text-primarymain md:text-base text-xs">{item.company}</p>
+        <p className="font-medium text-primarymain md:text-base text-xs">{item.designation}</p>
       </div>
 
       <div className="absolute z-[0] pointer-events-none top-0 h-full w-full bg-[radial-gradient(#6767671f_1px,#f3f3f311_1px)] bg-[size:8px_8px]" />

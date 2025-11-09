@@ -5,9 +5,17 @@ import { blogService } from "@/services/blog-service";
 import { Blog } from "@/types/blogs";
 import NoData from "../no-data";
 import DashboardBlogCard from "@/app/components/cards/dashboard-cards/dashboard-blog-card";
+import { MESSAGES } from "@/constants/messages";
 
 const Page = async () => {
-  const blogs: Blog[] = await blogService.fetchAllBlogs();
+  let blogs: Blog[] = [];
+
+  try {
+    blogs = await blogService.fetchAllBlogs();
+  } catch (error) {
+    console.error(MESSAGES.BLOG.ERROR, error);
+    blogs = [];
+  }
 
   return (
     <div>

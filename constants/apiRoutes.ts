@@ -3,7 +3,6 @@ const BASE_URL =
 const withBase = (path: string) => `${BASE_URL}${path}`;
 
 export const API_ROUTES = {
-  
   AUTH: {
     SUPERADMIN_LOGIN: withBase("/auth/login"),
   },
@@ -52,9 +51,7 @@ export const API_ROUTES = {
   TESTIMONIAL: {
     CREATE_TESTIMONIAL: withBase("/testimonial/create-testimonial"),
     FETCH_ALL_TESTIMONIAL: withBase("/testimonial/fetch-all-testimonial"),
-    FETCH_TESTIMONIAL_BY_ID: withBase(
-      "/testimonial/fetch-testimonial-by-id"
-    ),
+    FETCH_TESTIMONIAL_BY_ID: withBase("/testimonial/fetch-testimonial-by-id"),
     UPDATE_TESTIMONIAL_BY_ID: withBase("/testimonial/update-testimonial"),
     DELETE_TESTIMONIAL: withBase("/testimonial/delete-testimonial"),
   },

@@ -27,7 +27,7 @@ type Props = {
 const DashboardPortfolioCard = ({ portfolio }: Props) => {
   const handleDelete = async () => {
     try {
-      await portfolioService.deletePortfolio(portfolio.id);
+      await portfolioService.deletePortfolio(portfolio?.id || "");
       toast.success("Portfolio deleted successfully");
     } catch (error) {
       if (error instanceof Error) toast.error(error.message);
@@ -58,7 +58,7 @@ const DashboardPortfolioCard = ({ portfolio }: Props) => {
             </Badge>
 
             <div className="flex items-center gap-1">
-              <Link href={`/dashboard/portfolio/edit`}>
+              <Link href={`/dashboard/portfolio/edit/${portfolio.id}`}>
                 <Icon
                   icon="lucide:edit"
                   width="20"

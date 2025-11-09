@@ -19,9 +19,9 @@ import toast from "react-hot-toast";
 import { Blog } from "@/types/blogs";
 
 const DashboardBlogCard = ({ blog }: { blog: Blog }) => {
-  const handleDelete = async (id: string) => {
+  const handleDelete = async () => {
     try {
-      await blogService.deleteBlog(id);
+      await blogService.deleteBlog(blog?.id || "randomUUid");
     } catch (error) {
       if (error instanceof Error) {
         toast.error(error.message);
@@ -81,7 +81,7 @@ const DashboardBlogCard = ({ blog }: { blog: Blog }) => {
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>Cancel</AlertDialogCancel>
-                <AlertDialogAction onClick={() => handleDelete(blog.id)}>
+                <AlertDialogAction onClick={handleDelete}>
                   Continue
                 </AlertDialogAction>
               </AlertDialogFooter>

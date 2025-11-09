@@ -6,10 +6,16 @@ import { Brand } from "@/types/brand";
 import { brandService } from "@/services/brand-service";
 import DashboardBrandCard from "@/app/components/cards/dashboard-cards/dashboard-brand-card";
 import NoData from "../no-data";
+import { MESSAGES } from "@/constants/messages";
 
 const page = async () => {
-  const brand: Brand[] = await brandService.fetchAllBrand();
-
+  let brand: Brand[] = [];
+  try {
+    brand = await brandService.fetchAllBrand();
+  } catch (error) {
+    console.error(MESSAGES.BRAND.ERROR, error);
+    brand = [];
+  }
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
@@ -29,9 +35,7 @@ const page = async () => {
           ))}
         </div>
       ) : (
-        <div>
-          <NoData />
-        </div>
+        <NoData />
       )}
     </div>
   );

@@ -72,11 +72,11 @@ const CareersAdd = () => {
 
         <div className="space-y-3">
           <Label>Job Description</Label>
-          <ReactQuillEditor name="description" className="h-[20em] mb-20" />
+          {/* <ReactQuillEditor name="description" className="h-[20em] mb-20" /> */}
         </div>
         <div className="space-y-3">
           <Label>Job Requirements</Label>
-          <ReactQuillEditor name="description" className="h-[20em] mb-20" />
+          {/* <ReactQuillEditor name="description" className="h-[20em] mb-20" /> */}
         </div>
 
         <div className="space-y-3">

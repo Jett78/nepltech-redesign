@@ -6,10 +6,16 @@ import NoData from "../no-data";
 import { Testimonial } from "@/types/testimonial";
 import { testimonialService } from "@/services/testimonial-service";
 import DashboardTestimonialCard from "@/app/components/cards/dashboard-cards/dashboard-testimonial-card";
+import { MESSAGES } from "@/constants/messages";
 
 const page = async () => {
-  const testimonial: Testimonial[] =
-    await testimonialService.fetchAllTestimonial();
+  let testimonial: Testimonial[] = [];
+  try {
+    testimonial = await testimonialService.fetchAllTestimonial();
+  } catch (error) {
+    console.error(MESSAGES.TESTIMONIAL.ERROR, error);
+    testimonial = [];
+  }
 
   return (
     <div>

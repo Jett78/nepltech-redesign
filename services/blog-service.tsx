@@ -9,7 +9,7 @@ export class blogService {
     const res = await apiClient(`${API_ROUTES.BLOG.FETCH_ALL_BLOG}`, {
       method: "GET",
     });
-    const fetchBlog = res.data.blogs;
+    const fetchBlog = res.data?.blogs || [];
     return fetchBlog;
   }
 

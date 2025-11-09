@@ -15,7 +15,8 @@ const MobileSliderNav = ({
 
   useEffect(() => {
     setIsOpen(false);
-  }, [pathname]);
+  }, [pathname, setIsOpen]);
+
   return (
     <div>
       <div className="flex justify-between">
@@ -42,9 +43,7 @@ const MobileSliderNav = ({
             <Link href={item.path} className="group relative ">
               <span
                 className={`${
-                  item.path === pathname
-                    ? "text-primarymain "
-                    : ""
+                  item.path === pathname ? "text-primarymain " : ""
                 } font-medium py-5 border-b  text-sm block transition-transform duration-300 group-hover:-translate-y-full`}
               >
                 {item.name}

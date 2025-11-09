@@ -1,8 +1,8 @@
 export interface Brand {
-  id: string;
+  id?: string;
   title: string;
   imageUrl: string;
-  createdAt: string;
-  updatedAt: string;
-  isPublished: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+  isPublished?: boolean;
 }

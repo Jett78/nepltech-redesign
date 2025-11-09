@@ -23,6 +23,13 @@ export async function apiClient(
     body: isFormData ? body : JSON.stringify(body),
   });
 
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(
+      errorData.message || `Request failed with status ${res.status}`
+    );
+  }
+
   const data = await res.json();
 
   return data;

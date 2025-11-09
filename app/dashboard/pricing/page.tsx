@@ -6,9 +6,17 @@ import { pricingService } from "@/services/pricing-service";
 import { Pricing } from "@/types/pricing";
 import DashboardPackageCard from "@/app/components/cards/dashboard-cards/dashboard-package-card";
 import NoData from "../no-data";
+import { MESSAGES } from "@/constants/messages";
 
 const page = async () => {
-  const pricing: Pricing[] = await pricingService.fetchAllPackages();
+  let pricing: Pricing[] = [];
+
+  try {
+    pricing = await pricingService.fetchAllPackages();
+  } catch (error) {
+    console.error(MESSAGES.PACKAGE.ERROR, error);
+    pricing = [];
+  }
 
   return (
     <div>

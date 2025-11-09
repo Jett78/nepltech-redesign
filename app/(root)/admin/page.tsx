@@ -29,7 +29,7 @@ const AdminLogin = () => {
   } = useForm();
   const [showPassword, setShowPassword] = useState(false);
 
-  const onSubmit = async (data) => {
+  const onSubmit = async (data: any) => { // eslint-disable-line @typescript-eslint/no-explicit-any
     const { email, password } = data;
     try {
       const response = await AuthService.superadminLogin({
@@ -53,7 +53,6 @@ const AdminLogin = () => {
       }
     } catch (error) {
       console.error("Login error:", error);
-      alert(error.message || "An error occurred during login");
     }
   };
   const formSchema = z.object({

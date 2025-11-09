@@ -5,9 +5,18 @@ import Link from "next/link";
 import { Career } from "@/types/career";
 import { careerService } from "@/services/career-service";
 import DashboardCareerCard from "@/app/components/cards/dashboard-cards/dashboard-career.card";
+import { MESSAGES } from "@/constants/messages";
+import NoData from "../no-data";
 
 const page = async () => {
-  const jobs: Career[] = await careerService.fetchAllCareer();
+  let jobs: Career[] = [];
+
+  try {
+    jobs = await careerService.fetchAllCareer();
+  } catch (error) {
+    console.error(MESSAGES.CAREER.ERROR, error);
+    jobs = [];
+  }
 
   return (
     <div>
@@ -23,11 +32,15 @@ const page = async () => {
       </div>
 
       {/* Cards Layout */}
-      <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
-        {jobs.map((job) => (
-          <DashboardCareerCard key={job.id} job={job} />
-        ))}
-      </div>
+      {jobs.length > 0 ? (
+        <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          {jobs.map((job) => (
+            <DashboardCareerCard key={job.id} job={job} />
+          ))}
+        </div>
+      ) : (
+        <NoData />
+      )}
     </div>
   );
 };

@@ -26,7 +26,7 @@ type Props = {
 const DashboardTestimonialCard = ({ tes }: Props) => {
   const handleDelete = async () => {
     try {
-      await testimonialService.deleteTestimonial(tes.id);
+      await testimonialService.deleteTestimonial(tes?.id || "");
       toast.success("Testimonial deleted successfully");
     } catch (error) {
       if (error instanceof Error) toast.error(error.message);

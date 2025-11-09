@@ -5,9 +5,17 @@ import React from "react";
 import { portfolioService } from "@/services/portfolio-service";
 import { Portfolio } from "@/types/portfolio";
 import DashboardPortfolioCard from "@/app/components/cards/dashboard-cards/dashboard-portfolio-card";
+import { MESSAGES } from "@/constants/messages";
+import NoData from "../no-data";
 
 const PortfolioPage = async () => {
-  const portfolio: Portfolio[] = await portfolioService.fetchAllPortfolio();
+  let portfolio: Portfolio[] = [];
+  try {
+    portfolio = await portfolioService.fetchAllPortfolio();
+  } catch (error) {
+    console.error(MESSAGES.PORTFOLIO.ERROR, error);
+    portfolio = [];
+  }
 
   return (
     <div>
@@ -22,12 +30,15 @@ const PortfolioPage = async () => {
         </Link>
       </div>
 
-      {/* Portfolio Grid */}
-      <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-        {portfolio.map((portfolio) => (
-          <DashboardPortfolioCard key={portfolio.id} portfolio={portfolio} />
-        ))}
-      </div>
+      {portfolio.length > 0 ? (
+        <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          {portfolio.map((portfolio) => (
+            <DashboardPortfolioCard key={portfolio.id} portfolio={portfolio} />
+          ))}
+        </div>
+      ) : (
+        <NoData />
+      )}
     </div>
   );
 };

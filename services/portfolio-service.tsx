@@ -13,6 +13,17 @@ export class portfolioService {
     return fetchPortfolio;
   }
 
+  static async fetchById(id: string) {
+    const fetchById = await apiClient(
+      `${API_ROUTES.PORTFOLIO.FETCH_PORTFOLIO_BY_ID}/${id}`,
+      {
+        method: "GET",
+      }
+    );
+
+    return fetchById;
+  }
+
   static async createPortfolio(payload: Portfolio) {
     const token = Cookies.get("token");
 

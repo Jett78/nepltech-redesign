@@ -13,6 +13,16 @@ export class brandService {
     return fetchBrand;
   }
 
+  static async fetchById(id: string) {
+    const fetchBrandById = await apiClient(
+      `${API_ROUTES.BRAND.FETCH_BRAND_BY_ID}/${id}`,
+      {
+        method: "GET",
+      }
+    );
+    return fetchBrandById;
+  }
+
   static async createBrand(payload: Brand) {
     const token = Cookies.get("token");
 

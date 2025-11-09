@@ -27,7 +27,7 @@ type Props = {
 const DashboardBrandCard = ({ brand }: Props) => {
   const handleDelete = async () => {
     try {
-      await brandService.deleteBrand(brand.id);
+      await brandService.deleteBrand(brand?.id || "");
       toast.success("brand deleted successfully");
     } catch (error) {
       if (error instanceof Error) toast.error(error.message);
@@ -56,7 +56,7 @@ const DashboardBrandCard = ({ brand }: Props) => {
             </Badge>
 
             <div className="flex items-center gap-1">
-              <Link href={`/dashboard/brand/edit`}>
+              <Link href={`/dashboard/brands/edit/${brand.id}`}>
                 <Icon
                   icon="lucide:edit"
                   width="20"

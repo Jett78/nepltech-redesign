@@ -5,7 +5,6 @@ import Brands from "./brands";
 import Testimonials from "./testimonials";
 import Cta from "./cta";
 import CountStats from "../about/count-stats";
-import WhoWeAre from "./who-we-are";
 import RecentPortfolio from "./recent-portfolio";
 
 const Homemain = () => {

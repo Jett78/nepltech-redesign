@@ -8,7 +8,7 @@ const ReactQuill = dynamic(() => import("react-quill-new"), { ssr: false });
 type texteditor = {
   name: string;
   value?: string;
-  onChange: (e: any) => void;
+  onChange: (e: any) => void; // eslint-disable-line @typescript-eslint/no-explicit-any
   className: string;
 };
 

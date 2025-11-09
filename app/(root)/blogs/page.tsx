@@ -113,7 +113,7 @@ export default page;
 
 const blogs = [
   {
-    id: 2,
+    id: "2",
     title: "How to Build a Scalable Frontend Architecture",
     slug: "how-to-build-a-scalable-frontend-architecture",
     description:
@@ -123,7 +123,7 @@ const blogs = [
       "https://images.unsplash.com/photo-1663524789641-ac21f6ee2301?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170",
   },
   {
-    id: 3,
+    id: "3",
     title: "The Power of Design Systems in Modern UI Development",
     slug: "the-power-of-design-systems-in-modern-ui-development",
     description:
@@ -133,7 +133,7 @@ const blogs = [
       "https://images.unsplash.com/photo-1584670508996-c3144057a8d0?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1171",
   },
   {
-    id: 4,
+    id: "4",
     title: "Mastering Animations with Framer Motion in React",
     slug: "mastering-animations-with-framer-motion-in-react",
     description:
@@ -143,7 +143,7 @@ const blogs = [
       "https://images.unsplash.com/photo-1651169610533-8f0cabeb04b7?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170",
   },
   {
-    id: 5,
+    id: "5",
     title: "Optimizing Next.js for Performance and SEO",
     slug: "optimizing-nextjs-for-performance-and-seo",
     description:
