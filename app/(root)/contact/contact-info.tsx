@@ -1,6 +1,7 @@
 import { Icon } from "@iconify/react";
 import Image from "next/image";
 import React from "react";
+import ContactForm from "./contact-form";
 
 const ContactInfo = () => {
   return (
@@ -47,7 +48,7 @@ const ContactInfo = () => {
             </p>
           </div>
 
-          <div className="space-y-4">
+          {/* <div className="space-y-4">
             <h2 className="md:text-xl text-lg  font-semibold">
               Looking for Job?
             </h2>
@@ -66,7 +67,7 @@ const ContactInfo = () => {
                 />
               </span>
             </button>
-          </div>
+          </div> */}
         </div>
         <div className="col-span-4 h-fit sticky top-26">
           <h2 className=" md:text-2xl text-xl font-semibold">
@@ -76,60 +77,7 @@ const ContactInfo = () => {
             You can expect to hear from us within two business days.
           </p>
 
-          <form className="space-y-6 my-8">
-            <div className="flex flex-col gap-2">
-              <label htmlFor="" className="font-medium text-sm text-zinc-800">
-                Full Name
-              </label>
-              <input
-                type="text"
-                name=""
-                id=""
-                className="p-3 border outline-none bg-white  rounded-md  focus:border-blue-400 focus:ring-1 focus:ring-blue-200"
-              />
-            </div>
-            <div className="flex flex-col gap-2">
-              <label htmlFor="" className="font-medium text-sm text-zinc-800">
-                Email
-              </label>
-              <input
-                type="email"
-                name=""
-                id=""
-                className="p-3 border outline-none bg-white  rounded-md  focus:border-blue-400 focus:ring-1 focus:ring-blue-200"
-              />
-            </div>
-            <div className="flex flex-col gap-2">
-              <label htmlFor="" className="font-medium text-sm text-zinc-800">
-                Contact
-              </label>
-              <input
-                type="number"
-                name=""
-                id=""
-                className="p-3 border outline-none bg-white  rounded-md  focus:border-blue-400 focus:ring-1 focus:ring-blue-200"
-              />
-            </div>
-            <div className="flex flex-col gap-2">
-              <label htmlFor="" className="font-medium text-sm text-zinc-800">
-                Message
-              </label>
-              <textarea
-                name=""
-                id=""
-                rows={8}
-                className="p-3 border outline-none bg-white  rounded-md  focus:border-blue-400 focus:ring-1 focus:ring-blue-200"
-              />
-            </div>
-
-            <button
-              name="submit-contact-form"
-              className="rounded-full bg-green-500 hover:bg-secondarymain ease-in-out duration-300 px-4 py-2 text-white text-sm font-medium flex items-center gap-2"
-            >
-              <Icon icon="stash:arrow-right-duotone" width="24" height="24" />
-              Submit
-            </button>
-          </form>
+          <ContactForm />
         </div>
       </section>
 

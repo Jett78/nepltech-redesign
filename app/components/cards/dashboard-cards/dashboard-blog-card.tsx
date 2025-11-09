@@ -47,7 +47,7 @@ const DashboardBlogCard = ({ blog }: { blog: Blog }) => {
 
         {/* Blog Info */}
         <div className="p-4 ">
-          <h3 className="font-semibold text-gray-900 text-base leading-tight line-clamp-2">
+          <h3 className="font-semibold text-gray-900  text-sm tracking-wide leading-[1.6] line-clamp-2">
             {blog.title}
           </h3>
         </div>

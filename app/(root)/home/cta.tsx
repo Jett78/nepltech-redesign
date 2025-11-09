@@ -3,7 +3,7 @@ import React from "react";
 
 const Cta = () => {
   return (
-    <div className='bg-[url("https://images.unsplash.com/photo-1556740714-a8395b3bf30f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170")]  bg-cover  h-[50vh]  relative'>
+    <div className='bg-[url("https://images.unsplash.com/photo-1556740714-a8395b3bf30f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170")] bg-fixed  bg-cover  h-[60vh]  relative'>
       <div className="absolute z-[0] pointer-events-none top-0 h-full w-full bg-[radial-gradient(#c4c4c4_1px,#efefef11_1px)] bg-[size:8px_8px]" />
       <div className="bg-gradient-to-br from-black via-black/50 to-transparent absolute inset-0" />
       <div className="text-white z-[1] w-full lg:w-[50%] absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center space-y-6 flex flex-col items-center">

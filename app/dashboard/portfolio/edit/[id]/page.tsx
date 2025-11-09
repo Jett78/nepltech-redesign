@@ -190,7 +190,7 @@ const PortfolioEdit = () => {
             {portfolioImage && (
               <Image
                 src={portfolioImage}
-                alt="blog-image"
+                alt="portfolio-image"
                 width={500}
                 height={500}
                 className="h-[20em] w-full object-contain"

@@ -1,12 +1,58 @@
 import Image from "next/image";
 import React from "react";
 import SocialShare from "../social-share";
+import { blogService } from "@/services/blog-service";
+import moment from "moment";
 
-const page = () => {
+export async function generateStaticParams() {
+  const posts = await blogService.fetchAllBlogs();
+
+  if (!Array.isArray(posts)) {
+    console.error("Expected an array of posts, got:", posts);
+    return [];
+  }
+
+  return posts.map((post) => ({
+    slug: String(post.slug),
+  }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const post = await blogService.fetchBySlug(slug);
+
+  return {
+    title: post.title,
+    description: post.description,
+    openGraph: {
+      title: post.title,
+      description: post.description,
+      images: [
+        {
+          url: `${post.image}`,
+          width: 1200,
+          height: 630,
+          alt: post.title,
+        },
+      ],
+    },
+  };
+}
+
+const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
+  const { slug } = await params;
+  const post = await blogService.fetchBySlug(slug);
+
+  const { title, description, image, createdAt } = post;
+
   return (
     <div>
       <Image
-        src="https://images.unsplash.com/photo-1663524789641-ac21f6ee2301?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170"
+        src={image}
         alt="avatar"
         width={1000}
         height={1000}
@@ -15,52 +61,22 @@ const page = () => {
 
       <article className="bg-white mb-20 md:-mt-40 -mt-20 space-y-4 relative max-w-sm lg:max-w-4xl md:max-w-2xl sm:max-w-lg shadow-sm border mx-auto lg:px-20 md:px-16 px-4 sm:py-10 py-4">
         <p className="text-center text-sm text-secondarymain font-medium">
-          Apr 21 , 2025
+          {moment(createdAt).format("MMM Do YYYY")}
         </p>
-        <h2 className="text-center md:text-3xl sm:text-2xl text-xl font-semibold">
-          How to Build a Scalable Frontend Architecture
+        <h2 className="text-center md:text-2xl sm:text-xl text-lg font-semibold leading-[1.6] tracking-wide">
+          {title}
         </h2>
         <Image
-          src="https://images.unsplash.com/photo-1663524789641-ac21f6ee2301?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170"
+          src={image}
           alt="avatar"
           width={1000}
           height={1000}
           className=" h-[50vh] w-full mx-auto my-8 object-cover rounded-md "
         />
-        <p>
-          {" "}
-          lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non
-          risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing in,
-          lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non
-          risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing in,
-          lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non
-          risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing in,
-          lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non
-          risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing in,
-        </p>
-        <p>
-          {" "}
-          lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non
-          risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing in,
-          lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non
-          risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing in,
-          lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non
-          risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing in,
-          lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non
-          risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing in,
-        </p>
-
-        <p>
-          {" "}
-          lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non
-          risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing in,
-          lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non
-          risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing in,
-          lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non
-          risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing in,
-          lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non
-          risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing in,
-        </p>
+        <p
+          className=" leading-[1.6]  text-sm tracking-wide font-medium"
+          dangerouslySetInnerHTML={{ __html: description }}
+        />
 
         <div>
           <SocialShare slug={"slug"} title={"title"} />

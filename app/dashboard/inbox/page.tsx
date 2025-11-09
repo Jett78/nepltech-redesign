@@ -21,19 +21,31 @@ import { Contact } from "@/types/contact";
 import { contactService } from "@/services/inbox-service";
 import { Label } from "@/components/ui/label";
 import NoData from "../no-data";
+import toast from "react-hot-toast";
+import Loading from "@/app/loading";
 
 const InoxPage = () => {
+  const [loading, setLoading] = useState(false);
   const [inbox, setInbox] = React.useState<Contact[]>([]);
   const [selectedMessage, setSelectedMessage] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchInbox = async () => {
-      const inbox: Contact[] = await contactService.fetchAllInbox();
-      setInbox(inbox);
+      try {
+        setLoading(true);
+        const inbox: Contact[] = await contactService.fetchAllInbox();
+        setInbox(inbox);
+      } catch (error) {
+        if (error instanceof Error) toast.error(error.message);
+      } finally {
+        setLoading(false);
+      }
     };
 
     fetchInbox();
   }, []);
+
+  if (loading) return <Loading />;
 
   return (
     <div>
@@ -46,7 +58,6 @@ const InoxPage = () => {
               <TableHead>Full Name</TableHead>
               <TableHead>Email</TableHead>
               <TableHead>Contact</TableHead>
-              <TableHead>Address</TableHead>
               <TableHead>Message</TableHead>
             </TableRow>
           </TableHeader>
@@ -56,7 +67,6 @@ const InoxPage = () => {
                 <TableCell>{item.name}</TableCell>
                 <TableCell>{item.email}</TableCell>
                 <TableCell>{item.phone.slice(0, 15)}</TableCell>
-                <TableCell>{item.address}</TableCell>
 
                 <TableCell>
                   <div className="flex items-center gap-2">

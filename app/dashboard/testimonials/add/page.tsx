@@ -1,70 +1,155 @@
 "use client";
-import React from "react";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
-import Link from "next/link";
+import React, { useState } from "react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import BreadCrumbs from "@/app/components/ui/bread-crumb";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
+import { testimonialService } from "@/services/testimonial-service";
+import { MESSAGES } from "@/constants/messages";
+import S3UploadForm from "@/lib/s3-upload";
+import { Loader } from "lucide-react";
 
 const TestimonialsAdd = () => {
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    avatar: "",
+    designation: "",
+    message: "",
+  });
+  const [errors, setErrors] = useState({
+    name: "",
+    avatar: "",
+    designation: "",
+    message: "",
+  });
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleUploadTestimonialImage = (urls: string[]) => {
+    setFormData((prev) => ({
+      ...prev,
+      avatar: urls[0],
+    }));
+  };
+
+  const validateForm = () => {
+    let valid = true;
+    const newErrors = {
+      ...errors,
+    };
+    if (!formData.name.trim()) {
+      newErrors.name = " name is required";
+      toast.error(" name is required");
+      valid = false;
+    }
+    if (!formData.avatar) {
+      newErrors.avatar = " Avatar is required";
+      toast.error(" Avatar is required");
+      valid = false;
+    }
+    if (!formData.designation) {
+      newErrors.designation = " Designation is required";
+      toast.error(" Designation is required");
+      valid = false;
+    }
+    if (!formData.message) {
+      newErrors.message = " Message is required";
+      toast.error(" Message is required");
+      valid = false;
+    }
+    setErrors(newErrors);
+    return valid;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!validateForm()) return;
+
+    try {
+      setLoading(true);
+
+      await testimonialService.createTestimonial(formData);
+      toast.success(MESSAGES.TESTIMONIAL.CREATE_SUCCESS);
+      router.push("/dashboard/testimonials");
+    } catch (error) {
+      if (error instanceof Error) {
+        toast.error(error.message);
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
   return (
     <div>
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href="/dashboard">Dashboard</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
+      <BreadCrumbs path="testimonials" page="Add" />
 
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href="/dashboard/testimonials">Testimonial</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage className="text-green-500">Add</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
-
-      <form className="bg-white p-6 space-y-8  rounded-md mt-10">
+      <form
+        onSubmit={handleSubmit}
+        className="bg-white p-6 space-y-8  rounded-md mt-10"
+      >
         <section className="grid grid-cols-2 md:gap-8 gap-4">
           <div className="space-y-3">
             <Label>Full Name</Label>
-            <Input name="title" placeholder="John Doe" />
+            <Input
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              placeholder="John Doe"
+            />
           </div>
           <div className="space-y-3">
             <Label>Designation</Label>
-            <Input name="title" placeholder="Sales Manager" />
+            <Input
+              name="designation"
+              value={formData.designation}
+              onChange={handleChange}
+              placeholder="Sales Manager"
+            />
           </div>
         </section>
-
         <div className="space-y-3">
           <Label>Message</Label>
           <textarea
             rows={12}
-            name="title"
+            name="message"
+            maxLength={200}
+            value={formData.message}
+            onChange={handleChange}
             placeholder="The Company did their Best"
             className="outline-none text-sm focus-visible:ring-blue-300 focus-visible:ring-[1px] border rounded-md w-full p-2"
           />
         </div>
-
         <div className="space-y-3">
           <Label>Profile Cover</Label>
-          <Input type="file" />
+          <S3UploadForm
+            id={"testimonial-image"}
+            multiple={false}
+            onUploadComplete={handleUploadTestimonialImage}
+            isrequired={true}
+          />
         </div>
-
-        <Button>Submit</Button>
+        <Button type="submit" disabled={loading}>
+          {loading ? (
+            <div className="flex gap-2">
+              <Loader className="animate-spin h-4 w-4" />
+              Submitting
+            </div>
+          ) : (
+            "Submit"
+          )}
+        </Button>{" "}
       </form>
     </div>
   );

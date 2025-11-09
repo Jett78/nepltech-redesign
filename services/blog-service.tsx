@@ -14,13 +14,13 @@ export class blogService {
   }
 
   static async fetchBySlug(slug: string) {
-    const fetchBySlug = await apiClient(
+    const res = await apiClient(
       `${API_ROUTES.BLOG.FETCH_BLOG_BY_SLUG}/${slug}`,
       {
         method: "GET",
       }
     );
-
+    const fetchBySlug = res?.blog || [];
     return fetchBySlug;
   }
 

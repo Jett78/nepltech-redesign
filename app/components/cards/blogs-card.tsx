@@ -19,7 +19,7 @@ const BlogsCard = ({ item }: { item: Blog }) => {
       <div className="space-y-2 w-[90%] absolute left-4 top-4 flex flex-col justify-between md:h-72 h-52">
         <div className="space-y-4">
           <p className="sm:text-sm text-xs font-medium text-white ">{item.date}</p>
-          <h2 className=" font-semibold text-white group-hover:underline sm:text-lg text-sm">{item.title}</h2>
+          <h2 className=" font-semibold text-white group-hover:underline sm:text-lg text-sm line-clamp-2">{item.title}</h2>
         </div>
 
         <Link href={`/blogs/${item.slug}`}>

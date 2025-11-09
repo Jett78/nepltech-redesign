@@ -16,6 +16,17 @@ export class testimonialService {
     return fetchTestimonial;
   }
 
+  static async fetchById(id: string) {
+    const fetchById = await apiClient(
+      `${API_ROUTES.TESTIMONIAL.FETCH_TESTIMONIAL_BY_ID}/${id}`,
+      {
+        method: "GET",
+      }
+    );
+
+    return fetchById;
+  }
+
   static async createTestimonial(payload: Testimonial) {
     const token = Cookies.get("token");
 
@@ -45,7 +56,7 @@ export class testimonialService {
     const updateTestimonial = await apiClient(
       `${API_ROUTES.TESTIMONIAL.UPDATE_TESTIMONIAL_BY_ID}/${payload.id}`,
       {
-        method: "PATCH",
+        method: "PUT",
         body: payload,
         token,
       }

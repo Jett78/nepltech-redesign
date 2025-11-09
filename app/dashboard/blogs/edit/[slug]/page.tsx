@@ -44,9 +44,8 @@ const BlogsUpdate = () => {
 
   useEffect(() => {
     const fetchBlog = async () => {
-      const res = await blogService.fetchBySlug(slug);
+      const blogData = await blogService.fetchBySlug(slug);
 
-      const blogData = res.blog;
 
       setFormData({
         id: blogData.id || "",

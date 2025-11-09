@@ -1,12 +1,37 @@
 "use client";
 import PortfolioCard from "@/app/components/cards/portfolio-card";
+import Loading from "@/app/loading";
+import { MESSAGES } from "@/constants/messages";
+import { portfolioService } from "@/services/portfolio-service";
+import { Portfolio } from "@/types/portfolio";
 import { Icon } from "@iconify/react";
 import Link from "next/link";
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Slider from "react-slick";
 
 const RecentPortfolio = () => {
   const sliderRef = useRef<Slider | null>(null);
+  const [portfolio, setPortfolio] = useState<Portfolio[]>([]);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const fetchPortfolio = async () => {
+      try {
+        setLoading(true);
+        const res = await portfolioService.fetchAllPortfolio();
+        const result = res.filter((p: Portfolio) => p.isPublished);
+        console.log(result);
+        setPortfolio(result);
+      } catch (error) {
+        if (error instanceof Error) {
+          console.error(MESSAGES.PORTFOLIO.ERROR, error);
+        }
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchPortfolio();
+  }, []);
 
   const settings = {
     infinite: true,
@@ -60,6 +85,7 @@ const RecentPortfolio = () => {
     sliderRef.current?.slickPrev();
   };
 
+  if (loading) return <Loading />;
   return (
     <div className="max-w-7xl xl:mx-auto mx-4">
       <div className="flex flex-col justify-center items-center">
@@ -74,10 +100,10 @@ const RecentPortfolio = () => {
       </div>
 
       <section className="md:my-16 my-8">
-        {workdata.length > 4 ? (
+        {portfolio.length > 4 ? (
           <div className="relative">
             <Slider {...settings} ref={sliderRef} className=" md:my-20 my-10">
-              {workdata.map((item, index) => (
+              {portfolio.map((item, index) => (
                 <div key={index} className="px-2">
                   <PortfolioCard item={item} />
                 </div>
@@ -112,7 +138,7 @@ const RecentPortfolio = () => {
           </div>
         ) : (
           <div className="grid grid-cols-4 gap-6">
-            {workdata.map((item, index) => (
+            {portfolio.map((item, index) => (
               <div key={index}>
                 <PortfolioCard item={item} />
               </div>

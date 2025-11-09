@@ -60,7 +60,7 @@ const DashboardTestimonialCard = ({ tes }: Props) => {
 
         {/* Actions */}
         <div className="flex justify-end items-center gap-3 pt-3 border-t mt-3">
-          <Link href={`/dashboard/testimonials/edit`}>
+          <Link href={`/dashboard/testimonials/edit/${tes.id}`}>
             <Icon
               icon="lucide:edit"
               width="20"
