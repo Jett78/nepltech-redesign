@@ -18,6 +18,11 @@ const nextConfig: NextConfig = {
         hostname: "lacosmeticsnepal.s3.ap-south-1.amazonaws.com",
         port: "",
       },
+      {
+        protocol: "https",
+        hostname: "nepaltechinnov.s3.ap-south-1.amazonaws.com",
+        port: "",
+      },
     ],
   },
 
