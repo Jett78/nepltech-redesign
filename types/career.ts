@@ -33,3 +33,17 @@ export interface Career {
   questions: Question[];
   applicants?: Applicant[];
 }
+
+export interface CareerApplication {
+  name: string;
+  email: string;
+  phone: string;
+  resumeUrl: string;
+  coverLetter: string;
+  careerId: string;
+  salary: string;
+  answers: {
+    questionId: string;
+    textAnswer: string;
+  }[];
+}
