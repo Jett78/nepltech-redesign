@@ -10,6 +10,7 @@ type S3UploadFormProps = {
   multiple?: boolean;
   isrequired?: boolean;
   id: string;
+  fileType?: "image" | "pdf";
   onUploadComplete?: (urls: string[]) => void;
 };
 
@@ -17,6 +18,7 @@ const S3UploadForm: React.FC<S3UploadFormProps> = ({
   multiple = false,
   isrequired = false,
   id,
+  fileType = "image",
   onUploadComplete,
 }) => {
   const [urls, setUrls] = useState<string[]>([]);
@@ -82,23 +84,42 @@ const S3UploadForm: React.FC<S3UploadFormProps> = ({
           id={id}
           type="file"
           multiple={multiple}
+          accept={fileType === "pdf" ? ".pdf" : "image/*"}
           onChange={handleUpload}
           className="hidden"
           required={isrequired}
         />
       </div>
+
       {urls.length > 0 && (
-        <div>
-          <p>Uploaded File{urls.length > 1 ? "s" : ""}:</p>
-          {urls.map((url, index) => (
-            <Image
-              key={index}
-              src={url}
-              alt={`Uploaded ${index}`}
-              width={150}
-              height={150}
-            />
-          ))}
+        <div className="mt-4">
+          <p className="text-sm">Uploaded File{urls.length > 1 ? "s" : ""}:</p>
+          <div className="flex flex-wrap gap-4 mt-2">
+            {urls.map((url, index) => {
+              const fileName = url.split("/").pop(); // extract file name from URL
+              return fileType === "pdf" ? (
+                <div key={index} className="flex flex-col gap-1">
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 underline"
+                  >
+                    {fileName}
+                  </a>
+                </div>
+              ) : (
+                <Image
+                  key={index}
+                  src={url}
+                  alt={`Uploaded ${index}`}
+                  width={150}
+                  height={150}
+                  className="rounded-md"
+                />
+              );
+            })}
+          </div>
         </div>
       )}
 
