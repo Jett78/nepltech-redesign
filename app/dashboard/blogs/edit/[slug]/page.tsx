@@ -18,7 +18,6 @@ const BlogsUpdate = () => {
   const slug = params.slug as string;
   const router = useRouter();
   const [blogImage, setBlogImage] = useState("");
-  const [image, setImage] = useState("");
 
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
@@ -39,7 +38,10 @@ const BlogsUpdate = () => {
   };
 
   const handleUploadBlogImage = (urls: string[]) => {
-    setImage(urls[0]);
+    setFormData((prev) => ({
+      ...prev,
+      image: urls[0],
+    }));
   };
 
   useEffect(() => {
@@ -50,12 +52,14 @@ const BlogsUpdate = () => {
         id: blogData.id || "",
         title: blogData.title || "",
         description: blogData.description || "",
-        image: (blogData.image && setBlogImage(blogData.image)) || "",
+        image: blogData.image || "",
       });
+
+      setBlogImage(blogData.image || "");
     };
 
     fetchBlog();
-  }, []);
+  }, [slug]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
