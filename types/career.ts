@@ -1,9 +1,9 @@
 export interface Question {
-  id: string;
+  id?: string;
   text: string;
-  careerId: string;
-  createdAt: string;
-  updatedAt: string;
+  careerId?: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface Applicant {
@@ -20,16 +20,16 @@ export interface Applicant {
 }
 
 export interface Career {
-  id: string;
+  id?: string;
   title: string;
   jobDescription: string;
   jobRequirement: string;
   location: string;
   type: string;
   salary: string;
-  createdAt: string;
-  updatedAt: string;
+  createdAt?: string;
+  updatedAt?: string;
   isActive: boolean;
   questions: Question[];
-  applicants: Applicant[];
+  applicants?: Applicant[];
 }

@@ -12,6 +12,16 @@ export class careerService {
     const fetchCareer = res.career.career;
     return fetchCareer;
   }
+  static async fetchById(id: string) {
+    const fetchById = await apiClient(
+      `${API_ROUTES.CAREER.FETCH_CAREER_BY_ID}/${id}`,
+      {
+        method: "GET",
+      }
+    );
+
+    return fetchById;
+  }
 
   static async createCareer(payload: Career) {
     const token = Cookies.get("token");

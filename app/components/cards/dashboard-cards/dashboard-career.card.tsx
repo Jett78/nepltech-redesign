@@ -23,7 +23,7 @@ import moment from "moment";
 const DashboardCareerCard = ({ job }: { job: Career }) => {
   const handleDelete = async () => {
     try {
-      await careerService.deleteCareer(job.id);
+      await careerService.deleteCareer(job?.id || "");
       toast.success("Vacancy deleted successfully");
     } catch (error) {
       if (error instanceof Error) toast.error(error.message);
@@ -66,7 +66,7 @@ const DashboardCareerCard = ({ job }: { job: Career }) => {
 
           {/* Action Buttons */}
           <div className="flex justify-end items-center gap-3 pt-3 border-t mt-3">
-            <Link href={`/dashboard/careers/edit`}>
+            <Link href={`/dashboard/careers/edit/${job.id}`}>
               <Icon
                 icon="lucide:edit"
                 width="20"
