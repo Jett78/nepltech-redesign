@@ -46,7 +46,6 @@ const BlogsUpdate = () => {
     const fetchBlog = async () => {
       const blogData = await blogService.fetchBySlug(slug);
 
-
       setFormData({
         id: blogData.id || "",
         title: blogData.title || "",
@@ -63,10 +62,6 @@ const BlogsUpdate = () => {
 
     try {
       setLoading(true);
-      // if (!formData.title || !formData.description || !formData.image) {
-      //   toast.error("Please fill all required fields");
-      //   return;
-      // }
 
       await blogService.updateBlog(formData);
       toast.success(MESSAGES.BLOG.UPDATE_SUCCESS);

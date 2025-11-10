@@ -33,7 +33,7 @@ const PricingAdd = () => {
     serviceCategory: "",
     price: "",
     description: "",
-    features: [],
+    features: "",
   });
 
   const handleChange = (
@@ -88,8 +88,8 @@ const PricingAdd = () => {
       toast.error(" description is required");
       valid = false;
     }
-    if (!formData.features) {
-      newErrors.description = " feature is required";
+    if (questions.length === 0) {
+      newErrors.features = " feature is required";
       toast.error(" feature is required");
       valid = false;
     }

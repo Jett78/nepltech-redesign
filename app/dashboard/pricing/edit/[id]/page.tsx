@@ -110,12 +110,12 @@ const PricingEdit = () => {
       toast.error(" price is required");
       valid = false;
     }
-    if (!formData.description) {
+    if (!formData.description.trim()) {
       newErrors.description = " description is required";
       toast.error(" description is required");
       valid = false;
     }
-    if (!formData.features) {
+    if (questions.length == 0) {
       newErrors.description = " feature is required";
       toast.error(" feature is required");
       valid = false;

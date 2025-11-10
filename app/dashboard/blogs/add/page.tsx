@@ -54,7 +54,7 @@ const BlogsAdd = () => {
       toast.error("Blog title is required");
       valid = false;
     }
-    if (!formData.description.trim()) {
+    if (!formData.description.replace(/<[^>]+>/g, "").trim()) {
       newErrors.description = "Blog description is required";
       toast.error("Blog description is required");
       valid = false;
