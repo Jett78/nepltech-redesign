@@ -6,7 +6,6 @@ import Image from "next/image";
 import { API_ROUTES } from "@/constants/apiRoutes";
 import { apiClient } from "./api-client";
 
-
 type S3UploadFormProps = {
   multiple?: boolean;
   isrequired?: boolean;
@@ -34,7 +33,7 @@ const S3UploadForm: React.FC<S3UploadFormProps> = ({
     });
     formData.append("folder", "uploads/flag");
     formData.append("multiple", multiple.toString());
-    for (const [key, value] of formData.entries()) {
+    for (const [] of formData.entries()) {
     }
     try {
       setIsUploading(true);

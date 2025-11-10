@@ -152,34 +152,4 @@ const RecentPortfolio = () => {
 
 export default RecentPortfolio;
 
-const workdata = [
-  {
-    imageUrl:
-      "https://images.unsplash.com/photo-1695634621121-691d54259d37?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170",
-    title: "La Cosmetics",
-  },
-  {
-    imageUrl:
-      "https://images.unsplash.com/photo-1649000808933-1f4aac7cad9a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170",
-    title: "Himalayan Garment",
-  },
-  {
-    imageUrl:
-      "https://images.unsplash.com/photo-1676285436418-e6bc92a45fdb?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170",
-    title: "Young Forever",
-  },
-  {
-    imageUrl:
-      "https://images.unsplash.com/photo-1622465911894-1e73cbdc293a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170",
-    title: "News Portal",
-  },
-  {
-    imageUrl:
-      "https://images.unsplash.com/photo-1559650956-f5ce6186cc4d?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1181",
-    title: "La Cosmetics",
-  },
-  //   {
-  //     img: "https://images.unsplash.com/photo-1548611716-4e35f54e6217?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170",
-  //     name: "La Cosmetics",
-  //   },
-];
+

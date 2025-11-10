@@ -12,7 +12,6 @@ import Loading from "@/app/loading";
 const Testimonials = () => {
   const [testimonial, setTestimonial] = useState<Testimonial[]>([]);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(false);
 
   useEffect(() => {
     const fetchTestimonial = async () => {
