@@ -10,8 +10,13 @@ export class pricingService {
       method: "GET",
     });
     const fetchPackage = res.package.packages;
-    return fetchPackage;
+
+    const sortedPackages = fetchPackage.sort(
+      (a: { order: number }, b: { order: number }) => a.order - b.order
+    );
+    return sortedPackages;
   }
+  
   static async fetchById(id: string) {
     const fetchById = await apiClient(
       `${API_ROUTES.PRICING.FETCH_PACKAGE_BY_ID}/${id}`,

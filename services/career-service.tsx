@@ -1,7 +1,7 @@
 import { API_ROUTES } from "@/constants/apiRoutes";
 import { MESSAGES } from "@/constants/messages";
 import { apiClient } from "@/lib/api-client";
-import { Career } from "@/types/career";
+import { Career, CareerApplication } from "@/types/career";
 import Cookies from "js-cookie";
 
 export class careerService {
@@ -37,6 +37,15 @@ export class careerService {
     });
 
     return createCareer;
+  }
+
+  static async applyCareer(payload: CareerApplication) {
+    const applyCareer = await apiClient(`${API_ROUTES.CAREER.APPLY_JOB}`, {
+      method: "POST",
+      body: payload,
+    });
+
+    return applyCareer;
   }
 
   static async updateCareer(payload: Career) {

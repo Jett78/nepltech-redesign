@@ -149,12 +149,13 @@ const PricingAdd = () => {
                 />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="Web Development">Web Development</SelectItem>
                 <SelectItem value="Digital Marketting">
                   Digital Marketting
                 </SelectItem>
+                {/* <SelectItem value="Web Development">Web Development</SelectItem>
+
                 <SelectItem value="SEO">SEO</SelectItem>
-                <SelectItem value="Graphic Design">Graphic Design</SelectItem>
+                <SelectItem value="Graphic Design">Graphic Design</SelectItem> */}
               </SelectContent>
             </Select>
           </div>

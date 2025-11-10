@@ -18,6 +18,7 @@ import { Loader } from "lucide-react";
 import { MESSAGES } from "@/constants/messages";
 import { careerService } from "@/services/career-service";
 import { Question } from "@/types/career";
+import { Switch } from "@/components/ui/switch";
 
 const CareersEdit = () => {
   const params = useParams();
@@ -273,6 +274,27 @@ const CareersEdit = () => {
                 </button>
               </span>
             ))}
+          </div>
+        </div>
+        <div className="space-y-3 flex flex-col ">
+          <Label>Status</Label>
+          <div className="w-fit flex items-center gap-4 border rounded-lg p-2 bg-gray-50">
+            <span
+              className={`font-medium text-sm ${
+                formData.isActive ? "text-green-600" : "text-red-500"
+              }`}
+            >
+              {formData.isActive ? "Active" : "Inactive"}
+            </span>
+            <Switch
+              checked={formData.isActive}
+              onCheckedChange={(checked) =>
+                setFormData((prev) => ({
+                  ...prev,
+                  isActive: checked,
+                }))
+              }
+            />
           </div>
         </div>
         <Button type="submit" disabled={loading}>

@@ -14,6 +14,7 @@ const Works = async () => {
     console.error(MESSAGES.PORTFOLIO.ERROR, error);
     portfolio = [];
   }
+  
   return (
     <div className=" my-12">
       {portfolio.length > 0 ? (

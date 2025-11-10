@@ -29,6 +29,7 @@ const PricingEdit = () => {
     name: "",
     serviceCategory: "",
     price: 0,
+    order: 0,
     description: "",
     features: [],
   });
@@ -46,7 +47,7 @@ const PricingEdit = () => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
-      [name]: name === "price" ? Number(value) : value,
+      [name]: name === "price" || name === "order" ? Number(value) : value,
     }));
   };
 
@@ -78,6 +79,7 @@ const PricingEdit = () => {
         name: packageData.name || "",
         description: packageData.description || "",
         price: packageData.price || "",
+        order: Number(packageData.order) || 0,
         serviceCategory: packageData.serviceCategory || "",
         features: packageData.features || [],
       });
@@ -110,6 +112,7 @@ const PricingEdit = () => {
       toast.error(" price is required");
       valid = false;
     }
+
     if (!formData.description.trim()) {
       newErrors.description = " description is required";
       toast.error(" description is required");
@@ -177,12 +180,13 @@ const PricingEdit = () => {
                 />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="Web Development">Web Development</SelectItem>
                 <SelectItem value="Digital Marketting">
                   Digital Marketting
                 </SelectItem>
-                <SelectItem value="SEO">SEO</SelectItem>
-                <SelectItem value="Graphic Design">Graphic Design</SelectItem>
+                {/* <SelectItem value="Web Development">Web Development</SelectItem>
+             
+                             <SelectItem value="SEO">SEO</SelectItem>
+                             <SelectItem value="Graphic Design">Graphic Design</SelectItem> */}
               </SelectContent>
             </Select>
           </div>
@@ -206,15 +210,25 @@ const PricingEdit = () => {
             />
           </div>
           <div className="space-y-3">
-            <Label>Package Desc</Label>
+            <Label>Order (1, 2, 3) </Label>
             <Input
-              name="description"
-              value={formData.description}
+              type="number"
+              name="order"
+              value={Number(formData.order)}
               onChange={handleChange}
-              placeholder="Best for small business"
+              placeholder="1"
             />
           </div>
         </section>
+        <div className="space-y-3">
+          <Label>Package Desc</Label>
+          <Input
+            name="description"
+            value={formData.description}
+            onChange={handleChange}
+            placeholder="Best for small business"
+          />
+        </div>
         <div className="space-y-3">
           <Label>Package Features</Label>
           <div className="flex flex-wrap gap-4 ">

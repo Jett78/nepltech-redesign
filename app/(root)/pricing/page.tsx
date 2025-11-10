@@ -22,9 +22,11 @@ export const metadata = {
     default: `Pricing Plans | Digital Marketing Packages`,
     template: `%s | ${process.env.NEXT_PUBLIC_APP_NAME}`,
   },
-  description: "Discover affordable and transparent pricing plans from Nepal Tech Innovations. Get the best value for web development, app creation, software solutions, and digital marketing services.",
+  description:
+    "Discover affordable and transparent pricing plans from Nepal Tech Innovations. Get the best value for web development, app creation, software solutions, and digital marketing services.",
   openGraph: {
-    description: "Discover affordable and transparent pricing plans from Nepal Tech Innovations. Get the best value for web development, app creation, software solutions, and digital marketing services.",
+    description:
+      "Discover affordable and transparent pricing plans from Nepal Tech Innovations. Get the best value for web development, app creation, software solutions, and digital marketing services.",
     title: `${process.env.NEXT_PUBLIC_APP_NAME}`,
     type: "website",
     url: `${process.env.NEXT_PUBLIC_SERVER_URL}/pricing`,
@@ -41,7 +43,7 @@ export const metadata = {
   icons: {
     icon: "/logo/logo.png",
   },
-    alternates: {
+  alternates: {
     canonical: `${process.env.NEXT_PUBLIC_SERVER_URL}/pricing`,
   },
 };
@@ -49,13 +51,14 @@ export const metadata = {
 const Pricing = () => {
   return (
     <main className="flex flex-col gap-y-10">
-      <div className="lg:mt-32 mt-26 mb-10 space-y-4 max-w-5xl xl:mx-auto mx-4 flex flex-col items-center">
+      <div className="lg:mt-32 mt-26 mb-10 space-y-4 max-w-6xl xl:mx-auto mx-4 flex flex-col items-center">
         <div className="flex flex-col justify-center items-center">
-          <h2 className="lg:text-4xl sm:text-3xl text-xl font-bold text-center">
+          <h2 className=" sm:text-3xl text-xl font-bold text-center">
             {" "}
-            <span className="text-primarymain ">Digital Marketting </span>Packages
+            <span className="text-primarymain ">Digital Marketting </span>
+            Packages
           </h2>
-          <p className=" mt-2 text-center sm:text-base text-sm">
+          <p className=" mt-2 text-center sm:text-sm text-xs">
             Prices may vary depending on the scope of work and complexity of the
             project.
           </p>
