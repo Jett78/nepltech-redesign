@@ -22,17 +22,23 @@ const ContactInfo = () => {
               <span className="p-2 rounded-full bg-green-200">
                 <Icon icon="fluent:call-48-regular" width="24" height="24" />
               </span>
-              <span className="font-medium text-sm text-zinc-800">
+              <a
+                href="tel:015922332"
+                className="font-medium text-sm text-zinc-800"
+              >
                 01-5922332
-              </span>
+              </a>
             </div>
             <div className="flex items-center gap-2">
               <span className="p-2 rounded-full bg-green-200">
                 <Icon icon="mdi-light:email" width="24" height="24" />{" "}
               </span>
-              <span className="font-medium text-sm text-zinc-800">
+              <a
+                href="mailto:info@nepaltechinnovations.com"
+                className="font-medium text-sm text-zinc-800"
+              >
                 info@nepaltechinnov.com
-              </span>
+              </a>
             </div>
             <div className="flex items-center gap-2">
               <span className="p-2 rounded-full bg-green-200">

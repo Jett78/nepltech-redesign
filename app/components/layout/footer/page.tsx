@@ -24,13 +24,18 @@ const Footer = () => {
             <div className="flex flex-col my-6 gap-2">
               <div className="flex items-center gap-1">
                 <Icon icon="fluent:call-48-regular" width="24" height="24" />
-                <span className="font-medium text-xs ">01-5922332</span>
+                <a href="tel:015922332" className="font-medium text-xs">
+                  01-5922332
+                </a>{" "}
               </div>
               <div className="flex items-center gap-1">
                 <Icon icon="mdi-light:email" width="24" height="24" />{" "}
-                <span className="font-medium text-xs ">
-                  info@nepaltechinnov.com
-                </span>
+                <a
+                  href="mailto:info@nepaltechinnovations.com"
+                  className="font-medium text-xs "
+                >
+                  info@nepaltechinnovations.com
+                </a>
               </div>
               <div className="flex items-center gap-1">
                 <Icon icon="humbleicons:location" width="24" height="24" />{" "}
@@ -120,11 +125,11 @@ export default Footer;
 const companydata = [
   {
     name: "Terms of Service",
-    path: "/",
+    path: "/terms-of-service",
   },
   {
     name: "Privacy Policy",
-    path: "/",
+    path: "/privacy-policy",
   },
 ];
 const connectdata = [
