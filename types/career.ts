@@ -5,6 +5,13 @@ export interface Question {
   createdAt?: string;
   updatedAt?: string;
 }
+export interface Answers {
+  id?: string;
+  question: {
+    text: string;
+  };
+  textAnswer: string;
+}
 
 export interface Applicant {
   id: string;
