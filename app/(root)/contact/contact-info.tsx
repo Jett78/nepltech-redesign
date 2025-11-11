@@ -23,7 +23,7 @@ const ContactInfo = () => {
                 <Icon icon="fluent:call-48-regular" width="24" height="24" />
               </span>
               <span className="font-medium text-sm text-zinc-800">
-                +977-9898989898
+                01-5922332
               </span>
             </div>
             <div className="flex items-center gap-2">
@@ -31,7 +31,7 @@ const ContactInfo = () => {
                 <Icon icon="mdi-light:email" width="24" height="24" />{" "}
               </span>
               <span className="font-medium text-sm text-zinc-800">
-                nepaltech@gmail.com
+                info@nepaltechinnov.com
               </span>
             </div>
             <div className="flex items-center gap-2">
@@ -39,7 +39,7 @@ const ContactInfo = () => {
                 <Icon icon="humbleicons:location" width="24" height="24" />{" "}
               </span>
               <span className="font-medium text-sm text-zinc-800">
-                kumaripati,lalitpur
+                Kumaripati, Lalitpur
               </span>
             </div>
             <p className="md:text-sm text-xs ">
