@@ -9,7 +9,7 @@ const Brands = async () => {
   let brand: Brand[] = [];
   try {
     const res = await brandService.fetchAllBrand();
-    brand = res?.brand?.filter((brand: Brand) => brand.isPublished) || [];
+    brand = res?.filter((brand: Brand) => brand.isPublished) || [];
   } catch (error) {
     console.error(MESSAGES.BRAND.ERROR, error);
     brand = [];
