@@ -16,24 +16,27 @@ const Footer = () => {
             </Link>
 
             <p className="text-white/80 my-6 text-sm leading-[1.8] ">
-              Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sequi
-              tempore quibusdam ab error asperiores consectetur accusantium
-              cumque saepe aliquam neque quod maiores, delectus cupiditate
-              pariatur accusamus! Optio velit quo beatae!
+              Driven by innovation, we merge design and technology to build
+              seamless, scalable, and impactful digital products for the modern
+              world
             </p>
 
             <div className="flex flex-col my-6 gap-2">
               <div className="flex items-center gap-1">
                 <Icon icon="fluent:call-48-regular" width="24" height="24" />
-                <span className="font-medium text-xs ">+977-9841474147</span>
+                <span className="font-medium text-xs ">01-5922332</span>
               </div>
               <div className="flex items-center gap-1">
                 <Icon icon="mdi-light:email" width="24" height="24" />{" "}
-                <span className="font-medium text-xs ">nepaltech@gmail.com</span>
+                <span className="font-medium text-xs ">
+                  info@nepaltechinnov.com
+                </span>
               </div>
               <div className="flex items-center gap-1">
                 <Icon icon="humbleicons:location" width="24" height="24" />{" "}
-                <span className="font-medium text-xs ">kumaripati,lalitpur</span>
+                <span className="font-medium text-xs ">
+                  Kumaripati, Lalitpur
+                </span>
               </div>
             </div>
 
@@ -132,24 +135,24 @@ const companydata = [
 const connectdata = [
   {
     name: "Facebook",
-    path: "/",
+    path: "https://www.facebook.com/nepaltechinnov/ ",
     icon: <Icon icon="simple-icons:facebook" width="24" height="24" />,
   },
   {
     name: "Instagram",
-    path: "/",
+    path: "https://www.instagram.com/nepaltechinnov ",
 
     icon: <Icon icon="iconoir:instagram" width="24" height="24" />,
   },
   {
     name: "LinkedIn",
-    path: "/",
+    path: "https://www.linkedin.com/company/100920011 ",
 
     icon: <Icon icon="circum:linkedin" width="24" height="24" />,
   },
   {
     name: "Whatsapp",
-    path: "/",
+    path: "https://wa.me/970-3808520",
 
     icon: <Icon icon="mdi:whatsapp" width="24" height="24" />,
   },

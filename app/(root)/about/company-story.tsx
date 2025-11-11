@@ -37,7 +37,7 @@ const CompanyStory = () => {
         </motion.div>
         <figure className="h-full w-full">
           <Image
-            src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170"
+            src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170"
             width={1000}
             height={1000}
             alt="logo"
@@ -51,7 +51,7 @@ const CompanyStory = () => {
       <section className="overflow-hidden max-w-7xl xl:mx-auto mx-4 grid md:grid-cols-2 items-center gap-8 ">
         <figure className="h-full w-full">
           <Image
-            src="https://images.unsplash.com/photo-1615627121117-e3278bc8b1db?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1074"
+            src="https://images.unsplash.com/photo-1589561253898-768105ca91a8?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1169"
             width={1000}
             height={1000}
             alt="logo"

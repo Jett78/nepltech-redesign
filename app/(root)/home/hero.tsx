@@ -19,7 +19,7 @@ const Hero = () => {
 
       <figure className="absolute inset-0 h-full w-full  opacity-10 z-[0] pointer-events-none">
         <Image
-          src="https://images.unsplash.com/photo-1556740714-a8395b3bf30f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170"
+          src="https://images.unsplash.com/photo-1531973576160-7125cd663d86?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170"
           alt="backgorund-image"
           width={1000}
           height={1000}
@@ -29,14 +29,12 @@ const Hero = () => {
 
       <div className="relative z-[2] lg:w-[60%] w-[85%] mx-auto md:space-y-8 space-y-6 flex flex-col items-center">
         <h2 className="text-zinc-900 font-bold lg:text-5xl sm:text-4xl text-2xl  text-center leading-[1.3]">
-          Your Premier{" "}
-          <span className="text-primarymain   ">Digital</span>{" "}
-          Solutions Partner for IT{" "}
-          <span className="text-secondarymain   ">Excellence</span>.
+          <span className="text-primarymain   ">Code</span> is our craft.
+          <span className="text-secondarymain   "> Design</span>. is our
+          language.
         </h2>
         <p className="font-medium text-black/70 text-center lg:w-[70%] mx-auto md:text-base text-xs leading-[1.8]">
-          Digital Target is focused solely on direct response. Where Technology
-          Pumps Through Our Veins, Fueling Direct Response Excellence.
+          Every line of code, every curve of design — made with purpose.
         </p>
         <Link href="/contact">
           <button
