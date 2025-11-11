@@ -17,11 +17,16 @@ import {
 import { blogService } from "@/services/blog-service";
 import toast from "react-hot-toast";
 import { Blog } from "@/types/blogs";
+import { useRouter } from "next/navigation";
+import { MESSAGES } from "@/constants/messages";
 
 const DashboardBlogCard = ({ blog }: { blog: Blog }) => {
+  const router = useRouter();
   const handleDelete = async () => {
     try {
       await blogService.deleteBlog(blog?.id || "randomUUid");
+      toast.success(MESSAGES.BLOG.DELETE_SUCCESS);
+      router.refresh();
     } catch (error) {
       if (error instanceof Error) {
         toast.error(error.message);

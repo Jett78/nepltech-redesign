@@ -19,16 +19,21 @@ import {
 import { portfolioService } from "@/services/portfolio-service";
 import { Portfolio } from "@/types/portfolio";
 import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
+import { MESSAGES } from "@/constants/messages";
 
 type Props = {
   portfolio: Portfolio;
 };
 
 const DashboardPortfolioCard = ({ portfolio }: Props) => {
+  const router = useRouter();
+
   const handleDelete = async () => {
     try {
       await portfolioService.deletePortfolio(portfolio?.id || "");
-      toast.success("Portfolio deleted successfully");
+      toast.success(MESSAGES.PORTFOLIO.DELETE_SUCCESS);
+      router.refresh();
     } catch (error) {
       if (error instanceof Error) toast.error(error.message);
     }

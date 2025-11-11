@@ -18,16 +18,20 @@ import toast from "react-hot-toast";
 import { Testimonial } from "@/types/testimonial";
 import Image from "next/image";
 import { testimonialService } from "@/services/testimonial-service";
+import { useRouter } from "next/navigation";
+import { MESSAGES } from "@/constants/messages";
 
 type Props = {
   tes: Testimonial;
 };
 
 const DashboardTestimonialCard = ({ tes }: Props) => {
+  const router = useRouter();
   const handleDelete = async () => {
     try {
       await testimonialService.deleteTestimonial(tes?.id || "");
-      toast.success("Testimonial deleted successfully");
+      toast.success(MESSAGES.TESTIMONIAL.DELETE_SUCCESS);
+      router.refresh();
     } catch (error) {
       if (error instanceof Error) toast.error(error.message);
     }

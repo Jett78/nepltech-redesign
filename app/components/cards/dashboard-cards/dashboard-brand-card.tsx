@@ -19,16 +19,20 @@ import {
 import toast from "react-hot-toast";
 import { brandService } from "@/services/brand-service";
 import { Brand } from "@/types/brand";
+import { useRouter } from "next/navigation";
+import { MESSAGES } from "@/constants/messages";
 
 type Props = {
   brand: Brand;
 };
 
 const DashboardBrandCard = ({ brand }: Props) => {
+  const router = useRouter();
   const handleDelete = async () => {
     try {
       await brandService.deleteBrand(brand?.id || "");
-      toast.success("brand deleted successfully");
+      toast.success(MESSAGES.BRAND.DELETE_SUCCESS);
+      router.refresh();
     } catch (error) {
       if (error instanceof Error) toast.error(error.message);
     }

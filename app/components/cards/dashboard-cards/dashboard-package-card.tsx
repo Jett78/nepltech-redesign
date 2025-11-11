@@ -19,16 +19,20 @@ import { Pricing } from "@/types/pricing";
 import toast from "react-hot-toast";
 import moment from "moment";
 import { pricingService } from "@/services/pricing-service";
+import { useRouter } from "next/navigation";
+import { MESSAGES } from "@/constants/messages";
 
 type Props = {
   pkg: Pricing;
 };
 
 const DashboardPackageCard = ({ pkg }: Props) => {
+  const router = useRouter();
   const handleDelete = async () => {
     try {
       await pricingService.deletePackage(pkg?.id || "");
-      toast.success("Package deleted successfully");
+      toast.success(MESSAGES.PACKAGE.DELETE_SUCCESS);
+      router.refresh();
     } catch (error) {
       if (error instanceof Error) toast.error(error.message);
     }
