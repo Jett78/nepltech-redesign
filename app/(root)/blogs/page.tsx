@@ -66,8 +66,8 @@ const page = async () => {
 
   return (
     <main className=" lg:mt-32  mt-26">
-      <section className="max-w-6xl xl:mx-auto mx-4">
-        <div className="mt-16">
+      <section className="max-w-7xl xl:mx-auto mx-4">
+        <div className="my-16">
           {blogs.slice(0, 1).map((item, index) => (
             <div key={index} className="grid md:grid-cols-2 items-center gap-8">
               <div className="space-y-3">
@@ -78,7 +78,7 @@ const page = async () => {
                   {item.title}
                 </h2>
                 <p
-                  className="text-lighttext md:text-base text-sm leading-[1.6]  line-clamp-6"
+                  className="text-lighttext md:text-sm text-sm leading-[1.8]  line-clamp-5"
                   dangerouslySetInnerHTML={{ __html: item.description }}
                 />
                 <Link href={`/blogs/${item.slug}`}>
@@ -109,16 +109,18 @@ const page = async () => {
           ))}
         </div>
 
-        <div className="my-16">
-          <h2 className="font-semibold text-xl ">Trending Blogs</h2>
-          <div className="mt-10 grid sm:grid-cols-2 gap-6">
-            {blogs.slice(1).map((item, index) => (
-              <div key={index}>
-                <BlogsCard item={item} />
-              </div>
-            ))}
+        {blogs.length > 2 && (
+          <div className="my-16">
+            <h2 className="font-semibold text-xl ">Trending Blogs</h2>
+            <div className="mt-10 grid sm:grid-cols-2 gap-6">
+              {blogs.slice(1).map((item, index) => (
+                <div key={index}>
+                  <BlogsCard item={item} />
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </section>
       <Cta />
     </main>

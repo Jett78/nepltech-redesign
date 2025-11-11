@@ -1,5 +1,6 @@
 "use client";
 import PortfolioCard from "@/app/components/cards/portfolio-card";
+import NoData from "@/app/dashboard/no-data";
 import Loading from "@/app/loading";
 import { MESSAGES } from "@/constants/messages";
 import { portfolioService } from "@/services/portfolio-service";
@@ -99,57 +100,63 @@ const RecentPortfolio = () => {
         </p>
       </div>
 
-      <section className="md:my-16 my-8">
-        {portfolio.length > 4 ? (
-          <div className="relative">
-            <Slider {...settings} ref={sliderRef} className=" md:my-20 my-10">
+      {portfolio.length > 0 ? (
+        <section className="md:my-16 my-8">
+          {portfolio.length > 4 ? (
+            <div className="relative">
+              <Slider {...settings} ref={sliderRef} className=" md:my-20 my-10">
+                {portfolio.map((item, index) => (
+                  <div key={index} className="px-2">
+                    <PortfolioCard item={item} />
+                  </div>
+                ))}{" "}
+              </Slider>
+
+              <div className="absolute top-1/2 -translate-y-1/2 -left-2">
+                <button
+                  name="prev-arrow"
+                  onClick={handlePrev}
+                  className="cursor-pointer rounded-full  bg-primarymain/50 shadow-sm   text-white hover:text-white border-primarymain p-3 hover:scale-110 ease-in-out duration-300   text-lg"
+                >
+                  <Icon icon="iconamoon:arrow-left-2-light" />
+                </button>
+              </div>
+              <div className="absolute top-1/2 -translate-y-1/2 -right-2">
+                <button
+                  name="next-arrow"
+                  onClick={handleNext}
+                  className="cursor-pointer rounded-full  bg-primarymain/50 shadow-sm   text-white hover:text-white border-primarymain p-3 hover:scale-110 ease-in-out duration-300   text-lg"
+                >
+                  <Icon icon="iconamoon:arrow-right-2-light" />
+                </button>
+              </div>
+
+              <Link href="/portfolio">
+                <button className="w-fit mt-10 mx-auto rounded-full bg-green-500 hover:bg-secondarymain ease-in-out duration-200 px-4 py-2 text-white text-sm font-medium flex items-center gap-2">
+                  <Icon
+                    icon="stash:arrow-right-duotone"
+                    width="24"
+                    height="24"
+                  />{" "}
+                  See More
+                </button>
+              </Link>
+            </div>
+          ) : (
+            <div className="grid lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 gap-6">
               {portfolio.map((item, index) => (
-                <div key={index} className="px-2">
+                <div key={index}>
                   <PortfolioCard item={item} />
                 </div>
-              ))}{" "}
-            </Slider>
-
-            <div className="absolute top-1/2 -translate-y-1/2 -left-2">
-              <button
-                name="prev-arrow"
-                onClick={handlePrev}
-                className="cursor-pointer rounded-full  bg-primarymain/50 shadow-sm   text-white hover:text-white border-primarymain p-3 hover:scale-110 ease-in-out duration-300   text-lg"
-              >
-                <Icon icon="iconamoon:arrow-left-2-light" />
-              </button>
+              ))}
             </div>
-            <div className="absolute top-1/2 -translate-y-1/2 -right-2">
-              <button
-                name="next-arrow"
-                onClick={handleNext}
-                className="cursor-pointer rounded-full  bg-primarymain/50 shadow-sm   text-white hover:text-white border-primarymain p-3 hover:scale-110 ease-in-out duration-300   text-lg"
-              >
-                <Icon icon="iconamoon:arrow-right-2-light" />
-              </button>
-            </div>
-
-            <Link href="/portfolio">
-              <button className="w-fit mt-10 mx-auto rounded-full bg-green-500 hover:bg-secondarymain ease-in-out duration-200 px-4 py-2 text-white text-sm font-medium flex items-center gap-2">
-                <Icon icon="stash:arrow-right-duotone" width="24" height="24" />{" "}
-                See More
-              </button>
-            </Link>
-          </div>
-        ) : (
-          <div className="grid grid-cols-4 gap-6">
-            {portfolio.map((item, index) => (
-              <div key={index}>
-                <PortfolioCard item={item} />
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
+          )}
+        </section>
+      ) : (
+        <NoData />
+      )}
     </div>
   );
 };
 
 export default RecentPortfolio;
-
-

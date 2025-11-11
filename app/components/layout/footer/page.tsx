@@ -126,11 +126,6 @@ const companydata = [
     name: "Privacy Policy",
     path: "/",
   },
-
-  {
-    name: "Support",
-    path: "/",
-  },
 ];
 const connectdata = [
   {
