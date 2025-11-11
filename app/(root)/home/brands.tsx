@@ -24,7 +24,7 @@ const Brands = async () => {
             Trusted by Leading {""}
             <span className="  ">Brands</span>{" "}
           </h2>
-          <p className=" text-white/80 mt-2 text-center sm:text-sm text-xs">
+          <p className=" mt-2 font-medium text-white/80 text-center text-xs">
             We’re proud to have collaborated with a diverse range of
             brands—helping them bring their ideas to life.
           </p>

@@ -79,7 +79,7 @@ const ContactInfo = () => {
           <h2 className=" md:text-2xl text-xl font-semibold">
             Fill Out This <span className="text-primarymain  ">Form</span>
           </h2>
-          <p className=" sm:text-sm text-xs mt-2">
+          <p className=" mt-2 font-medium text-lighttext  text-xs">
             You can expect to hear from us within two business days.
           </p>
 

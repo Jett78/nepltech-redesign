@@ -24,7 +24,7 @@ const Openings = async () => {
         <h2 className=" sm:text-3xl text-xl font-bold text-center">
           Current <span className="text-primarymain ">Openings</span>
         </h2>
-        <p className=" mt-2 font-medium text-lighttext text-center sm:text-sm text-xs">
+        <p className=" mt-2 font-medium text-lighttext text-center  text-xs">
           Do you think you are a good fit? Apply now. We would love to meet you.
         </p>
       </div>

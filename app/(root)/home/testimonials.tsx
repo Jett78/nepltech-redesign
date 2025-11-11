@@ -60,7 +60,7 @@ const Testimonials = () => {
           What Our {""}
           <span className="text-primarymain  ">Clients</span> Have to Say
         </h2>
-        <p className=" mt-2 text-center sm:text-sm text-xs">
+        <p className=" mt-2 font-medium text-lighttext text-center text-xs">
           Hear from some of our satisfied clients who have been experienced
         </p>
       </div>

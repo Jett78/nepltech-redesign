@@ -94,7 +94,7 @@ const RecentPortfolio = () => {
           Recent
           <span className="text-primarymain "> Works</span>
         </h2>
-        <p className=" mt-2 text-center sm:text-sm text-xs">
+        <p className=" mt-2 font-medium text-lighttext text-center text-xs">
           Prices may vary depending on the scope of work and complexity of the
           project.
         </p>

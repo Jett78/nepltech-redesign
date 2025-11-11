@@ -10,7 +10,7 @@ const Cta = () => {
         <h2 className=" sm:text-4xl text-2xl font-bold leading-[1.2]">
           Ready to Transform your Scheduling?
         </h2>
-        <p className="md:text-base text-xs">
+        <p className="md:text-base text-sm">
           We are ready to help you achieve your goals
         </p>
         <button
