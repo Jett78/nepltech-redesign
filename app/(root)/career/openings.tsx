@@ -1,4 +1,3 @@
-import NoData from "@/app/dashboard/no-data";
 import { Button } from "@/components/ui/button";
 import { MESSAGES } from "@/constants/messages";
 import { careerService } from "@/services/career-service";
@@ -13,7 +12,7 @@ const Openings = async () => {
 
   try {
     jobs = await careerService.fetchAllCareer();
-    jobs = jobs.filter((job) => job.isActive === true);
+    jobs = jobs.filter((job) => job.isActive === true) || [];
   } catch (error) {
     console.error(MESSAGES.CAREER.ERROR, error);
     jobs = [];
@@ -98,7 +97,9 @@ const Openings = async () => {
       ) : (
         <div className="h-[60vh] flex flex-col justify-center items-center my-10">
           <Image src="/nojob.png" alt="no data" width={300} height={300} />
-          <h3 className="font-semibold md:text-lg text-sm text-center text-primarymain">Currently we do not have any openings</h3>
+          <h3 className="font-semibold md:text-lg text-sm text-center text-primarymain">
+            Currently we do not have any openings
+          </h3>
         </div>
       )}
     </div>

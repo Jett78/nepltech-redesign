@@ -9,12 +9,12 @@ const Works = async () => {
   let portfolio: Portfolio[] = [];
   try {
     const res = await portfolioService.fetchAllPortfolio();
-    portfolio = res.filter((p: Portfolio) => p.isPublished);
+    portfolio = res.filter((p: Portfolio) => p.isPublished) || [];
   } catch (error) {
     console.error(MESSAGES.PORTFOLIO.ERROR, error);
     portfolio = [];
   }
-  
+
   return (
     <div className=" my-12">
       {portfolio.length > 0 ? (

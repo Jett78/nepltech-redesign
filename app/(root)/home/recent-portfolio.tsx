@@ -20,7 +20,7 @@ const RecentPortfolio = () => {
       try {
         setLoading(true);
         const res = await portfolioService.fetchAllPortfolio();
-        const result = res.filter((p: Portfolio) => p.isPublished);
+        const result = res.filter((p: Portfolio) => p.isPublished) || [];
         console.log(result);
         setPortfolio(result);
       } catch (error) {
