@@ -12,6 +12,7 @@ import { Loader } from "lucide-react";
 import toast from "react-hot-toast";
 import { MESSAGES } from "@/constants/messages";
 import BreadCrumbs from "@/app/components/ui/bread-crumb";
+import { Switch } from "@/components/ui/switch";
 
 const BlogsUpdate = () => {
   const params = useParams();
@@ -25,6 +26,7 @@ const BlogsUpdate = () => {
     title: "",
     image: "",
     description: "",
+    isActive: true,
   });
 
   const handleChange = (
@@ -53,6 +55,7 @@ const BlogsUpdate = () => {
         title: blogData.title || "",
         description: blogData.description || "",
         image: blogData.image || "",
+        isActive: blogData.isActive || "",
       });
 
       setBlogImage(blogData.image || "");
@@ -125,6 +128,28 @@ const BlogsUpdate = () => {
               />
             )}
           </figure>
+        </div>
+
+        <div className="space-y-3 flex flex-col ">
+          <Label>Status</Label>
+          <div className="w-fit flex items-center gap-4 border rounded-lg p-2 bg-gray-50">
+            <span
+              className={`font-medium text-sm ${
+                formData.isActive ? "text-green-600" : "text-red-500"
+              }`}
+            >
+              {formData.isActive ? "Active" : "Inactive"}
+            </span>
+            <Switch
+              checked={formData.isActive}
+              onCheckedChange={(checked) =>
+                setFormData((prev) => ({
+                  ...prev,
+                  isActive: checked,
+                }))
+              }
+            />
+          </div>
         </div>
 
         <Button disabled={loading}>

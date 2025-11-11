@@ -4,6 +4,7 @@ import { MESSAGES } from "@/constants/messages";
 import { careerService } from "@/services/career-service";
 import { Career } from "@/types/career";
 import { Icon } from "@iconify/react";
+import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
@@ -12,23 +13,24 @@ const Openings = async () => {
 
   try {
     jobs = await careerService.fetchAllCareer();
+    jobs = jobs.filter((job) => job.isActive === true);
   } catch (error) {
     console.error(MESSAGES.CAREER.ERROR, error);
     jobs = [];
   }
   return (
-    <div className="max-w-6xl xl:mx-auto mx-4">
+    <div className="max-w-6xl xl:mx-auto mx-4 min-h-[60vh]">
       <div className="flex flex-col justify-center items-center">
         <h2 className=" sm:text-3xl text-xl font-bold text-center">
           Current <span className="text-primarymain ">Openings</span>
         </h2>
-        <p className=" mt-2 text-center sm:text-sm text-xs">
+        <p className=" mt-2 font-medium text-lighttext text-center sm:text-sm text-xs">
           Do you think you are a good fit? Apply now. We would love to meet you.
         </p>
       </div>
 
       {jobs.length > 0 ? (
-        <div className="md:my-12 my-8 space-y-4">
+        <div className="md:my-12 my-8 space-y-4 ">
           {jobs.map((job, index) => (
             <div
               key={index}
@@ -82,29 +84,22 @@ const Openings = async () => {
                 </div>
               </div>
 
-              {job.isActive ? (
-                <Link href={`/career/${job.id}`}>
-                  <Button
-                    name="apply-now"
-                    className="font-medium px-8 bg-green-500 hover:bg-secondarymain   flex cursor-pointer text-xs rounded-full"
-                  >
-                    Apply
-                  </Button>
-                </Link>
-              ) : (
+              <Link href={`/career/${job.id}`}>
                 <Button
                   name="apply-now"
-                  disabled
-                  className="font-medium px-8 bg-red-500 hover:bg-secondarymain   flex cursor-pointer text-xs rounded-full"
+                  className="font-medium px-8 bg-green-500 hover:bg-secondarymain   flex cursor-pointer text-xs rounded-full"
                 >
-                  Closed
+                  Apply
                 </Button>
-              )}
+              </Link>
             </div>
           ))}
         </div>
       ) : (
-        <NoData />
+        <div className="h-[60vh] flex flex-col justify-center items-center my-10">
+          <Image src="/nojob.png" alt="no data" width={300} height={300} />
+          <h3 className="font-semibold md:text-lg text-sm text-center text-primarymain">Currently we do not have any openings</h3>
+        </div>
       )}
     </div>
   );

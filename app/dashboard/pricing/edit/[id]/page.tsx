@@ -17,6 +17,7 @@ import { pricingService } from "@/services/pricing-service";
 import { MESSAGES } from "@/constants/messages";
 import { Loader } from "lucide-react";
 import { Feature } from "@/types/pricing";
+import { Switch } from "@/components/ui/switch";
 
 const PricingEdit = () => {
   const params = useParams();
@@ -32,6 +33,7 @@ const PricingEdit = () => {
     order: 0,
     description: "",
     features: [],
+    isActive: true,
   });
   const [errors, setErrors] = useState({
     name: "",
@@ -81,6 +83,7 @@ const PricingEdit = () => {
         price: packageData.price || "",
         order: Number(packageData.order) || 0,
         serviceCategory: packageData.serviceCategory || "",
+        isActive: packageData.isActive || "",
         features: packageData.features || [],
       });
 
@@ -253,6 +256,27 @@ const PricingEdit = () => {
                 </button>
               </span>
             ))}
+          </div>
+        </div>
+        <div className="space-y-3 flex flex-col ">
+          <Label>Status</Label>
+          <div className="w-fit flex items-center gap-4 border rounded-lg p-2 bg-gray-50">
+            <span
+              className={`font-medium text-sm ${
+                formData.isActive ? "text-green-600" : "text-red-500"
+              }`}
+            >
+              {formData.isActive ? "Active" : "Inactive"}
+            </span>
+            <Switch
+              checked={formData.isActive}
+              onCheckedChange={(checked) =>
+                setFormData((prev) => ({
+                  ...prev,
+                  isActive: checked,
+                }))
+              }
+            />
           </div>
         </div>
         <Button type="submit" disabled={loading}>

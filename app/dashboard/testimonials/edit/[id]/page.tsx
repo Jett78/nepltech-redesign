@@ -162,7 +162,7 @@ const TestimonialsEdit = () => {
             id={"testimonial-image"}
             multiple={false}
             onUploadComplete={handleUploadTestimonialImage}
-            isrequired={true}
+            isrequired={false}
           />
 
           <figure>

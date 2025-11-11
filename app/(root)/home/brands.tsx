@@ -8,7 +8,8 @@ import React from "react";
 const Brands = async () => {
   let brand: Brand[] = [];
   try {
-    brand = await brandService.fetchAllBrand();
+    const res = await brandService.fetchAllBrand();
+    brand = res.brand((brand: Brand) => brand.isPublished);
   } catch (error) {
     console.error(MESSAGES.BRAND.ERROR, error);
     brand = [];

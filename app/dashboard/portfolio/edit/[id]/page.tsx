@@ -96,7 +96,10 @@ const PortfolioEdit = () => {
         projectCategory: portfolioData.projectCategory || "",
         projectLink: portfolioData.projectLink || "",
         imageUrl: portfolioData.imageUrl || "",
-        isPublished: portfolioData.isPublished || true,
+        isPublished:
+          typeof portfolioData.isPublished === "boolean"
+            ? portfolioData.isPublished
+            : true,
       });
       setPortfolioImage(portfolioData.imageUrl || "");
     };

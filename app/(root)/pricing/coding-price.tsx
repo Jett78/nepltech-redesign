@@ -9,6 +9,7 @@ const CodingPricing = async () => {
 
   try {
     pricing = await pricingService.fetchAllPackages();
+    pricing = pricing.filter((pkg) => pkg.isActive === true);
   } catch (error) {
     console.error(MESSAGES.PACKAGE.ERROR, error);
     pricing = [];

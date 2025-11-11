@@ -63,40 +63,49 @@ const DashboardPackageCard = ({ pkg }: Props) => {
         </div>
 
         {/* Actions */}
-        <div className="flex justify-end items-center gap-3 pt-3 border-t mt-3">
-          <Link href={`/dashboard/pricing/edit/${pkg.id}`}>
-            <Icon
-              icon="lucide:edit"
-              width="20"
-              height="20"
-              className="text-blue-500 cursor-pointer"
-            />
-          </Link>
-          <AlertDialog>
-            <AlertDialogTrigger asChild>
+        <div className="w-full flex justify-between items-start pt-4 gap-2">
+          <Badge
+            className={`${
+              pkg.isActive ? "bg-green-500" : "bg-red-500"
+            } text-white rounded-md`}
+          >
+            {pkg.isActive ? "Active" : "Inactive"}
+          </Badge>{" "}
+          <div className="flex gap-2">
+            <Link href={`/dashboard/pricing/edit/${pkg.id}`}>
               <Icon
-                icon="ant-design:delete-outlined"
+                icon="lucide:edit"
                 width="20"
                 height="20"
-                className="text-red-500 cursor-pointer"
+                className="text-blue-500 cursor-pointer"
               />
-            </AlertDialogTrigger>
-            <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
-                <AlertDialogDescription>
-                  This action cannot be undone. It will permanently remove this
-                  package.
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                <AlertDialogAction onClick={handleDelete}>
-                  Continue
-                </AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
+            </Link>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Icon
+                  icon="ant-design:delete-outlined"
+                  width="20"
+                  height="20"
+                  className="text-red-500 cursor-pointer"
+                />
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This action cannot be undone. It will permanently remove
+                    this package.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction onClick={handleDelete}>
+                    Continue
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </div>
         </div>
       </CardContent>
     </Card>
