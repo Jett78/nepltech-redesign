@@ -13,6 +13,17 @@ export class portfolioService {
     return fetchPortfolio;
   }
 
+  static async fetchAllPortfolioCategory() {
+    const res = await apiClient(
+      `${API_ROUTES.PORTFOLIO.FETCH_ALL_PORTFOLIO_CATEGORY}`,
+      {
+        method: "GET",
+      }
+    );
+    const fetchPortfolioCategory = res.categories;
+    return fetchPortfolioCategory;
+  }
+
   static async fetchById(id: string) {
     const fetchById = await apiClient(
       `${API_ROUTES.PORTFOLIO.FETCH_PORTFOLIO_BY_ID}/${id}`,
@@ -22,6 +33,19 @@ export class portfolioService {
     );
 
     return fetchById;
+  }
+
+  static async fetchPortfolioByCategory(category: string) {
+    const res = await apiClient(
+      `${API_ROUTES.PORTFOLIO.FETCH_PORTFOLIO_BY_CATEGORY}/${category}`,
+      {
+        method: "GET",
+      }
+    );
+
+    const fetchPortfolioByCategory = res.portfolio;
+
+    return fetchPortfolioByCategory;
   }
 
   static async createPortfolio(payload: Portfolio) {
