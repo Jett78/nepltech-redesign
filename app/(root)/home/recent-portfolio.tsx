@@ -37,7 +37,7 @@ const RecentPortfolio = () => {
   const settings = {
     infinite: true,
     speed: 800,
-    slidesToShow: 4,
+    slidesToShow: 3,
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 2000,
@@ -50,22 +50,22 @@ const RecentPortfolio = () => {
       {
         breakpoint: 1200,
         settings: {
-          slidesToShow: 4,
-          slidesToScroll: 3,
+          slidesToShow: 3,
+          slidesToScroll: 1,
         },
       },
       {
         breakpoint: 1024,
         settings: {
           slidesToShow: 3,
-          slidesToScroll: 2,
+          slidesToScroll: 1,
         },
       },
       {
         breakpoint: 768,
         settings: {
           slidesToShow: 2,
-          slidesToScroll: 2,
+          slidesToScroll: 1,
         },
       },
       {
@@ -86,7 +86,6 @@ const RecentPortfolio = () => {
     sliderRef.current?.slickPrev();
   };
 
-  if (loading) return <Loading />;
   return (
     <div className="max-w-7xl xl:mx-auto mx-4">
       <div className="flex flex-col justify-center items-center">
@@ -100,9 +99,26 @@ const RecentPortfolio = () => {
         </p>
       </div>
 
-      {portfolio.length > 0 ? (
+      {loading ? (
+        <div className=" grid lg:grid-cols-3 sm:grid-cols-2 gap-8 md:my-16 my-8">
+          {Array.from({ length: 3 }).map((_, index) => (
+            <div key={index}>
+              <div className="border bg-white p-3 rounded-md animate-pulse">
+                <div className="overflow-hidden rounded-md bg-gray-200 h-72 w-full"></div>
+                <div className="mt-4 mx-2 flex justify-between items-center">
+                  <div className="space-y-2">
+                    <div className="h-4 w-32 bg-gray-200 rounded"></div>
+                    <div className="h-3 w-20 bg-gray-200 rounded"></div>
+                  </div>
+                  <div className="h-6 w-6 bg-gray-200 rounded-full"></div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : portfolio.length > 0 ? (
         <section className="md:my-16 my-8">
-          {portfolio.length > 4 ? (
+          {portfolio.length > 3 ? (
             <div className="relative">
               <Slider {...settings} ref={sliderRef} className=" md:my-20 my-10">
                 {portfolio.map((item, index) => (
