@@ -3,11 +3,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect } from "react";
 
 interface SpringModalProps {
+  message: string;
   isOpen: boolean;
   setIsOpen: (value: boolean) => void;
 }
 
-const SpringModal: React.FC<SpringModalProps> = ({ isOpen, setIsOpen }) => {
+const SpringModal: React.FC<SpringModalProps> = ({ isOpen, setIsOpen,message }) => {
   useEffect(() => {
     if (isOpen) {
       const timer = setTimeout(() => {
@@ -48,7 +49,8 @@ const SpringModal: React.FC<SpringModalProps> = ({ isOpen, setIsOpen }) => {
                 Form Submitted Successfully
               </h3>
               <p className="text-center text-sm">
-                Thank you for your message. We will get back to you soon.
+                {message}
+                
               </p>
             </div>
           </motion.div>
