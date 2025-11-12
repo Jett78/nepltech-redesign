@@ -8,6 +8,7 @@ import { testimonialService } from "@/services/testimonial-service";
 import { MESSAGES } from "@/constants/messages";
 import { Testimonial } from "@/types/testimonial";
 import Loading from "@/app/loading";
+import NoData from "@/app/dashboard/no-data";
 
 const Testimonials = () => {
   const [testimonial, setTestimonial] = useState<Testimonial[]>([]);
@@ -74,7 +75,7 @@ const Testimonials = () => {
               </div>
             ))}
           </Slider>
-        ) : (
+        ) : testimonial.length === 1? (
           <div className="grid grid-cols-2 gap-6">
             {testimonial.map((item, index) => (
               <div key={index} className="px-4">
@@ -82,6 +83,8 @@ const Testimonials = () => {
               </div>
             ))}
           </div>
+        ) : (
+          <NoData/>
         )}
       </div>
     </div>
