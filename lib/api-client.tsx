@@ -26,7 +26,9 @@ export async function apiClient(
   if (!res.ok) {
     const errorData = await res.json().catch(() => ({}));
     throw new Error(
-      errorData.message || `Request failed with status ${res.status}`
+      errorData.message ||
+        errorData.error ||
+        `Request failed with status ${res.status}`
     );
   }
 

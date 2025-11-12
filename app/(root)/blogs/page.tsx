@@ -109,7 +109,7 @@ const page = async () => {
           ))}
         </div>
 
-        {blogs.length > 2 && (
+        {blogs.length >= 2 && (
           <div className="my-16">
             <h2 className="font-semibold text-xl ">Trending Blogs</h2>
             <div className="mt-10 grid sm:grid-cols-2 gap-6">
