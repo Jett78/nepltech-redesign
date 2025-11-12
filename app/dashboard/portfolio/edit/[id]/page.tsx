@@ -172,17 +172,17 @@ const PortfolioEdit = () => {
               />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="Web Development">Web Development</SelectItem>
-              <SelectItem value="Digital Marketting">
+              <SelectItem value="web-development">Web Development</SelectItem>
+              <SelectItem value="digital-marketting">
                 Digital Marketting
               </SelectItem>
-              <SelectItem value="SEO">SEO</SelectItem>
-              <SelectItem value="Graphic Design">Graphic Design</SelectItem>
+              <SelectItem value="seo">SEO</SelectItem>
+              <SelectItem value="graphic-design">Graphic Design</SelectItem>
             </SelectContent>
           </Select>
         </div>
         <div className="space-y-3">
-          <Label>Cover Image</Label>
+          <Label>Cover Image (375 * 290)</Label>
           <S3UploadForm
             id={"portfolio-image"}
             multiple={false}

@@ -14,7 +14,7 @@ const PortfolioCard = ({ item }: { item: Portfolio }) => {
             width={1000}
             height={1000}
             alt="logo"
-            className="w-full h-72 object-cover rounded-md group-hover:scale-110 ease-in-out duration-300"
+            className="w-full h-72  rounded-md group-hover:scale-110 ease-in-out duration-300"
           />
         </figure>
 
@@ -22,7 +22,7 @@ const PortfolioCard = ({ item }: { item: Portfolio }) => {
           <header>
             <h2 className="font-medium text-base">{item.title}</h2>
             <p className="text-lighttext text-xs font-medium">
-              #Web Development
+              {item.projectCategory}
             </p>
           </header>
           <span className="rounded-full bg-secondarymain group-hover:bg-primarymain ease-in-out duration-300 text-white p-1 h-fit w-fit ">

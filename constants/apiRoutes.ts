@@ -18,6 +18,8 @@ export const API_ROUTES = {
   PORTFOLIO: {
     CREATE_PORTFOLIO: withBase("/portfolio/create-portfolio"),
     FETCH_ALL_PORTFOLIO: withBase("/portfolio/fetch-all-portfolio"),
+    FETCH_ALL_PORTFOLIO_CATEGORY: withBase("/portfolio/fetch-all-portfolio-category"),
+    FETCH_PORTFOLIO_BY_CATEGORY: withBase("/portfolio/fetch-portfolio-by-category"),
     FETCH_PORTFOLIO_BY_ID: withBase("/portfolio/fetch-portfolio-by-id"),
     UPDATE_PORTFOLIO_BY_ID: withBase("/portfolio/update-portfolio"),
     DELETE_PORTFOLIO: withBase("/portfolio/delete-portfolio"),
