@@ -50,7 +50,11 @@ const ContactForm = () => {
   };
   return (
     <div className="relative">
-      <SpringModal isOpen={isOpen} setIsOpen={setIsOpen} />
+      <SpringModal
+        isOpen={isOpen}
+        setIsOpen={setIsOpen}
+        message="Thank you for your message. We will reply you soon"
+      />
       <form onSubmit={handleSubmit} className="space-y-6 my-8">
         <div className="flex flex-col gap-2">
           <label htmlFor="" className="font-medium text-sm text-zinc-800">
@@ -121,6 +125,17 @@ const ContactForm = () => {
             "Submit"
           )}
         </button>
+
+        {loading && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center backdrop-blur-sm bg-black/40">
+            <div className="flex flex-col items-center justify-center bg-white p-6 rounded-2xl shadow-lg">
+              <Loader className="animate-spin h-6 w-6 text-green-500 mb-2" />
+              <p className="text-sm text-gray-700 font-medium">
+                Submitting your application...
+              </p>
+            </div>
+          </div>
+        )}
       </form>
     </div>
   );

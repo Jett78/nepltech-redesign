@@ -1,4 +1,5 @@
 "use client";
+import SpringModal from "@/app/components/spring-modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { MESSAGES } from "@/constants/messages";
@@ -14,7 +15,9 @@ const ApplicationForm = () => {
   const params = useParams();
   const id = params.id as string;
   const router = useRouter();
+  const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [questions, setQuestions] = useState<Question[]>([]);
   const [answers, setAnswers] = useState<
     { questionId: string; textAnswer: string }[]
@@ -112,31 +115,37 @@ const ApplicationForm = () => {
     setErrors(newErrors);
     return valid;
   };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateForm()) return;
 
     try {
-      setLoading(true);
+      setSubmitting(true);
       const payload = {
         ...formData,
         answers,
       };
-
       await careerService.applyCareer(payload);
       toast.success(MESSAGES.CAREER.UPDATE_SUCCESS);
+      setIsOpen(true);
       router.push("/careers");
     } catch (error) {
       if (error instanceof Error) {
         toast.error(error.message);
       }
     } finally {
-      setLoading(false);
+      setSubmitting(false);
     }
   };
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 w-full">
+      <SpringModal
+        isOpen={isOpen}
+        setIsOpen={setIsOpen}
+        message="Thank you for your applying. We will contact you soon"
+      />
       <section className="space-y-4">
         <h3 className="font-semibold ">Personal Information</h3>
         <div className="space-y-4">
@@ -173,27 +182,29 @@ const ApplicationForm = () => {
             required
           />
         </div>
-        <div className="space-y-4">
-          <label className="text-xs text-lighttext font-medium">Resume</label>
-          <S3UploadForm
-            fileType="pdf"
-            id={"pdf"}
-            multiple={false}
-            onUploadComplete={handleUploadPDF}
-            isrequired={true}
-          />
-        </div>
-        <div className="space-y-4">
-          <label className="text-xs text-lighttext font-medium">
-            Cover Letter
-          </label>
-          <S3UploadForm
-            fileType="pdf"
-            id={"cover"}
-            multiple={false}
-            onUploadComplete={handleUploadCoverLetter}
-            isrequired={true}
-          />
+        <div className="grid grid-cols-2">
+          <div className="space-y-4">
+            <label className="text-xs text-lighttext font-medium">Resume</label>
+            <S3UploadForm
+              fileType="pdf"
+              id={"pdf"}
+              multiple={false}
+              onUploadComplete={handleUploadPDF}
+              isrequired={true}
+            />
+          </div>
+          <div className="space-y-4">
+            <label className="text-xs text-lighttext font-medium">
+              Cover Letter
+            </label>
+            <S3UploadForm
+              fileType="pdf"
+              id={"cover"}
+              multiple={false}
+              onUploadComplete={handleUploadCoverLetter}
+              isrequired={true}
+            />
+          </div>
         </div>
       </section>
       <section className="space-y-4">
@@ -221,10 +232,10 @@ const ApplicationForm = () => {
       </section>
       <Button
         type="submit"
-        disabled={loading}
+        disabled={submitting}
         className=" py-6 w-full bg-green-500 hover:bg-secondarymain ease-in-out duration-300"
       >
-        {loading ? (
+        {submitting ? (
           <div className="flex gap-2">
             <Loader className="animate-spin h-4 w-4" />
             Submitting
@@ -233,6 +244,16 @@ const ApplicationForm = () => {
           "Apply"
         )}
       </Button>{" "}
+      {submitting && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center backdrop-blur-sm bg-black/40">
+          <div className="flex flex-col items-center justify-center bg-white p-6 rounded-2xl shadow-lg">
+            <Loader className="animate-spin h-6 w-6 text-green-500 mb-2" />
+            <p className="text-sm text-gray-700 font-medium">
+              Submitting your application...
+            </p>
+          </div>
+        </div>
+      )}
     </form>
   );
 };
