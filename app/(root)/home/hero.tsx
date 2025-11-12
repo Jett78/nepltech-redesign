@@ -29,9 +29,9 @@ const Hero = () => {
 
       <div className="relative z-[2] lg:w-[60%] w-[85%] mx-auto md:space-y-8 space-y-6 flex flex-col items-center">
         <h2 className="text-zinc-900 font-bold lg:text-5xl sm:text-4xl text-2xl  text-center leading-[1.3]">
-          <span className="text-primarymain   ">Code</span> is our craft.
-          <span className="text-secondarymain   "> Design</span>. is our
-          language.
+          <span className="text-primarymain   ">Code</span> is our craft,
+          <span className="text-secondarymain   "> Design</span> is our
+          language
         </h2>
         <p className="font-medium text-black/70 text-center lg:w-[70%] mx-auto md:text-base text-xs leading-[1.8]">
           Every line of code, every curve of design — made with purpose.

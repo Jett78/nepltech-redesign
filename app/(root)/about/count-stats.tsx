@@ -10,7 +10,7 @@ const CountStats = () => {
       <div className="bg-gradient-to-br from-red-600/50 to-blue-600/50  absolute inset-0" />
 
       <div className="absolute max-w-7xl w-full xl:mx-auto px-4 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2  ">
-        <div className="grid lg:grid-cols-3 md:gap-8 gap-4 grid-cols-2  rounded-lg">
+        <div className="grid lg:grid-cols-4 md:gap-8 gap-4 grid-cols-2  rounded-lg">
           {details.map((item, index) => (
             <div
               key={index}
@@ -48,11 +48,11 @@ const details = [
     suffix: "+",
     text: "Years of Operation",
   },
-  // {
-  //   num: 300,
-  //   suffix: "+",
-  //   text: "Skilled Professionals",
-  // },
+  {
+    num: 50,
+    suffix: "+",
+    text: "Industry Sectors Served",
+  },
   {
     num: 200,
     suffix: "+",
