@@ -9,7 +9,7 @@ const ContactInfo = () => {
       <section className="grid md:grid-cols-7 gap-8 ">
         <div className="col-span-3 space-y-8">
           <Image
-            src="https://images.unsplash.com/photo-1507206130118-b5907f817163?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687"
+            src="https://images.unsplash.com/photo-1703669020883-66f3e77ae929?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
             width={1000}
             height={1000}
             alt="logo"

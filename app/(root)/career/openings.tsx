@@ -23,9 +23,12 @@ const Openings = async () => {
         <h2 className=" sm:text-3xl text-xl font-bold text-center">
           Current <span className="text-primarymain ">Openings</span>
         </h2>
-        <p className=" mt-2 font-medium text-lighttext text-center  text-xs">
-          Do you think you are a good fit? Apply now. We would love to meet you.
-        </p>
+        {jobs.length > 0 && (
+          <p className=" mt-2 font-medium text-lighttext text-center  text-xs">
+            Do you think you are a good fit? Apply now. We would love to meet
+            you.
+          </p>
+        )}
       </div>
 
       {jobs.length > 0 ? (
@@ -97,8 +100,9 @@ const Openings = async () => {
       ) : (
         <div className="h-[60vh] flex flex-col justify-center items-center my-10">
           <Image src="/nojob.png" alt="no data" width={300} height={300} />
-          <h3 className="font-semibold md:text-lg text-sm text-center text-primarymain">
-            Currently we do not have any openings
+          <h3 className="font-medium md:text-base tracking-wide text-sm  text-primarymain md:w-[50%] mx-auto text-center">
+            There are no open positions at the moment, but we encourage you to
+            stay tuned for future career opportunities.
           </h3>
         </div>
       )}

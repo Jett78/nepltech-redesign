@@ -9,84 +9,75 @@ const Footer = () => {
   return (
     <footer className="relative  bg-secondarymain text-white">
       <div className="relative z-[1] max-w-7xl xl:mx-auto mx-4 mb-4 md:mt-8 mt-4">
-        <section className="grid lg:grid-cols-3 gap-x-6 gap-y-10 md:my-12 my-8">
-          <div>
-            <Link href="/">
-              <Image src="/logo/logo.png" width={100} height={100} alt="logo" />
-            </Link>
-
-            <p className="text-white/80 my-6 text-sm leading-[1.8] ">
-              Driven by innovation, we merge design and technology to build
-              seamless, scalable, and impactful digital products for the modern
-              world
-            </p>
-
-            <div className="flex flex-col my-6 gap-2">
-              <div className="flex items-center gap-1">
-                <Icon icon="fluent:call-48-regular" width="24" height="24" />
-                <a href="tel:015922332" className="font-medium text-xs">
-                  01-5922332
-                </a>{" "}
-              </div>
-              <div className="flex items-center gap-1">
-                <Icon icon="mdi-light:email" width="24" height="24" />{" "}
-                <a
-                  href="mailto:info@nepaltechinnovations.com"
-                  className="font-medium text-xs "
-                >
-                  info@nepaltechinnovations.com
-                </a>
-              </div>
-              <div className="flex items-center gap-1">
-                <Icon icon="humbleicons:location" width="24" height="24" />{" "}
-                <span className="font-medium text-xs ">
-                  Kumaripati, Lalitpur
-                </span>
-              </div>
-            </div>
-
-            <div className=" flex gap-2 ">
-              {connectdata.map((item, index) => (
-                <div key={index}>
-                  <Link href={item.path} className="flex items-center gap-2">
-                    <span className="">{item.icon}</span>
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex justify-between gap-8">
+        <section className="grid lg:grid-cols-2 gap-x-6 gap-y-10 md:my-12 my-8">
+          <div className="grid sm:grid-cols-2 gap-y-10">
             <div>
-              <h2 className="font-semibold sm:text-lg text-base text-white ">
-                Quick Links
-              </h2>
-              <div className="space-y-4 sm:mt-8 mt-4 ">
-                {navdata.map((item, index) => (
+              <Link href="/">
+                <Image
+                  src="/logo/logo.png"
+                  width={100}
+                  height={100}
+                  alt="logo"
+                />
+              </Link>
+
+              <p className="text-white/80 my-6 text-sm leading-[1.8] ">
+                Driven by innovation, we merge design and technology to build
+                seamless, scalable, and impactful digital products for the
+                modern world
+              </p>
+
+              <div className="flex flex-col my-6 gap-2">
+                <div className="flex items-center gap-1">
+                  <Icon icon="fluent:call-48-regular" width="24" height="24" />
+                  <a href="tel:015922332" className="font-medium text-xs">
+                    01-5922332
+                  </a>{" "}
+                </div>
+                <div className="flex items-center gap-1">
+                  <Icon icon="mdi-light:email" width="24" height="24" />{" "}
+                  <a
+                    href="mailto:info@nepaltechinnovations.com"
+                    className="font-medium text-xs "
+                  >
+                    info@nepaltechinnovations.com
+                  </a>
+                </div>
+                <div className="flex items-center gap-1">
+                  <Icon icon="humbleicons:location" width="24" height="24" />{" "}
+                  <span className="font-medium text-xs ">
+                    Kumaripati, Lalitpur
+                  </span>
+                </div>
+              </div>
+
+              <div className=" flex gap-2 ">
+                {connectdata.map((item, index) => (
                   <div key={index}>
-                    <Link href={item.path}>
-                      <h2 className=" text-white/80 text-xs font-medium ease-in-out duration-200 hover:text-white hover:scale-105">
-                        {item.name}
-                      </h2>
+                    <Link href={item.path} className="flex items-center gap-2">
+                      <span className="">{item.icon}</span>
                     </Link>
                   </div>
                 ))}
               </div>
             </div>
-            <div>
-              <h2 className="font-semibold sm:text-lg text-base text-white ">
-                Services
-              </h2>
-              <div className="space-y-4 sm:mt-8 mt-4 ">
-                {servicesdata.map((item, index) => (
-                  <div key={index}>
-                    <h2 className="text-white/80  text-xs font-medium">
-                      {item.name}
-                    </h2>
-                  </div>
-                ))}
+
+              <div className="flex flex-col w-full sm:items-center">
+                <h2 className="font-semibold sm:text-lg text-base text-white ">
+                  Quick Links
+                </h2>
+                <div className="space-y-4 sm:mt-8 mt-4 ">
+                  {navdata.map((item, index) => (
+                    <div key={index}>
+                      <Link href={item.path}>
+                        <h2 className=" text-white/80 text-xs font-medium ease-in-out duration-200 hover:text-white hover:scale-105">
+                          {item.name}
+                        </h2>
+                      </Link>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
           </div>
 
           <div>
@@ -155,20 +146,5 @@ const connectdata = [
     path: "https://wa.me/970-3808520",
 
     icon: <Icon icon="mdi:whatsapp" width="24" height="24" />,
-  },
-];
-
-const servicesdata = [
-  {
-    name: "Web Development",
-  },
-  {
-    name: "App Development",
-  },
-  {
-    name: "Digital Marketting",
-  },
-  {
-    name: "Graphic Design",
   },
 ];

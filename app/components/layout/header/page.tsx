@@ -53,14 +53,14 @@ const Header = () => {
               <Link href={item.path} className="group relative ">
                 <span
                   className={`${
-                    item.path === pathname ? "text-primarymain " : ""
+                    item.path === pathname ? "text-secondarymain " : ""
                   } font-medium   text-xs block transition-transform duration-300 group-hover:-translate-y-full`}
                 >
                   {item.name}
                 </span>
                 <span
                   className={`${
-                    item.path === pathname ? "text-primarymain " : ""
+                    item.path === pathname ? "text-secondarymain " : ""
                   } font-medium   text-xs absolute top-full left-0 transition-transform duration-300 group-hover:-translate-y-full`}
                 >
                   {item.name}
@@ -69,9 +69,15 @@ const Header = () => {
             </div>
           ))}
         </nav>
-        <button  name="whatsapp" className="sm:flex hidden  rounded-full bg-green-500 hover:bg-green-400 px-2 cursor-pointer hover:scale-110 ease-in-out duration-200 py-2 text-white text-sm font-medium  items-center gap-2">
-          <Icon icon="logos:whatsapp-icon" width="24" height="24" />
-        </button>
+
+        <Link href="https://wa.me/970-3808520" target="_blank">
+          <button
+            name="whatsapp"
+            className="sm:flex hidden  rounded-full bg-green-500 hover:bg-green-400 px-2 cursor-pointer hover:scale-110 ease-in-out duration-200 py-2 text-white text-sm font-medium  items-center gap-2"
+          >
+            <Icon icon="logos:whatsapp-icon" width="24" height="24" />
+          </button>
+        </Link>
 
         <div onClick={() => setIsOpen(true)} className="sm:hidden block">
           <Icon icon="system-uicons:menu-hamburger" width="32" height="32" />
