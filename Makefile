@@ -1,13 +1,27 @@
-# Load environment variables from .env file
-ifneq (,$(wildcard ./.env))
-	include .env
-	export $(shell sed 's/=.*//' .env)
+# Load environment variables from .env file (if it exists)
+# Environment variables take precedence over .env file values
+# Select environment file based on target
+ENV_FILE ?= .env
+
+# Determine environment file based on requested goals (robust for multiple goals)
+ifneq (,$(filter deploy-staging migrate-staging,$(MAKECMDGOALS)))
+	ENV_FILE := .env.staging
+endif
+ifneq (,$(filter push-prod migrate-prod,$(MAKECMDGOALS)))
+	# Prevent mixing staging and prod in one invocation
+ifneq (,$(filter deploy-staging migrate-staging,$(MAKECMDGOALS)))
+$(error Cannot combine staging and production targets in a single make invocation)
+endif
+	ENV_FILE := .env.prod
+endif
+
+# Load the selected env file if it exists
+ifneq (,$(wildcard ./$(ENV_FILE)))
+	include $(ENV_FILE)
+	export
 endif
 
 # --- Configuration Variables ---
-
-REGISTRY_HOST := registry.realestateinnov.com.np
-REGISTRY_USER := nepaltechinnov
 
 # Separate image names for staging and production
 STAGING_IMAGE_NAME := nepaltechinnov-frontend-staging
@@ -20,23 +34,11 @@ PROD_IMAGE_REPO := $(REGISTRY_HOST)/$(PROD_IMAGE_NAME)
 STAGING_PULL_TAG := staging
 PROD_PULL_TAG := production
 
-COOLIFY_UUID ?= $(COOLIFY_UUID)
-COOLIFY_BASE_URL ?= $(COOLIFY_BASE_URL)
-API_TOKEN := $(COOLIFY_API_TOKEN)
-
 # Git and Version
 GIT_SHA ?= $(shell git rev-parse --short HEAD)
 VERSION ?= $(shell cat VERSION 2>/dev/null || echo "0.0.0")
 
-# Validate required variables
-ifeq ($(COOLIFY_UUID),)
-	$(error COOLIFY_UUID is not set. Please set it in .env file)
-endif
-ifeq ($(COOLIFY_BASE_URL),)
-	$(error COOLIFY_BASE_URL is not set. Please set it in .env file)
-endif
-
-.PHONY: version login buildx_setup clean deploy-staging push-prod bump-version
+.PHONY: version login buildx_setup clean deploy-staging push-prod bump-version migrate-staging migrate-prod
 
 ## Show current version and commit info
 version:
@@ -83,16 +85,26 @@ deploy-staging: login buildx_setup
 	@if [ -z "$$COOLIFY_API_TOKEN" ]; then \
 		echo "❌ COOLIFY_API_TOKEN is not set."; exit 1; \
 	fi
+	@if [ -z "$$COOLIFY_UUID" ]; then \
+		echo "❌ COOLIFY_UUID is not set."; exit 1; \
+	fi
+	@if [ -z "$$COOLIFY_BASE_URL" ]; then \
+		echo "❌ COOLIFY_BASE_URL is not set."; exit 1; \
+	fi
 	@echo "📦 Building and pushing staging image: $(STAGING_IMAGE_REPO):latest"
 	docker buildx build \
 		--platform linux/amd64 \
+		--provenance=false \
+		--sbom=false \
+		--build-arg NEXT_PUBLIC_SERVER_API=$(NEXT_PUBLIC_SERVER_API) \
 		-t $(STAGING_IMAGE_REPO):latest \
-		--push .; \
-	echo "🚀 Triggering Coolify staging deployment..."
-	curl -s -X POST \
-	  -H "Authorization: Bearer $$COOLIFY_API_TOKEN" \
-	  "$(COOLIFY_BASE_URL)/api/v1/deploy?uuid=$(COOLIFY_UUID)&force=false" \
-	  && echo "\n✅ Staging deployment triggered successfully!"
+		--load .; \
+	docker push $(STAGING_IMAGE_REPO):latest; \
+		echo "🚀 Triggering Coolify staging deployment..."
+		curl -s -X POST \
+		  -H "Authorization: Bearer $$COOLIFY_API_TOKEN" \
+		  "$(COOLIFY_BASE_URL)/api/v1/deploy?uuid=$(COOLIFY_UUID)&force=false" \
+		  && echo "\n✅ Staging deployment triggered successfully!"
 
 # -----------------------------------------------
 # 🚀 PRODUCTION BUILD & PUSH
@@ -103,6 +115,38 @@ push-prod: login buildx_setup
 	@echo "📦 Building and pushing production image: $(PROD_IMAGE_REPO):latest"
 	docker buildx build \
 		--platform linux/amd64 \
+		--provenance=false \
+		--sbom=false \
+		--build-arg NEXT_PUBLIC_SERVER_API=$(NEXT_PUBLIC_SERVER_API) \
 		-t $(PROD_IMAGE_REPO):latest \
-		--push .; \
+		--load .; \
+	docker push $(PROD_IMAGE_REPO):latest; \
 	echo "✅ Production image pushed successfully. Deploy manually via Coolify."
+
+## -----------------------------------------------
+## 🗃️ PRISMA MIGRATIONS (Remote)
+## -----------------------------------------------
+
+## Run migrations against STAGING database using the current staging image
+.PHONY: migrate-staging
+migrate-staging:
+	@if [ -z "$$STAGING_DATABASE_URL" ]; then \
+		echo "❌ STAGING_DATABASE_URL is not set."; exit 1; \
+	fi
+	@echo "🚀 Running Prisma migrations on staging..."
+	docker run --rm \
+		-e DATABASE_URL=$(STAGING_DATABASE_URL) \
+		$(STAGING_IMAGE_REPO):latest \
+		npx prisma migrate deploy
+
+## Run migrations against PRODUCTION database using the current production image
+.PHONY: migrate-prod
+migrate-prod:
+	@if [ -z "$$PROD_DATABASE_URL" ]; then \
+		echo "❌ PROD_DATABASE_URL is not set."; exit 1; \
+	fi
+	@echo "🚀 Running Prisma migrations on production..."
+	docker run --rm \
+		-e DATABASE_URL=$(PROD_DATABASE_URL) \
+		$(PROD_IMAGE_REPO):latest \
+		npx prisma migrate deploy
