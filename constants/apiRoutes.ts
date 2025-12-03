@@ -3,6 +3,9 @@ const BASE_URL =
 const withBase = (path: string) => `${BASE_URL}${path}`;
 
 export const API_ROUTES = {
+  USER: {
+    USER_DETAILS: withBase("/user/user-details"),
+  },
   AUTH: {
     SUPERADMIN_LOGIN: withBase("/auth/login"),
   },
@@ -18,8 +21,12 @@ export const API_ROUTES = {
   PORTFOLIO: {
     CREATE_PORTFOLIO: withBase("/portfolio/create-portfolio"),
     FETCH_ALL_PORTFOLIO: withBase("/portfolio/fetch-all-portfolio"),
-    FETCH_ALL_PORTFOLIO_CATEGORY: withBase("/portfolio/fetch-all-portfolio-category"),
-    FETCH_PORTFOLIO_BY_CATEGORY: withBase("/portfolio/fetch-portfolio-by-category"),
+    FETCH_ALL_PORTFOLIO_CATEGORY: withBase(
+      "/portfolio/fetch-all-portfolio-category"
+    ),
+    FETCH_PORTFOLIO_BY_CATEGORY: withBase(
+      "/portfolio/fetch-portfolio-by-category"
+    ),
     FETCH_PORTFOLIO_BY_ID: withBase("/portfolio/fetch-portfolio-by-id"),
     UPDATE_PORTFOLIO_BY_ID: withBase("/portfolio/update-portfolio"),
     DELETE_PORTFOLIO: withBase("/portfolio/delete-portfolio"),

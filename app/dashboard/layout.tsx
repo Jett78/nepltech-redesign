@@ -2,10 +2,13 @@
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import Sidebar from "./sidebar";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Icon } from "@iconify/react";
-import { Toaster } from "react-hot-toast";
-
+import toast, { Toaster } from "react-hot-toast";
+import Loading from "../loading";
+import { apiClient } from "@/lib/api-client";
+import { API_ROUTES } from "@/constants/apiRoutes";
+import Cookies from "js-cookie";
 type AdminLayoutProps = {
   children: React.ReactNode;
 };
@@ -13,12 +16,45 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   const pathname = usePathname();
   const [openSidebar, setOpenSidebar] = useState(false);
 
+  const router = useRouter();
+
+  const [isChecking, setIsChecking] = useState(false);
+
+  useEffect(() => {
+    const checkUser = async () => {
+      const token = Cookies.get("token");
+      if (!token) {
+        router.push("/admin");
+        return;
+      }
+      try {
+        const res = await apiClient(API_ROUTES.USER.USER_DETAILS, {
+          token,
+        });
+        if (!res.success) {
+          router.push("/admin");
+          toast.error(res.message);
+          return;
+        } else {
+          setIsChecking(false);
+        }
+      } catch (error) {
+        console.log("Error while checking User : ", error);
+      }
+    };
+
+    checkUser();
+  }, []);
+
   useEffect(() => {
     setOpenSidebar(false);
   }, [pathname]);
+
+  if (isChecking) return <Loading />;
+
   return (
     <main className="grid grid-cols-12 bg-zinc-50/50 relative">
-      <Toaster position="bottom-right" reverseOrder={false}  />
+      <Toaster position="bottom-right" reverseOrder={false} />
       <aside className="bg-white border-r col-span-2 lg:block hidden h-fit min-h-screen sticky top-0">
         {/* company logo */}
         <div className="h-16   flex justify-center items-center">
