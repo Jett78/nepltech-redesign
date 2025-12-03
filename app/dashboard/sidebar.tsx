@@ -1,12 +1,23 @@
+"use client";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@iconify/react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import React from "react";
+import Cookies from "js-cookie";
 
 const Sidebar = () => {
   const pathname = usePathname();
+
+  const router = useRouter();
+
+  const handleLogout = () => {
+    Cookies.remove("token");
+    Cookies.remove("role");
+
+    router.push("/admin");
+  };
   return (
     <main>
       <nav className="space-y-2 mb-8">
@@ -35,12 +46,10 @@ const Sidebar = () => {
         ))}
       </nav>
 
-      <Link href="/">
-        <Button className="bg-primarymain">
-          <Icon icon="ic:round-logout" width="24" height="24" />
-          Logout
-        </Button>
-      </Link>
+      <Button onClick={handleLogout} className="bg-primarymain">
+        <Icon icon="ic:round-logout" width="24" height="24" />
+        Logout
+      </Button>
     </main>
   );
 };
