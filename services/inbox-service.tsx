@@ -5,17 +5,17 @@ import { Contact } from "@/types/contact";
 import Cookies from "js-cookie";
 
 export class contactService {
-  static async fetchAllInbox() {
+  static async fetchAllInbox(page?:number) {
     const token = Cookies.get("token");
 
     if (!token) {
       throw new Error(MESSAGES.TOKEN.TOKEN_NOT_FOUND);
     }
-    const res = await apiClient(`${API_ROUTES.CONTACT.FETCH_ALL_CONTACT}`, {
+    const res = await apiClient(`${API_ROUTES.CONTACT.FETCH_ALL_CONTACT}?page=${page}`, {
       method: "GET",
       token,
     });
-    const fetchInbox = res.data.contacts;
+    const fetchInbox = res.data;
     return fetchInbox;
   }
 
