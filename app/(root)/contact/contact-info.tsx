@@ -13,6 +13,7 @@ const ContactInfo = () => {
             width={1000}
             height={1000}
             alt="logo"
+            priority
             className="lg:block hidden w-full h-[70vh] object-cover rounded-md"
           />
 
@@ -89,6 +90,7 @@ const ContactInfo = () => {
 
       <div>
         <iframe
+          name="google-map"
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3533.4958153073253!2d85.3151778753565!3d27.67106667620333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb17000477c865%3A0xc8d8ea8f33bee317!2sNepal%20Tech%20Innovations%20Pvt.%20Ltd.!5e0!3m2!1sen!2snp!4v1762856675835!5m2!1sen!2snp"
           loading="lazy"
           height="full"

@@ -12,17 +12,22 @@ const TestimonialCard = ({ item }: { item: Testimonial }) => {
         height="48"
         className="mx-auto text-secondarymain"
       />
-      <p className=" mx-auto md:text-base text-sm leading-[1.8]  ">{item.message}</p>
+      <p className=" mx-auto md:text-base text-sm leading-[1.8]  ">
+        {item.message}
+      </p>
       <div className="space-y-2">
         <Image
           src={item.avatar}
           alt="avatar"
           width={100}
           height={100}
+          loading="lazy"
           className="h-20 w-20 mx-auto rounded-full object-cover"
         />
         <h2 className="md:text-lg text-sm  font-medium ">{item.name}</h2>
-        <p className="font-medium text-primarymain md:text-base text-xs">{item.designation}</p>
+        <p className="font-medium text-primarymain md:text-base text-xs">
+          {item.designation}
+        </p>
       </div>
 
       <div className="absolute z-[0] pointer-events-none top-0 h-full w-full bg-[radial-gradient(#6767671f_1px,#f3f3f311_1px)] bg-[size:8px_8px]" />

@@ -108,6 +108,7 @@ const page = async () => {
                   alt="avatar"
                   width={1000}
                   height={1000}
+                  priority
                   className="w-full h-80 object-cover rounded-md"
                 />
               </div>

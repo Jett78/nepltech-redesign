@@ -73,6 +73,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
           alt="avatar"
           width={1000}
           height={1000}
+          priority
           className="w-full lg:h-[60vh] md:h-[50vh] h-[40vh] object-cover "
         />
 
