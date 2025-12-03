@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Loader2 } from "lucide-react";
 import Link from "next/link";
-import React, { useState } from "react";
+import { useEffect, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import {
@@ -18,8 +18,12 @@ import {
 } from "@/components/ui/form";
 import { useForm } from "react-hook-form";
 import Image from "next/image";
-import toast from "react-hot-toast";
+import toast, { Toaster } from "react-hot-toast";
 import { AuthService } from "@/services/auth-service";
+
+const setCookie = (name: string, value: string) => {
+  document.cookie = `${name}=${value}; Path=/; Secure; SameSite=Lax; Max-Age=86400`;
+};
 
 const AdminLogin = () => {
   const {
@@ -28,8 +32,9 @@ const AdminLogin = () => {
     formState: { isSubmitting },
   } = useForm();
   const [showPassword, setShowPassword] = useState(false);
+  const [redirect, setRedirect] = useState(false);
 
-  const onSubmit = async (data: any) => { // eslint-disable-line @typescript-eslint/no-explicit-any
+  const onSubmit = async (data: any) => {// eslint-disable-line @typescript-eslint/no-explicit-any
     const { email, password } = data;
     try {
       const response = await AuthService.superadminLogin({
@@ -40,21 +45,32 @@ const AdminLogin = () => {
         const token = response.data.token;
         const role = response.data.roles[0].name;
         if (typeof window !== "undefined") {
-          document.cookie = `token=${token}; path=/; secure; samesite=None;`;
+          setCookie("token", token);
+
           if (role === "SUPERADMIN") {
-            document.cookie = `role=${role}; path=/; secure; samesite=None;`;
-            window.location.href = "/dashboard";
+            setCookie("role", role);
+            setRedirect(true);
+            toast.success("Login Success");
           } else {
-            toast.error(`User is not SuperAdmin`);
+            toast.error("User is not SuperAdmin");
           }
         }
       } else {
         toast.error(response.message);
+        alert(response.message);
       }
     } catch (error) {
-      console.error("Login error:", error);
+      if (error instanceof Error) {
+        toast.error(error.message);
+      }
     }
   };
+
+  useEffect(() => {
+    if (redirect) {
+      window.location.href = "/dashboard";
+    }
+  }, [redirect]);
   const formSchema = z.object({
     email: z
       .string()
@@ -75,6 +91,8 @@ const AdminLogin = () => {
 
   return (
     <div className="h-screen flex flex-col space-y-4 justify-center items-center w-full">
+      <Toaster position="top-right" reverseOrder={false} />
+
       <Link href="/">
         <Image
           src="/logo/logo.png"
@@ -129,6 +147,7 @@ const AdminLogin = () => {
                           className="border-gray-300 focus:border-[color:var(--primary)] focus:ring-[color:var(--primary)] h-12 pr-10 transition-all duration-300"
                         />
                         <button
+                          name="show-password"
                           type="button"
                           className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700 transition-colors"
                           onClick={() => setShowPassword(!showPassword)}
@@ -173,6 +192,7 @@ const AdminLogin = () => {
               />
 
               <Button
+                name="sign-in"
                 type="submit"
                 className="w-full h-11 bg-primarymain font-medium transition-all duration-200 hover:shadow-md hover:translate-y-[-1px]"
                 disabled={isSubmitting}

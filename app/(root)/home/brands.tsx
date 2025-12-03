@@ -42,6 +42,7 @@ const Brands = async () => {
                   height={300}
                   width={300}
                   alt="brand"
+                  loading="lazy"
                   className="w-26 mx-auto h-20 object-contain"
                 />
               </div>

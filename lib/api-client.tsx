@@ -15,6 +15,7 @@ export async function apiClient(
 
   const res = await fetch(url, {
     method,
+    cache: "no-store",
     headers: {
       ...(isFormData ? {} : { "Content-Type": "application/json" }),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),

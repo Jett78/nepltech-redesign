@@ -14,6 +14,7 @@ const PortfolioCard = ({ item }: { item: Portfolio }) => {
             width={1000}
             height={1000}
             alt="logo"
+            loading="lazy"
             className="w-full h-72  rounded-md group-hover:scale-110 ease-in-out duration-300"
           />
         </figure>

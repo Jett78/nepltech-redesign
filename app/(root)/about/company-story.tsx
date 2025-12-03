@@ -19,8 +19,8 @@ const CompanyStory = () => {
             About Us
           </h3>
           <h2 className="font-semibold  lg:text-4xl sm:text-3xl text-xl leading-[1.2]">
-            Building Digital <span className="text-primarymain  ">Solutions</span>{" "}
-            That Matter
+            Building Digital{" "}
+            <span className="text-primarymain  ">Solutions</span> That Matter
           </h2>
           <div className="   space-y-4 sm:text-base text-sm">
             <p className="leading-[1.8]">
@@ -41,6 +41,7 @@ const CompanyStory = () => {
             width={1000}
             height={1000}
             alt="logo"
+            priority
             className="w-full h-full object-cover"
           />
         </figure>
@@ -55,6 +56,7 @@ const CompanyStory = () => {
             width={1000}
             height={1000}
             alt="logo"
+            loading="lazy"
             className="w-full h-full object-cover"
           />
         </figure>

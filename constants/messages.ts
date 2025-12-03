@@ -51,6 +51,15 @@ export const MESSAGES = {
     NOT_FOUND: "Package not found",
     EXIST: "Already exist",
   },
+  CONTACT: {
+    CREATE_SUCCESS: "Contact created successfully",
+    UPDATE_SUCCESS: "Contact updated successfully",
+    DELETE_SUCCESS: "Contact deleted successfully",
+    FETCH_SUCCESS: "Contact fetch successfully",
+    ERROR: "Unable to Fetch Contact",
+    NOT_FOUND: "Contact not found",
+    EXIST: "Already exist",
+  },
   TESTIMONIAL: {
     CREATE_SUCCESS: "Testimonial created successfully",
     UPDATE_SUCCESS: "Testimonial updated successfully",

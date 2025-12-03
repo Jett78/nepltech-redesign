@@ -24,6 +24,7 @@ const Hero = () => {
           width={1000}
           height={1000}
           className="object-cover h-full w-full"
+          priority
         />
       </figure>
 

@@ -1,5 +1,6 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
+import useSWR from "swr";
 import PortfolioCard from "@/app/components/cards/portfolio-card";
 import NoData from "@/app/dashboard/no-data";
 import { portfolioService } from "@/services/portfolio-service";
@@ -10,42 +11,33 @@ interface Props {
   categories: string[];
 }
 
-const PortfolioSection: React.FC<Props> = ({ categories }) => {
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(
-    "all"
-  );
-  const [portfolio, setPortfolio] = useState<Portfolio[]>([]);
-  const [loading, setLoading] = useState(false);
-
-  const fetchPortfolio = async (category: string) => {
-    setLoading(true);
-    try {
-      let res: Portfolio[] = [];
-      if (category === "all") {
-        const allPortfolios = await portfolioService.fetchAllPortfolio();
-        res = allPortfolios.filter((p: Portfolio) => p.isPublished);
-      } else {
-        const categoryPortfolios =
-          await portfolioService.fetchPortfolioByCategory(category);
-        res = categoryPortfolios.filter((p: Portfolio) => p.isPublished);
-      }
-      setPortfolio(res);
-    } catch (error) {
-      console.error(MESSAGES.PORTFOLIO.ERROR, error);
-      setPortfolio([]);
-    } finally {
-      setLoading(false);
+const fetcher = async (category: string) => {
+  try {
+    if (category === "all") {
+      const all = await portfolioService.fetchAllPortfolio();
+      return all.filter((p: Portfolio) => p.isPublished);
+    } else {
+      const res = await portfolioService.fetchPortfolioByCategory(category);
+      return res.filter((p: Portfolio) => p.isPublished);
     }
-  };
+  } catch (error) {
+    console.error(MESSAGES.PORTFOLIO.ERROR, error);
+    return [];
+  }
+};
+
+const PortfolioSection: React.FC<Props> = ({ categories }) => {
+  const [selectedCategory, setSelectedCategory] = useState("all");
+
+  const { data: portfolio = [], isLoading } = useSWR(
+    ["portfolio", selectedCategory],
+    () => fetcher(selectedCategory),
+    { revalidateOnFocus: false }
+  );
 
   const handleCategoryClick = (category: string) => {
     setSelectedCategory(category);
-    fetchPortfolio(category);
   };
-
-  useEffect(() => {
-    fetchPortfolio("all");
-  }, []);
 
   return (
     <>
@@ -58,6 +50,7 @@ const PortfolioSection: React.FC<Props> = ({ categories }) => {
         >
           All
         </button>
+
         {categories.map((cat, index) => (
           <button
             key={index}
@@ -71,10 +64,11 @@ const PortfolioSection: React.FC<Props> = ({ categories }) => {
         ))}
       </div>
 
-      {loading ? (
+      {/* Loading Skeleton */}
+      {isLoading ? (
         <div className="grid lg:grid-cols-3 sm:grid-cols-2 gap-8">
-          {Array.from({ length: 6 }).map((_, index) => (
-            <div key={index}>
+          {Array.from({ length: 6 }).map((_, idx) => (
+            <div key={idx}>
               <div className="border bg-white p-3 rounded-md animate-pulse">
                 <div className="overflow-hidden rounded-md bg-gray-200 h-72 w-full"></div>
                 <div className="mt-4 mx-2 flex justify-between items-center">
@@ -90,7 +84,7 @@ const PortfolioSection: React.FC<Props> = ({ categories }) => {
         </div>
       ) : portfolio.length > 0 ? (
         <div className="grid lg:grid-cols-3 sm:grid-cols-2 gap-8">
-          {portfolio.map((item, index) => (
+          {portfolio.map((item: Portfolio, index: number) => (
             <PortfolioCard key={index} item={item} />
           ))}
         </div>

@@ -7,14 +7,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={` antialiased`}>
-        <div className="flex flex-col min-h-screen ">
-          <Header />
-          <div className="flex-1">{children}</div>
-          <Footer />
-        </div>
-      </body>
-    </html>
+    <div className="flex flex-col min-h-screen ">
+      <Header />
+      <div className="flex-1">{children}</div>
+      <Footer />
+    </div>
   );
 }
