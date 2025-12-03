@@ -14,7 +14,7 @@ const Footer = () => {
             <div>
               <Link href="/">
                 <Image
-                  src="/logo/logo.png"
+                  src="/logo/footerlogo.png"
                   width={100}
                   height={100}
                   alt="logo"
@@ -62,26 +62,27 @@ const Footer = () => {
               </div>
             </div>
 
-              <div className="flex flex-col w-full sm:items-center">
-                <h2 className="font-semibold sm:text-lg text-base text-white ">
-                  Quick Links
-                </h2>
-                <div className="space-y-4 sm:mt-8 mt-4 ">
-                  {navdata.map((item, index) => (
-                    <div key={index}>
-                      <Link href={item.path}>
-                        <h2 className=" text-white/80 text-xs font-medium ease-in-out duration-200 hover:text-white hover:scale-105">
-                          {item.name}
-                        </h2>
-                      </Link>
-                    </div>
-                  ))}
-                </div>
+            <div className="flex flex-col w-full sm:items-center">
+              <h2 className="font-semibold sm:text-lg text-base text-white ">
+                Quick Links
+              </h2>
+              <div className="space-y-4 sm:mt-8 mt-4 ">
+                {navdata.map((item, index) => (
+                  <div key={index}>
+                    <Link href={item.path}>
+                      <h2 className=" text-white/80 text-xs font-medium ease-in-out duration-200 hover:text-white hover:scale-105">
+                        {item.name}
+                      </h2>
+                    </Link>
+                  </div>
+                ))}
               </div>
+            </div>
           </div>
 
           <div>
             <iframe
+              name="google-map"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3533.4958153073253!2d85.3151778753565!3d27.67106667620333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb17000477c865%3A0xc8d8ea8f33bee317!2sNepal%20Tech%20Innovations%20Pvt.%20Ltd.!5e0!3m2!1sen!2snp!4v1762856675835!5m2!1sen!2snp"
               loading="lazy"
               height="full"
