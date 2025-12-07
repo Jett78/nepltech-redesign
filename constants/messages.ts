@@ -60,6 +60,12 @@ export const MESSAGES = {
     NOT_FOUND: "Contact not found",
     EXIST: "Already exist",
   },
+  ANALYTICS: {
+    FETCH_SUCCESS: "Analytics fetch successfully",
+    ERROR: "Unable to Fetch Analytics",
+    NOT_FOUND: "Analytics not found",
+    EXIST: "Already exist",
+  },
   TESTIMONIAL: {
     CREATE_SUCCESS: "Testimonial created successfully",
     UPDATE_SUCCESS: "Testimonial updated successfully",
