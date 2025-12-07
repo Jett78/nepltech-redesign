@@ -1,21 +1,30 @@
+"use client";
 import { Icon } from "@iconify/react";
 import Image from "next/image";
 import React from "react";
 import ContactForm from "./contact-form";
+import { motion } from "framer-motion";
 
 const ContactInfo = () => {
   return (
     <main className="mb-8 md:space-y-20 space-y-10">
       <section className="grid md:grid-cols-7 gap-8 ">
         <div className="col-span-3 space-y-8">
-          <Image
-            src="https://images.unsplash.com/photo-1703669020883-66f3e77ae929?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-            width={1000}
-            height={1000}
-            alt="logo"
-            priority
-            className="lg:block hidden w-full h-[70vh] object-cover rounded-md"
-          />
+          <motion.figure
+            initial={{ x: -80, opacity: 0 }}
+            whileInView={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            viewport={{ once: true, amount: 0.4 }}
+          >
+            <Image
+              src="https://images.unsplash.com/photo-1703669020883-66f3e77ae929?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              width={1000}
+              height={1000}
+              alt="logo"
+              priority
+              className="lg:block hidden w-full h-[70vh] object-cover rounded-md"
+            />
+          </motion.figure>
 
           <div className="flex flex-col  gap-4">
             <h2 className="md:text-xl text-lg font-semibold">Get in Touch</h2>

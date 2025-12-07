@@ -27,7 +27,7 @@ const Sidebar = () => {
             key={index}
             className={`${
               pathname === item.path
-                ? "bg-secondarymain    text-white "
+                ? "bg-blue-400    text-white "
                 : "hover:bg-zinc-100 "
             } flex  items-center rounded-md gap-2 p-2`}
           >

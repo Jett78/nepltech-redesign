@@ -9,6 +9,7 @@ import Loading from "../loading";
 import { apiClient } from "@/lib/api-client";
 import { API_ROUTES } from "@/constants/apiRoutes";
 import Cookies from "js-cookie";
+import Link from "next/link";
 type AdminLayoutProps = {
   children: React.ReactNode;
 };
@@ -58,13 +59,15 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
       <aside className="bg-white border-r col-span-2 lg:block hidden h-fit min-h-screen sticky top-0">
         {/* company logo */}
         <div className="h-16   flex justify-center items-center">
-          <Image
-            src="/logo/logo.png"
-            alt="logo"
-            width={1000}
-            height={1000}
-            className="w-40 h-10 object-contain"
-          />
+          <Link href="/">
+            <Image
+              src="/logo/logo.png"
+              alt="logo"
+              width={1000}
+              height={1000}
+              className="w-40 h-10 object-contain"
+            />
+          </Link>
         </div>
 
         {/* sidebar menu items */}

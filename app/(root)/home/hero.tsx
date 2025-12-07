@@ -1,5 +1,6 @@
 "use client";
-import Threads from "@/app/components/ui/threads";
+import { GridScan } from "@/components/ui/grid-scan";
+import Shuffle from "@/components/ui/shuffle";
 import { Icon } from "@iconify/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,9 +14,24 @@ const Hero = () => {
     }
   };
   return (
-    <div className="relative bg-white md:h-screen h-[70vh] flex flex-col justify-center items-center">
-      {/* checkbox */}
-      {/* <div className="absolute z-[0] pointer-events-none top-0 h-full w-full bg-[radial-gradient(#4343431f_1px,#b7b7b711_1px)] bg-[size:8px_8px]" /> */}
+    <div className="relative bg-black md:h-screen h-[70vh] flex flex-col justify-center items-center">
+      <div
+        style={{ position: "absolute" }}
+        className="md:h-screen h-[70vh] w-full absolute inset-0 top-0"
+      >
+        <GridScan
+          sensitivity={0.55}
+          lineThickness={0.2}
+          linesColor="#0c0000"
+          gridScale={0.1}
+          scanColor="#ff9f9f"
+          scanOpacity={0.4}
+          enablePost
+          bloomIntensity={0.6}
+          chromaticAberration={0.002}
+          noiseIntensity={0.01}
+        />
+      </div>
 
       <figure className="absolute inset-0 h-full w-full  opacity-10 z-[0] pointer-events-none">
         <Image
@@ -28,26 +44,41 @@ const Hero = () => {
         />
       </figure>
 
-      <div className="relative z-[2] lg:w-[60%] w-[85%] mx-auto md:space-y-8 space-y-6 flex flex-col items-center">
-        <h2 className="text-zinc-900 font-bold lg:text-5xl sm:text-4xl text-2xl  text-center leading-[1.3]">
-          <span className="text-primarymain   ">Code</span> is our craft,
-          <span className="text-secondarymain   "> Design</span> is our
-          language
+      <div className="relative z-[2] lg:w-[70%] w-[85%] mx-auto md:space-y-8 space-y-6 flex flex-col items-center">
+        <h2 className="text-white font-bold lg:text-6xl md:text-5xl sm:text-4xl text-2xl  text-center leading-[1.3]">
+          <span className="text-red-500   ">Code</span> is our craft,
+          <span className="text-blue-500   "> Design</span> is our <br />
+          <Shuffle
+            text="Language"
+            shuffleDirection="right"
+            duration={1}
+            animationMode="evenodd"
+            shuffleTimes={1}
+            ease="power3.out"
+            stagger={0.03}
+            threshold={0.1}
+            triggerOnce={true}
+            triggerOnHover={true}
+            respectReducedMotion={true}
+            loop={true}
+            className="p-2"
+          />
         </h2>
-        <p className="font-medium text-black/70 text-center lg:w-[70%] mx-auto md:text-base text-xs leading-[1.8]">
+        <p className="font-medium text-white/70 text-center lg:w-[70%] mx-auto md:text-base text-xs leading-[1.8]">
           Every line of code, every curve of design — made with purpose.
         </p>
+
         <Link href="/contact">
           <button
             name="get-a-quote"
-            className="rounded-full bg-black hover:bg-secondarymain ease-in-out duration-200 px-4 py-2 text-white text-sm font-medium flex items-center gap-2"
+            className="rounded-full bg-gradient-to-tr from-primarymain/80 to-secondarymain/80 hover:bg-secondarymain ease-in-out duration-200 px-4 py-2 text-white text-sm font-medium flex items-center gap-2"
           >
             <Icon icon="stash:arrow-right-duotone" width="24" height="24" /> Get
             a Quote
           </button>
         </Link>
       </div>
-      <div
+      {/* <div
         className="opacity-60 md:block hidden"
         style={{ width: "100%", height: "650px", position: "absolute" }}
       >
@@ -56,7 +87,7 @@ const Hero = () => {
           distance={0.8}
           enableMouseInteraction={false}
         />
-      </div>
+      </div> */}
       <div className="z-[2] absolute left-1/2 -translate-x-1/2 bottom-5  ">
         <button
           name="scroll-to-service"
