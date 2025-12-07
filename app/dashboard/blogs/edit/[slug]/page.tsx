@@ -11,7 +11,7 @@ import Image from "next/image";
 import { Loader } from "lucide-react";
 import toast from "react-hot-toast";
 import { MESSAGES } from "@/constants/messages";
-import BreadCrumbs from "@/app/components/ui/bread-crumb";
+import BreadCrumbs from "@/components/ui/bread-crumb";
 import { Switch } from "@/components/ui/switch";
 
 const BlogsUpdate = () => {

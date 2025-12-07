@@ -4,9 +4,16 @@ import Link from "next/link";
 import React from "react";
 import { portfolioService } from "@/services/portfolio-service";
 import { Portfolio } from "@/types/portfolio";
-import DashboardPortfolioCard from "@/app/components/cards/dashboard-cards/dashboard-portfolio-card";
+import {
+  Table,
+  TableBody,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { MESSAGES } from "@/constants/messages";
 import NoData from "../no-data";
+import PortfolioTable from "@/components/tables/portfolio-table";
 
 const PortfolioPage = async () => {
   let portfolio: Portfolio[] = [];
@@ -31,11 +38,26 @@ const PortfolioPage = async () => {
       </div>
 
       {portfolio.length > 0 ? (
-        <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-          {portfolio.map((portfolio) => (
-            <DashboardPortfolioCard key={portfolio.id} portfolio={portfolio} />
-          ))}
-        </div>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Portfolio Name</TableHead>
+              <TableHead>Category</TableHead>
+              <TableHead className="hidden md:table-cell">
+                Cover Image
+              </TableHead>
+              <TableHead className="hidden md:table-cell">Status</TableHead>
+              <TableHead className="hidden md:table-cell">Created At</TableHead>
+              <TableHead>Actions</TableHead>
+            </TableRow>
+          </TableHeader>
+
+          <TableBody>
+            {portfolio.map((por) => (
+              <PortfolioTable key={por.id} por={por} />
+            ))}
+          </TableBody>
+        </Table>
       ) : (
         <NoData />
       )}

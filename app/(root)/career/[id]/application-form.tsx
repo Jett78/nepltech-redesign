@@ -1,5 +1,5 @@
 "use client";
-import SpringModal from "@/app/components/spring-modal";
+import SpringModal from "@/components/spring-modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { MESSAGES } from "@/constants/messages";

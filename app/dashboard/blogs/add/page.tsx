@@ -11,7 +11,7 @@ import toast from "react-hot-toast";
 import { Loader } from "lucide-react";
 import { MESSAGES } from "@/constants/messages";
 import { useRouter } from "next/navigation";
-import BreadCrumbs from "@/app/components/ui/bread-crumb";
+import BreadCrumbs from "@/components/ui/bread-crumb";
 
 const BlogsAdd = () => {
   const router = useRouter();

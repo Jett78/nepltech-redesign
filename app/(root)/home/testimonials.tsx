@@ -1,4 +1,4 @@
-import TestimonialSlider from "@/app/components/cards/sliders/testimonial-slider";
+import TestimonialSlider from "@/components/sliders/testimonial-slider";
 import { MESSAGES } from "@/constants/messages";
 import { testimonialService } from "@/services/testimonial-service";
 import { Testimonial } from "@/types/testimonial";

@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import ReactQuillEditor from "@/lib/react-quill";
 import { useParams, useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import BreadCrumbs from "@/app/components/ui/bread-crumb";
+import BreadCrumbs from "@/components/ui/bread-crumb";
 import { Loader } from "lucide-react";
 import { MESSAGES } from "@/constants/messages";
 import { careerService } from "@/services/career-service";

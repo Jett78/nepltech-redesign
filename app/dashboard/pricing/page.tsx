@@ -4,9 +4,9 @@ import React from "react";
 import Link from "next/link";
 import { pricingService } from "@/services/pricing-service";
 import { Pricing } from "@/types/pricing";
-import DashboardPackageCard from "@/app/components/cards/dashboard-cards/dashboard-package-card";
 import NoData from "../no-data";
 import { MESSAGES } from "@/constants/messages";
+import DashboardPackageCard from "@/components/cards/dashboard-cards/dashboard-package-card";
 
 const page = async () => {
   let pricing: Pricing[] = [];
