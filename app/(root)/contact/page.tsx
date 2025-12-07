@@ -49,7 +49,7 @@ export const metadata = {
 
 const page = () => {
   return (
-    <div className="lg:mt-32  mt-26  max-w-7xl xl:mx-auto mx-4">
+    <div className="lg:mt-32  mt-20  max-w-7xl xl:mx-auto mx-4">
       <ContactInfo />
     </div>
   );

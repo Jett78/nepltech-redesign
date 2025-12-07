@@ -1,5 +1,6 @@
 "use client";
-import SpringModal from "@/app/components/spring-modal";
+import PrimaryButton from "@/components/button/primary-button";
+import SpringModal from "@/components/spring-modal";
 import { MESSAGES } from "@/constants/messages";
 import { contactService } from "@/services/inbox-service";
 import { Loader } from "lucide-react";
@@ -33,12 +34,7 @@ const ContactForm = () => {
 
       await contactService.createContact(formData);
       toast.success(MESSAGES.PORTFOLIO.CREATE_SUCCESS);
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        message: "",
-      });
+
       setIsOpen(true);
     } catch (error) {
       if (error instanceof Error) {
@@ -46,6 +42,12 @@ const ContactForm = () => {
       }
     } finally {
       setLoading(false);
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        message: "",
+      });
     }
   };
   return (
@@ -112,19 +114,7 @@ const ContactForm = () => {
           />
         </div>
 
-        <button
-          name="submit-contact-form"
-          className="rounded-full bg-green-500 hover:bg-secondarymain ease-in-out duration-300 px-4 py-2 text-white text-sm font-medium flex items-center gap-2"
-        >
-          {loading ? (
-            <div className="flex gap-2">
-              <Loader className="animate-spin h-4 w-4" />
-              Submitting
-            </div>
-          ) : (
-            "Submit"
-          )}
-        </button>
+        <PrimaryButton title="Submit" type="submit" />
 
         {loading && (
           <div className="fixed inset-0 z-50 flex items-center justify-center backdrop-blur-sm bg-black/40">

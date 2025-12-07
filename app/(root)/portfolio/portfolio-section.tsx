@@ -1,11 +1,12 @@
 "use client";
 import React, { useState } from "react";
 import useSWR from "swr";
-import PortfolioCard from "@/app/components/cards/portfolio-card";
 import NoData from "@/app/dashboard/no-data";
 import { portfolioService } from "@/services/portfolio-service";
 import { Portfolio } from "@/types/portfolio";
 import { MESSAGES } from "@/constants/messages";
+import { motion } from "framer-motion";
+import PortfolioCard from "@/components/cards/portfolio-card";
 
 interface Props {
   categories: string[];
@@ -41,25 +42,47 @@ const PortfolioSection: React.FC<Props> = ({ categories }) => {
 
   return (
     <>
-      <div className="flex flex-wrap justify-center mb-8 gap-4">
+      <div className="flex flex-wrap justify-center mb-8 gap-2 md:gap-4 relative">
+        {/* ALL tab */}
         <button
-          className={`px-4 py-2 rounded-md border font-medium md:text-base text-sm ${
-            selectedCategory === "all" ? "bg-blue-500 text-white" : "bg-white"
-          }`}
           onClick={() => handleCategoryClick("all")}
+          className={`relative px-4 py-1.5 md:py-2 rounded-md text-sm md:text-base font-medium ${
+            selectedCategory === "all"
+              ? "text-white"
+              : "text-slate-600 hover:text-slate-800 bg-white border"
+          }`}
         >
-          All
+          <span className="relative z-2">All</span>
+
+          {selectedCategory === "all" && (
+            <motion.span
+              layoutId="portfolio-pill"
+              transition={{ type: "spring", duration: 0.5 }}
+              className="absolute inset-0 bg-blue-500 rounded-md"
+            />
+          )}
         </button>
 
-        {categories.map((cat, index) => (
+        {/* Dynamic category tabs */}
+        {categories.map((cat) => (
           <button
-            key={index}
-            className={`px-4 py-2 rounded-md border font-medium md:text-base text-sm capitalize ${
-              selectedCategory === cat ? "bg-blue-500 text-white" : "bg-white"
-            }`}
+            key={cat}
             onClick={() => handleCategoryClick(cat)}
+            className={`relative px-4 py-1.5 md:py-2 rounded-md text-sm md:text-base font-medium capitalize ${
+              selectedCategory === cat
+                ? "text-white"
+                : "text-slate-600 hover:text-slate-800 bg-white border"
+            }`}
           >
-            {cat.replace(/-/g, " ")}
+            <span className="relative z-2">{cat.replace(/-/g, " ")}</span>
+
+            {selectedCategory === cat && (
+              <motion.span
+                layoutId="portfolio-pill"
+                transition={{ type: "spring", duration: 0.5 }}
+                className="absolute inset-0 bg-blue-500 rounded-md"
+              />
+            )}
           </button>
         ))}
       </div>

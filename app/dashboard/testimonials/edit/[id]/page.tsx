@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import BreadCrumbs from "@/app/components/ui/bread-crumb";
+import BreadCrumbs from "@/components/ui/bread-crumb";
 import { useParams, useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { testimonialService } from "@/services/testimonial-service";

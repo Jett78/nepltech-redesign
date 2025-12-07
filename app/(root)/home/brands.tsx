@@ -1,8 +1,8 @@
+import BrandSlider from "@/components/sliders/brand-slider";
 import NoData from "@/app/dashboard/no-data";
 import { MESSAGES } from "@/constants/messages";
 import { brandService } from "@/services/brand-service";
 import { Brand } from "@/types/brand";
-import Image from "next/image";
 import React from "react";
 
 const Brands = async () => {
@@ -31,22 +31,8 @@ const Brands = async () => {
         </div>
 
         {brand.length > 0 ? (
-          <div className="grid md:grid-cols-6 sm:grid-cols-5 grid-cols-3 gap-6 md:mt-16 mt-8">
-            {brand.map((item, index) => (
-              <div
-                key={index}
-                className="bg-white ease-in-out duration-100 hover:scale-105 px-4 py-2 rounded-md"
-              >
-                <Image
-                  src={item.imageUrl}
-                  height={300}
-                  width={300}
-                  alt="brand"
-                  loading="lazy"
-                  className="w-26 mx-auto h-20 object-contain"
-                />
-              </div>
-            ))}
+          <div className=" md:mt-16 mt-8 ">
+            <BrandSlider brand={brand} />
           </div>
         ) : (
           <NoData />

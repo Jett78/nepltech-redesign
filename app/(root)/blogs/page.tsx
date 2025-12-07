@@ -1,13 +1,13 @@
 import Image from "next/image";
 import React from "react";
 import Cta from "../home/cta";
-import BlogsCard from "@/app/components/cards/blogs-card";
 import { Icon } from "@iconify/react";
 import Link from "next/link";
 import { Blog } from "@/types/blogs";
 import { blogService } from "@/services/blog-service";
 import { MESSAGES } from "@/constants/messages";
 import NoData from "@/app/dashboard/no-data";
+import BlogsCard from "@/components/cards/blogs-card";
 
 export const metadata = {
   metadataBase: new URL(

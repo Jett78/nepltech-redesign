@@ -5,8 +5,8 @@ import Link from "next/link";
 import NoData from "../no-data";
 import { Testimonial } from "@/types/testimonial";
 import { testimonialService } from "@/services/testimonial-service";
-import DashboardTestimonialCard from "@/app/components/cards/dashboard-cards/dashboard-testimonial-card";
 import { MESSAGES } from "@/constants/messages";
+import DashboardTestimonialCard from "@/components/cards/dashboard-cards/dashboard-testimonial-card";
 
 const page = async () => {
   let testimonial: Testimonial[] = [];

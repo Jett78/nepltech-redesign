@@ -4,9 +4,9 @@ import React from "react";
 import Link from "next/link";
 import { Career } from "@/types/career";
 import { careerService } from "@/services/career-service";
-import DashboardCareerCard from "@/app/components/cards/dashboard-cards/dashboard-career.card";
 import { MESSAGES } from "@/constants/messages";
 import NoData from "../no-data";
+import DashboardCareerCard from "@/components/cards/dashboard-cards/dashboard-career.card";
 
 const page = async () => {
   let jobs: Career[] = [];

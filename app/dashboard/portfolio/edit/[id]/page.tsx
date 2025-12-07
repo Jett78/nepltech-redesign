@@ -18,7 +18,7 @@ import { Loader } from "lucide-react";
 import S3UploadForm from "@/lib/s3-upload";
 import Image from "next/image";
 import { MESSAGES } from "@/constants/messages";
-import BreadCrumbs from "@/app/components/ui/bread-crumb";
+import BreadCrumbs from "@/components/ui/bread-crumb";
 import { Switch } from "@/components/ui/switch";
 
 const PortfolioEdit = () => {

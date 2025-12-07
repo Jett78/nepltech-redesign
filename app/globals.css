@@ -37,6 +37,13 @@ body {
   }
 }
 
+.slick-slide>div {
+  padding: 0 4px;
+  
+
+}
+
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

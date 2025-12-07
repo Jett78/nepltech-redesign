@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { brandService } from "@/services/brand-service";
 import { MESSAGES } from "@/constants/messages";
-import BreadCrumbs from "@/app/components/ui/bread-crumb";
+import BreadCrumbs from "@/components/ui/bread-crumb";
 import S3UploadForm from "@/lib/s3-upload";
 import { Loader } from "lucide-react";
 

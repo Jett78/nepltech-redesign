@@ -10,7 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import BreadCrumbs from "@/app/components/ui/bread-crumb";
+import BreadCrumbs from "@/components/ui/bread-crumb";
 import { useParams, useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { pricingService } from "@/services/pricing-service";

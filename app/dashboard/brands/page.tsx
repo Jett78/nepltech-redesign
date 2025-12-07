@@ -4,9 +4,16 @@ import React from "react";
 import Link from "next/link";
 import { Brand } from "@/types/brand";
 import { brandService } from "@/services/brand-service";
-import DashboardBrandCard from "@/app/components/cards/dashboard-cards/dashboard-brand-card";
 import NoData from "../no-data";
 import { MESSAGES } from "@/constants/messages";
+import BrandTable from "@/components/tables/brand-table";
+import {
+  Table,
+  TableBody,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 const page = async () => {
   let brand: Brand[] = [];
@@ -29,11 +36,25 @@ const page = async () => {
       </div>
 
       {brand.length > 0 ? (
-        <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-          {brand.map((brand) => (
-            <DashboardBrandCard key={brand.id} brand={brand} />
-          ))}
-        </div>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Brand Name</TableHead>
+              <TableHead className="hidden md:table-cell">
+                Cover Image
+              </TableHead>
+              <TableHead className="hidden md:table-cell">Status</TableHead>
+              <TableHead className="hidden md:table-cell">Created At</TableHead>
+              <TableHead>Actions</TableHead>
+            </TableRow>
+          </TableHeader>
+
+          <TableBody>
+            {brand.map((brand) => (
+              <BrandTable key={brand.id} brand={brand} />
+            ))}
+          </TableBody>
+        </Table>
       ) : (
         <NoData />
       )}

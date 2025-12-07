@@ -1,7 +1,9 @@
 "use client";
+import { containerVariants, itemVariantsY } from "@/lib/motion";
 import React from "react";
 import CountUp from "react-countup";
 import { useInView } from "react-intersection-observer";
+import { motion } from "framer-motion";
 
 const CountStats = () => {
   const { ref, inView } = useInView({ triggerOnce: true });
@@ -10,9 +12,16 @@ const CountStats = () => {
       <div className="bg-gradient-to-br from-red-600/50 to-blue-600/50  absolute inset-0" />
 
       <div className="absolute max-w-7xl w-full xl:mx-auto px-4 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2  ">
-        <div className="grid lg:grid-cols-4 md:gap-8 gap-4 grid-cols-2  rounded-lg">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.2 }}
+          className="grid lg:grid-cols-4 md:gap-8 gap-4 grid-cols-2  rounded-lg"
+        >
           {details.map((item, index) => (
-            <div
+            <motion.div
+              variants={itemVariantsY}
               key={index}
               className="flex flex-col items-center justify-center md:gap-4 gap-2 bg-white  rounded-md  sm:p-8 p-4"
             >
@@ -33,9 +42,9 @@ const CountStats = () => {
               <p className="font-medium text-lighttext md:text-base text-xs text-center">
                 {item.text}
               </p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </main>
   );

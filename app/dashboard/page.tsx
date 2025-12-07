@@ -1,8 +1,61 @@
-"use client";
-import Analysis from "@/components/analysis";
+import SimpleBarChart from "@/components/analysis";
+import { MESSAGES } from "@/constants/messages";
+import { analyticsService } from "@/services/analyticsService";
+import { Analytics, CountValue } from "@/types/analytics";
 import Image from "next/image";
 
-const DashboardOverview = () => {
+const DashboardOverview = async () => {
+  let countValues: CountValue;
+  let viewsByCountry: { name: string; views: number }[] = [];
+
+  try {
+    countValues = await analyticsService.fetchCountValues();
+    const viewsResponse = await analyticsService.fetchAnalytics();
+    viewsByCountry = viewsResponse.map((item: Analytics) => ({
+      name: item.country,
+      views: item._count.country,
+    }));
+  } catch (error) {
+    console.error(MESSAGES.ANALYTICS.ERROR, error);
+    countValues = {
+      inbox: 0,
+      portfolio: 0,
+      career: 0,
+      brand: 0,
+    };
+  }
+
+  const overviewdata = [
+    {
+      title: "Portfolio",
+      num: `${countValues?.portfolio}`,
+      href: "/dashboard/portfolio",
+      icon: "/icons/portfolio.png",
+    },
+
+    {
+      title: "Brands",
+      num: `${countValues?.brand}`,
+      href: "/dashboard/brand",
+
+      icon: "/icons/brand.png",
+    },
+    {
+      title: "Careers",
+      num: `${countValues?.career}`,
+      href: "/dashboard/career",
+
+      icon: "/icons/career.png",
+    },
+    {
+      title: "Inbox",
+      num: `${countValues?.inbox}`,
+      href: "/dashboard/quote",
+
+      icon: "/icons/gmail.png",
+    },
+  ];
+
   return (
     <div>
       <div className="grid lg:grid-cols-4 grid-cols-2  gap-4 ">
@@ -33,32 +86,11 @@ const DashboardOverview = () => {
         ))}
       </div>
 
-      <Analysis />
+      <div className="w-full overflow-x-hidden p-4 bg-white rounded-md mt-6 border">
+        <SimpleBarChart data={viewsByCountry} />
+      </div>
     </div>
   );
 };
 
 export default DashboardOverview;
-
-const overviewdata = [
-  {
-    title: "Portfolio",
-    num: `15`,
-    icon: "/icons/portfolio.png",
-  },
-  {
-    title: "Brands",
-    num: "8",
-    icon: "/icons/brand.png",
-  },
-  {
-    title: "Packages",
-    num: "3",
-    icon: "/icons/price.png",
-  },
-  {
-    title: "Inboxes",
-    num: "5",
-    icon: "/icons/gmail.png",
-  },
-];

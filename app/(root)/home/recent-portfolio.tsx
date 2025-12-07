@@ -1,4 +1,4 @@
-import PortfolioSlider from "@/app/components/cards/sliders/portfolio-slider";
+import PortfolioSlider from "@/components/sliders/portfolio-slider";
 import { MESSAGES } from "@/constants/messages";
 import { portfolioService } from "@/services/portfolio-service";
 import { Portfolio } from "@/types/portfolio";

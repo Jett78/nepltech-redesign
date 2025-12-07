@@ -4,8 +4,8 @@ import Link from "next/link";
 import { blogService } from "@/services/blog-service";
 import { Blog } from "@/types/blogs";
 import NoData from "../no-data";
-import DashboardBlogCard from "@/app/components/cards/dashboard-cards/dashboard-blog-card";
 import { MESSAGES } from "@/constants/messages";
+import DashboardBlogCard from "@/components/cards/dashboard-cards/dashboard-blog-card";
 
 const Page = async () => {
   let blogs: Blog[] = [];

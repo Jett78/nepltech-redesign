@@ -1,5 +1,5 @@
-import Header from "../components/layout/header/page";
-import Footer from "../components/layout/footer/page";
+import Footer from "@/components/layout/footer/page";
+import Header from "@/components/layout/header/page";
 
 export default function RootLayout({
   children,

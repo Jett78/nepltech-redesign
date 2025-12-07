@@ -69,6 +69,10 @@ export const API_ROUTES = {
     FETCH_ALL_CONTACT: withBase("/contact/fetch-all-contact"),
     DELETE_CONTACT: withBase("/contact/delete-contact"),
   },
+  ANALYTICS: {
+    FETCH_COUNT_VALUES: withBase("/analytics/fetch-count-values"),
+    FETCH_ANALYTICS: withBase("/analytics/fetch-analytics"),
+  },
 
   S3: {
     S3_UPLOAD: withBase("/upload"),
