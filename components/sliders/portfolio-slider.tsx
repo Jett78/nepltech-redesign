@@ -1,13 +1,13 @@
 "use client";
 import { Icon } from "@iconify/react";
-import Link from "next/link";
 import React, { useRef } from "react";
-import PortfolioCard from "../portfolio-card";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
 import { Portfolio } from "@/types/portfolio";
 import NoData from "@/app/dashboard/no-data";
+import PrimaryButton from "../button/primary-button";
+import PortfolioCard from "../cards/portfolio-card";
 
 const PortfolioSlider = ({ portfolio }: { portfolio: Portfolio[] }) => {
   const sliderRef = useRef<Slider | null>(null);
@@ -96,16 +96,9 @@ const PortfolioSlider = ({ portfolio }: { portfolio: Portfolio[] }) => {
                 </button>
               </div>
 
-              <Link href="/portfolio">
-                <button className="w-fit mt-10 mx-auto rounded-full bg-green-500 hover:bg-secondarymain ease-in-out duration-200 px-4 py-2 text-white text-sm font-medium flex items-center gap-2">
-                  <Icon
-                    icon="stash:arrow-right-duotone"
-                    width="24"
-                    height="24"
-                  />{" "}
-                  See More
-                </button>
-              </Link>
+              <div className="flex justify-center ">
+                <PrimaryButton title="View All Works" href="/portfolio" />
+              </div>
             </div>
           ) : (
             <div className="grid lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 gap-6">

@@ -36,7 +36,7 @@ export const HoverEffect = ({
       y: 0,
       transition: {
         duration: 0.4,
-        ease: "easeOut", 
+        ease: "easeOut",
       },
     },
   };
@@ -86,7 +86,9 @@ export const HoverEffect = ({
               {item.icon}
             </p>
             <h2 className="font-semibold md:text-lg">{item.title}</h2>
-            <p className="text-black md:text-sm text-xs leading-[1.8]">{item.description}</p>
+            <p className="text-black md:text-sm text-xs leading-[1.8]">
+              {item.description}
+            </p>
           </div>
         </motion.div>
       ))}
