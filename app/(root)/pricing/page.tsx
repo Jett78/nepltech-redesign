@@ -55,7 +55,7 @@ const Pricing = () => {
         <div className="flex flex-col justify-center items-center">
           <h2 className=" sm:text-3xl text-xl font-bold text-center">
             {" "}
-            <span className="text-primarymain ">Digital Marketting </span>
+            <span className="text-primarymain ">Digital Marketing </span>
             Packages
           </h2>
           <p className=" mt-2 text-center sm:text-sm text-xs">
