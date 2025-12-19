@@ -66,7 +66,7 @@ const BrandTable = ({ brand }: { brand: Brand }) => {
         <TableCell>
           {" "}
           <div className="flex items-center gap-1">
-            <Link href={`/dashboard/brand/edit/${brand.id}`}>
+            <Link href={`/dashboard/brands/edit/${brand.id}`}>
               <Icon
                 icon="lucide:edit"
                 width="20"
