@@ -98,20 +98,31 @@ const ApplicationForm = () => {
   }, [id]);
   const validateForm = () => {
     let valid = true;
-    const newErrors = {
-      ...errors,
-    };
+    const newErrors = { ...errors };
+    const missingFields: string[] = [];
 
+    // Resume validation
     if (!formData.resumeUrl) {
-      newErrors.resumeUrl = " resumeUrl is required";
-      toast.error(" resumeUrl is required");
+      newErrors.resumeUrl = "Resume is required";
+      missingFields.push("Resume");
       valid = false;
+    } else {
+      newErrors.resumeUrl = "";
     }
+
+    // Cover letter validation
     if (!formData.coverLetter) {
-      newErrors.coverLetter = " coverLetter are required";
-      toast.error(" coverLetter are required");
+      newErrors.coverLetter = "Cover Letter is required";
+      missingFields.push("Cover Letter");
       valid = false;
+    } else {
+      newErrors.coverLetter = "";
     }
+
+    if (!valid) {
+      toast.error(`Please upload: ${missingFields.join(", ")}`);
+    }
+
     setErrors(newErrors);
     return valid;
   };
@@ -128,6 +139,7 @@ const ApplicationForm = () => {
       };
       await careerService.applyCareer(payload);
       toast.success(MESSAGES.CAREER.UPDATE_SUCCESS);
+
       setIsOpen(true);
       router.push("/careers");
     } catch (error) {
@@ -138,6 +150,8 @@ const ApplicationForm = () => {
       setSubmitting(false);
     }
   };
+
+
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 w-full">
@@ -190,8 +204,12 @@ const ApplicationForm = () => {
               id={"pdf"}
               multiple={false}
               onUploadComplete={handleUploadPDF}
-              isrequired={true}
             />
+            {errors.resumeUrl && (
+              <p className="text-red-500 text-sm mt-1 font-medium">
+                {errors.resumeUrl}
+              </p>
+            )}
           </div>
           <div className="space-y-4">
             <label className="text-xs text-lighttext font-medium">
@@ -202,8 +220,12 @@ const ApplicationForm = () => {
               id={"cover"}
               multiple={false}
               onUploadComplete={handleUploadCoverLetter}
-              isrequired={true}
             />
+            {errors.coverLetter && (
+              <p className="text-red-500 text-sm mt-1 font-medium">
+                {errors.coverLetter}
+              </p>
+            )}
           </div>
         </div>
       </section>
