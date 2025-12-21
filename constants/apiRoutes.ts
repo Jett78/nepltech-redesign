@@ -8,6 +8,9 @@ export const API_ROUTES = {
   },
   AUTH: {
     SUPERADMIN_LOGIN: withBase("/auth/login"),
+    SEND_FORGOT_PASSWORD_LINK: withBase("/auth/forget-password-email-otp"),
+    CHANGE_PASSWORD: withBase("/auth/reset-password"),
+    VERIFY_FORGOT_PASSWORD_OTP: withBase("/auth/verify-forgot-password-otp"),
   },
 
   BLOG: {
