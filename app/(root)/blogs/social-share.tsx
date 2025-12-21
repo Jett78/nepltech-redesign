@@ -3,7 +3,7 @@ import Image from "next/image";
 import React from "react";
 
 const SocialShare = ({ slug, title }: { slug: string; title: string }) => {
-  const shareUrl = `${process.env.NEXT_PUBLIC_SERVER_URL}/product/${slug}`;
+  const shareUrl = `https://nepaltechinnov.com/blogs/${slug}`;
   const encodedTitle = encodeURIComponent(title);
   const encodedURL = encodeURIComponent(shareUrl);
 
