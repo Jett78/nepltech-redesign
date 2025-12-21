@@ -70,7 +70,7 @@ const Header = () => {
           ))}
         </nav>
 
-        <Link href="https://wa.me/970-3808520" target="_blank">
+        <Link href="https://wa.me/9703808520" target="_blank">
           <button
             name="whatsapp"
             className="sm:flex hidden  rounded-full bg-green-500 hover:bg-green-400 px-2 cursor-pointer hover:scale-110 ease-in-out duration-200 py-2 text-white text-sm font-medium  items-center gap-2"
