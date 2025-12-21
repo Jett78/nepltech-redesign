@@ -31,7 +31,7 @@ const Hero2 = () => {
           priority
         />
       </figure>
-      <div className=" md:h-screen h-[60vh] grid md:grid-cols-2  items-center gap-2  max-w-7xl xl:mx-auto mx-4">
+      <div className=" md:h-screen h-[75vh] grid md:grid-cols-2  items-center gap-2  max-w-7xl xl:mx-auto mx-4">
         <motion.div
           variants={containerVariants}
           initial="hidden"

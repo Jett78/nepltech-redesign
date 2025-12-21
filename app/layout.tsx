@@ -8,16 +8,23 @@ const montserrat = Montserrat({
   display: "swap",
 });
 
+const APP_NAME =
+  process.env.NEXT_PUBLIC_APP_NAME || "Nepal Tech Innovations";
+
+const APP_DESCRIPTION =
+  process.env.NEXT_PUBLIC_APP_DESCRIPTION ||
+  "Nepal Tech Innovations is a leading IT company in Nepal providing web, app, and software development services.";
+
+const SERVER_URL =
+  process.env.NEXT_PUBLIC_SERVER_URL || "https://nepaltechinnov.com";
+
 export const metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SERVER_URL ?? "http://nepaltechinnov.com/"
-  ),
+  metadataBase: new URL(SERVER_URL),
 
   keywords: [
     "Nepal Tech Innovations",
     "innovate tech nepal",
     "Nepal Tech",
-    "Nepal Tech Innov",
     "IT Company in Nepal",
     "Best Tech Company Nepal",
     "Web Development Company Nepal",
@@ -26,24 +33,21 @@ export const metadata = {
     "Digital Marketing Agency Nepal",
     "Graphic Design Company Nepal",
     "Social Media Marketing Nepal",
-    "Best web development company in Nepal",
-    "Leading software company in Nepal",
-    "Top IT services provider in Kathmandu",
-    "Affordable app development company Nepal",
-    "Hire web developers in Nepal",
   ],
 
   title: {
-    default: `${process.env.NEXT_PUBLIC_APP_NAME}`,
-    template: `%s | ${process.env.NEXT_PUBLIC_APP_NAME}`,
+    default: APP_NAME,
+    template: `%s | ${APP_NAME}`,
   },
-  description: `${process.env.NEXT_PUBLIC_APP_DESCRIPTION}`,
+
+  description: APP_DESCRIPTION,
+
   openGraph: {
-    description: `${process.env.NEXT_PUBLIC_APP_DESCRIPTION}`,
-    title: `${process.env.NEXT_PUBLIC_APP_NAME}`,
+    title: APP_NAME,
+    description: APP_DESCRIPTION,
     type: "website",
-    url: `${process.env.NEXT_PUBLIC_SERVER_URL}`,
-    site_name: `${process.env.NEXT_PUBLIC_APP_NAME}`,
+    url: SERVER_URL,
+    site_name: APP_NAME,
     images: [
       {
         url: "/logo/logo.png",
@@ -53,10 +57,12 @@ export const metadata = {
       },
     ],
   },
+
   icons: {
     icon: "/logo/bgwhite-logo.png",
   },
 };
+
 
 export default function RootLayout({
   children,
