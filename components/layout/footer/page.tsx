@@ -54,7 +54,7 @@ const Footer = () => {
               <div className=" flex gap-2 ">
                 {connectdata.map((item, index) => (
                   <div key={index}>
-                    <Link href={item.path} className="flex items-center gap-2">
+                    <Link href={item.path} target="_blank" className="flex items-center gap-2">
                       <span className="">{item.icon}</span>
                     </Link>
                   </div>
@@ -144,7 +144,7 @@ const connectdata = [
   },
   {
     name: "Whatsapp",
-    path: "https://wa.me/970-3808520",
+    path: "https://wa.me/9703808520",
 
     icon: <Icon icon="mdi:whatsapp" width="24" height="24" />,
   },
