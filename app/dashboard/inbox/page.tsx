@@ -128,22 +128,17 @@ const ContactInbox = () => {
                                       {selectedContact.email}
                                     </p>
                                   </div>
-                                  <div className="space-y-2">
+                                  <div className="space-y-2 col-span-2">
                                     <Label className="text-xs">Contact</Label>
                                     <p className="border rounded-md md:p-3 p-2 text-start overflow-x-auto">
                                       {selectedContact.phone}
                                     </p>
                                   </div>
-                                  <div className="space-y-2">
-                                    <Label className="text-xs">Address</Label>
-                                    <p className="border rounded-md md:p-3 p-2 text-start overflow-x-auto">
-                                      {selectedContact.address}
-                                    </p>
-                                  </div>
+                                 
                                   <div className="space-y-2 col-span-2">
                                     <Label className="text-xs">Message</Label>
                                     <p className="border h-20 rounded-md md:p-3 p-2 text-start overflow-x-auto">
-                                      {selectedContact.phone}
+                                      {selectedContact.message}
                                     </p>
                                   </div>
                                 </div>
