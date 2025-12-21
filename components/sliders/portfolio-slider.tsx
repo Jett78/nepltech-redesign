@@ -33,9 +33,9 @@ const PortfolioSlider = ({ portfolio }: { portfolio: Portfolio[] }) => {
         },
       },
       {
-        breakpoint: 1024,
+        breakpoint: 900,
         settings: {
-          slidesToShow: 3,
+          slidesToShow: 2,
           slidesToScroll: 1,
         },
       },
@@ -101,7 +101,7 @@ const PortfolioSlider = ({ portfolio }: { portfolio: Portfolio[] }) => {
               </div>
             </div>
           ) : (
-            <div className="grid lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 gap-6">
+            <div className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-2 gap-6">
               {portfolio.map((item, index) => (
                 <div key={index}>
                   <PortfolioCard item={item} />
