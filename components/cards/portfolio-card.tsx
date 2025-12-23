@@ -35,7 +35,17 @@ const PortfolioCard = ({ item }: { item: Portfolio }) => {
     //   </div>
     // </Link>
 
-    <Link href={`${item?.projectLink}`} target="_blank">
+    <Link
+      href={item?.projectLink || "#"}
+      target="_blank"
+      onClick={(e) => {
+        if (!item?.projectLink) {
+          e.preventDefault();
+        }
+      }}
+      className="block"
+    >
+      {" "}
       <CardContainer className="inter-var w-full">
         <CardBody className="border bg-white p-3 rounded-md group cursor-pointer w-full">
           <CardItem
