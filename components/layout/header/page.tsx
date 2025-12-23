@@ -36,7 +36,7 @@ const Header = () => {
         showNavbar ? "translate-y-0" : "-translate-y-full"
       }`}
     >
-      <div className="lg:max-w-4xl md:max-w-2xl  w-full bg-white backdrop-filter backdrop-blur-sm bg-opacity-10 md:mt-4 p-2  md:rounded-full border border-primarymain/20  mx-auto  flex justify-between items-center">
+      <div className="lg:max-w-4xl md:max-w-2xl  w-full bg-white backdrop-filter backdrop-blur-sm bg-opacity-10 md:mt-4 p-2  md:rounded-full border-b md:border border-primarymain/20  mx-auto  flex justify-between items-center">
         <Link href="/">
           <Image
             src="/logo/logo.png"
