@@ -233,7 +233,7 @@ const PricingEdit = () => {
           />
         </div>
         <div className="space-y-3">
-          <Label>Package Features</Label>
+          <Label>Package Features (Hit Enter after adding features)</Label>
           <div className="flex flex-wrap gap-4 ">
             <Input
               type="text"

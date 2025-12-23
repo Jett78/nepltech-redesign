@@ -251,7 +251,7 @@ const CareersEdit = () => {
           />
         </div>
         <div className="space-y-3">
-          <Label>Questions</Label>
+          <Label>Questions (Hit Enter after adding questions)</Label>
           <div className="flex flex-wrap gap-4 ">
             <Input
               type="text"
