@@ -183,8 +183,8 @@ const PricingEdit = () => {
                 />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="Digital Marketting">
-                  Digital Marketting
+                <SelectItem value="Digital marketing">
+                  Digital marketing
                 </SelectItem>
                 {/* <SelectItem value="Web Development">Web Development</SelectItem>
              
