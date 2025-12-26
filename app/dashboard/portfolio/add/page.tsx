@@ -141,8 +141,8 @@ const PortfolioAdd = () => {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="web-development">Web Development</SelectItem>
-              <SelectItem value="digital-marketting">
-                Digital Marketting
+              <SelectItem value="digital-marketing">
+                Digital marketing
               </SelectItem>
               <SelectItem value="seo">SEO</SelectItem>
               <SelectItem value="graphic-design">Graphic Design</SelectItem>
