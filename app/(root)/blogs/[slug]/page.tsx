@@ -77,13 +77,19 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
           className="w-full lg:h-[60vh] md:h-[50vh] h-[40vh] object-cover "
         />
 
-        <article className="bg-white mb-20 md:-mt-40 -mt-20 space-y-4 relative max-w-sm lg:max-w-4xl md:max-w-2xl sm:max-w-lg shadow-sm border mx-auto lg:px-20 md:px-16 px-4 sm:py-10 py-4">
-          <p className="text-center text-sm text-secondarymain font-medium">
-            {moment(createdAt).format("MMM Do YYYY")}
-          </p>
+        <article className="bg-white mb-20 md:-mt-40 -mt-20 space-y-4 relative max-w-sm lg:max-w-4xl md:max-w-2xl sm:max-w-lg shadow-sm border mx-auto lg:px-20 md:px-16 px-4 sm:py-10 py-8">
           <h2 className="text-center md:text-2xl sm:text-xl text-lg font-semibold leading-[1.6] tracking-wide">
             {title}
           </h2>
+          <div className="flex flex-wrap gap-y-4 justify-between items-center border-b py-4">
+            <div className="flex items-center gap-2 text-sm text-zinc-500">
+              <span>5 min read</span>
+              <span>•</span>
+              <span> {moment(createdAt).format("MMM Do YYYY")}</span>
+            </div>
+
+            <SocialShare slug={slug} title={title} />
+          </div>
           <Image
             src={image}
             alt="avatar"
@@ -96,9 +102,14 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
             dangerouslySetInnerHTML={{ __html: description }}
           />
 
-          <div>
+          <footer className="mt-16 flex items-center justify-between border-t border-zinc-200 pt-8">
+            <p className="text-sm text-zinc-500">
+              Written by{" "}
+              <span className="font-medium text-zinc-700">Admin</span>
+            </p>
+
             <SocialShare slug={slug} title={title} />
-          </div>
+          </footer>
         </article>
       </div>
     );
