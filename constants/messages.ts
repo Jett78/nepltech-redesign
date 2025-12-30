@@ -24,6 +24,15 @@ export const MESSAGES = {
     NOT_FOUND: "Career not found",
     EXIST: "Already exist",
   },
+  COURSE: {
+    CREATE_SUCCESS: "Course created successfully",
+    UPDATE_SUCCESS: "Course updated successfully",
+    DELETE_SUCCESS: "Course deleted successfully",
+    FETCH_SUCCESS: "Course fetch successfully",
+    ERROR: "Unable to Fetch Course",
+    NOT_FOUND: "Course not found",
+    EXIST: "Already exist",
+  },
   PORTFOLIO: {
     CREATE_SUCCESS: "Portfolio created successfully",
     UPDATE_SUCCESS: "Portfolio updated successfully",
