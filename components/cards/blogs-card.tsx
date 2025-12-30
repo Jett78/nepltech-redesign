@@ -6,7 +6,10 @@ import React from "react";
 
 const BlogsCard = ({ item }: { item: Blog }) => {
   return (
-    <div className="relative group cursor-pointer">
+    <Link
+      href={`/blogs/${item.slug}`}
+      className="relative group cursor-pointer"
+    >
       <figure className="overflow-hidden rounded-md">
         <Image
           src={item.image}
@@ -27,24 +30,22 @@ const BlogsCard = ({ item }: { item: Blog }) => {
           </h2>
         </div>
 
-        <Link href={`/blogs/${item.slug}`}>
-          <button
-            name="read-more"
-            className="text-white font-medium sm:text-sm text-xs  hover:scale-105 ease-in-out duration-200  flex items-center gap-2 cursor-pointer"
-          >
-            <span className="p-1 text-black rounded-full bg-white  ">
-              <Icon
-                icon="stash:arrow-up-duotone"
-                width="14"
-                height="14"
-                className="rotate-45 group-hover:rotate-90 ease-in-out  duration-300"
-              />
-            </span>
-            Read More
-          </button>
-        </Link>
+        <button
+          name="read-more"
+          className="text-white font-medium sm:text-sm text-xs  hover:scale-105 ease-in-out duration-200  flex items-center gap-2 cursor-pointer"
+        >
+          <span className="p-1 text-black rounded-full bg-white  ">
+            <Icon
+              icon="stash:arrow-up-duotone"
+              width="14"
+              height="14"
+              className="rotate-45 group-hover:rotate-90 ease-in-out  duration-300"
+            />
+          </span>
+          Read More
+        </button>
       </div>
-    </div>
+    </Link>
   );
 };
 

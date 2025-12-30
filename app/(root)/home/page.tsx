@@ -5,16 +5,14 @@ import Testimonials from "./testimonials";
 import Cta from "./cta";
 import CountStats from "../about/count-stats";
 import RecentPortfolio from "./recent-portfolio";
-import Hero2 from "./hero2";
+import Hero from "./hero";
 
 const Homemain = () => {
   return (
     <div>
-      {/* <Hero /> */}
-      <Hero2 />
+      <Hero />
 
       <div className="lg:space-y-20 md:space-y-16 space-y-10 md:mt-12 mt-8">
-        {/* <WhoWeAre /> */}
         <Services />
         <CountStats />
         <RecentPortfolio />
@@ -22,7 +20,6 @@ const Homemain = () => {
         <Testimonials />
         <Cta />
       </div>
-      {/* <Marquee /> */}
     </div>
   );
 };

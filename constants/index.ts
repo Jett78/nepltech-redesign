@@ -17,10 +17,10 @@ export const navdata = [
     path: "/about",
   },
 
-  // {
-  //   name: "Pricing",
-  //   path: "/pricing",
-  // },
+  {
+    name: "Courses",
+    path: "/courses",
+  },
   {
     name: "Portfolio",
     path: "/portfolio",

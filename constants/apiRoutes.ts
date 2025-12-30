@@ -67,6 +67,13 @@ export const API_ROUTES = {
     UPDATE_TESTIMONIAL_BY_ID: withBase("/testimonial/update-testimonial"),
     DELETE_TESTIMONIAL: withBase("/testimonial/delete-testimonial"),
   },
+  TUTOR: {
+    CREATE_TUTOR: withBase("/tutor/create-tutor"),
+    FETCH_ALL_TUTOR: withBase("/tutor/fetch-all-tutor"),
+    FETCH_TUTOR_BY_ID: withBase("/tutor/fetch-tutor-by-id"),
+    UPDATE_TUTOR_BY_ID: withBase("/tutor/update-tutor"),
+    DELETE_TUTOR: withBase("/tutor/delete-tutor"),
+  },
   CONTACT: {
     CREATE_CONTACT: withBase("/contact/add-contact"),
     FETCH_ALL_CONTACT: withBase("/contact/fetch-all-contact"),
