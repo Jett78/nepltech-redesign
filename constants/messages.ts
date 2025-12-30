@@ -75,4 +75,13 @@ export const MESSAGES = {
     NOT_FOUND: "Testimonial not found",
     EXIST: "Already exist",
   },
+  TUTOR: {
+    CREATE_SUCCESS: "Tutor created successfully",
+    UPDATE_SUCCESS: "Tutor updated successfully",
+    DELETE_SUCCESS: "Tutor deleted successfully",
+    FETCH_SUCCESS: "Tutor fetch successfully",
+    ERROR: "Unable to Fetch Tutor",
+    NOT_FOUND: "Tutor not found",
+    EXIST: "Already exist",
+  },
 };
