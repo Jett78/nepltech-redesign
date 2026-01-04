@@ -7,6 +7,7 @@ import CountStats from "../about/count-stats";
 import RecentPortfolio from "./recent-portfolio";
 import Hero from "./hero";
 import AboutUs from "./about";
+import Faq from "./faq";
 
 const Homemain = () => {
   return (
@@ -20,6 +21,7 @@ const Homemain = () => {
         <RecentPortfolio />
         <Brands />
         <Testimonials />
+        <Faq/>
         <Cta />
       </div>
     </div>
