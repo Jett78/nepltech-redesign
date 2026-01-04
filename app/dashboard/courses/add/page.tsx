@@ -21,7 +21,11 @@ import { tutorService } from "@/services/tutorService";
 import { Tutor } from "@/types/tutor";
 import useSWR from "swr";
 import S3UploadForm from "@/lib/s3-upload";
-
+import moment from "moment";
+type SyllabusTopic = {
+  topic: string;
+  chapter: string[];
+};
 const fetchTutor = async (): Promise<Tutor[]> => {
   const res = await tutorService.fetchAllTutor();
 
@@ -33,7 +37,9 @@ const CourseAdd = () => {
 
   const [coursefeature, setCourseFeature] = useState<string[]>([]);
   const [eligibility, setEligibility] = useState<string[]>([]);
-  const [syllabus, setSyllabus] = useState<string[]>([]);
+  const [syllabus, setSyllabus] = useState<SyllabusTopic[]>([]);
+  const [newTopic, setNewTopic] = useState("");
+
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
@@ -86,6 +92,43 @@ const CourseAdd = () => {
       ...prev,
       [name]: value,
     }));
+  };
+
+  const addTopic = () => {
+    if (!newTopic.trim()) return;
+
+    setSyllabus((prev) => [...prev, { topic: newTopic, chapter: [] }]);
+
+    setNewTopic("");
+  };
+
+  const addChapter = (topicIndex: number, chapter: string) => {
+    if (!chapter.trim()) return;
+
+    setSyllabus((prev) =>
+      prev.map((item, index) =>
+        index === topicIndex
+          ? { ...item, chapter: [...item.chapter, chapter] }
+          : item
+      )
+    );
+  };
+
+  const removeChapter = (topicIndex: number, chapterIndex: number) => {
+    setSyllabus((prev) =>
+      prev.map((item, index) =>
+        index === topicIndex
+          ? {
+              ...item,
+              chapter: item.chapter.filter((_, i) => i !== chapterIndex),
+            }
+          : item
+      )
+    );
+  };
+
+  const removeTopic = (topicIndex: number) => {
+    setSyllabus((prev) => prev.filter((_, i) => i !== topicIndex));
   };
 
   const toISODate = (date: string) => {
@@ -208,6 +251,7 @@ const CourseAdd = () => {
         eligibility: eligibility.map((q) => ({
           title: q,
         })),
+        syllabus,
       };
 
       await courseService.createCourse(payload);
@@ -242,12 +286,12 @@ const CourseAdd = () => {
           </div>
 
           <div className="space-y-3">
-            <Label>Course Fee</Label>
+            <Label>Course Fee (Rs.)</Label>
             <Input
               name="price"
               value={formData.price}
               onChange={handleChange}
-              placeholder="eg: Rs. 50000/per month"
+              placeholder="25000"
             />
           </div>
         </section>
@@ -276,7 +320,7 @@ const CourseAdd = () => {
                   key={index}
                   className="bg-green-100 text-green-700 px-3 py-1 rounded-md flex items-center gap-2 text-sm"
                 >
-                  {date}
+                  {moment(date).format("MMM Do YYYY")}{" "}
                   <button
                     type="button"
                     onClick={() => removeStartDate(date)}
@@ -316,6 +360,70 @@ const CourseAdd = () => {
             </Select>
           </div>
         </section>
+        <div className="space-y-4">
+          <Label>Course Syllabus</Label>
+
+          {/* Add Topic */}
+          <div className="flex gap-2">
+            <Input
+              placeholder="Topic title (e.g. Introduction to Search & SEO)"
+              value={newTopic}
+              onChange={(e) => setNewTopic(e.target.value)}
+            />
+            <Button type="button" onClick={addTopic}>
+              Add Topic
+            </Button>
+          </div>
+
+          {/* Topics */}
+          <div className="space-y-4">
+            {syllabus.map((item, topicIndex) => (
+              <div key={topicIndex} className="border rounded-md p-4 space-y-3">
+                <div className="flex justify-between items-center">
+                  <h4 className="font-semibold">{item.topic}</h4>
+                  <button
+                    type="button"
+                    onClick={() => removeTopic(topicIndex)}
+                    className="text-red-500 text-sm"
+                  >
+                    Remove Topic
+                  </button>
+                </div>
+
+                {/* Add Chapter */}
+                <Input
+                  placeholder="Add chapter & press Enter"
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      addChapter(topicIndex, e.currentTarget.value);
+                      e.currentTarget.value = "";
+                    }
+                  }}
+                />
+
+                {/* Chapters */}
+                <ul className="space-y-2">
+                  {item.chapter.map((chapter, chapterIndex) => (
+                    <li
+                      key={chapterIndex}
+                      className="flex justify-between bg-gray-50 p-2 rounded text-sm"
+                    >
+                      {chapter}
+                      <button
+                        type="button"
+                        onClick={() => removeChapter(topicIndex, chapterIndex)}
+                        className="text-red-500"
+                      >
+                        ×
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
         <div className="space-y-3">
           <Label>Course Description</Label>
           <ReactQuillEditor
@@ -333,7 +441,7 @@ const CourseAdd = () => {
             <Input
               type="text"
               onKeyDown={handleCourseFeatureInput}
-              placeholder="How many years of experience do you have?"
+              placeholder="Attract organic traffic to the web site"
             />
 
             {coursefeature.map((course, index) => (
@@ -361,7 +469,7 @@ const CourseAdd = () => {
             <Input
               type="text"
               onKeyDown={handleEligibilityInput}
-              placeholder="+2 clear"
+              placeholder="No special qualification is needed to join the SEO training"
             />
 
             {eligibility.map((eligible, index) => (

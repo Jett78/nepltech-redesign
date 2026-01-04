@@ -47,7 +47,7 @@ const DashboardTutorCard = ({ tutor }: Props) => {
           alt="Testimonial"
           width={100}
           height={100}
-          className="rounded-full h-16 w-16 object-cover"
+          className="rounded-full h-16 w-16 object-contain"
         />
         <div>
           <h3 className="text-lg font-semibold text-zinc-800">{tutor.name}</h3>

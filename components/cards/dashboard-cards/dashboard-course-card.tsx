@@ -65,7 +65,7 @@ const DashboardCourseCard = ({ course }: { course: Course }) => {
           <div className="flex justify-between">
             <span className="font-medium text-gray-800">Tutor:</span>
             <span className="font-medium text-sm">
-              {course?.tutor?.name}
+              {course?.tutor?.name || "-"}
             </span>
           </div>
           <div className="flex justify-between">
@@ -76,13 +76,7 @@ const DashboardCourseCard = ({ course }: { course: Course }) => {
           </div>
 
           {/* Action Buttons */}
-          <div className="flex justify-between items-center  pt-3 border-t mt-3">
-            <Link href={`/dashboard/applicants/${course.id}`}>
-              <Button className="text-xs bg-secondarymain">
-                View Applications
-              </Button>
-            </Link>
-
+          <div className="flex justify-end items-center  pt-3 border-t mt-3">
             <div className="flex gap-2">
               <Link href={`/dashboard/courses/edit/${course.id}`}>
                 <Icon

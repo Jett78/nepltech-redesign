@@ -121,6 +121,8 @@ const TutorAdd = () => {
               value={formData.name}
               onChange={handleChange}
               placeholder="John Doe"
+              required
+              
             />
           </div>
           <div className="space-y-3">
@@ -130,6 +132,7 @@ const TutorAdd = () => {
               value={formData.role}
               onChange={handleChange}
               placeholder="SEO Expert"
+              required
             />
           </div>
           <div className="space-y-3">
@@ -139,6 +142,7 @@ const TutorAdd = () => {
               value={formData.email}
               onChange={handleChange}
               placeholder="John@gmail.com"
+              required
             />
           </div>
           <div className="space-y-3">
@@ -148,6 +152,7 @@ const TutorAdd = () => {
               value={formData.phone}
               onChange={handleChange}
               placeholder="98-0000000"
+              required
             />
           </div>
         </section>
@@ -158,6 +163,7 @@ const TutorAdd = () => {
             value={formData.experience}
             onChange={handleChange}
             placeholder="5+ years"
+            required
           />
         </div>
         <div className="space-y-3">

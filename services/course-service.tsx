@@ -1,7 +1,7 @@
 import { API_ROUTES } from "@/constants/apiRoutes";
 import { MESSAGES } from "@/constants/messages";
 import { apiClient } from "@/lib/api-client";
-import { Course } from "@/types/course";
+import { Course, Student } from "@/types/course";
 import Cookies from "js-cookie";
 
 export class courseService {
@@ -12,6 +12,15 @@ export class courseService {
     const fetchCourse = res.course.course;
     return fetchCourse;
   }
+
+  static async fetchAllStudent(page?:number) {
+    const res = await apiClient(`${API_ROUTES.COURSE.FETCH_ALL_STUDENT}/?page=${page}`, {
+      method: "GET",
+    });
+    const fetchStudent = res.student.student;
+    return fetchStudent;
+  }
+
   static async fetchById(id: string) {
     const fetchById = await apiClient(
       `${API_ROUTES.COURSE.FETCH_COURSE_BY_ID}/${id}`,
@@ -21,6 +30,16 @@ export class courseService {
     );
 
     return fetchById;
+  }
+  static async fetchBySlug(slug: string) {
+    const fetchBySlug = await apiClient(
+      `${API_ROUTES.COURSE.FETCH_COURSE_BY_SLUG}/${slug}`,
+      {
+        method: "GET",
+      }
+    );
+
+    return fetchBySlug;
   }
 
   static async createCourse(payload: Course) {
@@ -37,6 +56,15 @@ export class courseService {
     });
 
     return createCourse;
+  }
+
+  static async applyCourse(payload: Student) {
+    const applyCourse = await apiClient(`${API_ROUTES.COURSE.APPLY_COURSE}`, {
+      method: "POST",
+      body: payload,
+    });
+
+    return applyCourse;
   }
 
   static async updateCourse(payload: Course) {
@@ -67,6 +95,23 @@ export class courseService {
 
     const deleteCourse = await apiClient(
       `${API_ROUTES.COURSE.DELETE_COURSE}/${id}`,
+      {
+        method: "DELETE",
+        token,
+      }
+    );
+
+    return deleteCourse;
+  }
+  static async deleteStudent(id: string) {
+    const token = Cookies.get("token");
+
+    if (!token) {
+      throw new Error(MESSAGES.TOKEN.TOKEN_NOT_FOUND);
+    }
+
+    const deleteCourse = await apiClient(
+      `${API_ROUTES.COURSE.DELETE_STUDENT}/${id}`,
       {
         method: "DELETE",
         token,

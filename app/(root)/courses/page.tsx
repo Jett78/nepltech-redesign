@@ -1,7 +1,18 @@
 import CourseCard from "@/components/cards/course-card";
+import { MESSAGES } from "@/constants/messages";
+import { courseService } from "@/services/course-service";
+import { Course } from "@/types/course";
 import React from "react";
 
-const page = () => {
+const page = async () => {
+  let courses: Course[] = [];
+
+  try {
+    courses = await courseService.fetchAllCourse();
+  } catch (error) {
+    console.error(MESSAGES.COURSE.ERROR, error);
+    courses = [];
+  }
   return (
     <div className="lg:mt-32  mt-26 md:space-y-20 space-y-10">
       <div className="max-w-7xl xl:mx-auto mx-4">
@@ -16,7 +27,11 @@ const page = () => {
         </div>
 
         <div className="grid lg:grid-cols-3 sm:grid-cols-2 gap-8 my-12">
-          <CourseCard />
+          {courses.map((course, index) => (
+            <div key={index}>
+              <CourseCard course={course} />
+            </div>
+          ))}
         </div>
       </div>
     </div>
