@@ -1,7 +1,5 @@
 "use client";
 import React, { useState, ChangeEvent } from "react";
-import Cookies from "js-cookie";
-import { MESSAGES } from "@/constants/messages";
 import Image from "next/image";
 import { API_ROUTES } from "@/constants/apiRoutes";
 import { apiClient } from "./api-client";
@@ -39,14 +37,10 @@ const S3UploadForm: React.FC<S3UploadFormProps> = ({
     }
     try {
       setIsUploading(true);
-      const token = Cookies.get("token");
-      if (!token) {
-        throw new Error(MESSAGES.TOKEN.TOKEN_NOT_FOUND);
-      }
+
       const res = await apiClient(API_ROUTES.S3.S3_UPLOAD, {
         method: "POST",
         body: formData,
-        token,
       });
 
       let newUrls: string[] = [];
