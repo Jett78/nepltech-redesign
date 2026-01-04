@@ -81,12 +81,17 @@ const navitems = [
   {
     title: "Courses",
     path: "/dashboard/courses",
-    icon: "/icons/career.png",
+    icon: "/icons/course.png",
+  },
+  {
+    title: "Students",
+    path: "/dashboard/students",
+    icon: "/icons/student.png",
   },
   {
     title: "Tutors",
     path: "/dashboard/tutors",
-    icon: "/icons/career.png",
+    icon: "/icons/tutor.png",
   },
   {
     title: "Packages",
