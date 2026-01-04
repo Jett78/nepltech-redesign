@@ -42,7 +42,7 @@ const CompanyStory = () => {
             height={1000}
             alt="logo"
             priority
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover rounded-md"
           />
         </figure>
       </section>
@@ -57,7 +57,7 @@ const CompanyStory = () => {
             height={1000}
             alt="logo"
             loading="lazy"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover rounded-md"
           />
         </figure>
         <motion.div
