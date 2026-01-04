@@ -94,6 +94,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
                     alt="admin"
                     width={1000}
                     height={500}
+                    loading="lazy"
                     className="rounded-full h-8 w-8 object-contain p-1 bg-white shadow-sm border"
                   />
                   <span className="text-sm font-medium text-slate-700">
@@ -109,6 +110,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
                 alt={title}
                 width={1000}
                 height={500}
+                priority
                 className="w-full lg:h-[30em] md:h-[20em] h-[15em] object-cover rounded-lg"
               />
             </div>
@@ -143,6 +145,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
                         alt="admin"
                         width={1000}
                         height={500}
+                        loading="lazy"
                         className="rounded-full h-12 w-12 object-contain p-1 bg-white shadow-sm border"
                       />
                       <div>
