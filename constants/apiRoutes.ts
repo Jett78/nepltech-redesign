@@ -60,6 +60,18 @@ export const API_ROUTES = {
     DELETE_CAREER: withBase("/career/delete-career"),
   },
 
+  COURSE: {
+    CREATE_COURSE: withBase("/course/create-course"),
+    APPLY_COURSE: withBase("/course/apply-course"),
+    FETCH_ALL_COURSE: withBase("/course/fetch-all-courses"),
+    FETCH_ALL_STUDENT: withBase("/course/fetch-all-students"),
+    FETCH_COURSE_BY_ID: withBase("/course/fetch-course-by-id"),
+    FETCH_COURSE_BY_SLUG: withBase("/course/fetch-course-by-slug"),
+    UPDATE_COURSE_BY_ID: withBase("/course/update-course"),
+    DELETE_COURSE: withBase("/course/delete-course"),
+    DELETE_STUDENT: withBase("/course/delete-student"),
+  },
+
   TESTIMONIAL: {
     CREATE_TESTIMONIAL: withBase("/testimonial/create-testimonial"),
     FETCH_ALL_TESTIMONIAL: withBase("/testimonial/fetch-all-testimonial"),

@@ -120,7 +120,7 @@ const TutorEdit = () => {
       setLoading(true);
 
       await tutorService.updateTutor(formData);
-      toast.success(MESSAGES.TUTOR.CREATE_SUCCESS);
+      toast.success(MESSAGES.TUTOR.UPDATE_SUCCESS);
       router.push("/dashboard/tutors");
     } catch (error) {
       if (error instanceof Error) {

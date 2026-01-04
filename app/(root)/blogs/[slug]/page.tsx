@@ -67,58 +67,234 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
     const { title, description, image, createdAt } = post;
 
     return (
-      <div>
-        <Image
-          src={image}
-          alt="avatar"
-          width={1000}
-          height={1000}
-          priority
-          className="w-full lg:h-[60vh] md:h-[50vh] h-[40vh] object-cover "
-        />
+      <main className="min-h-screen ">
+        <article className="relative md:mt-32 mt-24 mx-auto max-w-6xl px-4  pb-20">
+          {/* Content Card */}
+          <div className="bg-white rounded-lg shadow-sm  overflow-hidden backdrop-blur-sm border border-slate-100/50">
+            <div className="px-4 sm:px-8 lg:px-12 md:pt-12 p-6 pb-8 border-b border-slate-100/50">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-slate-900 mb-6 leading-tight tracking-tight">
+                {title}
+              </h1>
 
-        <article className="bg-white mb-20 md:-mt-40 -mt-20 space-y-4 relative max-w-sm lg:max-w-4xl md:max-w-2xl sm:max-w-lg shadow-sm border mx-auto lg:px-20 md:px-16 px-4 sm:py-10 py-8">
-          <h2 className="text-center md:text-2xl sm:text-xl text-lg font-semibold leading-[1.6] tracking-wide">
-            {title}
-          </h2>
-          <div className="flex flex-wrap gap-y-4 justify-between items-center border-b py-4">
-            <div className="flex items-center gap-2 text-sm text-zinc-500">
-              <span>5 min read</span>
-              <span>•</span>
-              <span> {moment(createdAt).format("MMM Do YYYY")}</span>
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-4">
+                <div className="flex items-center gap-4 text-sm text-slate-600">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-2 h-2 bg-slate-400 rounded-full" />
+                    <span className="font-medium">5 min read</span>
+                  </span>
+                  <span className="text-slate-300">•</span>
+                  <time className="font-medium">
+                    {moment(createdAt).format("MMMM Do, YYYY")}
+                  </time>
+                </div>
+
+                <div className="flex items-center gap-2 px-2 py-1 bg-slate-50 rounded-full border w-fit border-slate-200">
+                  <Image
+                    src="/logo/logo.png"
+                    alt="admin"
+                    width={1000}
+                    height={500}
+                    loading="lazy"
+                    className="rounded-full h-8 w-8 object-contain p-1 bg-white shadow-sm border"
+                  />
+                  <span className="text-sm font-medium text-slate-700">
+                    Admin
+                  </span>
+                </div>
+              </div>
             </div>
 
-            <SocialShare slug={slug} title={title} />
+            <div className="relative mx-6 sm:mx-8 lg:mx-12 md:my-10 my-4 rounded-lg overflow-hidden shadow-md">
+              <Image
+                src={image}
+                alt={title}
+                width={1000}
+                height={500}
+                priority
+                className="w-full lg:h-[30em] md:h-[20em] h-[15em] object-cover rounded-lg"
+              />
+            </div>
+
+            {/* Content Body */}
+            <div className="md:p-8 p-4 ">
+              <div className="prose prose-lg max-w-none">
+                <div
+                  className="text-slate-700 leading-relaxed space-y-6 text-base sm:text-lg font-light"
+                  dangerouslySetInnerHTML={{ __html: description }}
+                />
+              </div>
+
+              {/* Content Divider */}
+              <div className="my-12 flex items-center gap-4">
+                <div className="flex-1 h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent" />
+                <div className="text-slate-400">•</div>
+                <div className="flex-1 h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent" />
+              </div>
+
+              {/* Footer Section */}
+              <footer className="bg-gradient-to-r from-slate-50 to-blue-50/30 rounded-lg p-4 lg:p-8 border border-slate-100/50">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+                  {/* Author Info */}
+                  <div className="space-y-2">
+                    <p className="text-sm text-slate-500 font-medium">
+                      WRITTEN BY
+                    </p>
+                    <div className="flex items-center gap-3">
+                      <Image
+                        src="/logo/logo.png"
+                        alt="admin"
+                        width={1000}
+                        height={500}
+                        loading="lazy"
+                        className="rounded-full h-12 w-12 object-contain p-1 bg-white shadow-sm border"
+                      />
+                      <div>
+                        <p className="font-semibold text-slate-900">Admin</p>
+                        <p className="text-xs text-slate-500">
+                          Content Creator
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Share Section */}
+                  <div className="flex flex-col items-start sm:items-end gap-2">
+                    <p className="text-sm text-slate-500 font-medium">
+                      SHARE THIS POST
+                    </p>
+                    <div className="flex gap-2">
+                      <SocialShare slug={slug} title={title} />
+                    </div>
+                  </div>
+                </div>
+              </footer>
+            </div>
           </div>
-          <Image
-            src={image}
-            alt="avatar"
-            width={1000}
-            height={1000}
-            className=" h-[50vh] w-full mx-auto my-8 object-cover rounded-md "
-          />
-          <p
-            className=" leading-[1.6]  text-sm tracking-wide font-medium"
-            dangerouslySetInnerHTML={{ __html: description }}
-          />
 
-          <footer className="mt-16 flex items-center justify-between border-t border-zinc-200 pt-8">
-            <p className="text-sm text-zinc-500">
-              Written by{" "}
-              <span className="font-medium text-zinc-700">Admin</span>
+          {/* Navigation Hints */}
+          <div className="mt-16 pt-8 border-t border-slate-200/50">
+            <p className="text-center text-sm text-slate-500">
+              Thank you for reading. Stay curious and keep exploring.
             </p>
-
-            <SocialShare slug={slug} title={title} />
-          </footer>
+          </div>
         </article>
-      </div>
+
+        <style>{`
+          :root {
+            --font-serif: Georgia, 'Times New Roman', serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+          }
+
+          main {
+            font-family: var(--font-sans);
+          }
+          .prose p {
+            font-weight: 400;
+            letter-spacing: 0.025em;
+          }
+          .prose li {
+            font-weight: 400;
+            letter-spacing: 0.025em;
+          }
+          .prose {
+            font-size: 1.125rem;
+          }
+
+       
+
+          .prose h2 {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+            letter-spacing: -0.01em;
+            color: #111827;
+          }
+
+           .prose h3 {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 1.2em;
+            margin-bottom: 0.3em;
+            letter-spacing: -0.01em;
+            color: #1f2937;
+          }
+
+           .prose h4 {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-top: 1.2em;
+            margin-bottom: 0.4em;
+            color: #374151;
+          }
+
+          .prose h5 {
+            font-family: var(--font-serif);
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-top: 1em;
+            margin-bottom: 0.3em;
+            color: #4b5563;
+          }
+
+            .prose h6 {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 0.8em;
+            margin-bottom: 0.3em;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+          }
+
+         
+
+          /* Custom text selection */
+          ::selection {
+            background-color: rgba(59, 130, 246, 0.3);
+            color: inherit;
+          }
+        `}</style>
+      </main>
     );
   } catch (error) {
     console.error("Error loading blog post:", error);
     return (
-      <div className="text-center py-20 text-red-500 font-medium">
-        Something went wrong while loading this blog post.
-      </div>
+      <main className="min-h-screen bg-gradient-to-b from-slate-50 to-white flex items-center justify-center">
+        <div className="text-center space-y-4 max-w-md mx-auto px-4">
+          <div className="w-16 h-16 mx-auto bg-red-100 rounded-full flex items-center justify-center">
+            <svg
+              className="w-8 h-8 text-red-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M12 8v4m0 4v.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+          </div>
+          <h2 className="text-2xl font-bold text-slate-900">
+            Something went wrong
+          </h2>
+          <p className="text-slate-600">
+            We could not load this blog post. Please try again later.
+          </p>
+          <a
+            href="/blog"
+            className="inline-block mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+          >
+            Back to Blog
+          </a>
+        </div>
+      </main>
     );
   }
 };

@@ -5,10 +5,12 @@ type Props = {
   href?: string;
   title: string;
   className?: string;
+  onClick?: () => void;
   type?: "button" | "submit" | "reset";
 };
 
 const PrimaryButton = ({
+  onClick,
   href,
   title,
   className = "",
@@ -16,7 +18,7 @@ const PrimaryButton = ({
 }: Props) => {
   const content = (
     <span
-      className={`${className} relative inline-flex items-center justify-center px-4 py-2 overflow-hidden font-medium text-white transition duration-300 ease-out border-2 bg-primarymain rounded-full shadow-md group`}
+      className={`${className} relative inline-flex items-center justify-center px-4 py-2 overflow-hidden font-medium text-white transition duration-300 ease-out  bg-primarymain rounded-md  group`}
     >
       <span className="absolute inset-0 flex items-center justify-center w-full h-full text-white duration-300 -translate-x-full bg-secondarymain group-hover:translate-x-0 ease">
         <svg
@@ -48,7 +50,7 @@ const PrimaryButton = ({
   }
 
   return (
-    <button type={type} className="outline-none">
+    <button onClick={onClick} type={type} className="outline-none cursor-pointer">
       {content}
     </button>
   );

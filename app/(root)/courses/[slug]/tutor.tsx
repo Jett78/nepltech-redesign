@@ -1,25 +1,27 @@
 import React from "react";
 import Image from "next/image";
+import { Tutor } from "@/types/tutor";
 
-const Tutor = () => {
+const TutorProfile = ({ tutor }: { tutor: Tutor }) => {
   return (
     <div className="  p-4 shadow-sm border-zinc-200 bg-white pb-4  transition ">
       {/* Profile */}
-      <div className="flex items-center gap-4">
-        <div className="relative h-16 w-16 overflow-hidden rounded-full">
+      <div className="flex  items-center md:gap-4 gap-2">
+        <div className="relative h-16 w-16 overflow-hidden rounded-full shrink-0">
           <Image
-            src="https://images.unsplash.com/photo-1527980965255-d3b416303d12"
+            src={tutor.avatar}
+            height={200}
+            width={200}
             alt="Tutor"
-            fill
-            className="object-cover"
+            className="object-cover "
           />
         </div>
 
         <div>
-          <h3 className="text-base font-semibold text-zinc-800">John Doe</h3>
-          <p className="text-sm font-medium text-zinc-500">
-            Senior Web Development Tutor
-          </p>
+          <h3 className="text-base font-semibold text-zinc-800">
+            {tutor.name}
+          </h3>
+          <p className="text-sm font-medium text-zinc-500">{tutor.role}</p>
         </div>
       </div>
 
@@ -30,19 +32,19 @@ const Tutor = () => {
       <div className="space-y-2 text-sm text-zinc-600">
         <p>
           <span className="font-medium text-zinc-700">Email: </span>{" "}
-          johndoe@email.com
+          {tutor.email}
         </p>
         <p>
           <span className="font-medium text-zinc-700">Contact: </span> +977
-          9800000000
+          {tutor.phone}
         </p>
         <p>
-          <span className="font-medium text-zinc-700">Experience: </span> 5+
-          Years
+          <span className="font-medium text-zinc-700">Experience: </span>{" "}
+          {tutor.experience}
         </p>
       </div>
     </div>
   );
 };
 
-export default Tutor;
+export default TutorProfile;
