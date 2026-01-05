@@ -137,22 +137,7 @@ const navitems = [
     path: "/dashboard",
     icon: "/icons/overview.png",
   },
-  {
-    title: "Portfolio",
-    path: "/dashboard/portfolio",
-    icon: "/icons/portfolio.png",
-  },
-  {
-    title: "Brands",
-    path: "/dashboard/brands",
-    icon: "/icons/brand.png",
-  },
 
-  {
-    title: "Careers",
-    path: "/dashboard/careers",
-    icon: "/icons/career.png",
-  },
   {
     title: "Courses",
     icon: "/icons/course.png",
@@ -173,6 +158,11 @@ const navitems = [
         path: "/dashboard/students",
         icon: "/icons/student.png",
       },
+  {
+    title: "Packages",
+    path: "/dashboard/pricing",
+    icon: "/icons/price.png",
+  },
     ],
   },
 

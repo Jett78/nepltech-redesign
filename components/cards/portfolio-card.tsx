@@ -47,7 +47,7 @@ const PortfolioCard = ({ item }: { item: Portfolio }) => {
     >
       {" "}
       <CardContainer className="inter-var w-full">
-        <CardBody className="border bg-white p-3 rounded-md group cursor-pointer w-full">
+        <CardBody className="border h-fit bg-white p-3 rounded-md group cursor-pointer w-full">
           <CardItem
             translateZ="80"
             className="w-full overflow-hidden rounded-md "
@@ -58,7 +58,7 @@ const PortfolioCard = ({ item }: { item: Portfolio }) => {
               height={1000}
               alt="logo"
               loading="lazy"
-              className="w-full h-72  rounded-md group-hover:scale-110 ease-in-out duration-300"
+              className="w-full sm:h-72 h-60  rounded-md group-hover:scale-110 ease-in-out duration-300"
             />
           </CardItem>
           <CardItem

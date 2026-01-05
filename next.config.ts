@@ -47,11 +47,6 @@ const nextConfig: NextConfig = {
         destination: "/contact",
         permanent: true,
       },
-      {
-        source: "/packages",
-        destination: "/pricing",
-        permanent: true,
-      },
     ];
   },
 };

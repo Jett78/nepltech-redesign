@@ -37,7 +37,7 @@ const MobileSliderNav = ({
           height="24"
         />
       </div>
-      <nav className="my-4 flex flex-col     overflow-hidden">
+      <nav className="my-4 flex flex-col  overflow-hidden">
         {navdata.map((item, index) => (
           <div key={index}>
             <Link href={item.path} className="group relative ">
