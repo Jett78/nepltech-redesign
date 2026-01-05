@@ -26,30 +26,6 @@ const Sidebar = () => {
   return (
     <main>
       <nav className="space-y-2 mb-8">
-        {/* {navitems.map((item, index) => (
-          <Link
-            href={item.path}
-            key={index}
-            className={`${
-              pathname === item.path
-                ? "bg-blue-400    text-white "
-                : "hover:bg-zinc-100 "
-            } flex  items-center rounded-md gap-2 p-2`}
-          >
-            <div className="bg-white p-1 rounded-full">
-              {" "}
-              <Image
-                src={item.icon}
-                alt={item.title}
-                width={1000}
-                height={1000}
-                className="h-5 w-5"
-              />
-            </div>
-            <h2 className="font-medium text-xs capitalize ">{item.title}</h2>
-          </Link>
-        ))} */}
-
         {navitems.map((item, index) => {
           const hasChildren = !!item.children;
           const isActive = isPathActive(item.path);
@@ -158,11 +134,6 @@ const navitems = [
         path: "/dashboard/students",
         icon: "/icons/student.png",
       },
-  {
-    title: "Packages",
-    path: "/dashboard/pricing",
-    icon: "/icons/price.png",
-  },
     ],
   },
 
@@ -170,6 +141,16 @@ const navitems = [
     title: "Packages",
     path: "/dashboard/pricing",
     icon: "/icons/price.png",
+  },
+  {
+    title: "Portfolio",
+    path: "/dashboard/portfolio",
+    icon: "/icons/portfolio.png",
+  },
+  {
+    title: "Brands",
+    path: "/dashboard/brands",
+    icon: "/icons/brand.png",
   },
   {
     title: "Blogs",
