@@ -30,22 +30,22 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
     <div>
       <CourseSlugBanner
         title={title}
+        startDate={startDate}
         banner={banner}
         duration={duration}
         price={price}
-        startDate={startDate}
       />
 
       <div className="max-w-7xl xl:mx-auto mx-4  my-10  grid sm:grid-cols-8 gap-8">
         <section className="sm:col-span-5 col-span-full space-y-8">
-          <div className="space-y-4 bg-white p-4">
+          <div className="space-y-4 bg-white rounded-md  p-4">
             <h3 className="font-semibold">Course Description</h3>
             <p
               className="text-sm font-medium text-lighttext leading-6"
               dangerouslySetInnerHTML={{ __html: description }}
             />
           </div>
-          <div className="space-y-4 bg-white p-4">
+          <div className="space-y-4 bg-white rounded-md p-4">
             <h3 className="font-semibold">Course Syllabus</h3>
             <div>
               {syllabus.map((item: CourseSyllabus, index: number) => (
@@ -81,9 +81,14 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
           </div>
         </section>
 
-        <section className="sm:col-span-3 col-span-full w-full sticky top-20 flex flex-col    h-fit  space-y-8  ">
+        <section className="sm:col-span-3 col-span-full w-full sticky z-5 top-20 flex flex-col    h-fit  space-y-8  ">
           {tutor && <TutorProfile tutor={tutor} />}
-          <Features features={coursefeature} eligibility={eligibility} />
+          <Features
+            features={coursefeature}
+            eligibility={eligibility}
+            title={title}
+            startDate={startDate}
+          />
         </section>
       </div>
     </div>

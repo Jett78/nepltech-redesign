@@ -18,7 +18,6 @@ const TestimonialSlider = ({ testimonial }: { testimonial: Testimonial[] }) => {
     autoplaySpeed: 0,
     speed: 8000,
     pauseOnHover: false,
-    mobileFirst: true,
     slidesToShow: 3,
     slidesToScroll: 1,
     cssEase: "linear",

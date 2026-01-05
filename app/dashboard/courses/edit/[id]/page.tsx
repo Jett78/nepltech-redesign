@@ -54,6 +54,7 @@ const CourseAdd = () => {
     id: "",
     title: "",
     image: " ",
+    order: " ",
     banner: "",
     duration: "",
     price: "",
@@ -100,7 +101,7 @@ const CourseAdd = () => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
-      [name]: value,
+      [name]: name === "order" ? Number(value) : value,
     }));
   };
 
@@ -260,6 +261,7 @@ const CourseAdd = () => {
         price: courseData.price || "",
         duration: courseData.duration || "",
         image: courseData.image || "",
+        order: courseData.order || "",
         banner: courseData.banner || "",
         tutorId: courseData.tutorId || "",
         isActive: courseData.isActive || "",
@@ -335,7 +337,7 @@ const CourseAdd = () => {
         onSubmit={handleSubmit}
         className="bg-white p-6 space-y-8 border  border-primarymain/20 rounded-md mt-10"
       >
-        <section className="grid md:grid-cols-2 md:gap-8 gap-4">
+        <section className="grid md:grid-cols-3 md:gap-8 gap-4">
           <div className="space-y-3">
             <Label>Course Title</Label>
             <Input
@@ -353,6 +355,16 @@ const CourseAdd = () => {
               value={formData.price}
               onChange={handleChange}
               placeholder="25000"
+            />
+          </div>
+
+          <div className="space-y-3">
+            <Label>Order (1, 2, 3) </Label>
+            <Input
+              name="order"
+              value={Number(formData.order)}
+              onChange={handleChange}
+              placeholder="1"
             />
           </div>
         </section>

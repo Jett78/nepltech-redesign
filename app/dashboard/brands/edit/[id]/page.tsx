@@ -24,6 +24,7 @@ const BrandsEdit = () => {
     id: "",
     title: "",
     imageUrl: "",
+    order: "",
     isPublished: true,
   });
   const [errors, setErrors] = useState({
@@ -38,7 +39,7 @@ const BrandsEdit = () => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
-      [name]: value,
+      [name]: name === "order" ? Number(value) : value,
     }));
   };
 
@@ -61,6 +62,7 @@ const BrandsEdit = () => {
         setFormData({
           id: brandData.id || "",
           title: brandData.title || "",
+          order: brandData.order || "",
           imageUrl: brandData.imageUrl || "",
           isPublished:
             typeof brandData.isPublished === "boolean"
@@ -123,7 +125,7 @@ const BrandsEdit = () => {
         onSubmit={handleSubmit}
         className="bg-white p-6 space-y-8 border  border-primarymain/20 rounded-md mt-10"
       >
-        <section className="grid">
+        <section className="grid md:grid-cols-2 md:gap-6 gap-4">
           <div className="space-y-3">
             <Label>Brand Name</Label>
             <Input
@@ -131,6 +133,15 @@ const BrandsEdit = () => {
               value={formData.title}
               onChange={handleChange}
               placeholder="Nepal Tech Innovation"
+            />
+          </div>
+          <div className="space-y-3">
+            <Label>Order (1, 2, 3) </Label>
+            <Input
+              name="order"
+              value={Number(formData.order)}
+              onChange={handleChange}
+              placeholder="1"
             />
           </div>
         </section>

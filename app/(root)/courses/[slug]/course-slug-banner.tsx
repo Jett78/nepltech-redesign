@@ -7,10 +7,10 @@ import EnquiryForm from "@/components/forms/enquiry-form";
 
 type CourseSlugBannerProps = {
   title: string;
+  startDate: string[];
   banner: string;
   duration: string;
   price: string;
-  startDate: string[];
 };
 
 const CourseSlugBanner = ({
@@ -65,7 +65,7 @@ const CourseSlugBanner = ({
       </div>
 
       {/* bottom svg */}
-      <div className="absolute bottom-0 md:h-14 h-8 w-full overflow-hidden leading-none">
+      <div className="absolute -bottom-2 md:h-14 h-8 w-full overflow-hidden leading-none">
         <svg
           className="h-full w-full"
           xmlns="http://www.w3.org/2000/svg"

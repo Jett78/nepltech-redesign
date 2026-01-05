@@ -21,18 +21,14 @@ const TutorEdit = () => {
     id: "",
     name: "",
     avatar: "",
-    email: "",
-    phone: "",
     role: "",
-    experience: "",
+    about: "",
   });
   const [errors, setErrors] = useState({
     name: "",
     avatar: "",
-    email: "",
-    phone: "",
     role: "",
-    experience: "",
+    about: "",
   });
   const [tutorImage, setTutorImage] = useState("");
 
@@ -73,21 +69,12 @@ const TutorEdit = () => {
       toast.error(" Role is required");
       valid = false;
     }
-    if (!formData.phone) {
-      newErrors.phone = " Contact Number is required";
-      toast.error(" Contact Number is required");
+    if (!formData.about) {
+      newErrors.about = " Description is required";
+      toast.error(" Description is required");
       valid = false;
     }
-    if (!formData.email) {
-      newErrors.email = "Email is required";
-      toast.error("Email is required");
-      valid = false;
-    }
-    if (!formData.experience) {
-      newErrors.experience = " Experience is required";
-      toast.error(" Experience is required");
-      valid = false;
-    }
+
     setErrors(newErrors);
     return valid;
   };
@@ -101,10 +88,8 @@ const TutorEdit = () => {
         id: tutorData.id || "",
         name: tutorData.name || "",
         role: tutorData.role || "",
-        email: tutorData.email || "",
         avatar: tutorData.avatar || "",
-        phone: tutorData.phone || "",
-        experience: tutorData.experience || "",
+        about: tutorData.about || "",
       });
       setTutorImage(tutorData.avatar || "");
     };
@@ -157,32 +142,17 @@ const TutorEdit = () => {
               placeholder="SEO Expert"
             />
           </div>
-          <div className="space-y-3">
-            <Label>Email</Label>
-            <Input
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="John@gmail.com"
-            />
-          </div>
-          <div className="space-y-3">
-            <Label>Contact</Label>
-            <Input
-              name="phone"
-              value={formData.phone}
-              onChange={handleChange}
-              placeholder="98-0000000"
-            />
-          </div>
         </section>
         <div className="space-y-3">
-          <Label>Experience</Label>
-          <Input
-            name="experience"
-            value={formData.experience}
+          <Label>About the Tutor</Label>
+          <textarea
+            rows={12}
+            name="about"
+            maxLength={200}
+            value={formData.about}
             onChange={handleChange}
-            placeholder="5+ years"
+            placeholder="John Doe is a SEO Expert with 5 years of experience"
+            className="outline-none text-sm focus-visible:ring-blue-300 focus-visible:ring-[1px] border rounded-md w-full p-2"
           />
         </div>
         <div className="space-y-3">

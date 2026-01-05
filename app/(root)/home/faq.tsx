@@ -9,54 +9,56 @@ import {
 } from "@/components/ui/accordion";
 const Faq = () => {
   return (
-    <section className=" max-w-7xl xl:mx-auto mx-4 grid md:grid-cols-2  gap-8 ">
-      <motion.div
-        className=" space-y-3 h-fit md:sticky top-20"
-        initial={{ x: -80, opacity: 0 }}
-        whileInView={{ x: 0, opacity: 1 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-        viewport={{ once: true, amount: 0.4 }}
-      >
-        <h2 className=" sm:text-3xl text-xl font-bold md:text-start text-center ">
-          Frequently Asked {""}
-          <span className="text-primarymain  ">Questions</span>
-        </h2>
-
-        <p className="leading-[1.8] md:text-sm text-xs md:w-[90%] md:text-start text-center font-medium text-lighttext ">
-          {" "}
-          Learn more about Nepal Tech Innovation, our digital marketing services
-          in Nepal, and how we help businesses grow online through SEO, social
-          media marketing, and data-driven strategies.
-        </p>
-      </motion.div>
-      <div>
-        <Accordion
-          type="single"
-          collapsible
-          className="w-full"
-          defaultValue={agencyFAQs[0].id}
+    <main className="bg-white py-12">
+      <section className="  max-w-7xl xl:mx-auto mx-4 grid md:grid-cols-2  gap-8 ">
+        <motion.div
+          className=" space-y-3 h-fit md:sticky top-20"
+          initial={{ x: -80, opacity: 0 }}
+          whileInView={{ x: 0, opacity: 1 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          viewport={{ once: true, amount: 0.4 }}
         >
-          {agencyFAQs.map((item) => (
-            <AccordionItem key={item.id} value={item.id}>
-              <AccordionTrigger className="font-medium text-base">
-                {item.title}
-              </AccordionTrigger>
+          <h2 className=" sm:text-3xl text-xl font-bold md:text-start text-center ">
+            Frequently Asked {""}
+            <span className="text-primarymain  ">Questions</span>
+          </h2>
 
-              <AccordionContent className="flex flex-col gap-4 w-full ">
-                {item.content.map((text, index) => (
-                  <p
-                    key={index}
-                    className="leading-6 font-medium text-lighttext"
-                  >
-                    {text}
-                  </p>
-                ))}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </div>
-    </section>
+          <p className="leading-[1.8] md:text-sm text-xs md:w-[90%] md:text-start text-center font-medium text-lighttext ">
+            {" "}
+            Learn more about Nepal Tech Innovation, our digital marketing
+            services in Nepal, and how we help businesses grow online through
+            SEO, social media marketing, and data-driven strategies.
+          </p>
+        </motion.div>
+        <div>
+          <Accordion
+            type="single"
+            collapsible
+            className="w-full"
+            defaultValue={agencyFAQs[0].id}
+          >
+            {agencyFAQs.map((item) => (
+              <AccordionItem key={item.id} value={item.id}>
+                <AccordionTrigger className="font-semibold cursor-pointer text-black/90 sm:text-base text-sm">
+                  {item.title}
+                </AccordionTrigger>
+
+                <AccordionContent className="flex flex-col gap-4 w-full ">
+                  {item.content.map((text, index) => (
+                    <p
+                      key={index}
+                      className="leading-6 font-medium text-lighttext text-xs sm:text-sm"
+                    >
+                      {text}
+                    </p>
+                  ))}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
+    </main>
   );
 };
 
@@ -103,7 +105,7 @@ const agencyFAQs = [
       "Our social media marketing services help Nepali businesses increase engagement, brand awareness, and conversions through targeted campaigns.",
     ],
   },
-  
+
   {
     id: "pricing",
     title: "Pricing & Digital Marketing Packages",

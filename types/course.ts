@@ -28,6 +28,7 @@ export interface Course extends BaseEntity {
   slug?: string;
   image: string;
   banner: string;
+  order?: string;
   duration: string;
   price: string;
   description: string;

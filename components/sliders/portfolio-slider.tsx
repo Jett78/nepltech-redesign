@@ -14,15 +14,15 @@ const PortfolioSlider = ({ portfolio }: { portfolio: Portfolio[] }) => {
 
   const settings = {
     infinite: true,
-    speed: 800,
+    speed: 1000,
     slidesToShow: 3,
     slidesToScroll: 1,
     autoplay: true,
-    autoplaySpeed: 2000,
-    centerMode: true,
+    autoplaySpeed: 2500,
     arrows: false,
-    centerPadding: "0px",
-    mobileFirst: true,
+    cssEase: "linear",
+    pauseOnHover: false,
+    pauseOnFocus: false,
 
     responsive: [
       {

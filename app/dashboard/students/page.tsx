@@ -137,7 +137,7 @@ const Students = () => {
                                   <div className="space-y-2">
                                     <Label className="text-xs">Email</Label>
                                     <p className="border rounded-md md:p-3 p-2 text-start overflow-x-auto">
-                                      {selectedStudent.email}
+                                      {selectedStudent?.email || "NA"}
                                     </p>
                                   </div>
                                   <div className="space-y-2">
@@ -149,7 +149,7 @@ const Students = () => {
                                   <div className="space-y-2">
                                     <Label className="text-xs">Address</Label>
                                     <p className="border rounded-md md:p-3 p-2 text-start overflow-x-auto">
-                                      {selectedStudent.address}
+                                      {selectedStudent.address || "NA"}
                                     </p>
                                   </div>
                                   <div className="space-y-2 ">
@@ -172,7 +172,7 @@ const Students = () => {
                                   <div className="space-y-2 col-span-2">
                                     <Label className="text-xs">Message</Label>
                                     <p className="border h-20 rounded-md md:p-3 p-2 text-start overflow-x-auto">
-                                      {selectedStudent.message}
+                                      {selectedStudent.message || ""}
                                     </p>
                                   </div>
                                 </div>

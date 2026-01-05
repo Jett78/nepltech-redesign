@@ -32,6 +32,7 @@ const PortfolioEdit = () => {
     id: "",
     title: "",
     imageUrl: "",
+    order: "",
     projectCategory: "",
     projectLink: "",
     isPublished: true,
@@ -49,7 +50,7 @@ const PortfolioEdit = () => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
-      [name]: value,
+      [name]: name === "order" ? Number(value) : value,
     }));
   };
 
@@ -93,6 +94,7 @@ const PortfolioEdit = () => {
       setFormData({
         id: portfolioData.id || "",
         title: portfolioData.title || "",
+        order: portfolioData.order || "",
         projectCategory: portfolioData.projectCategory || "",
         projectLink: portfolioData.projectLink || "",
         imageUrl: portfolioData.imageUrl || "",
@@ -154,33 +156,44 @@ const PortfolioEdit = () => {
             />
           </div>
         </section>
-        <div className="space-y-3">
-          <Label>Project Type</Label>
-          <Select
-            value={formData.projectCategory}
-            onValueChange={(value) =>
-              setFormData((prev) => ({
-                ...prev,
-                projectCategory: value,
-              }))
-            }
-          >
-            <SelectTrigger className="w-full bg-white">
-              <SelectValue
-                placeholder="Project Type"
-                defaultValue={formData.projectCategory}
-              />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="web-development">Web Development</SelectItem>
-              <SelectItem value="digital-marketing">
-                Digital marketing
-              </SelectItem>
-              <SelectItem value="seo">SEO</SelectItem>
-              <SelectItem value="graphic-design">Graphic Design</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
+        <section className="grid md:grid-cols-2 md:gap-8 gap-4">
+          <div className="space-y-3">
+            <Label>Project Type</Label>
+            <Select
+              value={formData.projectCategory}
+              onValueChange={(value) =>
+                setFormData((prev) => ({
+                  ...prev,
+                  projectCategory: value,
+                }))
+              }
+            >
+              <SelectTrigger className="w-full bg-white">
+                <SelectValue
+                  placeholder="Project Type"
+                  defaultValue={formData.projectCategory}
+                />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="web-development">Web Development</SelectItem>
+                <SelectItem value="digital-marketing">
+                  Digital marketing
+                </SelectItem>
+                <SelectItem value="seo">SEO</SelectItem>
+                <SelectItem value="graphic-design">Graphic Design</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-3">
+            <Label>Order (1, 2, 3) </Label>
+            <Input
+              name="order"
+              value={Number(formData.order)}
+              onChange={handleChange}
+              placeholder="1"
+            />
+          </div>
+        </section>
         <div className="space-y-3">
           <Label>Cover Image (375 * 290)</Label>
           <S3UploadForm
