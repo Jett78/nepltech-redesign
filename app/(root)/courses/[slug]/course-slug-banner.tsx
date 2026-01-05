@@ -1,13 +1,36 @@
+"use client";
+import PrimaryButton from "@/components/button/primary-button";
 import { Icon } from "@iconify/react";
-import React from "react";
+import React, { useState } from "react";
+import { AnimatePresence } from "framer-motion";
+import EnquiryForm from "@/components/forms/enquiry-form";
 
-const CourseSlugBanner = () => {
+type CourseSlugBannerProps = {
+  title: string;
+  banner: string;
+  duration: string;
+  price: string;
+  startDate: string[];
+};
+
+const CourseSlugBanner = ({
+  title,
+  banner,
+  duration,
+  startDate,
+  price,
+}: CourseSlugBannerProps) => {
+  const [open, setOpen] = useState(false);
+
   return (
-    <div className='bg-[url("https://images.unsplash.com/photo-1556740714-a8395b3bf30f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170")] bg-fixed  bg-cover  h-[40vh]  relative'>
-      <div className="bg-gradient-to-br from-red-600/50 to-blue-600/50  absolute inset-0" />
+    <div
+      style={{ backgroundImage: `url(${banner})` }}
+      className=" bg-fixed  bg-cover  md:h-[25em] h-[23em]  relative"
+    >
+      <div className="bg-gradient-to-br from-red-800/70 to-blue-900/70  absolute inset-0" />
       <div className="text-white z-[1] w-full lg:w-[50%] absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/4 text-center space-y-6 flex flex-col items-center">
         <h2 className=" sm:text-3xl text-2xl font-bold leading-[1.2]">
-          SEO Optimization in Nepal
+          {title}
         </h2>
         <section className="flex items-center sm:gap-8 gap-4">
           <div className="flex gap-1 items-center">
@@ -18,7 +41,7 @@ const CourseSlugBanner = () => {
               className=""
             />
             <span className="md:text-base text-xs font-medium text-white">
-              3 months
+              {duration}
             </span>
           </div>
           <div className="flex gap-1 items-center">
@@ -29,10 +52,16 @@ const CourseSlugBanner = () => {
               className=""
             />
             <span className="md:text-base text-xs font-medium text-white">
-              Rs.25,000/ per person
+              Rs.{price.toLocaleString()}/ per person
             </span>
           </div>
         </section>
+
+        <PrimaryButton
+          title="Enroll Now"
+          type="submit"
+          onClick={() => setOpen(!open)}
+        />
       </div>
 
       {/* bottom svg */}
@@ -49,6 +78,24 @@ const CourseSlugBanner = () => {
           />
         </svg>
       </div>
+
+      {open && (
+        <div
+          onClick={() => setOpen(false)}
+          className="fixed bg-black/50 backdrop-blur-sm inset-0 h-full w-full z-7"
+        />
+      )}
+      <AnimatePresence>
+        {open && (
+          <div className="fixed z-8 left-1/2 -translate-x-1/2 top-[55%] -translate-y-1/2  md:w-fit w-full ">
+            <EnquiryForm
+              setOpen={setOpen}
+              title={title}
+              startDate={startDate}
+            />
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

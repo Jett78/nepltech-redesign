@@ -83,8 +83,8 @@ const page = async () => {
                     {item.title}
                   </h2>
                   <p
-                    className="text-lighttext md:text-sm text-sm leading-[1.8]  line-clamp-5"
-                    dangerouslySetInnerHTML={{ __html: item.description }}
+                    className="text-lighttext md:text-sm text-sm leading-[1.8] "
+                    dangerouslySetInnerHTML={{ __html: item.description.slice(0,350) + "...." }}
                   />
                   <Link href={`/blogs/${item.slug}`}>
                     <button
