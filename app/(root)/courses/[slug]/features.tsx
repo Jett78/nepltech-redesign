@@ -1,19 +1,27 @@
+"use client";
+import EnquiryForm from "@/components/forms/enquiry-form";
 import { CourseEligibility, CourseFeature } from "@/types/course";
-import React from "react";
+import React, { useState } from "react";
+import { AnimatePresence } from "framer-motion";
+import PrimaryButton from "@/components/button/primary-button";
 
 const Features = ({
+  title,
+  startDate,
   features,
   eligibility,
 }: {
   features: CourseFeature[];
   eligibility: CourseEligibility[];
+  title: string;
+  startDate: string[];
 }) => {
+  const [open, setOpen] = useState(false);
+
   return (
-    <main className="space-y-6 bg-white p-4 shadow-sm">
+    <main className="space-y-6 bg-white border border-primarymain/20 rounded-md p-4 shadow-xs">
       <div>
-        <h3 className="font-semibold">
-          Course <span> Highlight</span> Features
-        </h3>
+        <h3 className="font-semibold">Course Features</h3>
 
         <div className="space-y-2 my-4">
           {features.map((point, index) => (
@@ -62,6 +70,30 @@ const Features = ({
           ))}
         </div>
       </div>
+
+      <PrimaryButton
+        title="Enroll Now"
+        type="submit"
+        onClick={() => setOpen(!open)}
+      />
+
+      {open && (
+        <div
+          onClick={() => setOpen(false)}
+          className="fixed bg-black/50 backdrop-blur-sm inset-0 h-full w-full z-7"
+        />
+      )}
+      <AnimatePresence>
+        {open && (
+          <div className="fixed z-8 left-1/2 -translate-x-1/2 top-[55%] -translate-y-1/2  md:w-fit w-full ">
+            <EnquiryForm
+              setOpen={setOpen}
+              title={title}
+              startDate={startDate}
+            />
+          </div>
+        )}
+      </AnimatePresence>
     </main>
   );
 };

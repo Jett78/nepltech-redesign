@@ -4,5 +4,6 @@ export interface Brand {
   imageUrl: string;
   createdAt?: string;
   updatedAt?: string;
+  order?: string;
   isPublished?: boolean;
 }
