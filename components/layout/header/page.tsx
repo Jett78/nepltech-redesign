@@ -6,12 +6,24 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import MobileSliderNav from "./mobile-slider-nav";
+import useSWR from "swr";
+import { Career } from "@/types/career";
+import { careerService } from "@/services/career-service";
 
+const fetchCareer = async (): Promise<Career[]> => {
+  const res = await careerService.fetchAllCareer();
+
+  return res;
+};
 const Header = () => {
   const [showNavbar, setShowNavbar] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+
+  const { data: career = [] } = useSWR(["career"], fetchCareer, {
+    revalidateOnFocus: true,
+  });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -65,6 +77,28 @@ const Header = () => {
                 >
                   {item.name}
                 </span>
+
+                {item.name === "Career" && career?.length > 0 && (
+                  <span className="absolute w-fit  -top-2 -right-4 pointer-events-none">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        cx="12.1"
+                        cy="12.1"
+                        r="1"
+                        fill="none"
+                        stroke="#d60b0b"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                  </span>
+                )}
               </Link>
             </div>
           ))}
