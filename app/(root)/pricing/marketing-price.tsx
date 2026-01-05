@@ -5,19 +5,29 @@ import { usePricingFormActions } from "@/context/pricingFormContext";
 import { Pricing } from "@/types/pricing";
 import Image from "next/image";
 import PricingForm from "./pricing-form";
+import { pricingService } from "@/services/pricing-service";
+import { MESSAGES } from "@/constants/messages";
+import { useEffect, useState } from "react";
+import { PricingSkeleton } from "./pricing-skeleton";
 const MarketingPrice = () => {
-  let pricing: Pricing[] = pricingData;
+  const [pricing, setPricing] = useState<Pricing[]>([]);
+  const [loading, setLoading] = useState(false);
   const setPricingFormState = usePricingFormActions();
 
-  // try {
-  //   pricing = await pricingService.fetchAllPackages();
-  //   pricing = pricing.filter((pkg) => pkg.isActive === true) || [];
-  // } catch (error) {
-  //   console.error(MESSAGES.PACKAGE.ERROR, error);
-  //   pricing = [];
-  // }
+  const getPricingData = async () => {
+    try {
+      setLoading(true);
+      const res = await pricingService.fetchAllPackages();
+      const activePricingList =
+        res.filter((pkg: any) => pkg.isActive === true) || [];
+      setPricing(activePricingList);
+    } catch (error) {
+      console.error(MESSAGES.PACKAGE.ERROR, error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-  // pricingUIData.ts
   const bgColors = [
     "bg-cyan-400",
     "bg-rose-400",
@@ -34,6 +44,11 @@ const MarketingPrice = () => {
     "/pins/purple.png",
   ];
 
+  useEffect(() => {
+    getPricingData();
+  }, []);
+
+  if (loading) return <PricingSkeleton />;
   return (
     <div className="">
       {pricing.length > 0 ? (
@@ -111,73 +126,73 @@ const MarketingPrice = () => {
 
 export default MarketingPrice;
 
-const pricingData: Pricing[] = [
-  {
-    id: "1",
-    name: "5 Ko Dum",
-    serviceCategory: "Small Local Shops",
-    description: "Small Local Shops",
-    price: 5000,
-    features: [
-      { title: "12–15 Posts(Raw images + AI captions)" },
-      { title: "Page Revamp" },
-      { title: "WhatsApp Setup" },
-    ],
-  },
-  {
-    id: "2",
-    name: "Market Vistar",
-    serviceCategory: "Growth Seekers",
-    description: "Growth Seekers",
-    price: 20000,
-    features: [
-      { title: "18 Posts" },
-      { title: "4 Reels" },
-      { title: "Ad Management" },
-      { title: "Keywords" },
-      { title: "Persona Setup" },
-    ],
-  },
-  {
-    id: "3",
-    name: "Growth Starter",
-    serviceCategory: "Multi-concept / Service",
-    description: "Multi-concept / Service",
-    price: 40000,
-    features: [
-      { title: "22 Posts" },
-      { title: "6 Reels" },
-      { title: "Ad Funnel" },
-      { title: "Keywords" },
-      { title: "Monthly Strategy Review" },
-    ],
-  },
-  {
-    id: "4",
-    name: "Growth Pro",
-    serviceCategory: "High-Value Venues",
-    description: "High-Value Venues",
-    price: 50000,
-    features: [
-      { title: "25 Posts" },
-      { title: "8 Reels" },
-      { title: "Lead Gen Funnel" },
-      { title: "Keywords" },
-      { title: "Video Shoot Coordination" },
-    ],
-  },
-  {
-    id: "5",
-    name: "Brand Dominance",
-    serviceCategory: "Established Chains",
-    description: "Established Chains",
-    price: 70000,
-    features: [
-      { title: "Daily Content" },
-      { title: "Dedicated Manager" },
-      { title: "Full Meta Advantage" },
-      { title: "Keywords" },
-      { title: "Scaling" },
-    ],
-  },
-];
+// const pricingData: Pricing[] = [
+//   {
+//     id: "1",
+//     name: "5 Ko Dum",
+//     serviceCategory: "Small Local Shops",
+//     description: "Small Local Shops",
+//     price: 5000,
+//     features: [
+//       { title: "12–15 Posts(Raw images + AI captions)" },
+//       { title: "Page Revamp" },
+//       { title: "WhatsApp Setup" },
+//     ],
+//   },
+//   {
+//     id: "2",
+//     name: "Market Vistar",
+//     serviceCategory: "Growth Seekers",
+//     description: "Growth Seekers",
+//     price: 20000,
+//     features: [
+//       { title: "18 Posts" },
+//       { title: "4 Reels" },
+//       { title: "Ad Management" },
+//       { title: "Keywords" },
+//       { title: "Persona Setup" },
+//     ],
+//   },
+//   {
+//     id: "3",
+//     name: "Growth Starter",
+//     serviceCategory: "Multi-concept / Service",
+//     description: "Multi-concept / Service",
+//     price: 40000,
+//     features: [
+//       { title: "22 Posts" },
+//       { title: "6 Reels" },
+//       { title: "Ad Funnel" },
+//       { title: "Keywords" },
+//       { title: "Monthly Strategy Review" },
+//     ],
+//   },
+//   {
+//     id: "4",
+//     name: "Growth Pro",
+//     serviceCategory: "High-Value Venues",
+//     description: "High-Value Venues",
+//     price: 50000,
+//     features: [
+//       { title: "25 Posts" },
+//       { title: "8 Reels" },
+//       { title: "Lead Gen Funnel" },
+//       { title: "Keywords" },
+//       { title: "Video Shoot Coordination" },
+//     ],
+//   },
+//   {
+//     id: "5",
+//     name: "Brand Dominance",
+//     serviceCategory: "Established Chains",
+//     description: "Established Chains",
+//     price: 70000,
+//     features: [
+//       { title: "Daily Content" },
+//       { title: "Dedicated Manager" },
+//       { title: "Full Meta Advantage" },
+//       { title: "Keywords" },
+//       { title: "Scaling" },
+//     ],
+//   },
+// ];
