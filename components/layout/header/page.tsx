@@ -54,14 +54,14 @@ const Header = () => {
                 <span
                   className={`${
                     item.path === pathname ? "text-secondarymain " : ""
-                  } font-medium   text-xs block transition-transform duration-300 group-hover:-translate-y-full`}
+                  } font-medium text-xs block transition-transform duration-300 group-hover:-translate-y-full`}
                 >
                   {item.name}
                 </span>
                 <span
                   className={`${
                     item.path === pathname ? "text-secondarymain " : ""
-                  } font-medium   text-xs absolute top-full left-0 transition-transform duration-300 group-hover:-translate-y-full`}
+                  } font-medium text-xs absolute top-full left-0 transition-transform duration-300 group-hover:-translate-y-full`}
                 >
                   {item.name}
                 </span>

@@ -1,5 +1,7 @@
 import { Montserrat } from "next/font/google";
 import "./globals.css";
+import { PricingFormProvider } from "@/context/pricingFormContext";
+import PricingForm from "./(root)/pricing/pricing-form";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -8,8 +10,7 @@ const montserrat = Montserrat({
   display: "swap",
 });
 
-const APP_NAME =
-  process.env.NEXT_PUBLIC_APP_NAME || "Nepal Tech Innovations";
+const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Nepal Tech Innovations";
 
 const APP_DESCRIPTION =
   process.env.NEXT_PUBLIC_APP_DESCRIPTION ||
@@ -63,7 +64,6 @@ export const metadata = {
   },
 };
 
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -78,7 +78,7 @@ export default function RootLayout({
         />
       </head>
       <body className={`${montserrat.variable} ${montserrat.className}`}>
-        {children}
+        <PricingFormProvider>{children}</PricingFormProvider>
       </body>
     </html>
   );

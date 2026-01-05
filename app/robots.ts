@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/admin/", "/api/", "/dashboard/"],
+      disallow: ["/admin/", "/api/", "/dashboard/", "/pricing"],
     },
     sitemap: "https://nepaltechinnov.com/sitemap.xml",
   };

@@ -1,6 +1,7 @@
-import CodingPricing from "./coding-price";
+import MarketingPrice from "./marketing-price";
 import Cta from "../home/cta";
 import Testimonials from "../home/testimonials";
+import Image from "next/image";
 
 export const metadata = {
   metadataBase: new URL(
@@ -51,7 +52,24 @@ export const metadata = {
 const Pricing = () => {
   return (
     <main className="flex flex-col gap-y-10">
-      <div className="lg:mt-32 mt-26 mb-10 space-y-4 max-w-6xl xl:mx-auto mx-4 flex flex-col items-center">
+      <div className="lg:mt-28 mt-26 mb-10 space-y-4 max-w-6xl xl:mx-auto mx-4 md:py-16 flex flex-col items-center relative">
+        {/* background image*/}
+        <figure className="hidden md:block absolute inset-0 h-full w-full -z-1">
+          <Image
+            src="/bg-layout.png"
+            alt="pattern background image"
+            height={500}
+            width={500}
+            className="h-full w-full "
+          />
+        </figure>
+
+        {/* overlay */}
+        <div className="hidden md:block absolute w-full h-10 bg-linear-to-b top-0 left-0 f  from-[#FBFAF6] via-[#FBFAF6]/80 to-transparent" />
+        <div className="hidden md:block absolute w-full h-10 bg-linear-to-t -bottom-4 left-0 from-[#FBFAF6] via-[#FBFAF6]/80 to-transparent" />
+        <div className="hidden md:block absolute w-10 h-full bg-linear-to-r top-0 left-0 from-[#FBFAF6] via-[#FBFAF6]/80 to-transparent" />
+        <div className="hidden md:block absolute w-10 h-full bg-linear-to-l top-0 right-0 from-[#FBFAF6] via-[#FBFAF6]/80 to-transparent" />
+
         <div className="flex flex-col justify-center items-center">
           <h2 className=" sm:text-3xl text-xl font-bold text-center">
             {" "}
@@ -64,7 +82,7 @@ const Pricing = () => {
           </p>
         </div>
 
-        <CodingPricing />
+        <MarketingPrice />
       </div>
       <Testimonials />
       <Cta />
