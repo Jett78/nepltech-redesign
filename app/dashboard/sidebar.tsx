@@ -62,22 +62,7 @@ const navitems = [
     path: "/dashboard",
     icon: "/icons/overview.png",
   },
-  {
-    title: "Portfolio",
-    path: "/dashboard/portfolio",
-    icon: "/icons/portfolio.png",
-  },
-  {
-    title: "Brands",
-    path: "/dashboard/brands",
-    icon: "/icons/brand.png",
-  },
 
-  {
-    title: "Careers",
-    path: "/dashboard/careers",
-    icon: "/icons/career.png",
-  },
   {
     title: "Courses",
     path: "/dashboard/courses",
@@ -89,14 +74,29 @@ const navitems = [
     icon: "/icons/student.png",
   },
   {
+    title: "Packages",
+    path: "/dashboard/pricing",
+    icon: "/icons/price.png",
+  },
+  {
     title: "Tutors",
     path: "/dashboard/tutors",
     icon: "/icons/tutor.png",
   },
   {
-    title: "Packages",
-    path: "/dashboard/pricing",
-    icon: "/icons/price.png",
+    title: "Careers",
+    path: "/dashboard/careers",
+    icon: "/icons/career.png",
+  },
+  {
+    title: "Portfolio",
+    path: "/dashboard/portfolio",
+    icon: "/icons/portfolio.png",
+  },
+  {
+    title: "Brands",
+    path: "/dashboard/brands",
+    icon: "/icons/brand.png",
   },
   {
     title: "Blogs",
