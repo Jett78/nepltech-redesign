@@ -19,7 +19,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { Label } from "@/components/ui/label";
 import Loading from "@/app/loading";
@@ -29,18 +29,24 @@ import DashboardPagination from "@/components/dashboard-pagination";
 import { courseService } from "@/services/course-service";
 import { Student } from "@/types/course";
 import moment from "moment";
+import { mutate as globalMutate } from "swr";
 
 const Students = () => {
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
-
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-
   const fetchStudent = async (): Promise<Student[]> => {
     const res = await courseService.fetchAllStudent(page);
     setTotalPages(res?.meta?.totalPages ?? 1);
     return res;
   };
+
+  useEffect(() => {
+    courseService.markRead().then(() => {
+      globalMutate("studentUnreadCount");
+      mutate();
+    });
+  }, []);
 
   const {
     data: students,

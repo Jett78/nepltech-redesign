@@ -26,14 +26,21 @@ import { useParams } from "next/navigation";
 import { Answers, Applicant } from "@/types/career";
 import Link from "next/link";
 import moment from "moment";
+import { mutate as globalMutate } from "swr";
 
 const ApplicantsPage = () => {
   const params = useParams();
   const id = params.id as string;
   const [loading, setLoading] = useState(false);
   const [applicants, setApplicants] = useState<Applicant[]>([]);
-  const [selectedApplicant, setSelectedApplicant] = useState<any>(null);  // eslint-disable-line @typescript-eslint/no-explicit-any
+  const [selectedApplicant, setSelectedApplicant] = useState<any>(null); // eslint-disable-line @typescript-eslint/no-explicit-any
   const [jobTitle, setJobTitle] = useState<string>("");
+
+  useEffect(() => {
+    careerService.markRead().then(() => {
+      globalMutate("applicantUnreadCount");
+    });
+  }, []);
 
   useEffect(() => {
     const fetchApplicant = async () => {
