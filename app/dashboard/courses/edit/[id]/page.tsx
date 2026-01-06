@@ -453,7 +453,7 @@ const CourseAdd = () => {
           <div className="space-y-4">
             {syllabus.map((item, topicIndex) => (
               <div key={topicIndex} className="border rounded-md p-4 space-y-3">
-                <div className="flex justify-between items-center">
+                <div className="flex flex-wrap space-y-2 justify-between items-center">
                   <h4 className="font-semibold">{item.topic}</h4>
                   <button
                     type="button"
@@ -481,7 +481,7 @@ const CourseAdd = () => {
                   {item.chapter.map((chapter, chapterIndex) => (
                     <li
                       key={chapterIndex}
-                      className="flex justify-between bg-gray-50 p-2 rounded text-sm"
+                      className="flex justify-between bg-gray-50 p-2 font-medium rounded text-xs"
                     >
                       {chapter}
                       <button
@@ -504,7 +504,7 @@ const CourseAdd = () => {
             name="description"
             value={formData.description}
             onChange={handleChange}
-            className="h-[20em] mb-20"
+            className="h-[18em] mb-26"
           />
         </div>
         <div className="space-y-3">
@@ -521,13 +521,13 @@ const CourseAdd = () => {
             {coursefeature.map((course, index) => (
               <span
                 key={index}
-                className="bg-blue-100 text-blue-700 px-2 py-1 rounded-md flex items-center gap-1"
+                className="bg-blue-100 text-blue-700 px-2 text-sm py-1 rounded-md flex items-center gap-1"
               >
                 {course}
                 <button
                   type="button"
                   onClick={() => removeCourseFeature(course)}
-                  className="text-sm text-red-500 hover:text-red-700"
+                  className="text-xl text-red-500 hover:text-red-700"
                 >
                   &times;
                 </button>
@@ -549,13 +549,13 @@ const CourseAdd = () => {
             {eligibility.map((eligible, index) => (
               <span
                 key={index}
-                className="bg-blue-100 text-blue-700 px-2 py-1 rounded-md flex items-center gap-1"
+                className="bg-blue-100 text-blue-700 px-2 text-sm py-1 rounded-md flex items-center gap-1"
               >
                 {eligible}
                 <button
                   type="button"
                   onClick={() => removeEligibility(eligible)}
-                  className="text-sm text-red-500 hover:text-red-700"
+                  className="text-xl text-red-500 hover:text-red-700"
                 >
                   &times;
                 </button>
@@ -565,7 +565,7 @@ const CourseAdd = () => {
         </div>
         <section className="grid md:grid-cols-2 gap-4">
           <div className="space-y-3">
-            <Label>Course Feature Image</Label>
+            <Label>Course Feature Image ( 370 *290 )</Label>
             <S3UploadForm
               id={"course-feature-image"}
               multiple={false}
@@ -586,7 +586,7 @@ const CourseAdd = () => {
             </figure>
           </div>
           <div className="space-y-3">
-            <Label>Course Banner</Label>
+            <Label>Course Banner ( 1520 * 400 )</Label>
             <S3UploadForm
               id={"course-banner-image"}
               multiple={false}

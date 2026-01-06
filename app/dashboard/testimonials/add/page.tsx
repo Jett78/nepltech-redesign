@@ -99,7 +99,7 @@ const TestimonialsAdd = () => {
         onSubmit={handleSubmit}
         className="bg-white p-6 space-y-8  rounded-md mt-10"
       >
-        <section className="grid grid-cols-2 md:gap-8 gap-4">
+        <section className="grid md:grid-cols-2 md:gap-8 gap-4">
           <div className="space-y-3">
             <Label>Full Name</Label>
             <Input

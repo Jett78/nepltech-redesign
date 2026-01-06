@@ -238,7 +238,7 @@ const CareersEdit = () => {
             name="jobDescription"
             value={formData.jobDescription}
             onChange={handleChange}
-            className="h-[20em] mb-20"
+            className="h-[20em] mb-26"
           />
         </div>
         <div className="space-y-3">
@@ -247,7 +247,7 @@ const CareersEdit = () => {
             name="jobRequirement"
             value={formData.jobRequirement}
             onChange={handleChange}
-            className="h-[20em] mb-20"
+            className="h-[20em] mb-26"
           />
         </div>
         <div className="space-y-3">
