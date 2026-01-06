@@ -124,6 +124,7 @@ const Sidebar = () => {
       count: unreadCount ?? 0,
     },
   ];
+  
   return (
     <main>
       <nav className="space-y-2 mb-8">

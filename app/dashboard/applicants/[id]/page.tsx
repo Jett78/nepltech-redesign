@@ -121,7 +121,7 @@ const ApplicantsPage = () => {
                       />
                     </AlertDialogTrigger>
 
-                    <AlertDialogContent className="!max-w-4xl overflow-y-scroll max-h-[80vh]">
+                    <AlertDialogContent className="!max-w-2xl overflow-y-scroll max-h-[80vh]">
                       <AlertDialogHeader>
                         <AlertDialogTitle>
                           Answers from {selectedApplicant?.name}
@@ -158,7 +158,7 @@ const ApplicantsPage = () => {
                           )}
                         </AlertDialogDescription>
                       </AlertDialogHeader>
-                      <AlertDialogCancel className="bg-primarymain hover:bg-primarymain/90 hover:text-white text-white">
+                      <AlertDialogCancel className="bg-primarymain hover:bg-primarymain/90 hover:text-white w-fit px-6 text-white">
                         Close
                       </AlertDialogCancel>
                     </AlertDialogContent>

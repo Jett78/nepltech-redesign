@@ -58,7 +58,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
       <Toaster position="bottom-right" reverseOrder={false} />
       <aside className="bg-white border-r col-span-2 lg:block hidden h-fit min-h-screen sticky top-0">
         {/* company logo */}
-        <div className="h-16   flex justify-center items-center">
+        <div className="h-15 bg-zinc-50  border-b flex justify-center items-center">
           <Link href="/">
             <Image
               src="/logo/logo.png"
@@ -95,7 +95,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
       </div>
 
       <section className="!overflow-y-scroll lg:col-span-10 col-span-full">
-        <div className="flex items-center gap-2 bg-white   px-4 py-5">
+        <div className="flex fixed w-full  items-center gap-2 bg-white shadow-xs  px-4 py-5">
           <span
             className="lg:hidden block"
             onClick={() => setOpenSidebar(!openSidebar)}
@@ -108,7 +108,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
         </div>
 
         {/* main content */}
-        <div className="p-4 ">{children}</div>
+        <div className="p-4 mt-14 ">{children}</div>
       </section>
     </main>
   );
