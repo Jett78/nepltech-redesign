@@ -148,7 +148,6 @@ const TutorEdit = () => {
           <textarea
             rows={12}
             name="about"
-            maxLength={200}
             value={formData.about}
             onChange={handleChange}
             placeholder="John Doe is a SEO Expert with 5 years of experience"
