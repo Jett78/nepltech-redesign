@@ -63,11 +63,11 @@ const MarketingPrice = () => {
                 className="absolute  brightness-50 md:-top-8 left-1/2 -top-4 -translate-x-1/2 md:w-8 md:h-12 h-8 w-6"
               />
               <div
-                className={`md:w-72 w-full h-90  shadow-[0px_3px_1px_rgba(0,0,0,0.6)] overflow-hidden rounded-2xl  p-6 ${
+                className={`md:min-w-72 w-full min-h-90  shadow-[0px_3px_1px_rgba(0,0,0,0.6)] overflow-hidden rounded-2xl  p-6 ${
                   bgColors[index % bgColors.length]
                 }`}
               >
-                <h3 className="md:text-lg font-bold border-b border-zinc-700 ">
+                <h3 className="md:text-2xl font-bold border-b border-zinc-700 ">
                   {plan.name}
                 </h3>
 
@@ -76,15 +76,12 @@ const MarketingPrice = () => {
                     NPR {plan.price.toLocaleString()}
                     <span className="text-sm font-medium"> /month</span>
                   </p>
-                  <p className="text-sm text-zinc-600">{plan.description}</p>
+                  <p className="text-sm text-zinc-800">{plan.description}</p>
                 </div>
 
-                <ul className="space-y-1 mb-6 h-32 bg-white rounded-md p-4 overflow-y-auto ">
+                <ul className="space-y-1 mb-6 min-h-32 bg-white rounded-md p-4 overflow-y-auto ">
                   {plan.features.map((feature, idx) => (
-                    <li
-                      key={idx}
-                      className="flex gap-2 items-center text-[0.6em]"
-                    >
+                    <li key={idx} className="flex gap-2 items-center text-sm">
                       <span
                         className={`p-[0.6] text-[0.5em] aspect-square rounded-full h-3 flex items-center justify-center  shrink-0 ${
                           bgColors[index % bgColors.length]
