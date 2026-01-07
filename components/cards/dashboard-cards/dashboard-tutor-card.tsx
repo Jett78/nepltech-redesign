@@ -39,7 +39,7 @@ const DashboardTutorCard = ({ tutor }: Props) => {
   return (
     <Card
       key={tutor.id}
-      className=" hover:shadow-sm  transition-all duration-300  rounded-md p-3"
+      className=" hover:shadow-sm  transition-all duration-300 h-fit rounded-md p-3"
     >
       <div className="flex gap-4 items-center">
         <Image

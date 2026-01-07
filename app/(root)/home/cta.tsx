@@ -6,7 +6,7 @@ import PrimaryButton from "@/components/button/primary-button";
 
 const Cta = () => {
   return (
-    <div className='bg-[url("https://images.unsplash.com/photo-1556740714-a8395b3bf30f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170")] bg-fixed  bg-cover  md:h-[60vh] h-[40vh]  relative'>
+    <div className='bg-[url("https://images.unsplash.com/photo-1556740714-a8395b3bf30f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170")] bg-fixed  bg-cover  md:h-[28em] h-[20em]  relative'>
       <div className="absolute z-[0] pointer-events-none top-0 h-full w-full bg-[radial-gradient(#c4c4c4_1px,#efefef11_1px)] bg-[size:8px_8px]" />
       <div className="bg-gradient-to-br from-red-600/60 to-blue-600/60  absolute inset-0" />
       <motion.div
