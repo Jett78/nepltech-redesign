@@ -30,7 +30,7 @@ const PricingEdit = () => {
     name: "",
     serviceCategory: "",
     price: 0,
-    order: 0,
+    order: "",
     description: "",
     features: [],
     isActive: true,
@@ -81,7 +81,7 @@ const PricingEdit = () => {
         name: packageData.name || "",
         description: packageData.description || "",
         price: packageData.price || "",
-        order: Number(packageData.order) || 0,
+        order: packageData.order || "",
         serviceCategory: packageData.serviceCategory || "",
         isActive: packageData.isActive || "",
         features: packageData.features || [],
@@ -205,7 +205,6 @@ const PricingEdit = () => {
           <div className="space-y-3">
             <Label>Package Price (Rs.)</Label>
             <Input
-              type="number"
               name="price"
               value={formData.price}
               onChange={handleChange}
@@ -215,7 +214,6 @@ const PricingEdit = () => {
           <div className="space-y-3">
             <Label>Order (1, 2, 3) </Label>
             <Input
-              type="number"
               name="order"
               value={Number(formData.order)}
               onChange={handleChange}

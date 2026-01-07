@@ -26,14 +26,21 @@ import { useParams } from "next/navigation";
 import { Answers, Applicant } from "@/types/career";
 import Link from "next/link";
 import moment from "moment";
+import { mutate as globalMutate } from "swr";
 
 const ApplicantsPage = () => {
   const params = useParams();
   const id = params.id as string;
   const [loading, setLoading] = useState(false);
   const [applicants, setApplicants] = useState<Applicant[]>([]);
-  const [selectedApplicant, setSelectedApplicant] = useState<any>(null);  // eslint-disable-line @typescript-eslint/no-explicit-any
+  const [selectedApplicant, setSelectedApplicant] = useState<any>(null); // eslint-disable-line @typescript-eslint/no-explicit-any
   const [jobTitle, setJobTitle] = useState<string>("");
+
+  useEffect(() => {
+    careerService.markRead().then(() => {
+      globalMutate("applicantUnreadCount");
+    });
+  }, []);
 
   useEffect(() => {
     const fetchApplicant = async () => {
@@ -114,7 +121,7 @@ const ApplicantsPage = () => {
                       />
                     </AlertDialogTrigger>
 
-                    <AlertDialogContent className="!max-w-4xl overflow-y-scroll max-h-[80vh]">
+                    <AlertDialogContent className="!max-w-2xl overflow-y-scroll max-h-[80vh]">
                       <AlertDialogHeader>
                         <AlertDialogTitle>
                           Answers from {selectedApplicant?.name}
@@ -151,7 +158,7 @@ const ApplicantsPage = () => {
                           )}
                         </AlertDialogDescription>
                       </AlertDialogHeader>
-                      <AlertDialogCancel className="bg-primarymain hover:bg-primarymain/90 hover:text-white text-white">
+                      <AlertDialogCancel className="bg-primarymain hover:bg-primarymain/90 hover:text-white w-fit px-6 text-white">
                         Close
                       </AlertDialogCancel>
                     </AlertDialogContent>

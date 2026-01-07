@@ -56,6 +56,8 @@ export const API_ROUTES = {
     APPLY_JOB: withBase("/career/apply"),
     FETCH_ALL_CAREER: withBase("/career/fetch-all-careers"),
     FETCH_CAREER_BY_ID: withBase("/career/fetch-career-by-id"),
+    FETCH_UNREAD_COUNT: withBase("/career/unread-count"),
+    FETCH_READ_COUNT: withBase("/career/mark-read"),
     UPDATE_CAREER_BY_ID: withBase("/career/update-career"),
     DELETE_CAREER: withBase("/career/delete-career"),
   },
@@ -65,6 +67,8 @@ export const API_ROUTES = {
     APPLY_COURSE: withBase("/course/apply-course"),
     FETCH_ALL_COURSE: withBase("/course/fetch-all-courses"),
     FETCH_ALL_STUDENT: withBase("/course/fetch-all-students"),
+    FETCH_UNREAD_COUNT: withBase("/course/unread-count"),
+    FETCH_READ_COUNT: withBase("/course/mark-read"),
     FETCH_COURSE_BY_ID: withBase("/course/fetch-course-by-id"),
     FETCH_COURSE_BY_SLUG: withBase("/course/fetch-course-by-slug"),
     UPDATE_COURSE_BY_ID: withBase("/course/update-course"),
@@ -89,6 +93,8 @@ export const API_ROUTES = {
   CONTACT: {
     CREATE_CONTACT: withBase("/contact/add-contact"),
     FETCH_ALL_CONTACT: withBase("/contact/fetch-all-contact"),
+    FETCH_UNREAD_COUNT: withBase("/contact/unread-count"),
+    FETCH_READ_COUNT: withBase("/contact/mark-read"),
     DELETE_CONTACT: withBase("/contact/delete-contact"),
   },
   ANALYTICS: {

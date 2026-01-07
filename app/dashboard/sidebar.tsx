@@ -4,46 +4,217 @@ import { Icon } from "@iconify/react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import React from "react";
+import React, { useState } from "react";
 import Cookies from "js-cookie";
+import { contactService } from "@/services/inbox-service";
+import useSWR from "swr";
+import { courseService } from "@/services/course-service";
+import { careerService } from "@/services/career-service";
+
+const fetchCount = async (key: string) => {
+  if (key === "contactUnreadCount") {
+    const res = await contactService.fetchUnreadCount();
+    return res.count;
+  }
+  if (key === "studentUnreadCount") {
+    const res = await courseService.fetchUnreadCount();
+    return res.count;
+  }
+  if (key === "applicantUnreadCount") {
+    const res = await careerService.fetchUnreadCount();
+    return res.count;
+  }
+  return 0;
+};
 
 const Sidebar = () => {
   const pathname = usePathname();
-
   const router = useRouter();
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+
+  const isPathActive = (path?: string) => {
+    if (!path) return false;
+    if (path === "/dashboard") return pathname === "/dashboard";
+    return pathname.startsWith(path);
+  };
+
+  const { data: unreadCount } = useSWR("contactUnreadCount", fetchCount, {
+    revalidateOnFocus: true,
+  });
+  const { data: studentCount } = useSWR("studentUnreadCount", fetchCount, {
+    revalidateOnFocus: true,
+  });
+  const { data: applicantCount } = useSWR("applicantUnreadCount", fetchCount, {
+    revalidateOnFocus: true,
+  });
 
   const handleLogout = () => {
     Cookies.remove("token");
     Cookies.remove("role");
-
     router.push("/admin");
   };
+
+  const navitems = [
+    {
+      title: "Overview",
+      path: "/dashboard",
+      icon: "/icons/overview.png",
+    },
+    {
+      title: "Careers",
+      path: "/dashboard/careers",
+      icon: "/icons/career.png",
+      count: applicantCount ?? 0,
+    },
+    {
+      title: "Packages",
+      path: "/dashboard/pricing",
+      icon: "/icons/price.png",
+    },
+    {
+      title: "Courses",
+      icon: "/icons/course.png",
+      count: studentCount ?? 0,
+
+      children: [
+        {
+          title: "Courses",
+          path: "/dashboard/courses",
+          icon: "/icons/course.png",
+        },
+
+        {
+          title: "Tutors",
+          path: "/dashboard/tutors",
+          icon: "/icons/tutor.png",
+        },
+        {
+          title: "Students",
+          path: "/dashboard/students",
+          icon: "/icons/student.png",
+          count: studentCount ?? 0,
+        },
+      ],
+    },
+
+    {
+      title: "Portfolio",
+      path: "/dashboard/portfolio",
+      icon: "/icons/portfolio.png",
+    },
+    {
+      title: "Brands",
+      path: "/dashboard/brands",
+      icon: "/icons/brand.png",
+    },
+    {
+      title: "Blogs",
+      path: "/dashboard/blogs",
+      icon: "/icons/blog.png",
+    },
+    {
+      title: "Testimonials",
+      path: "/dashboard/testimonials",
+      icon: "/icons/testimonial.png",
+    },
+    {
+      title: "Inbox",
+      path: "/dashboard/inbox",
+      icon: "/icons/gmail.png",
+      count: unreadCount ?? 0,
+    },
+  ];
+  
   return (
     <main>
       <nav className="space-y-2 mb-8">
-        {navitems.map((item, index) => (
-          <Link
-            href={item.path}
-            key={index}
-            className={`${
-              pathname === item.path
-                ? "bg-blue-400    text-white "
-                : "hover:bg-zinc-100 "
-            } flex  items-center rounded-md gap-2 p-2`}
-          >
-            <div className="bg-white p-1 rounded-full">
-              {" "}
-              <Image
-                src={item.icon}
-                alt={item.title}
-                width={1000}
-                height={1000}
-                className="h-5 w-5"
-              />
+        {navitems.map((item, index) => {
+          const hasChildren = !!item.children;
+          const isActive = isPathActive(item.path);
+          const isDropdownOpen = openDropdown === item.title;
+
+          return (
+            <div key={index}>
+              <button
+                onClick={() =>
+                  hasChildren
+                    ? setOpenDropdown(isDropdownOpen ? null : item.title)
+                    : router.push(item.path)
+                }
+                className={` ${
+                  isActive ? "bg-blue-400    text-white " : "hover:bg-zinc-100 "
+                } flex w-full items-center rounded-md gap-2 p-2 cursor-pointer`}
+              >
+                <div className="bg-white p-1 rounded-full">
+                  <Image
+                    src={item.icon}
+                    alt={item.title}
+                    width={1000}
+                    height={1000}
+                    className="h-5 w-5"
+                  />
+                </div>
+                <h2 className="text-xs font-medium">{item.title}</h2>
+
+                <div className="flex gap-1 items-center justify-end w-fit ml-auto">
+                  {hasChildren && (
+                    <Icon
+                      icon={
+                        isDropdownOpen ? "mdi:chevron-up" : "mdi:chevron-down"
+                      }
+                      className="ml-auto"
+                    />
+                  )}
+
+                  {(item.count ?? 0) > 0 && (
+                    <span className=" text-xs font-medium bg-primarymain leading-6 rounded-full text-white   h-6 w-6 ">
+                      {item.count}
+                    </span>
+                  )}
+                </div>
+              </button>
+
+              {/* Dropdown children */}
+              {hasChildren && isDropdownOpen && (
+                <div className="ml-8 space-y-2">
+                  {item.children.map((child, childIndex) => (
+                    <Link
+                      href={child.path}
+                      key={childIndex}
+                      className={` ${
+                        isPathActive(child.path)
+                          ? "bg-blue-400    text-white "
+                          : "hover:bg-zinc-100 "
+                      } flex w-full  items-center rounded-md gap-2 p-2 cursor-pointer`}
+                    >
+                      <div className="bg-white p-1 rounded-full">
+                        {" "}
+                        <Image
+                          src={child.icon}
+                          alt={child.title}
+                          width={1000}
+                          height={1000}
+                          className="h-5 w-5"
+                        />
+                      </div>
+                      <div className="flex justify-between w-full items-center">
+                        <span className="text-xs font-medium">
+                          {child.title}
+                        </span>
+                        {child.title === "Students" &&
+                          (child.count ?? 0) > 0 && (
+                            <span className=" text-xs font-medium bg-primarymain flex justify-center items-center rounded-full text-white   h-6 w-6 ">
+                              {item.count}
+                            </span>
+                          )}
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
             </div>
-            <h2 className="font-medium text-xs capitalize ">{item.title}</h2>
-          </Link>
-        ))}
+          );
+        })}
       </nav>
 
       <Button onClick={handleLogout} className="bg-primarymain">
@@ -55,62 +226,3 @@ const Sidebar = () => {
 };
 
 export default Sidebar;
-
-const navitems = [
-  {
-    title: "Overview",
-    path: "/dashboard",
-    icon: "/icons/overview.png",
-  },
-  {
-    title: "Portfolio",
-    path: "/dashboard/portfolio",
-    icon: "/icons/portfolio.png",
-  },
-  {
-    title: "Brands",
-    path: "/dashboard/brands",
-    icon: "/icons/brand.png",
-  },
-
-  {
-    title: "Careers",
-    path: "/dashboard/careers",
-    icon: "/icons/career.png",
-  },
-  {
-    title: "Courses",
-    path: "/dashboard/courses",
-    icon: "/icons/course.png",
-  },
-  {
-    title: "Students",
-    path: "/dashboard/students",
-    icon: "/icons/student.png",
-  },
-  {
-    title: "Tutors",
-    path: "/dashboard/tutors",
-    icon: "/icons/tutor.png",
-  },
-  {
-    title: "Packages",
-    path: "/dashboard/pricing",
-    icon: "/icons/price.png",
-  },
-  {
-    title: "Blogs",
-    path: "/dashboard/blogs",
-    icon: "/icons/blog.png",
-  },
-  {
-    title: "Testimonials",
-    path: "/dashboard/testimonials",
-    icon: "/icons/testimonial.png",
-  },
-  {
-    title: "Inbox",
-    path: "/dashboard/inbox",
-    icon: "/icons/gmail.png",
-  },
-];

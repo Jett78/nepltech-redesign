@@ -18,9 +18,12 @@ const Homemain = () => {
         <Services />
         <CountStats />
         <RecentPortfolio />
-        <Brands />
+        <div>
+          <Brands />
+          <Faq />
+        </div>
         <Testimonials />
-        <Faq/>
+
         <Cta />
       </div>
     </div>

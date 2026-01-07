@@ -13,10 +13,13 @@ export class courseService {
     return fetchCourse;
   }
 
-  static async fetchAllStudent(page?:number) {
-    const res = await apiClient(`${API_ROUTES.COURSE.FETCH_ALL_STUDENT}/?page=${page}`, {
-      method: "GET",
-    });
+  static async fetchAllStudent(page?: number) {
+    const res = await apiClient(
+      `${API_ROUTES.COURSE.FETCH_ALL_STUDENT}?page=${page}`,
+      {
+        method: "GET",
+      }
+    );
     const fetchStudent = res.student.student;
     return fetchStudent;
   }
@@ -119,5 +122,34 @@ export class courseService {
     );
 
     return deleteCourse;
+  }
+
+  static async fetchUnreadCount() {
+    const token = Cookies.get("token");
+
+    if (!token) {
+      throw new Error(MESSAGES.TOKEN.TOKEN_NOT_FOUND);
+    }
+    const res = await apiClient(`${API_ROUTES.COURSE.FETCH_UNREAD_COUNT}`, {
+      method: "GET",
+      token,
+    });
+    const fetchCount = res.data;
+    return fetchCount;
+  }
+
+  static async markRead() {
+    const token = Cookies.get("token");
+
+    if (!token) {
+      throw new Error(MESSAGES.TOKEN.TOKEN_NOT_FOUND);
+    }
+
+    const markRead = await apiClient(`${API_ROUTES.COURSE.FETCH_READ_COUNT}`, {
+      method: "PATCH",
+      token,
+    });
+
+    return markRead;
   }
 }

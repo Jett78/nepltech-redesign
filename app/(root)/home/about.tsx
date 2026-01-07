@@ -12,7 +12,7 @@ const AboutUs = () => {
         initial={{ x: -80, opacity: 0 }}
         whileInView={{ x: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
-        viewport={{ once: true, amount: 0.4 }}
+        viewport={{ once: true, amount: 0.3 }}
       >
         <h3 className="uppercase font-semibold text-secondarymain  text-sm">
           About Us

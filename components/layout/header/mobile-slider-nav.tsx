@@ -1,11 +1,19 @@
 "use client";
 import { navdata } from "@/constants";
+import { careerService } from "@/services/career-service";
+import { Career } from "@/types/career";
 import { Icon } from "@iconify/react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useEffect } from "react";
+import useSWR from "swr";
 
+const fetchCareer = async (): Promise<Career[]> => {
+  const res = await careerService.fetchAllCareer();
+
+  return res;
+};
 const MobileSliderNav = ({
   setIsOpen,
 }: {
@@ -13,6 +21,9 @@ const MobileSliderNav = ({
 }) => {
   const pathname = usePathname();
 
+  const { data: career = [] } = useSWR(["career"], fetchCareer, {
+    revalidateOnFocus: true,
+  });
   useEffect(() => {
     setIsOpen(false);
   }, [pathname, setIsOpen]);
@@ -48,6 +59,28 @@ const MobileSliderNav = ({
               >
                 {item.name}
               </span>
+
+              {item.name === "Career" && career?.length > 0 && (
+                <span className="absolute w-fit  top-0 right-0 pointer-events-none">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="28"
+                    height="28"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle
+                      cx="12.1"
+                      cy="12.1"
+                      r="1"
+                      fill="none"
+                      stroke="#d60b0b"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                    />
+                  </svg>
+                </span>
+              )}
             </Link>
           </div>
         ))}

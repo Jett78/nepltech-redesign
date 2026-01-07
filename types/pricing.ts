@@ -8,7 +8,7 @@ export interface Feature {
 export interface Pricing {
   id?: string;
   name: string;
-  order?: number;
+  order?: string;
   serviceCategory: string;
   description: string;
   price: number;

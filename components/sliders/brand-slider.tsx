@@ -15,7 +15,6 @@ const BrandSlider = ({ brand }: { brand: Brand[] }) => {
     autoplaySpeed: 0,
     speed: 8000,
     pauseOnHover: false,
-    mobileFirst: true,
     slidesToShow: 6,
     slidesToScroll: 1,
     cssEase: "linear",

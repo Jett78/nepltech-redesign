@@ -89,7 +89,7 @@ const Openings = async () => {
               <Link href={`/career/${job.id}`}>
                 <Button
                   name="apply-now"
-                  className="font-medium px-8 bg-green-500 hover:bg-secondarymain   flex cursor-pointer text-xs rounded-full"
+                  className="font-medium px-8 bg-green-500 hover:bg-secondarymain   flex cursor-pointer text-xs rounded-md"
                 >
                   Apply
                 </Button>

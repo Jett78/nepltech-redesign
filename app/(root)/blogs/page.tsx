@@ -79,11 +79,11 @@ const page = async () => {
                   <p className="text-sm font-medium text-secondarymain">
                     {item.date}
                   </p>
-                  <h2 className="sm:text-xl text-xl font-semibold text-black/80 line-clamp-3">
+                  <h2 className="sm:text-xl text-xl font-semibold text-black/80 line-clamp-2">
                     {item.title}
                   </h2>
                   <p
-                    className="text-lighttext md:text-sm text-sm leading-[1.8] "
+                    className="text-lighttext md:text-base text-sm leading-[1.8] "
                     dangerouslySetInnerHTML={{ __html: item.description.slice(0,350) + "...." }}
                   />
                   <Link href={`/blogs/${item.slug}`}>

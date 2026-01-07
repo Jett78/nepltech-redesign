@@ -29,6 +29,8 @@ import useSWR from "swr";
 import { contactService } from "@/services/inbox-service";
 import NoData from "../no-data";
 import DashboardPagination from "@/components/dashboard-pagination";
+import { useEffect } from "react";
+import { mutate as globalMutate } from "swr";
 
 const ContactInbox = () => {
   const [selectedContact, setSelectedContact] = useState<Contact | null>(null);
@@ -42,6 +44,13 @@ const ContactInbox = () => {
 
     return res.contacts;
   };
+
+  useEffect(() => {
+    contactService.markRead().then(() => {
+      globalMutate("contactUnreadCount");
+      mutate();
+    });
+  }, []);
 
   const {
     data: inbox,
@@ -93,7 +102,6 @@ const ContactInbox = () => {
                     {item.email}
                   </TableCell>
                   <TableCell>{item.phone.slice(0, 15)}</TableCell>
-                 
 
                   <TableCell>
                     <div className="flex items-center gap-2">
@@ -115,10 +123,10 @@ const ContactInbox = () => {
                             </AlertDialogTitle>
                             <AlertDialogDescription className="space-y-2">
                               {selectedContact && (
-                                <div className="grid grid-cols-2  gap-4">
+                                <div className="space-y-4">
                                   <div className="space-y-2">
                                     <Label className="text-xs">Full Name</Label>
-                                    <p className="border rounded-md md:p-3 p-2 text-start overflow-x-auto">
+                                    <p className="border rounded-md md:p-3 p-2 text-start ">
                                       {selectedContact.name}
                                     </p>
                                   </div>
@@ -134,7 +142,6 @@ const ContactInbox = () => {
                                       {selectedContact.phone}
                                     </p>
                                   </div>
-                                 
                                   <div className="space-y-2 col-span-2">
                                     <Label className="text-xs">Message</Label>
                                     <p className="border h-20 rounded-md md:p-3 p-2 text-start overflow-x-auto">

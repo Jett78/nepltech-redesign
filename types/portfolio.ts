@@ -3,6 +3,7 @@ export interface Portfolio {
   imageUrl: string;
   title: string;
   description?: string;
+  order?: string;
   projectLink?: string;
   projectCategory?: string;
   isPublished?: boolean;

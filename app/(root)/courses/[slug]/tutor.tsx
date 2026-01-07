@@ -4,7 +4,7 @@ import { Tutor } from "@/types/tutor";
 
 const TutorProfile = ({ tutor }: { tutor: Tutor }) => {
   return (
-    <div className="  p-4 shadow-sm border-zinc-200 bg-white pb-4  transition ">
+    <div className="  p-4 shadow-xs border border-primarymain/20 rounded-md bg-white pb-4  transition ">
       {/* Profile */}
       <div className="flex  items-center md:gap-4 gap-2">
         <div className="relative h-16 w-16 overflow-hidden rounded-full shrink-0">
@@ -29,20 +29,7 @@ const TutorProfile = ({ tutor }: { tutor: Tutor }) => {
       <div className="my-2 h-px bg-zinc-100" />
 
       {/* Info */}
-      <div className="space-y-2 text-sm text-zinc-600">
-        <p>
-          <span className="font-medium text-zinc-700">Email: </span>{" "}
-          {tutor.email}
-        </p>
-        <p>
-          <span className="font-medium text-zinc-700">Contact: </span> +977
-          {tutor.phone}
-        </p>
-        <p>
-          <span className="font-medium text-zinc-700">Experience: </span>{" "}
-          {tutor.experience}
-        </p>
-      </div>
+      <p className="text-sm text-zinc-600">{tutor.about}</p>
     </div>
   );
 };

@@ -17,6 +17,7 @@ import toast from "react-hot-toast";
 import SpringModal from "../spring-modal";
 import { Button } from "../ui/button";
 import { Loader } from "lucide-react";
+import { Icon } from "@iconify/react";
 
 const EnquiryForm = ({
   setOpen,
@@ -76,8 +77,17 @@ const EnquiryForm = ({
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.8 }}
       transition={{ duration: 0.2, ease: "easeInOut" }}
-      className="relative sm:w-3xl  w-[calc(100%-1rem)] md:h-full  h-[28em] md:overflow-clip overflow-y-scroll   mx-auto lg:p-6 p-6 bg-white rounded-md shadow-sm"
+      className="relative sm:w-3xl  w-[calc(100%-1rem)] md:h-full  h-[35em] md:overflow-clip overflow-y-scroll   mx-auto lg:p-6 p-4 bg-white rounded-md shadow-sm"
     >
+      {" "}
+      <button
+        name="close-btn"
+        type="button"
+        onClick={() => setOpen(false)}
+        className="absolute top-1 right-1  ease-in-out duration-300 hover:text-red-600 text-red-500 "
+      >
+        <Icon icon="ic:round-cancel" width="24" height="24" />
+      </button>
       <form onSubmit={handleSubmit} className="space-y-4">
         <SpringModal
           isOpen={isOpen}
@@ -85,16 +95,17 @@ const EnquiryForm = ({
           message="Thank you for your applying. We will contact you soon"
         />
         <section className="grid md:grid-cols-2 md:gap-6 gap-4">
-          <div className="space-y-3">
+          <div className="space-y-1">
             <Label>Full Name</Label>
             <Input
               name="name"
               value={formData.name}
               onChange={handleChange}
               placeholder="John Doe"
+              required
             />
           </div>
-          <div className="space-y-3">
+          <div className="space-y-1">
             <Label>Email</Label>
             <Input
               type="email"
@@ -106,27 +117,30 @@ const EnquiryForm = ({
           </div>
         </section>
         <section className="grid md:grid-cols-2 md:gap-6 gap-4">
-          <div className="space-y-3">
+          <div className="space-y-1">
             <Label>Contact Number</Label>
             <Input
+              type="number"
               name="phone"
               value={formData.phone}
               onChange={handleChange}
               placeholder="9800000000"
+              required
             />
           </div>
-          <div className="space-y-3">
+          <div className="space-y-1">
             <Label>Address</Label>
             <Input
               name="address"
               value={formData.address}
               onChange={handleChange}
               placeholder="Kathmandu, Nepal"
+              required
             />
           </div>
         </section>
         <section className="grid md:grid-cols-2 md:gap-6 gap-4">
-          <div className="space-y-3">
+          <div className="space-y-1">
             <Label>Select Start Date</Label>
             <Select
               onValueChange={(value) => {
@@ -135,6 +149,7 @@ const EnquiryForm = ({
                   startDate: value,
                 }));
               }}
+              required
             >
               <SelectTrigger className="w-full bg-white">
                 <SelectValue placeholder="Select Start Date" />
@@ -148,7 +163,7 @@ const EnquiryForm = ({
               </SelectContent>
             </Select>
           </div>
-          <div className="space-y-3">
+          <div className="space-y-1">
             <Label>Selected Course</Label>
             <Input
               name="course"
@@ -158,7 +173,7 @@ const EnquiryForm = ({
             />
           </div>
         </section>
-        <div className="space-y-3">
+        <div className="space-y-1">
           <Label>Message</Label>
           <textarea
             rows={8}
@@ -173,7 +188,7 @@ const EnquiryForm = ({
         <Button
           type="submit"
           disabled={submitting}
-          className=" py-6 w-full bg-green-500 hover:bg-secondarymain ease-in-out duration-300"
+          className=" py-2 px-4 w-fit bg-green-500 hover:bg-secondarymain ease-in-out duration-300"
         >
           {submitting ? (
             <div className="flex gap-2">
@@ -181,7 +196,7 @@ const EnquiryForm = ({
               Submitting
             </div>
           ) : (
-            "Apply"
+            "Apply Now"
           )}
         </Button>{" "}
         {submitting && (

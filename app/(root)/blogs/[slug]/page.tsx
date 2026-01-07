@@ -185,9 +185,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
             --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
           }
 
-          main {
-            font-family: var(--font-sans);
-          }
+      
           .prose p {
             font-weight: 400;
             letter-spacing: 0.025em;

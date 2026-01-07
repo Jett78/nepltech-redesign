@@ -84,4 +84,33 @@ export class careerService {
 
     return deleteCareer;
   }
+
+  static async fetchUnreadCount() {
+    const token = Cookies.get("token");
+
+    if (!token) {
+      throw new Error(MESSAGES.TOKEN.TOKEN_NOT_FOUND);
+    }
+    const res = await apiClient(`${API_ROUTES.CAREER.FETCH_UNREAD_COUNT}`, {
+      method: "GET",
+      token,
+    });
+    const fetchCount = res.data;
+    return fetchCount;
+  }
+
+  static async markRead() {
+    const token = Cookies.get("token");
+
+    if (!token) {
+      throw new Error(MESSAGES.TOKEN.TOKEN_NOT_FOUND);
+    }
+
+    const markRead = await apiClient(`${API_ROUTES.CAREER.FETCH_READ_COUNT}`, {
+      method: "PATCH",
+      token,
+    });
+
+    return markRead;
+  }
 }
