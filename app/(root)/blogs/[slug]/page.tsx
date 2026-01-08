@@ -72,7 +72,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
           {/* Content Card */}
           <div className="bg-white rounded-lg shadow-sm  overflow-hidden backdrop-blur-sm border border-slate-100/50">
             <div className="px-4 sm:px-8 lg:px-12 md:pt-12 p-6 pb-8 border-b border-slate-100/50">
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-slate-900 mb-6 leading-tight tracking-tight">
+              <h1 className="text-2xl  lg:text-3xl font-serif font-bold text-slate-900 mb-6 leading-tight tracking-tight">
                 {title}
               </h1>
 
@@ -119,7 +119,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
             <div className="md:p-8 p-4 ">
               <div className="prose prose-lg max-w-none">
                 <div
-                  className="text-slate-700 leading-relaxed space-y-6 text-base sm:text-lg font-light"
+                  className="text-slate-700 leading-relaxed space-y-6  sm:text-base text-sm font-light"
                   dangerouslySetInnerHTML={{ __html: description }}
                 />
               </div>
@@ -195,7 +195,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
             letter-spacing: 0.025em;
           }
           .prose {
-            font-size: 1.125rem;
+            font-size: 1.110rem;
           }
 
        
