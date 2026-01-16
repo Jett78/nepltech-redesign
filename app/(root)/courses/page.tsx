@@ -3,6 +3,7 @@ import { MESSAGES } from "@/constants/messages";
 import { courseService } from "@/services/course-service";
 import { Course } from "@/types/course";
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 
 const page = async () => {
@@ -31,7 +32,9 @@ const page = async () => {
           <div className="grid lg:grid-cols-3 sm:grid-cols-2 gap-8 my-12">
             {courses.map((course, index) => (
               <div key={index}>
-                <CourseCard course={course} />
+                <Link href={`/courses/${course.slug}`}>
+                  <CourseCard course={course} />
+                </Link>
               </div>
             ))}
           </div>

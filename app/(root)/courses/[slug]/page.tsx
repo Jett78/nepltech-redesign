@@ -49,8 +49,11 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
             <h3 className="font-semibold">Course Syllabus</h3>
             <div>
               {syllabus.map((item: CourseSyllabus, index: number) => (
-                <div key={index} className="flex  gap-6  border-b py-6">
-                  <button className="px-3 shrink-0 py-1 h-fit text-white rounded-md bg-green-500 text-xs font-medium">
+                <div
+                  key={index}
+                  className="flex flex-col md:flex-row gap-6  border-b py-6"
+                >
+                  <button className="px-3 shrink-0 py-1 w-fit h-fit text-white rounded-md bg-green-500 text-xs font-medium">
                     Chapter {index + 1}
                   </button>
                   <div>

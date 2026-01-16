@@ -50,7 +50,11 @@ const PrimaryButton = ({
   }
 
   return (
-    <button onClick={onClick} type={type} className="outline-none cursor-pointer">
+    <button
+      onClick={onClick}
+      type={type}
+      className="outline-none cursor-pointer"
+    >
       {content}
     </button>
   );

@@ -5,15 +5,14 @@ import { Course } from "@/types/course";
 
 const CourseCard = ({ course }: { course: Course }) => {
   return (
-    <div className="p-4 rounded-md border border-primarymain/20 space-y-3 shadow-sm">
+    <div className="p-4 rounded-md border border-primarymain/20 space-y-3 shadow-sm group">
       <Image
         src={course.image}
         alt="course-card"
         width={800}
         height={800}
-        className="rounded-md md:h-72 h-52 object-cover"
+        className="rounded-md md:h-72 h-52 object-cover group-hover:scale-105 transition-transform duration-300 w-full"
       />
-
       <h3 className="text-lg font-semibold">{course.title}</h3>
       <div className="space-y-1">
         <h4 className="text-sm font-medium text-lighttext">
@@ -27,7 +26,6 @@ const CourseCard = ({ course }: { course: Course }) => {
           </span>
         </h4>
       </div>
-
       <div className="space-y-2 my-4">
         {course.coursefeature.slice(0, 4).map((point, index) => (
           <div key={index} className="flex items-start ">
@@ -47,8 +45,9 @@ const CourseCard = ({ course }: { course: Course }) => {
           </div>
         ))}
       </div>
-
-      <PrimaryButton title="View More" href={`/courses/${course.slug}`} />
+      <div className="flex justify-center">
+        <PrimaryButton title="View More" href={`/courses/${course.slug}`} />
+      </div>{" "}
     </div>
   );
 };
