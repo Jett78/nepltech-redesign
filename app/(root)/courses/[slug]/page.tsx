@@ -41,7 +41,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
           <div className="space-y-4 bg-white rounded-md  p-4">
             <h3 className="font-semibold">Course Description</h3>
             <p
-              className="text-sm font-medium text-lighttext leading-6"
+              className="text-sm font-medium text-black leading-6"
               dangerouslySetInnerHTML={{ __html: description }}
             />
           </div>
@@ -49,11 +49,8 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
             <h3 className="font-semibold">Course Syllabus</h3>
             <div>
               {syllabus.map((item: CourseSyllabus, index: number) => (
-                <div
-                  key={index}
-                  className="flex flex-wrap gap-6  border-b py-6"
-                >
-                  <button className="px-3 py-1 h-fit text-white rounded-md bg-green-500 text-xs font-medium">
+                <div key={index} className="flex  gap-6  border-b py-6">
+                  <button className="px-3 shrink-0 py-1 h-fit text-white rounded-md bg-green-500 text-xs font-medium">
                     Chapter {index + 1}
                   </button>
                   <div>
@@ -68,7 +65,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
                             icon="solar:map-arrow-right-bold"
                             width="12"
                             height="12"
-                            className="text-blue-500"
+                            className="text-blue-500 shrink-0"
                           />
                           {chapter}
                         </li>
