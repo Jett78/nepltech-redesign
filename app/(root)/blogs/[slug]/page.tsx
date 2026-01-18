@@ -3,6 +3,7 @@ import React from "react";
 import SocialShare from "../social-share";
 import { blogService } from "@/services/blog-service";
 import moment from "moment";
+import BackButton from "@/components/button/back-button";
 
 export async function generateStaticParams() {
   try {
@@ -68,11 +69,12 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
 
     return (
       <main className="min-h-screen ">
-        <article className="relative md:mt-32 mt-24 mx-auto max-w-6xl px-4  pb-20">
+        <article className="relative md:mt-32  mx-auto max-w-6xl   pb-20">
           {/* Content Card */}
-          <div className="bg-white rounded-lg shadow-sm  overflow-hidden backdrop-blur-sm border border-slate-100/50">
+          <div className="bg-white rounded-lg pt-20 md:pt-0  overflow-hidden backdrop-blur-sm border border-slate-100/50">
             <div className="px-4 sm:px-8 lg:px-12 md:pt-12 p-6 pb-8 border-b border-slate-100/50">
-              <h1 className="text-2xl  lg:text-3xl font-serif font-bold text-slate-900 mb-6 leading-tight tracking-tight">
+              <BackButton />
+              <h1 className="text-2xl  lg:text-3xl font-serif font-bold text-slate-900 md:mb-6 mb-2 leading-tight tracking-tight">
                 {title}
               </h1>
 
@@ -204,8 +206,8 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
             font-family: var(--font-serif);
             font-size: 2rem;
             font-weight: 700;
-            margin-top: 1.5em;
-            margin-bottom: 0.5em;
+            margin-top: 1.3em;
+            margin-bottom: 0.4em;
             letter-spacing: -0.01em;
             color: #111827;
           }
@@ -214,8 +216,8 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
             font-family: var(--font-serif);
             font-size: 1.5rem;
             font-weight: 700;
-            margin-top: 1.2em;
-            margin-bottom: 0.3em;
+            margin-top: 1em;
+            margin-bottom: 0.2em;
             letter-spacing: -0.01em;
             color: #1f2937;
           }
@@ -224,8 +226,8 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
             font-family: var(--font-serif);
             font-size: 1.25rem;
             font-weight: 600;
-            margin-top: 1.2em;
-            margin-bottom: 0.4em;
+            margin-top: 1em;
+            margin-bottom: 0.2em;
             color: #374151;
           }
 
@@ -233,8 +235,8 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
             font-family: var(--font-serif);
             font-size: 1.125rem;
             font-weight: 600;
-            margin-top: 1em;
-            margin-bottom: 0.3em;
+            margin-top: 0.8em;
+            margin-bottom: 0.1em;
             color: #4b5563;
           }
 
@@ -242,13 +244,34 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
             font-family: var(--font-serif);
             font-size: 1rem;
             font-weight: 600;
-            margin-top: 0.8em;
-            margin-bottom: 0.3em;
+            margin-top: 0.6em;
+            margin-bottom: 0.2em;
             color: #6b7280;
             text-transform: uppercase;
             letter-spacing: 0.05em;
           }
 
+          @media (max-width: 640px) {
+  .prose h2 {
+    font-size: 1.4rem;
+  }
+
+  .prose h3 {
+    font-size: 1.2rem;
+  }
+
+  .prose h4 {
+    font-size: 1.05rem;
+  }
+
+  .prose h5 {
+    font-size: 0.95rem;
+  }
+
+  .prose h6 {
+    font-size: 0.75rem;
+  }
+}
          
 
           /* Custom text selection */
