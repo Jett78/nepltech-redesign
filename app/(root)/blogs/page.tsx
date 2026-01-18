@@ -11,7 +11,7 @@ import BlogsCard from "@/components/cards/blogs-card";
 
 export const metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SERVER_URL ?? "http://nepaltechinnov.com/"
+    process.env.NEXT_PUBLIC_SERVER_URL ?? "http://nepaltechinnov.com/",
   ),
 
   keywords: [
@@ -79,12 +79,16 @@ const page = async () => {
                   <p className="text-sm font-medium text-secondarymain">
                     {item.date}
                   </p>
-                  <h2 className="sm:text-xl text-xl font-semibold text-black/80 line-clamp-2">
-                    {item.title}
-                  </h2>
+                  <Link href={`/blogs/${item.slug}`}>
+                    <h2 className="sm:text-xl text-xl font-semibold text-black/80 line-clamp-2">
+                      {item.title}
+                    </h2>
+                  </Link>
                   <p
-                    className="text-lighttext md:text-base text-sm leading-[1.8] "
-                    dangerouslySetInnerHTML={{ __html: item.description.slice(0,350) + "...." }}
+                    className="text-lighttext font-medium md:text-base text-sm my-4 leading-[1.8] "
+                    dangerouslySetInnerHTML={{
+                      __html: item.description.slice(0, 350) + "....",
+                    }}
                   />
                   <Link href={`/blogs/${item.slug}`}>
                     <button
@@ -103,14 +107,16 @@ const page = async () => {
                     </button>
                   </Link>
                 </div>
-                <Image
-                  src={item.image}
-                  alt="avatar"
-                  width={1000}
-                  height={1000}
-                  priority
-                  className="w-full h-80 object-cover rounded-md"
-                />
+                <Link href={`/blogs/${item.slug}`}>
+                  <Image
+                    src={item.image}
+                    alt="avatar"
+                    width={1000}
+                    height={1000}
+                    priority
+                    className="w-full h-80 object-cover rounded-md md:block hidden"
+                  />
+                </Link>
               </div>
             ))}
           </div>
