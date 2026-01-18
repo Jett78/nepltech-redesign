@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
 const CountStats = () => {
   const { ref, inView } = useInView({ triggerOnce: true });
   return (
-    <main className='bg-[url("https://images.unsplash.com/photo-1526007294207-6a0c9d171fdf?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1169")]  bg-fixed bg-cover md:h-[50vh] h-[40vh] relative'>
+    <main className='bg-[url("https://images.unsplash.com/photo-1526007294207-6a0c9d171fdf?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1169")]  bg-fixed bg-cover md:h-[25em] h-[40vh] relative'>
       <div className="bg-gradient-to-br from-red-600/50 to-blue-600/50  absolute inset-0" />
 
       <div className="absolute max-w-7xl w-full xl:mx-auto px-4 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2  ">
