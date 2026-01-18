@@ -7,8 +7,18 @@ import PrimaryButton from "@/components/button/primary-button";
 const AboutUs = () => {
   return (
     <section className="overflow-hidden max-w-7xl xl:mx-auto mx-4 grid md:grid-cols-2 items-center gap-8 ">
+      <figure className="h-full w-full">
+        <Image
+          src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170"
+          width={1000}
+          height={1000}
+          alt="logo"
+          priority
+          className="w-full h-full object-cover rounded-md"
+        />
+      </figure>
       <motion.div
-        className=" space-y-3"
+        className=" space-y-3 lg:pl-10 lg:text-justify"
         initial={{ x: -80, opacity: 0 }}
         whileInView={{ x: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
@@ -36,16 +46,6 @@ const AboutUs = () => {
 
         <PrimaryButton title="Know More" href="/about" />
       </motion.div>
-      <figure className="h-full w-full">
-        <Image
-          src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170"
-          width={1000}
-          height={1000}
-          alt="logo"
-          priority
-          className="w-full h-full object-cover rounded-md"
-        />
-      </figure>
     </section>
   );
 };
