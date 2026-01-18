@@ -41,7 +41,7 @@ const EnquiryForm = ({
     message: "",
   });
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -55,22 +55,35 @@ const EnquiryForm = ({
 
     try {
       setSubmitting(true);
+
       const payload = {
         ...formData,
+        startDate: moment(formData.startDate).format("MM/DD/YYYY"),
       };
-      await courseService.applyCourse(payload);
+
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const result = await res.json();
+
+      if (!result.success) {
+        console.error(result);
+        throw new Error(result.error || "Submission failed");
+      }
 
       setIsOpen(true);
       router.push("/courses");
     } catch (error) {
-      if (error instanceof Error) {
-        toast.error("Something went wrong");
-        console.error(error);
-      }
+      toast.error("Submission failed. Please try again.");
+      console.error(error);
     } finally {
       setSubmitting(false);
     }
   };
+
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.8 }}
@@ -169,7 +182,7 @@ const EnquiryForm = ({
               name="course"
               value={title}
               onChange={handleChange}
-              disabled
+              readOnly
             />
           </div>
         </section>

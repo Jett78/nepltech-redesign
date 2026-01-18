@@ -32,9 +32,7 @@ const page = async () => {
           <div className="grid lg:grid-cols-3 sm:grid-cols-2 gap-8 my-12">
             {courses.map((course, index) => (
               <div key={index}>
-                <Link href={`/courses/${course.slug}`}>
-                  <CourseCard course={course} />
-                </Link>
+                <CourseCard course={course} />
               </div>
             ))}
           </div>

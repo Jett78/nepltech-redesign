@@ -2,18 +2,26 @@ import Image from "next/image";
 import React from "react";
 import PrimaryButton from "../button/primary-button";
 import { Course } from "@/types/course";
+import Link from "next/link";
 
 const CourseCard = ({ course }: { course: Course }) => {
   return (
     <div className="p-4 rounded-md border border-primarymain/20 space-y-3 shadow-sm group">
-      <Image
-        src={course.image}
-        alt="course-card"
-        width={800}
-        height={800}
-        className="rounded-md md:h-72 h-52 object-cover group-hover:scale-105 transition-transform duration-300 w-full"
-      />
-      <h3 className="text-lg font-semibold">{course.title}</h3>
+      <Link href={`/courses/${course.slug}`}>
+        {" "}
+        <Image
+          src={course.image}
+          alt="course-card"
+          width={800}
+          height={800}
+          className="rounded-md md:h-72 h-52 object-cover group-hover:scale-95 transition-transform duration-300 w-full"
+        />
+      </Link>
+      <Link href={`/courses/${course.slug}`}>
+        <h3 className="text-lg font-semibold hover:underline">
+          {course.title}
+        </h3>
+      </Link>
       <div className="space-y-1">
         <h4 className="text-sm font-medium text-lighttext">
           Course Duration :{" "}
