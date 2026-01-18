@@ -22,7 +22,7 @@ const AboutUs = () => {
           That Matter
         </h2>
         <div className="   space-y-4 sm:text-base text-sm">
-          <p className="leading-[1.8]">
+          <p className="leading-[1.8] font-medium text-lighttext">
             At Nepal Tech , we are a team of innovators, strategists, and
             problem-solvers dedicated to transforming ideas into powerful
             digital solutions. Founded with a passion for technology and

@@ -14,8 +14,8 @@ const Homemain = () => {
     <div>
       <Hero />
       <div className="lg:space-y-20 md:space-y-16 space-y-10 md:mt-12 mt-8">
-        <AboutUs />
         <Services />
+        <AboutUs />
         <CountStats />
         <RecentPortfolio />
         <div>

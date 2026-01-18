@@ -22,15 +22,15 @@ const Services = () => {
         {servicesdata.map((item, index) => (
           <div key={index}>
             <CometCard>
-              <div className="sm:p-6 p-4 relative z-[2] group bg-white hover:bg-gradient-to-tr from-primarymain/80 to-secondarymain/80 ease-in-out duration-300 rounded-md flex flex-col gap-4 border border-primarymain/20 hover:border-none">
+              <div className="sm:p-6 p-4 relative z-[2] group bg-secondarymain/70 hover:bg-gradient-to-tr from-primarymain/80 to-secondarymain/80 ease-in-out duration-300 rounded-md flex flex-col gap-4 border border-primarymain/20 hover:border-none">
                 <p
                   className="w-fit p-4 rounded-full text-white"
                   style={{ backgroundColor: item.Color }}
                 >
                   {item.icon}
                 </p>
-                <h2 className="font-semibold md:text-lg group-hover:text-white">{item.title}</h2>
-                <p className="text-black group-hover:text-white md:text-sm text-xs leading-[1.8]">
+                <h2 className="font-semibold md:text-lg text-white">{item.title}</h2>
+                <p className=" text-white md:text-sm text-xs leading-[1.8]">
                   {item.description}
                 </p>
               </div>
