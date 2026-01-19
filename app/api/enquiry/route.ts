@@ -2,16 +2,16 @@ import moment from "moment";
 import { NextResponse } from "next/server";
 
 const GOOGLE_FORM_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSc_baJnBMngjrwDDw4c_4E1rElFPRyEpEslvlLhF8txorbM7g/formResponse";
+  "https://docs.google.com/forms/d/e/1FAIpQLSf-4VAmQ8tNxUPsm7S3LJNt_ojjdft0Jph7PqNmBdFJaphYww/formResponse";
 
 const GOOGLE_FORM_FIELDS = {
-  message: "entry.113185252",
-  course: "entry.569589757",
-  startDate: "entry.589388292",
-  email: "entry.1403474645",
-  address: "entry.1459049989",
-  name: "entry.1951398818",
-  phone: "entry.2114353469",
+  message: "entry.1215277831",
+  course: "entry.929814183",
+  startDate: "entry.956435726",
+  email: "entry.2075049037",
+  address: "entry.932541647",
+  name: "entry.2094525627",
+  phone: "entry.1783940494",
 };
 
 const FBZX_VALUE = "-8624828195072722956";
