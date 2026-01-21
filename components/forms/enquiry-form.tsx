@@ -37,7 +37,7 @@ const EnquiryForm = ({
     email: "",
     course: title,
     address: "",
-    startDate: "",
+    startDate: "mm-dd-yyyy", // for dummy initial value right now only
     message: "",
   });
   const handleChange = (
@@ -152,7 +152,7 @@ const EnquiryForm = ({
             />
           </div>
         </section>
-        <section className="grid md:grid-cols-2 md:gap-6 gap-4">
+        {/* <section className="grid md:grid-cols-2 md:gap-6 gap-4">
           <div className="space-y-1">
             <Label>Select Start Date</Label>
             <Select
@@ -185,7 +185,7 @@ const EnquiryForm = ({
               readOnly
             />
           </div>
-        </section>
+        </section> */}
         <div className="space-y-1">
           <Label>Message</Label>
           <textarea
