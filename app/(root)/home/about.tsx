@@ -19,7 +19,7 @@ const AboutUs = () => {
       </figure>
       <motion.div
         className=" space-y-3 lg:pl-10 lg:text-justify"
-        initial={{ x: -80, opacity: 0 }}
+        initial={{ x: 80, opacity: 0 }}
         whileInView={{ x: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
         viewport={{ once: true, amount: 0.3 }}
