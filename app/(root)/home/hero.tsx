@@ -17,7 +17,7 @@ const FloatingTag = ({
       className={`absolute z-4 px-4 py-2 rounded-full 
       bg-white/80 backdrop-blur text-sm font-medium 
       text-black shadow-lg ${className}`}
-      animate={{ y: [0, -10, 0] }}
+      animate={{ y: [0, 0, 0] }}
       transition={{
         duration: 4,
         repeat: Infinity,

@@ -46,7 +46,7 @@ const Features = ({
         </div>
       </div>
       <div>
-        <h3 className="font-semibold">Eligibity</h3>
+        <h3 className="font-semibold">Eligibility</h3>
 
         <div className="space-y-2 my-4">
           {eligibility.map((point, index) => (
