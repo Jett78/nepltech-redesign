@@ -19,7 +19,7 @@ RUN npm run build
 FROM node:20-alpine AS runner
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV PORT=3000
+ENV PORT=3001
 WORKDIR /app
 
 ARG NEXT_PUBLIC_SERVER_API
@@ -40,5 +40,5 @@ RUN mkdir -p .next/cache \
 
 USER nextjs
 
-EXPOSE 3000
+EXPOSE 3001
 CMD ["node", "server.js"]
