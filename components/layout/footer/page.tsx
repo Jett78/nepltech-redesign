@@ -37,10 +37,10 @@ const Footer = () => {
                 <div className="flex items-center gap-1">
                   <Icon icon="mdi-light:email" width="24" height="24" />{" "}
                   <a
-                    href="mailto:info@nepaltechinnovations.com"
+                    href="mailto:info@nepaltechinnovations@gmail.com"
                     className="font-medium text-xs "
                   >
-                    info@nepaltechinnovations.com
+                    info@nepaltechinnovations@gmail.com
                   </a>
                 </div>
                 <div className="flex items-center gap-1">

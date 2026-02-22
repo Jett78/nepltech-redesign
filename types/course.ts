@@ -30,7 +30,8 @@ export interface Course extends BaseEntity {
   banner: string;
   order?: string;
   duration: string;
-  price: string;
+  price?: string;
+  markedPrice: string;
   description: string;
   tutorId: string;
   startDate: string[];

@@ -10,7 +10,8 @@ type CourseSlugBannerProps = {
   startDate: string[];
   banner: string;
   duration: string;
-  price: string;
+  price?: string;
+  markedPrice: string;
 };
 
 const CourseSlugBanner = ({
@@ -19,6 +20,7 @@ const CourseSlugBanner = ({
   duration,
   startDate,
   price,
+  markedPrice,
 }: CourseSlugBannerProps) => {
   const [open, setOpen] = useState(false);
 
@@ -45,15 +47,36 @@ const CourseSlugBanner = ({
             </span>
           </div>
           <div className="flex gap-1 items-center">
-            <Icon
-              icon="ion:pricetag-outline"
-              width="16"
-              height="16"
-              className=""
-            />
-            <span className="md:text-base text-xs font-medium text-white">
-              Rs.{price.toLocaleString()}/ per person
-            </span>
+            {(price?.trim() || markedPrice?.trim()) && (
+              <>
+                <Icon
+                  icon="ion:pricetag-outline"
+                  width="16"
+                  height="16"
+                  className=""
+                />
+                {price?.trim() ? (
+                  Number(markedPrice) > Number(price) ? (
+                    <>
+                      <span className="line-through text-gray-400 mr-2">
+                        Rs. {Number(markedPrice).toLocaleString()}
+                      </span>
+                      <span className="md:text-base text-xs font-medium text-white">
+                        Rs. {Number(price).toLocaleString()} / per person
+                      </span>
+                    </>
+                  ) : (
+                    <span className="md:text-base text-xs font-medium text-white">
+                      Rs. {Number(price).toLocaleString()} / per person
+                    </span>
+                  )
+                ) : (
+                  <span className="md:text-base text-xs font-medium text-white">
+                    Rs. {Number(markedPrice).toLocaleString()} / per person
+                  </span>
+                )}
+              </>
+            )}
           </div>
         </section>
 

@@ -52,9 +52,12 @@ const MarketingPrice = () => {
   return (
     <div className="">
       {pricing.length > 0 ? (
-        <div className="flex flex-col md:flex-row flex-wrap items-center justify-center gap-x-10 md:gap-y-28 gap-y-10 mt-12">
+        <div className="grid grid-cols-3  items-center justify-center gap-x-10 md:gap-y-28 gap-y-10 mt-12">
           {pricing.map((plan, index) => (
-            <div className="relative flex flex-col  items-center">
+            <div
+              key={index}
+              className="relative w-full flex flex-col  items-center"
+            >
               <Image
                 src={pinImages[index % pinImages.length]}
                 alt="pin"
@@ -102,7 +105,7 @@ const MarketingPrice = () => {
                       JSON.stringify({
                         id: plan.id,
                         name: plan.name,
-                      })
+                      }),
                     );
                   }}
                   className="w-full bg-black cursor-pointer hover:bg-black/80 text-white py-2 rounded-full text-sm font-medium"

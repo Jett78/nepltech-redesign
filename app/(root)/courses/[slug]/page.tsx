@@ -16,6 +16,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
     banner,
     duration,
     price,
+    markedPrice,
     description,
     tutor,
     coursefeature,
@@ -34,6 +35,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
         banner={banner}
         duration={duration}
         price={price}
+        markedPrice={markedPrice}
       />
 
       <div className="max-w-7xl xl:mx-auto mx-4  my-10  grid sm:grid-cols-8 gap-8">

@@ -11,13 +11,11 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
 import toast from "react-hot-toast";
 import moment from "moment";
-import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import { MESSAGES } from "@/constants/messages";
 import { courseService } from "@/services/course-service";
@@ -43,13 +41,6 @@ const DashboardCourseCard = ({ course }: { course: Course }) => {
         <CardHeader>
           <CardTitle className="text-lg font-semibold flex justify-between items-start">
             <span className="md:text-base text-sm">{course.title}</span>
-            {/* <Badge
-              className={`${
-                course.isActive ? "bg-green-500" : "bg-red-500"
-              } text-white rounded-md`}
-            >
-              {course.isActive ? "Active" : "Inactive"}
-            </Badge> */}
           </CardTitle>
         </CardHeader>
 
@@ -60,7 +51,12 @@ const DashboardCourseCard = ({ course }: { course: Course }) => {
           </div>
           <div className="flex justify-between">
             <span className="font-medium text-gray-800">Course Fee:</span>
-            <span className="font-medium text-sm">{course.price}</span>
+            <span className="font-medium text-sm">
+              Rs.{" "}
+              {Number(course.price) > 0
+                ? Number(course.price).toLocaleString()
+                : Number(course.markedPrice).toLocaleString()}
+            </span>
           </div>
           <div className="flex justify-between">
             <span className="font-medium text-gray-800">Tutor:</span>

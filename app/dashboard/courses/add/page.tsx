@@ -48,6 +48,7 @@ const CourseAdd = () => {
     banner: "",
     duration: "",
     price: "",
+    markedPrice: "",
     description: "",
     tutorId: "",
     syllabus: [],
@@ -60,6 +61,7 @@ const CourseAdd = () => {
     banner: "",
     duration: "",
     price: "",
+    markedPrice: "",
     description: "",
     tutorId: "",
     syllabus: "",
@@ -85,7 +87,7 @@ const CourseAdd = () => {
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -109,8 +111,8 @@ const CourseAdd = () => {
       prev.map((item, index) =>
         index === topicIndex
           ? { ...item, chapter: [...item.chapter, chapter] }
-          : item
-      )
+          : item,
+      ),
     );
   };
 
@@ -122,8 +124,8 @@ const CourseAdd = () => {
               ...item,
               chapter: item.chapter.filter((_, i) => i !== chapterIndex),
             }
-          : item
-      )
+          : item,
+      ),
     );
   };
 
@@ -151,7 +153,7 @@ const CourseAdd = () => {
   };
 
   const handleCourseFeatureInput = (
-    e: React.KeyboardEvent<HTMLInputElement>
+    e: React.KeyboardEvent<HTMLInputElement>,
   ) => {
     if ((e.key === "Enter" || e.key === ",") && e.currentTarget.value.trim()) {
       e.preventDefault();
@@ -165,7 +167,7 @@ const CourseAdd = () => {
 
   const removeCourseFeature = (featureToRemove: string) => {
     setCourseFeature((prevcoursefeature) =>
-      prevcoursefeature.filter((course) => course !== featureToRemove)
+      prevcoursefeature.filter((course) => course !== featureToRemove),
     );
   };
   const handleEligibilityInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -181,7 +183,9 @@ const CourseAdd = () => {
 
   const removeEligibility = (eligibilityToRemove: string) => {
     setEligibility((preveligibility) =>
-      preveligibility.filter((eliibility) => eliibility !== eligibilityToRemove)
+      preveligibility.filter(
+        (eliibility) => eliibility !== eligibilityToRemove,
+      ),
     );
   };
 
@@ -200,8 +204,8 @@ const CourseAdd = () => {
       toast.error("Course Duration is required");
       valid = false;
     }
-    if (!formData.price.trim()) {
-      newErrors.price = "Price is required";
+    if (!formData.markedPrice.trim()) {
+      newErrors.markedPrice = "markedPrice is required";
       toast.error("Price is required");
       valid = false;
     }
@@ -274,7 +278,7 @@ const CourseAdd = () => {
         onSubmit={handleSubmit}
         className="bg-white p-6 space-y-8 border  border-primarymain/20 rounded-md mt-10"
       >
-        <section className="grid md:grid-cols-2 md:gap-8 gap-4">
+        <section className="grid md:grid-cols-3 md:gap-8 gap-4">
           <div className="space-y-3">
             <Label>Course Title</Label>
             <Input
@@ -286,12 +290,22 @@ const CourseAdd = () => {
           </div>
 
           <div className="space-y-3">
-            <Label>Course Fee (Rs.)</Label>
+            <Label>Course Marked Fee (Rs.)</Label>
+            <Input
+              name="markedPrice"
+              value={formData.markedPrice}
+              onChange={handleChange}
+              placeholder="25000"
+            />
+          </div>
+
+          <div className="space-y-3">
+            <Label>Course Discounted Fee (Rs.)</Label>
             <Input
               name="price"
               value={formData.price}
               onChange={handleChange}
-              placeholder="25000"
+              placeholder="20000"
             />
           </div>
         </section>

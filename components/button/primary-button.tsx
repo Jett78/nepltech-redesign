@@ -18,7 +18,7 @@ const PrimaryButton = ({
 }: Props) => {
   const content = (
     <span
-      className={`${className} relative inline-flex items-center justify-center px-4 py-2 overflow-hidden font-medium text-white transition duration-300 ease-out  bg-primarymain rounded-md  group`}
+      className={`${className}  relative inline-flex items-center justify-center px-4 py-2 overflow-hidden font-medium text-white transition duration-300 ease-out  bg-primarymain rounded-md  group`}
     >
       <span className="absolute inset-0 flex items-center justify-center w-full h-full text-white duration-300 -translate-x-full bg-secondarymain group-hover:translate-x-0 ease">
         <svg

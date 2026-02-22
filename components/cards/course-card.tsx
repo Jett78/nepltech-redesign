@@ -3,11 +3,12 @@ import React from "react";
 import PrimaryButton from "../button/primary-button";
 import { Course } from "@/types/course";
 import Link from "next/link";
+import { Badge } from "../ui/badge";
 
 const CourseCard = ({ course }: { course: Course }) => {
   return (
-    <div className="p-4 rounded-md border border-primarymain/20 space-y-3 shadow-sm group">
-      <Link href={`/courses/${course.slug}`}>
+    <div className="p-4 relative rounded-md border border-primarymain/20 space-y-3 shadow-sm group">
+      <Link href={`/courses/${course.slug}`} className="relative">
         {" "}
         <Image
           src={course.image}
@@ -16,6 +17,17 @@ const CourseCard = ({ course }: { course: Course }) => {
           height={800}
           className="rounded-md md:h-72 h-52 object-cover group-hover:scale-95 transition-transform duration-300 w-full"
         />
+        {Number(course.price || 0) > 0 &&
+          Number(course.markedPrice || 0) > Number(course.price) && (
+            <Badge className="absolute top-3 left-3 bg-green-500">
+              {Math.round(
+                ((Number(course.markedPrice) - Number(course.price)) /
+                  Number(course.markedPrice)) *
+                  100,
+              )}
+              % OFF
+            </Badge>
+          )}
       </Link>
       <Link href={`/courses/${course.slug}`}>
         <h3 className="text-lg font-semibold hover:underline">
@@ -28,10 +40,34 @@ const CourseCard = ({ course }: { course: Course }) => {
           <span className="text-blue-500 font-semibold">{course.duration}</span>
         </h4>
         <h4 className="text-sm font-medium text-lighttext">
-          Course Fee :{" "}
-          <span className="text-green-500 font-semibold">
-            Rs. {course.price.toLocaleString()} / per person
-          </span>
+          {(Number(course.price) > 0 || Number(course.markedPrice) > 0) && (
+            <>
+              Course Fee :{" "}
+              {Number(course.price) > 0 ? (
+                Number(course.markedPrice) > 0 ? (
+                  // Both exist → show cut marked price + price
+                  <>
+                    <span className="line-through text-gray-400 mr-2">
+                      Rs. {Number(course.markedPrice).toLocaleString()}
+                    </span>
+                    <span className="text-green-500 font-semibold">
+                      Rs. {Number(course.price).toLocaleString()} / per person
+                    </span>
+                  </>
+                ) : (
+                  // Only price exists → show price
+                  <span className="text-green-500 font-semibold">
+                    Rs. {Number(course.price).toLocaleString()} / per person
+                  </span>
+                )
+              ) : (
+                // Price is 0 or empty → show markedPrice only
+                <span className="text-green-500 font-semibold">
+                  Rs. {Number(course.markedPrice).toLocaleString()} / per person
+                </span>
+              )}
+            </>
+          )}
         </h4>
       </div>
       <div className="space-y-2 my-4">
