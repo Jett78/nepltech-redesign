@@ -52,7 +52,7 @@ const MarketingPrice = () => {
   return (
     <div className="">
       {pricing.length > 0 ? (
-        <div className="grid grid-cols-3  items-center justify-center gap-x-10 md:gap-y-28 gap-y-10 mt-12">
+        <div className="grid lg:grid-cols-3 sm:grid-cols-2  items-center justify-center gap-14 mt-12">
           {pricing.map((plan, index) => (
             <div
               key={index}
@@ -70,19 +70,19 @@ const MarketingPrice = () => {
                   bgColors[index % bgColors.length]
                 }`}
               >
-                <h3 className="md:text-2xl font-bold border-b border-zinc-700 ">
+                <h3 className="md:text-2xl font-bold text-center border-b border-zinc-700 ">
                   {plan.name}
                 </h3>
 
                 <div className="py-6">
-                  <p className="text-xl font-extrabold ">
+                  <p className="text-xl font-extrabold text-center">
                     NPR {plan.price.toLocaleString()}
                     <span className="text-sm font-medium"> /month</span>
                   </p>
-                  <p className="text-sm text-zinc-800">{plan.description}</p>
+                  <p className="text-sm text-zinc-800 text-center">{plan.description}</p>
                 </div>
 
-                <ul className="space-y-1 mb-6 min-h-32 bg-white rounded-md p-4 overflow-y-auto ">
+                <ul className="space-y-1 mb-6 h-40 bg-white rounded-md p-4 overflow-y-auto ">
                   {plan.features.map((feature, idx) => (
                     <li key={idx} className="flex gap-2 items-center text-sm">
                       <span
