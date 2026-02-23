@@ -7,8 +7,8 @@ import { Badge } from "../ui/badge";
 
 const CourseCard = ({ course }: { course: Course }) => {
   return (
-    <div className="p-4 relative rounded-md border border-primarymain/20 space-y-3 shadow-sm group">
-      <Link href={`/courses/${course.slug}`} className="relative">
+    <div className="p-4  rounded-md border border-primarymain/20 space-y-3 shadow-sm group">
+      <Link href={`/courses/${course.slug}`} className="relative block">
         {" "}
         <Image
           src={course.image}
