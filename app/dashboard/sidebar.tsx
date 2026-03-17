@@ -104,7 +104,7 @@ const Sidebar = () => {
         {
           title: "Course Inquiries",
           path: "/dashboard/course-inquiries",
-          icon: "/icons/student.png",
+          icon: "/icons/query.png",
           count: inquiryCount ?? 0,
         },
       ],
