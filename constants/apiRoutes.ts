@@ -64,16 +64,21 @@ export const API_ROUTES = {
 
   COURSE: {
     CREATE_COURSE: withBase("/course/create-course"),
+    CREATE_INQUIRY: withBase("/course/course-inquiry"),
     APPLY_COURSE: withBase("/course/apply-course"),
     FETCH_ALL_COURSE: withBase("/course/fetch-all-courses"),
+    FETCH_ALL_COURSE_INQUIRY: withBase("/course/fetch-all-inquiries"),
     FETCH_ALL_STUDENT: withBase("/course/fetch-all-students"),
     FETCH_UNREAD_COUNT: withBase("/course/unread-count"),
     FETCH_READ_COUNT: withBase("/course/mark-read"),
+    FETCH_UNREAD_INQUIRY_COUNT: withBase("/course/unread-count-inquiry"),
+    FETCH_READ_INQUIRY_COUNT: withBase("/course/mark-read-inquiry"),
     FETCH_COURSE_BY_ID: withBase("/course/fetch-course-by-id"),
     FETCH_COURSE_BY_SLUG: withBase("/course/fetch-course-by-slug"),
     UPDATE_COURSE_BY_ID: withBase("/course/update-course"),
     DELETE_COURSE: withBase("/course/delete-course"),
     DELETE_STUDENT: withBase("/course/delete-student"),
+    DELETE_INQUIRY: withBase("/course/delete-inquiry"),
   },
 
   TESTIMONIAL: {

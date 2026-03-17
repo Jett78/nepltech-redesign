@@ -24,6 +24,10 @@ const fetchCount = async (key: string) => {
     const res = await careerService.fetchUnreadCount();
     return res.count;
   }
+  if (key === "inquiryUnreadCount") {
+    const res = await courseService.fetchUnreadInquiryCount();
+    return res.count || 0;
+  }
   return 0;
 };
 
@@ -45,6 +49,9 @@ const Sidebar = () => {
     revalidateOnFocus: true,
   });
   const { data: applicantCount } = useSWR("applicantUnreadCount", fetchCount, {
+    revalidateOnFocus: true,
+  });
+  const { data: inquiryCount } = useSWR("inquiryUnreadCount", fetchCount, {
     revalidateOnFocus: true,
   });
 
@@ -93,6 +100,12 @@ const Sidebar = () => {
           path: "/dashboard/students",
           icon: "/icons/student.png",
           count: studentCount ?? 0,
+        },
+        {
+          title: "Course Inquiries",
+          path: "/dashboard/course-inquiries",
+          icon: "/icons/student.png",
+          count: inquiryCount ?? 0,
         },
       ],
     },
@@ -201,12 +214,11 @@ const Sidebar = () => {
                         <span className="text-xs font-medium">
                           {child.title}
                         </span>
-                        {child.title === "Students" &&
-                          (child.count ?? 0) > 0 && (
-                            <span className=" text-xs font-medium bg-primarymain flex justify-center items-center rounded-full text-white   h-6 w-6 ">
-                              {item.count}
-                            </span>
-                          )}
+                        {(child.count ?? 0) > 0 && (
+                          <span className=" text-xs font-medium bg-primarymain flex justify-center items-center rounded-full text-white   h-6 w-6 ">
+                            {child.count}
+                          </span>
+                        )}
                       </div>
                     </Link>
                   ))}

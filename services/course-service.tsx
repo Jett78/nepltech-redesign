@@ -18,7 +18,7 @@ export class courseService {
       `${API_ROUTES.COURSE.FETCH_ALL_STUDENT}?page=${page}`,
       {
         method: "GET",
-      }
+      },
     );
     const fetchStudent = res.student.student;
     return fetchStudent;
@@ -29,7 +29,7 @@ export class courseService {
       `${API_ROUTES.COURSE.FETCH_COURSE_BY_ID}/${id}`,
       {
         method: "GET",
-      }
+      },
     );
 
     return fetchById;
@@ -39,7 +39,7 @@ export class courseService {
       `${API_ROUTES.COURSE.FETCH_COURSE_BY_SLUG}/${slug}`,
       {
         method: "GET",
-      }
+      },
     );
 
     return fetchBySlug;
@@ -83,7 +83,7 @@ export class courseService {
         method: "PATCH",
         body: payload,
         token,
-      }
+      },
     );
 
     return updateCourse;
@@ -101,7 +101,7 @@ export class courseService {
       {
         method: "DELETE",
         token,
-      }
+      },
     );
 
     return deleteCourse;
@@ -118,7 +118,7 @@ export class courseService {
       {
         method: "DELETE",
         token,
-      }
+      },
     );
 
     return deleteCourse;
@@ -146,6 +146,59 @@ export class courseService {
     }
 
     const markRead = await apiClient(`${API_ROUTES.COURSE.FETCH_READ_COUNT}`, {
+      method: "PATCH",
+      token,
+    });
+
+    return markRead;
+  }
+
+  static async fetchAllCourseInquiry() {
+    const res = await apiClient(
+      `${API_ROUTES.COURSE.FETCH_ALL_COURSE_INQUIRY}`,
+      {
+        method: "GET",
+      },
+    );
+    const fetchCourse = res.courseInquiry;
+    return fetchCourse;
+  }
+
+  static async deleteCourseInquiry(id: string) {
+    const token = Cookies.get("token");
+
+    if (!token) {
+      throw new Error(MESSAGES.TOKEN.TOKEN_NOT_FOUND);
+    }
+
+    await apiClient(`${API_ROUTES.COURSE.DELETE_INQUIRY}/${id}`, {
+      method: "DELETE",
+      token,
+    });
+  }
+
+  static async fetchUnreadInquiryCount() {
+    const token = Cookies.get("token");
+
+    if (!token) {
+      throw new Error(MESSAGES.TOKEN.TOKEN_NOT_FOUND);
+    }
+    const res = await apiClient(`${API_ROUTES.COURSE.FETCH_UNREAD_INQUIRY_COUNT}`, {
+      method: "GET",
+      token,
+    });
+    const fetchCount = res.data;
+    return fetchCount;
+  }
+
+  static async markInquiryRead() {
+    const token = Cookies.get("token");
+
+    if (!token) {
+      throw new Error(MESSAGES.TOKEN.TOKEN_NOT_FOUND);
+    }
+
+    const markRead = await apiClient(`${API_ROUTES.COURSE.FETCH_READ_INQUIRY_COUNT}`, {
       method: "PATCH",
       token,
     });

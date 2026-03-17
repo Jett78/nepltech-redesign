@@ -3,15 +3,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Label } from "../ui/label";
 import { Input } from "../ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import moment from "moment";
-import { courseService } from "@/services/course-service";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import SpringModal from "../spring-modal";
@@ -22,7 +14,7 @@ import { Icon } from "@iconify/react";
 const EnquiryForm = ({
   setOpen,
   title,
-  startDate,
+
 }: {
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
   startDate: string[];
