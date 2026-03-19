@@ -5,7 +5,6 @@ import { Loader } from "lucide-react";
 import SpringModal from "../spring-modal";
 import { motion } from "framer-motion";
 import { Icon } from "@iconify/react";
-import { Label } from "../ui/label";
 import { Input } from "../ui/input";
 
 const CourseInquiryForm = ({
@@ -39,7 +38,7 @@ const CourseInquiryForm = ({
 
     try {
       const response = await fetch(
-        "http://localhost:3005/v1/course/course-inquiry",
+        `${process.env.NEXT_PUBLIC_SERVER_API}/course/course-inquiry`,
         {
           method: "POST",
           headers: {
