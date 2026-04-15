@@ -5,6 +5,9 @@ import { Button } from "@/components/ui/moving-border";
 import PrimaryButton from "@/components/button/primary-button";
 import { containerVariants, itemVariantsX } from "@/lib/motion";
 import Image from "next/image";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import Slider from "react-slick";
 const FloatingTag = ({
   text,
   className,
@@ -76,6 +79,27 @@ const AnimatedLines = () => {
   );
 };
 
+const heroSlides = [
+  { src: "/webd.jpeg", alt: "Web development service" },
+  { src: "/digital.jpeg", alt: "Digital marketing service" },
+  { src: "/seo.jpeg", alt: "SEO service" },
+];
+
+const sliderSettings = {
+  infinite: true,
+  speed: 700,
+  slidesToShow: 1,
+  swipt: false,
+  draggable: false,
+  slidesToScroll: 1,
+  autoplay: true,
+  autoplaySpeed: 3200,
+  arrows: false,
+  pauseOnHover: false,
+  touchMove: false,
+  dots: false,
+};
+
 const Hero = () => {
   return (
     <main className="relative  md:h-[45em] h-[32em] flex justify-center items-center ">
@@ -114,7 +138,7 @@ const Hero = () => {
               className="mt-2 text-black font-bold lg:text-5xl  md:text-start text-center  sm:text-4xl text-2xl   leading-[1.1]"
             >
               <span className="text-red-600   ">Code</span> is our craft,
-              <span className="text-black   ">
+              <span className="text-black">
                 <br /> Design
               </span>{" "}
               is our <br />{" "}
@@ -128,7 +152,6 @@ const Hero = () => {
                     "Innovation",
                     "Identity",
                     "Signature",
-
                     "Expertise",
                     "Imagination",
                     "Expression",
@@ -153,54 +176,29 @@ const Hero = () => {
             <PrimaryButton title="Contact Now" href="/contact" />
           </motion.div>
         </motion.div>
-
-        <motion.figure className="relative  hidden md:flex justify-center items-center">
-          <AnimatedLines />
-          {/* 🔴 Circle background */}
-          <div
-            className="absolute top-0 left-0 w-[20rem] h-[20rem] rounded-full 
-bg-blue-500 
-opacity-40 "
-          />
-
-          {/* 🔵 Circle background */}
-          <div className="absolute w-[20rem] h-[20rem] shadow-xl rounded-full bg-red-600/30  bottom-0 -right-10" />
-
-          {/* 🔺 Triangle background */}
-          <div
-            className="absolute w-0 h-0 
-      border-l-[120px] border-l-transparent
-      border-r-[120px] border-r-transparent
-      border-b-[200px] border-b-yellow-400/30
-      blur-2xl top-10 right-20"
-          />
-
-          {/* 🧍 Main Image */}
-          <motion.div className="relative z-1">
-            <Image
-              src="/banner.png"
-              alt="Hero Illustration"
-              width={1000}
-              height={1000}
-              className="object-contain h-[30em] drop-shadow-2xl"
-              priority
-            />
-          </motion.div>
-
-          {/* 🏷 Floating Service Tags */}
-          <FloatingTag
-            text="SEO"
-            className="left-24 top-24 !bg-red-500 !text-white"
-          />
-          <FloatingTag
-            text="Web Development"
-            className="right-0 top-46 !bg-green-500 !text-white"
-          />
-          <FloatingTag
-            text="Graphic Design"
-            className="left-32 bottom-24 !bg-blue-500 !text-white"
-          />
-        </motion.figure>
+        <motion.div
+          variants={itemVariantsX}
+          initial="hidden"
+          animate="show"
+          className="hidden md:block relative z-2 w-full"
+        >
+          <div className="max-w-[35rem] mx-auto">
+            <Slider {...sliderSettings}>
+              {heroSlides.map((slide) => (
+                <div key={slide.src} className="px-2">
+                  <Image
+                    src={slide.src}
+                    alt={slide.alt}
+                    width={1600}
+                    height={1200}
+                    className="h-[21em] lg:h-[24em] w-full object-cover rounded-2xl shadow-xl"
+                    priority={slide.src === "/webd.jpeg"}
+                  />
+                </div>
+              ))}
+            </Slider>
+          </div>
+        </motion.div>
       </div>
 
       {/* bottom svg */}
@@ -222,3 +220,45 @@ opacity-40 "
 };
 
 export default Hero;
+
+{
+  /* <motion.figure className="relative  hidden md:flex justify-center items-center">
+  <AnimatedLines />
+  <div
+    className="absolute top-0 left-0 w-[20rem] h-[20rem] rounded-full 
+bg-blue-500 
+opacity-40 "
+  />
+
+  <div className="absolute w-[20rem] h-[20rem] shadow-xl rounded-full bg-red-600/30  bottom-0 -right-10" />
+
+  <div
+    className="absolute w-0 h-0 
+      border-l-[120px] border-l-transparent
+      border-r-[120px] border-r-transparent
+      border-b-[200px] border-b-yellow-400/30
+      blur-2xl top-10 right-20"
+  />
+
+  <motion.div className="relative z-1">
+    <Image
+      src="/banner.png"
+      alt="Hero Illustration"
+      width={1000}
+      height={1000}
+      className="object-contain h-[30em] drop-shadow-2xl"
+      priority
+    />
+  </motion.div>
+
+  <FloatingTag text="SEO" className="left-24 top-24 !bg-red-500 !text-white" />
+  <FloatingTag
+    text="Web Development"
+    className="right-0 top-46 !bg-green-500 !text-white"
+  />
+  <FloatingTag
+    text="Graphic Design"
+    className="left-32 bottom-24 !bg-blue-500 !text-white"
+  />
+</motion.figure>; */
+}
