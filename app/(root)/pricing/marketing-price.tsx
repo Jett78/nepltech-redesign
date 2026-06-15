@@ -77,6 +77,7 @@ const MarketingPrice = () => {
                 <div className="py-6">
                   <p className="text-xl font-extrabold text-center">
                     NPR {plan.price.toLocaleString()}
+                    <span className="text-sm font-bold"> {" "}+VAT</span>
                     <span className="text-sm font-medium"> /month</span>
                   </p>
                   <p className="text-sm text-zinc-800 text-center">
