@@ -16,9 +16,10 @@ import toast from "react-hot-toast";
 import { pricingService } from "@/services/pricing-service";
 import { MESSAGES } from "@/constants/messages";
 import { Loader } from "lucide-react";
+import { Feature } from "@/types/pricing";
+import FeatureList from "@/components/ui/feature-list";
 
 const PricingAdd = () => {
-  const [questions, setQuestions] = useState<string[]>([]);
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
@@ -26,7 +27,7 @@ const PricingAdd = () => {
     serviceCategory: "",
     price: 0,
     description: "",
-    features: [],
+    features: [] as Feature[],
   });
   const [errors, setErrors] = useState({
     name: "",
@@ -44,23 +45,6 @@ const PricingAdd = () => {
       ...prev,
       [name]: name === "price" ? Number(value) : value,
     }));
-  };
-
-  const handleQuestionInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if ((e.key === "Enter" || e.key === ",") && e.currentTarget.value.trim()) {
-      e.preventDefault();
-      const newQues = e.currentTarget.value.trim();
-      if (!questions.includes(newQues)) {
-        setQuestions((prev) => [...prev, newQues]);
-      }
-      e.currentTarget.value = "";
-    }
-  };
-
-  const removeQuestion = (quesToRemove: string) => {
-    setQuestions((prevquestions) =>
-      prevquestions.filter((ques) => ques !== quesToRemove)
-    );
   };
 
   const validateForm = () => {
@@ -88,7 +72,7 @@ const PricingAdd = () => {
       toast.error(" description is required");
       valid = false;
     }
-    if (questions.length === 0) {
+    if (formData.features.length === 0) {
       newErrors.features = " feature is required";
       toast.error(" feature is required");
       valid = false;
@@ -106,8 +90,8 @@ const PricingAdd = () => {
 
       const payload = {
         ...formData,
-        features: questions.map((q) => ({
-          title: q,
+        features: formData.features.map((f) => ({
+          title: f.title,
         })),
       };
 
@@ -189,30 +173,13 @@ const PricingAdd = () => {
           </div>
         </section>
         <div className="space-y-3">
-          <Label>Package Features (Hit Enter after adding features)</Label>
-          <div className="flex flex-wrap gap-4 ">
-            <Input
-              type="text"
-              onKeyDown={handleQuestionInput}
-              placeholder="e.g., 5 Social Media Platforms"
-            />
-
-            {questions.map((ques, index) => (
-              <span
-                key={index}
-                className="bg-blue-100 text-blue-700 px-2 py-1 rounded-md flex items-center gap-1"
-              >
-                {ques}
-                <button
-                  type="button"
-                  onClick={() => removeQuestion(ques)}
-                  className="text-sm text-red-500 hover:text-red-700"
-                >
-                  &times;
-                </button>
-              </span>
-            ))}
-          </div>
+          <Label>Package Features</Label>
+          <FeatureList
+            features={formData.features}
+            onChange={(features) =>
+              setFormData((prev) => ({ ...prev, features }))
+            }
+          />
         </div>
         <Button type="submit" disabled={loading}>
           {loading ? (

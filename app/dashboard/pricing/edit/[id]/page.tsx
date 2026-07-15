@@ -18,11 +18,11 @@ import { MESSAGES } from "@/constants/messages";
 import { Loader } from "lucide-react";
 import { Feature } from "@/types/pricing";
 import { Switch } from "@/components/ui/switch";
+import FeatureList from "@/components/ui/feature-list";
 
 const PricingEdit = () => {
   const params = useParams();
   const id = params.id as string;
-  const [questions, setQuestions] = useState<string[]>([]);
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
@@ -32,7 +32,7 @@ const PricingEdit = () => {
     price: 0,
     order: "",
     description: "",
-    features: [],
+    features: [] as Feature[],
     isActive: true,
   });
   const [errors, setErrors] = useState({
@@ -53,23 +53,6 @@ const PricingEdit = () => {
     }));
   };
 
-  const handleQuestionInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if ((e.key === "Enter" || e.key === ",") && e.currentTarget.value.trim()) {
-      e.preventDefault();
-      const newQues = e.currentTarget.value.trim();
-      if (!questions.includes(newQues)) {
-        setQuestions((prev) => [...prev, newQues]);
-      }
-      e.currentTarget.value = "";
-    }
-  };
-
-  const removeQuestion = (quesToRemove: string) => {
-    setQuestions((prevquestions) =>
-      prevquestions.filter((ques) => ques !== quesToRemove)
-    );
-  };
-
   useEffect(() => {
     const fetchPackage = async () => {
       const res = await pricingService.fetchById(id);
@@ -84,12 +67,13 @@ const PricingEdit = () => {
         order: packageData.order || "",
         serviceCategory: packageData.serviceCategory || "",
         isActive: packageData.isActive || "",
-        features: packageData.features || [],
+        features: Array.isArray(packageData.features)
+          ? packageData.features.map((f: Feature) => ({
+              id: f.id,
+              title: f.title,
+            }))
+          : [],
       });
-
-      if (Array.isArray(packageData.features)) {
-        setQuestions(packageData.features.map((f: Feature) => f.title));
-      }
     };
 
     fetchPackage();
@@ -121,7 +105,7 @@ const PricingEdit = () => {
       toast.error(" description is required");
       valid = false;
     }
-    if (questions.length == 0) {
+    if (formData.features.length === 0) {
       newErrors.description = " feature is required";
       toast.error(" feature is required");
       valid = false;
@@ -139,8 +123,8 @@ const PricingEdit = () => {
 
       const payload = {
         ...formData,
-        features: questions.map((q) => ({
-          title: q,
+        features: formData.features.map((f) => ({
+          title: f.title,
         })),
       };
 
@@ -231,30 +215,13 @@ const PricingEdit = () => {
           />
         </div>
         <div className="space-y-3">
-          <Label>Package Features (Hit Enter after adding features)</Label>
-          <div className="flex flex-wrap gap-4 ">
-            <Input
-              type="text"
-              onKeyDown={handleQuestionInput}
-              placeholder="e.g., 5 Social Media Platforms"
-            />
-
-            {questions.map((ques, index) => (
-              <span
-                key={index}
-                className="bg-blue-100 text-blue-700 px-2 py-1 rounded-md flex items-center gap-1"
-              >
-                {ques}
-                <button
-                  type="button"
-                  onClick={() => removeQuestion(ques)}
-                  className="text-sm text-red-500 hover:text-red-700"
-                >
-                  &times;
-                </button>
-              </span>
-            ))}
-          </div>
+          <Label>Package Features</Label>
+          <FeatureList
+            features={formData.features}
+            onChange={(features) =>
+              setFormData((prev) => ({ ...prev, features }))
+            }
+          />
         </div>
         <div className="space-y-3 flex flex-col ">
           <Label>Status</Label>
