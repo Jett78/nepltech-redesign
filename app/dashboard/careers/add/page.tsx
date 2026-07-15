@@ -17,9 +17,10 @@ import BreadCrumbs from "@/components/ui/bread-crumb";
 import { Loader } from "lucide-react";
 import { MESSAGES } from "@/constants/messages";
 import { careerService } from "@/services/career-service";
+import { Feature } from "@/types/pricing";
+import FeatureList from "@/components/ui/feature-list";
 
 const CareersAdd = () => {
-  const [questions, setQuestions] = useState<string[]>([]);
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
@@ -29,7 +30,7 @@ const CareersAdd = () => {
     location: "",
     type: "",
     salary: "",
-    questions: [],
+    questions: [] as Feature[],
     isActive: true,
   });
   const [errors, setErrors] = useState({
@@ -50,23 +51,6 @@ const CareersAdd = () => {
       ...prev,
       [name]: value,
     }));
-  };
-
-  const handleQuestionInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if ((e.key === "Enter" || e.key === ",") && e.currentTarget.value.trim()) {
-      e.preventDefault();
-      const newQues = e.currentTarget.value.trim();
-      if (!questions.includes(newQues)) {
-        setQuestions((prev) => [...prev, newQues]);
-      }
-      e.currentTarget.value = "";
-    }
-  };
-
-  const removeQuestion = (quesToRemove: string) => {
-    setQuestions((prevquestions) =>
-      prevquestions.filter((ques) => ques !== quesToRemove)
-    );
   };
 
   const validateForm = () => {
@@ -105,7 +89,7 @@ const CareersAdd = () => {
       toast.error(" salary is required");
       valid = false;
     }
-    if (questions.length === 0) {
+    if (formData.questions.length === 0) {
       newErrors.questions = " Questions are required";
       toast.error(" Questions are required");
       valid = false;
@@ -123,8 +107,8 @@ const CareersAdd = () => {
 
       const payload = {
         ...formData,
-        questions: questions.map((q) => ({
-          text: q,
+        questions: formData.questions.map((q) => ({
+          text: q.title,
         })),
       };
 
@@ -219,30 +203,13 @@ const CareersAdd = () => {
           />
         </div>
         <div className="space-y-3">
-          <Label>Questions (Hit Enter after adding questions)</Label>
-          <div className="flex flex-wrap gap-4 ">
-            <Input
-              type="text"
-              onKeyDown={handleQuestionInput}
-              placeholder="How many years of experience do you have?"
-            />
-
-            {questions.map((ques, index) => (
-              <span
-                key={index}
-                className="bg-blue-100 text-blue-700 px-2 py-1 rounded-md flex items-center gap-1"
-              >
-                {ques}
-                <button
-                  type="button"
-                  onClick={() => removeQuestion(ques)}
-                  className="text-sm text-red-500 hover:text-red-700"
-                >
-                  &times;
-                </button>
-              </span>
-            ))}
-          </div>
+          <Label>Questions</Label>
+          <FeatureList
+            features={formData.questions}
+            onChange={(features) =>
+              setFormData((prev) => ({ ...prev, questions: features }))
+            }
+          />
         </div>
         <Button type="submit" disabled={loading}>
           {loading ? (

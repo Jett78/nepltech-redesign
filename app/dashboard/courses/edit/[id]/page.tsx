@@ -24,6 +24,8 @@ import S3UploadForm from "@/lib/s3-upload";
 import { CourseEligibility, CourseFeature } from "@/types/course";
 import Image from "next/image";
 import moment from "moment";
+import { Feature } from "@/types/pricing";
+import FeatureList from "@/components/ui/feature-list";
 
 type SyllabusTopic = {
   topic: string;
@@ -43,8 +45,6 @@ const CourseAdd = () => {
 
   const [startDates, setStartDates] = useState<string[]>([]);
 
-  const [coursefeature, setCourseFeature] = useState<string[]>([]);
-  const [eligibility, setEligibility] = useState<string[]>([]);
   const [syllabus, setSyllabus] = useState<SyllabusTopic[]>([]);
   const [newTopic, setNewTopic] = useState("");
 
@@ -62,9 +62,9 @@ const CourseAdd = () => {
     description: "",
     tutorId: "",
     isActive: true,
-    syllabus: [],
-    eligibility: [],
-    coursefeature: [],
+    syllabus: [] as SyllabusTopic[],
+    eligibility: [] as Feature[],
+    coursefeature: [] as Feature[],
   });
   const [errors, setErrors] = useState({
     title: "",
@@ -163,43 +163,6 @@ const CourseAdd = () => {
     setStartDates((prev) => prev.filter((d) => d !== date));
   };
 
-  const handleCourseFeatureInput = (
-    e: React.KeyboardEvent<HTMLInputElement>,
-  ) => {
-    if ((e.key === "Enter" || e.key === ",") && e.currentTarget.value.trim()) {
-      e.preventDefault();
-      const newcoursefeature = e.currentTarget.value.trim();
-      if (!coursefeature.includes(newcoursefeature)) {
-        setCourseFeature((prev) => [...prev, newcoursefeature]);
-      }
-      e.currentTarget.value = "";
-    }
-  };
-
-  const removeCourseFeature = (featureToRemove: string) => {
-    setCourseFeature((prevcoursefeature) =>
-      prevcoursefeature.filter((course) => course !== featureToRemove),
-    );
-  };
-  const handleEligibilityInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if ((e.key === "Enter" || e.key === ",") && e.currentTarget.value.trim()) {
-      e.preventDefault();
-      const neweligibility = e.currentTarget.value.trim();
-      if (!eligibility.includes(neweligibility)) {
-        setEligibility((prev) => [...prev, neweligibility]);
-      }
-      e.currentTarget.value = "";
-    }
-  };
-
-  const removeEligibility = (eligibilityToRemove: string) => {
-    setEligibility((preveligibility) =>
-      preveligibility.filter(
-        (eliibility) => eliibility !== eligibilityToRemove,
-      ),
-    );
-  };
-
   const validateForm = () => {
     let valid = true;
     const newErrors = {
@@ -231,7 +194,7 @@ const CourseAdd = () => {
       toast.error("Tutor is required");
       valid = false;
     }
-    if (coursefeature.length === 0) {
+    if (formData.coursefeature.length === 0) {
       newErrors.coursefeature = " Course Features are required";
       toast.error(" Course Features are required");
       valid = false;
@@ -241,7 +204,7 @@ const CourseAdd = () => {
       toast.error(" Course Syllabus are required");
       valid = false;
     }
-    if (eligibility.length === 0) {
+    if (formData.eligibility.length === 0) {
       newErrors.eligibility = " Course Eligibility are required";
       toast.error(" Course Eligibility are required");
       valid = false;
@@ -289,14 +252,22 @@ const CourseAdd = () => {
         );
       }
       if (Array.isArray(courseData.eligibility)) {
-        setEligibility(
-          courseData.eligibility.map((f: CourseEligibility) => f.title),
-        );
+        setFormData((prev) => ({
+          ...prev,
+          eligibility: courseData.eligibility.map((f: CourseEligibility) => ({
+            id: f.id,
+            title: f.title,
+          })),
+        }));
       }
       if (Array.isArray(courseData.coursefeature)) {
-        setCourseFeature(
-          courseData.coursefeature.map((f: CourseFeature) => f.title),
-        );
+        setFormData((prev) => ({
+          ...prev,
+          coursefeature: courseData.coursefeature.map((f: CourseFeature) => ({
+            id: f.id,
+            title: f.title,
+          })),
+        }));
       }
     };
 
@@ -313,11 +284,11 @@ const CourseAdd = () => {
       const payload = {
         ...formData,
         startDate: startDates,
-        coursefeature: coursefeature.map((q) => ({
-          title: q,
+        coursefeature: formData.coursefeature.map((f) => ({
+          title: f.title,
         })),
-        eligibility: eligibility.map((q) => ({
-          title: q,
+        eligibility: formData.eligibility.map((f) => ({
+          title: f.title,
         })),
         syllabus,
       };
@@ -523,60 +494,22 @@ const CourseAdd = () => {
           />
         </div>
         <div className="space-y-3">
-          <Label>
-            Course Features (Hit Enter after adding course features)
-          </Label>
-          <div className="flex flex-wrap gap-4 ">
-            <Input
-              type="text"
-              onKeyDown={handleCourseFeatureInput}
-              placeholder="Attract organic traffic to the web site"
-            />
-
-            {coursefeature.map((course, index) => (
-              <span
-                key={index}
-                className="bg-blue-100 text-blue-700 px-2 text-sm py-1 rounded-md flex items-center gap-1"
-              >
-                {course}
-                <button
-                  type="button"
-                  onClick={() => removeCourseFeature(course)}
-                  className="text-xl text-red-500 hover:text-red-700"
-                >
-                  &times;
-                </button>
-              </span>
-            ))}
-          </div>
+          <Label>Course Features</Label>
+          <FeatureList
+            features={formData.coursefeature}
+            onChange={(features) =>
+              setFormData((prev) => ({ ...prev, coursefeature: features }))
+            }
+          />
         </div>
         <div className="space-y-3">
-          <Label>
-            Course Eligibility (Hit Enter after adding course eligibility)
-          </Label>
-          <div className="flex flex-wrap gap-4 ">
-            <Input
-              type="text"
-              onKeyDown={handleEligibilityInput}
-              placeholder="No special qualification is needed to join the SEO training"
-            />
-
-            {eligibility.map((eligible, index) => (
-              <span
-                key={index}
-                className="bg-blue-100 text-blue-700 px-2 text-sm py-1 rounded-md flex items-center gap-1"
-              >
-                {eligible}
-                <button
-                  type="button"
-                  onClick={() => removeEligibility(eligible)}
-                  className="text-xl text-red-500 hover:text-red-700"
-                >
-                  &times;
-                </button>
-              </span>
-            ))}
-          </div>
+          <Label>Course Eligibility</Label>
+          <FeatureList
+            features={formData.eligibility}
+            onChange={(features) =>
+              setFormData((prev) => ({ ...prev, eligibility: features }))
+            }
+          />
         </div>
         <section className="grid md:grid-cols-2 gap-4">
           <div className="space-y-3">
