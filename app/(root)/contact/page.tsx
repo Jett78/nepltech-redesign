@@ -3,18 +3,16 @@ import ContactInfo from "./contact-info";
 
 export const metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SERVER_URL ?? "http://nepaltechinnov.com/"
+    process.env.NEXT_PUBLIC_SERVER_URL ?? "https://nepaltechinnov.com/"
   ),
 
   keywords: [
-    "nepal tech",
-    "nepaltech innov",
-    "nepal tech innovations",
-    "best",
-    "leading IT Company",
-    "best tech company",
-    "It Company in Nepal",
-    "best web development company",
+    "contact Nepal Tech Innovations",
+    "IT company contact Nepal",
+    "web development inquiry Nepal",
+    "get in touch Kathmandu",
+    "tech company contact Nepal",
+    "project quote Nepal",
   ],
 
   title: {
@@ -22,11 +20,11 @@ export const metadata = {
     template: `%s | ${process.env.NEXT_PUBLIC_APP_NAME}`,
   },
   description:
-    "Get in touch with Nepal Tech Innovations today. Let’s discuss your next project and see how our expert team can help you build and grow your digital presence.",
+    "Get in touch with Nepal Tech Innovations today. Let's discuss your next project and see how our expert team can help you build and grow your digital presence.",
   openGraph: {
     description:
-      "Get in touch with Nepal Tech Innovations today. Let’s discuss your next project and see how our expert team can help you build and grow your digital presence.",
-    title: `${process.env.NEXT_PUBLIC_APP_NAME}`,
+      "Get in touch with Nepal Tech Innovations today. Let's discuss your next project and see how our expert team can help you build and grow your digital presence.",
+    title: `Contact Us | ${process.env.NEXT_PUBLIC_APP_NAME}`,
     type: "website",
     url: `${process.env.NEXT_PUBLIC_SERVER_URL}/contact`,
     site_name: `${process.env.NEXT_PUBLIC_APP_NAME}`,
@@ -35,9 +33,16 @@ export const metadata = {
         url: "/logo/logo.png",
         width: 800,
         height: 600,
-        alt: "Nepal Tech Innovations Logo",
+        alt: "Nepal Tech Innovations Contact",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image" as const,
+    title: `Contact Us | ${process.env.NEXT_PUBLIC_APP_NAME}`,
+    description:
+      "Get in touch with Nepal Tech Innovations today. Let's discuss your next project.",
+    images: ["/logo/logo.png"],
   },
   icons: {
     icon: "/logo/bgwhite-logo.png",

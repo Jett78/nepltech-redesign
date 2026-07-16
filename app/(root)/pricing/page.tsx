@@ -5,18 +5,16 @@ import Image from "next/image";
 
 export const metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SERVER_URL ?? "http://nepaltechinnov.com/"
+    process.env.NEXT_PUBLIC_SERVER_URL ?? "https://nepaltechinnov.com/"
   ),
 
   keywords: [
-    "nepal tech",
-    "nepaltech innov",
-    "nepal tech innovations",
-    "best",
-    "leading IT Company",
-    "best tech company",
-    "It Company in Nepal",
-    "best web development company",
+    "digital marketing pricing Nepal",
+    "web development cost Nepal",
+    "IT service packages Nepal",
+    "affordable web development Nepal",
+    "marketing plans Kathmandu",
+    "SEO pricing Nepal",
   ],
 
   title: {
@@ -28,7 +26,7 @@ export const metadata = {
   openGraph: {
     description:
       "Discover affordable and transparent pricing plans from Nepal Tech Innovations. Get the best value for web development, app creation, software solutions, and digital marketing services.",
-    title: `${process.env.NEXT_PUBLIC_APP_NAME}`,
+    title: `Pricing | ${process.env.NEXT_PUBLIC_APP_NAME}`,
     type: "website",
     url: `${process.env.NEXT_PUBLIC_SERVER_URL}/pricing`,
     site_name: `${process.env.NEXT_PUBLIC_APP_NAME}`,
@@ -37,9 +35,16 @@ export const metadata = {
         url: "/logo/logo.png",
         width: 800,
         height: 600,
-        alt: "Nepal Tech Innovations Logo",
+        alt: "Nepal Tech Innovations Pricing",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image" as const,
+    title: `Pricing | ${process.env.NEXT_PUBLIC_APP_NAME}`,
+    description:
+      "Discover affordable and transparent pricing plans for web development, app creation, and digital marketing services.",
+    images: ["/logo/logo.png"],
   },
   icons: {
     icon: "/logo/bgwhite-logo.png",

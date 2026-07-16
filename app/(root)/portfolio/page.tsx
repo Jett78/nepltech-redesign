@@ -5,30 +5,28 @@ import Testimonials from "../home/testimonials";
 
 export const metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SERVER_URL ?? "http://nepaltechinnov.com/"
+    process.env.NEXT_PUBLIC_SERVER_URL ?? "https://nepaltechinnov.com/"
   ),
 
   keywords: [
-    "nepal tech",
-    "nepaltech innov",
-    "nepal tech innovations",
-    "best",
-    "leading IT Company",
-    "best tech company",
-    "It Company in Nepal",
-    "best web development company",
+    "Nepal Tech Innovations portfolio",
+    "web development projects Nepal",
+    "app development portfolio Nepal",
+    "digital marketing projects Nepal",
+    "our work Nepal",
+    "client projects Kathmandu",
   ],
 
   title: {
-    default: `Portfolio , Recent Works`,
+    default: `Portfolio | Recent Works`,
     template: `%s | ${process.env.NEXT_PUBLIC_APP_NAME}`,
   },
   description:
-    "Explore Nepal Tech Innovations’ portfolio showcasing successful web development, app design, and digital marketing projects delivered for clients across various industries.",
+    "Explore Nepal Tech Innovations' portfolio showcasing successful web development, app design, and digital marketing projects delivered for clients across various industries.",
   openGraph: {
     description:
-      "Explore Nepal Tech Innovations’ portfolio showcasing successful web development, app design, and digital marketing projects delivered for clients across various industries.",
-    title: `${process.env.NEXT_PUBLIC_APP_NAME}`,
+      "Explore Nepal Tech Innovations' portfolio showcasing successful web development, app design, and digital marketing projects delivered for clients across various industries.",
+    title: `Portfolio | ${process.env.NEXT_PUBLIC_APP_NAME}`,
     type: "website",
     url: `${process.env.NEXT_PUBLIC_SERVER_URL}/portfolio`,
     site_name: `${process.env.NEXT_PUBLIC_APP_NAME}`,
@@ -37,9 +35,16 @@ export const metadata = {
         url: "/logo/logo.png",
         width: 800,
         height: 600,
-        alt: "Nepal Tech Innovations Logo",
+        alt: "Nepal Tech Innovations Portfolio",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image" as const,
+    title: `Portfolio | ${process.env.NEXT_PUBLIC_APP_NAME}`,
+    description:
+      "Explore our portfolio showcasing successful web development, app design, and digital marketing projects.",
+    images: ["/logo/logo.png"],
   },
   icons: {
     icon: "/logo/bgwhite-logo.png",

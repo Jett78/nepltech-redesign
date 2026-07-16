@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { blogService } from "@/services/blog-service";
 import { courseService } from "@/services/course-service";
+import { Blog } from "@/types/blogs";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl =
@@ -72,7 +73,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let blogRoutes: MetadataRoute.Sitemap = [];
   try {
     const blogs = await blogService.fetchAllBlogs();
-    blogRoutes = blogs.map((blog) => ({
+    blogRoutes = blogs.map((blog:Blog) => ({
       url: `${baseUrl}/blogs/${blog.slug}`,
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
@@ -85,7 +86,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let courseRoutes: MetadataRoute.Sitemap = [];
   try {
     const courses = await courseService.fetchAllCourse();
-    courseRoutes = courses.map((course) => ({
+    courseRoutes = courses.map((course: { slug: string }) => ({
       url: `${baseUrl}/courses/${course.slug}`,
       lastModified: new Date(),
       changeFrequency: "weekly" as const,

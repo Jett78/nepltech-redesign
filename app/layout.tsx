@@ -25,16 +25,15 @@ export const metadata = {
 
   keywords: [
     "Nepal Tech Innovations",
-    "innovate tech nepal",
-    "Nepal Tech",
-    "IT Company in Nepal",
-    "Best Tech Company Nepal",
-    "Web Development Company Nepal",
-    "Software Development Company Nepal",
-    "App Development Company Nepal",
-    "Digital Marketing Agency Nepal",
-    "Graphic Design Company Nepal",
-    "Social Media Marketing Nepal",
+    "IT company in Nepal",
+    "web development company Nepal",
+    "software development Nepal",
+    "app development Nepal",
+    "digital marketing agency Nepal",
+    "graphic design company Nepal",
+    "social media marketing Nepal",
+    "best tech company Nepal",
+    "Kathmandu IT services",
   ],
 
   title: {
@@ -58,6 +57,13 @@ export const metadata = {
         alt: "Nepal Tech Innovations Logo",
       },
     ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: APP_NAME,
+    description: APP_DESCRIPTION,
+    images: ["/logo/logo.png"],
   },
 
   icons: {

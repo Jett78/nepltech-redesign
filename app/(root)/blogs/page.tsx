@@ -11,18 +11,17 @@ import BlogsCard from "@/components/cards/blogs-card";
 
 export const metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SERVER_URL ?? "http://nepaltechinnov.com/",
+    process.env.NEXT_PUBLIC_SERVER_URL ?? "https://nepaltechinnov.com/",
   ),
 
   keywords: [
-    "nepal tech",
-    "nepaltech innov",
-    "nepal tech innovations",
-    "best",
-    "leading IT Company",
-    "best tech company",
-    "It Company in Nepal",
-    "best web development company",
+    "tech blogs Nepal",
+    "web development articles",
+    "digital marketing tips Nepal",
+    "technology trends Nepal",
+    "IT blog Nepal",
+    "software development blog",
+    "Nepal tech news",
   ],
 
   title: {
@@ -34,7 +33,7 @@ export const metadata = {
   openGraph: {
     description:
       "Read expert insights, tech updates, and digital marketing tips from Nepal Tech Innovations. Stay informed with the latest trends in web development, design, and technology.",
-    title: `${process.env.NEXT_PUBLIC_APP_NAME}`,
+    title: `Trending Tech Blogs | ${process.env.NEXT_PUBLIC_APP_NAME}`,
     type: "website",
     url: `${process.env.NEXT_PUBLIC_SERVER_URL}/blogs`,
     site_name: `${process.env.NEXT_PUBLIC_APP_NAME}`,
@@ -43,9 +42,16 @@ export const metadata = {
         url: "/logo/logo.png",
         width: 800,
         height: 600,
-        alt: "Nepal Tech Innovations Logo",
+        alt: "Nepal Tech Innovations Blogs",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image" as const,
+    title: `Trending Tech Blogs | ${process.env.NEXT_PUBLIC_APP_NAME}`,
+    description:
+      "Read expert insights, tech updates, and digital marketing tips from Nepal Tech Innovations.",
+    images: ["/logo/logo.png"],
   },
   icons: {
     icon: "/logo/bgwhite-logo.png",

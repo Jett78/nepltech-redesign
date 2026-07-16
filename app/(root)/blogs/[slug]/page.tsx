@@ -42,6 +42,7 @@ export async function generateMetadata({
     return {
       title: post.title,
       description: post.description,
+      keywords: [post.title, "Nepal Tech Innovations", "tech blog Nepal", "web development article"],
       openGraph: {
         title: post.title,
         description: post.description,
@@ -53,6 +54,15 @@ export async function generateMetadata({
             alt: post.title,
           },
         ],
+      },
+      twitter: {
+        card: "summary_large_image" as const,
+        title: post.title,
+        description: post.description,
+        images: [post.image],
+      },
+      alternates: {
+        canonical: `${process.env.NEXT_PUBLIC_SERVER_URL}/blogs/${slug}`,
       },
     };
   } catch (error) {
