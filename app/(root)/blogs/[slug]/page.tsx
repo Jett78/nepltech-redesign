@@ -42,10 +42,19 @@ export async function generateMetadata({
     return {
       title: post.title,
       description: post.description,
-      keywords: [post.title, "Nepal Tech Innovations", "tech blog Nepal", "web development article"],
+      keywords: [
+        post.title,
+        "Nepal Tech Innovations",
+        "best IT company in Nepal",
+        "IT company Nepal",
+        "tech blog Nepal",
+        "web development Nepal",
+      ],
       openGraph: {
         title: post.title,
         description: post.description,
+        type: "article",
+        url: `${process.env.NEXT_PUBLIC_SERVER_URL}/blogs/${slug}`,
         images: [
           {
             url: `${post.image}`,
@@ -77,8 +86,40 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
 
     const { title, description, image, createdAt } = post;
 
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: title,
+      description: description,
+      image: image,
+      url: `${process.env.NEXT_PUBLIC_SERVER_URL}/blogs/${slug}`,
+      datePublished: createdAt,
+      dateModified: createdAt,
+      author: {
+        "@type": "Organization",
+        name: "Nepal Tech Innovations",
+        url: process.env.NEXT_PUBLIC_SERVER_URL || "https://nepaltechinnov.com",
+      },
+      publisher: {
+        "@type": "Organization",
+        name: "Nepal Tech Innovations",
+        logo: {
+          "@type": "ImageObject",
+          url: `${process.env.NEXT_PUBLIC_SERVER_URL || "https://nepaltechinnov.com"}/logo/logo.png`,
+        },
+      },
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": `${process.env.NEXT_PUBLIC_SERVER_URL}/blogs/${slug}`,
+      },
+    };
+
     return (
       <main className="min-h-screen ">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <article className="relative md:mt-32  mx-auto max-w-6xl   pb-20">
           {/* Content Card */}
           <div className="bg-white rounded-lg pt-20 md:pt-0  overflow-hidden backdrop-blur-sm border border-slate-100/50">
