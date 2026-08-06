@@ -80,9 +80,9 @@ const AnimatedLines = () => {
 };
 
 const heroSlides = [
-  { src: "/webd.jpeg", alt: "Web development service" },
-  { src: "/digital.jpeg", alt: "Digital marketing service" },
-  { src: "/seo.jpeg", alt: "SEO service" },
+  { src: "/web.webp", alt: "Web development service" },
+  { src: "/digital-marketting.webp", alt: "Digital marketing service" },
+  { src: "/seo.webp", alt: "SEO service" },
 ];
 
 const sliderSettings = {
