@@ -107,10 +107,10 @@ const TermsAndServicesPage = () => {
           <p className="mt-2">
             📧{" "}
             <a
-              href="mailto:info@nepaltechinnovations@gmail.com"
+              href="mailto:info@nepaltechinnov.com"
               className="text-secondarymain underline"
             >
-              info@nepaltechinnovations@gmail.com
+              info@nepaltechinnov.com
             </a>
             <br />
             📍 Kathmandu, Nepal

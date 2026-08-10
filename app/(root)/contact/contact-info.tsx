@@ -44,7 +44,7 @@ const ContactInfo = () => {
                 <Icon icon="mdi-light:email" width="24" height="24" />{" "}
               </span>
               <a
-                href="mailto:info@nepaltechinnovations@gmail.com"
+                href="mailto:info@nepaltechinnov.com"
                 className="font-medium text-sm text-zinc-800"
               >
                 info@nepaltechinnov.com
@@ -55,7 +55,7 @@ const ContactInfo = () => {
                 <Icon icon="humbleicons:location" width="24" height="24" />{" "}
               </span>
               <span className="font-medium text-sm text-zinc-800">
-                Kumaripati, Lalitpur
+                Khumaltar, Lalitpur
               </span>
             </div>
             <p className="md:text-sm text-xs ">

@@ -105,10 +105,10 @@ const PrivacyPolicyPage = () => {
             You have the right to access, correct, or delete your personal
             information. To make a request, please contact us at{" "}
             <a
-              href="mailto:info@nepaltechinnovations@gmail.com"
+              href="mailto:info@nepaltechinnov.com"
               className="text-secondarymain underline hover:text-secondarymain/80"
             >
-              info@nepaltechinnovations@gmail.com
+              info@nepaltechinnov.com
             </a>
             .
           </p>
@@ -148,10 +148,10 @@ const PrivacyPolicyPage = () => {
           <p className="mt-2">
             📧{" "}
             <a
-              href="mailto:info@nepaltechinnovations@gmail.com"
+              href="mailto:info@nepaltechinnov.com"
               className="text-secondarymain underline"
             >
-              info@nepaltechinnovations@gmail.com
+              info@nepaltechinnov.com
             </a>
             <br />
             📍 Kathmandu, Nepal
