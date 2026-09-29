@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button";
 import { MESSAGES } from "@/constants/messages";
 import { careerService } from "@/services/career-service";
 import { Career } from "@/types/career";
@@ -34,9 +33,10 @@ const Openings = async () => {
       {jobs.length > 0 ? (
         <div className="md:my-12 my-8 space-y-4 ">
           {jobs.map((job, index) => (
-            <div
+            <Link
               key={index}
-              className=" bg-white hover:shadow-sm ease-in-out duration-300 md:p-6 p-4 flex flex-wrap gap-4 justify-between items-center"
+              href={`/career/${job.id}`}
+              className="cursor-pointer bg-white hover:shadow-sm ease-in-out duration-300 md:p-6 p-4 flex flex-wrap gap-4 justify-between items-center"
             >
               <div className="flex flex-wrap items-center gap-4  p-2">
                 <span className="p-3 rounded-full bg-blue-300 text-white">
@@ -86,15 +86,10 @@ const Openings = async () => {
                 </div>
               </div>
 
-              <Link href={`/career/${job.id}`}>
-                <Button
-                  name="apply-now"
-                  className="font-medium px-8 bg-green-500 hover:bg-secondarymain   flex cursor-pointer text-xs rounded-md"
-                >
-                  Apply
-                </Button>
-              </Link>
-            </div>
+              <span className="inline-flex items-center justify-center font-medium px-8 py-2 bg-green-500 hover:bg-secondarymain cursor-pointer text-xs text-white rounded-md">
+                Apply
+              </span>
+            </Link>
           ))}
         </div>
       ) : (

@@ -18,8 +18,8 @@ const MarketingPrice = () => {
     try {
       setLoading(true);
       const res = await pricingService.fetchAllPackages();
-      const activePricingList =
-        res.filter((pkg: any) => pkg.isActive === true) || [];
+      const activePricingList: Pricing[] =
+        res.filter((pkg: Pricing) => pkg.isActive === true) || [];
       setPricing(activePricingList);
     } catch (error) {
       console.error(MESSAGES.PACKAGE.ERROR, error);

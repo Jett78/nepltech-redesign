@@ -9,10 +9,10 @@ export class pricingService {
     const res = await apiClient(`${API_ROUTES.PRICING.FETCH_ALL_PACKAGE}`, {
       method: "GET",
     });
-    const fetchPackage = res.package.packages;
+    const fetchPackage: Pricing[] = res.package.packages;
 
     const sortedPackages = fetchPackage.sort(
-      (a: { order: number }, b: { order: number }) => a.order - b.order
+      (a: Pricing, b: Pricing) => Number(a.order) - Number(b.order)
     );
     console.log("package details : ", sortedPackages);
     return sortedPackages;
