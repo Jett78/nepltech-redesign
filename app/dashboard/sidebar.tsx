@@ -10,6 +10,7 @@ import { contactService } from "@/services/inbox-service";
 import useSWR from "swr";
 import { courseService } from "@/services/course-service";
 import { careerService } from "@/services/career-service";
+import { canAccessPath } from "@/constants/roles";
 
 const fetchCount = async (key: string) => {
   if (key === "contactUnreadCount") {
@@ -31,10 +32,31 @@ const fetchCount = async (key: string) => {
   return 0;
 };
 
-const Sidebar = () => {
+type SidebarProps = {
+  role?: string | null;
+};
+
+type NavChild = {
+  title: string;
+  path: string;
+  icon: string;
+  count?: number;
+};
+
+type NavItem = {
+  title: string;
+  path?: string;
+  icon: string;
+  count?: number;
+  children?: NavChild[];
+};
+
+const Sidebar = ({ role }: SidebarProps) => {
   const pathname = usePathname();
   const router = useRouter();
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+
+  const canSee = (path: string) => canAccessPath(role, path);
 
   const isPathActive = (path?: string) => {
     if (!path) return false;
@@ -42,18 +64,34 @@ const Sidebar = () => {
     return pathname.startsWith(path);
   };
 
-  const { data: unreadCount } = useSWR("contactUnreadCount", fetchCount, {
-    revalidateOnFocus: true,
-  });
-  const { data: studentCount } = useSWR("studentUnreadCount", fetchCount, {
-    revalidateOnFocus: true,
-  });
-  const { data: applicantCount } = useSWR("applicantUnreadCount", fetchCount, {
-    revalidateOnFocus: true,
-  });
-  const { data: inquiryCount } = useSWR("inquiryUnreadCount", fetchCount, {
-    revalidateOnFocus: true,
-  });
+  const { data: unreadCount } = useSWR(
+    canSee("/dashboard/inbox") ? "contactUnreadCount" : null,
+    fetchCount,
+    {
+      revalidateOnFocus: true,
+    }
+  );
+  const { data: studentCount } = useSWR(
+    canSee("/dashboard/courses") ? "studentUnreadCount" : null,
+    fetchCount,
+    {
+      revalidateOnFocus: true,
+    }
+  );
+  const { data: applicantCount } = useSWR(
+    canSee("/dashboard/applicants") ? "applicantUnreadCount" : null,
+    fetchCount,
+    {
+      revalidateOnFocus: true,
+    }
+  );
+  const { data: inquiryCount } = useSWR(
+    canSee("/dashboard/course-inquiries") ? "inquiryUnreadCount" : null,
+    fetchCount,
+    {
+      revalidateOnFocus: true,
+    }
+  );
 
   const handleLogout = () => {
     Cookies.remove("token");
@@ -61,7 +99,7 @@ const Sidebar = () => {
     router.push("/admin");
   };
 
-  const navitems = [
+  const navitems: NavItem[] = [
     {
       title: "Overview",
       path: "/dashboard",
@@ -138,22 +176,39 @@ const Sidebar = () => {
     },
   ];
   
+  const visibleNavItems = navitems
+    .filter((item) => {
+      if (item.path) return canSee(item.path);
+      return (item.children ?? []).some((child) => canSee(child.path));
+    })
+    .map((item) =>
+      item.children
+        ? {
+            ...item,
+            children: item.children.filter((child) => canSee(child.path)),
+          }
+        : item
+    );
+
   return (
     <main>
       <nav className="space-y-2 mb-8">
-        {navitems.map((item, index) => {
-          const hasChildren = !!item.children;
+        {visibleNavItems.map((item, index) => {
+          const children = item.children ?? [];
+          const hasChildren = children.length > 0;
           const isActive = isPathActive(item.path);
           const isDropdownOpen = openDropdown === item.title;
 
           return (
             <div key={index}>
               <button
-                onClick={() =>
-                  hasChildren
-                    ? setOpenDropdown(isDropdownOpen ? null : item.title)
-                    : router.push(item.path)
-                }
+                onClick={() => {
+                  if (hasChildren) {
+                    setOpenDropdown(isDropdownOpen ? null : item.title);
+                  } else if (item.path) {
+                    router.push(item.path);
+                  }
+                }}
                 className={` ${
                   isActive ? "bg-blue-400    text-white " : "hover:bg-zinc-100 "
                 } flex w-full items-center rounded-md gap-2 p-2 cursor-pointer`}
@@ -190,7 +245,7 @@ const Sidebar = () => {
               {/* Dropdown children */}
               {hasChildren && isDropdownOpen && (
                 <div className="ml-8 space-y-2">
-                  {item.children.map((child, childIndex) => (
+                  {children.map((child, childIndex) => (
                     <Link
                       href={child.path}
                       key={childIndex}

@@ -4,7 +4,7 @@ const withBase = (path: string) => `${BASE_URL}${path}`;
 
 export const API_ROUTES = {
   USER: {
-    USER_DETAILS: withBase("/user/user-details"),
+    USER_DETAILS: withBase("/auth/user-details"),
   },
   AUTH: {
     SUPERADMIN_LOGIN: withBase("/auth/login"),

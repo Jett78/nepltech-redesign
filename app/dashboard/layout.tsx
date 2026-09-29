@@ -8,44 +8,96 @@ import toast, { Toaster } from "react-hot-toast";
 import Loading from "../loading";
 import { apiClient } from "@/lib/api-client";
 import { API_ROUTES } from "@/constants/apiRoutes";
+import {
+  allowedHomePath,
+  canAccessPath,
+  isRoleAllowed,
+} from "@/constants/roles";
 import Cookies from "js-cookie";
 import Link from "next/link";
 type AdminLayoutProps = {
   children: React.ReactNode;
 };
+
+type UserDetailsResponse = {
+  success: boolean;
+  message?: string;
+  data?: { roles?: { name: string }[] };
+};
+
+const getRoleNames = (roles?: { name: string }[]): string[] =>
+  (roles ?? []).map((role) => role.name);
+
 const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   const pathname = usePathname();
   const [openSidebar, setOpenSidebar] = useState(false);
 
   const router = useRouter();
 
-  const [isChecking, setIsChecking] = useState(false);
+  const [isChecking, setIsChecking] = useState(true);
+  const [role, setRole] = useState<string | null>(null);
 
   useEffect(() => {
     const checkUser = async () => {
       const token = Cookies.get("token");
       if (!token) {
-        router.push("/admin");
+        router.replace("/admin");
         return;
       }
       try {
-        const res = await apiClient(API_ROUTES.USER.USER_DETAILS, {
+        const res = (await apiClient(API_ROUTES.USER.USER_DETAILS, {
           token,
-        });
+        })) as UserDetailsResponse;
+
         if (!res.success) {
-          router.push("/admin");
-          toast.error(res.message);
+          toast.error(res.message || "Session expired");
+          router.replace("/admin");
           return;
-        } else {
-          setIsChecking(false);
         }
+
+        const roleNames = getRoleNames(res.data?.roles);
+        const userRole = roleNames[0] || Cookies.get("role") || null;
+
+        if (!userRole || !isRoleAllowed(userRole)) {
+          toast.error("You are not authorized to access the dashboard");
+          router.replace("/admin");
+          return;
+        }
+
+        setRole(userRole);
+
+        if (!canAccessPath(userRole, pathname)) {
+          toast.error("You are not authorized to view this page");
+          router.replace(allowedHomePath(userRole));
+          return;
+        }
+
+        setIsChecking(false);
       } catch (error) {
         console.log("Error while checking User : ", error);
+        const cookieRole = Cookies.get("role") || null;
+
+        if (cookieRole && isRoleAllowed(cookieRole)) {
+          setRole(cookieRole);
+          setIsChecking(false);
+        } else {
+          router.replace("/admin");
+        }
       }
     };
 
     checkUser();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (isChecking || !role) return;
+
+    if (!canAccessPath(role, pathname)) {
+      toast.error("You are not authorized to view this page");
+      router.replace(allowedHomePath(role));
+    }
+  }, [pathname, role, isChecking, router]);
 
   useEffect(() => {
     setOpenSidebar(false);
@@ -72,7 +124,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
 
         {/* sidebar menu items */}
         <div className="space-y-1 p-2">
-          <Sidebar />
+          <Sidebar role={role} />
         </div>
       </aside>
 
@@ -83,7 +135,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
             openSidebar ? "translate-x-0" : "-translate-x-full"
           } ease-in-out duration-300 fixed z-[8] top-0 bg-white p-2 pt-6  h-screen overflow-y-scroll w-60 left-0 `}
         >
-          <Sidebar />
+          <Sidebar role={role} />
         </div>
 
         {openSidebar && (

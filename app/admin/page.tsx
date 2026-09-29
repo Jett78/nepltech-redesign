@@ -20,6 +20,7 @@ import { useForm } from "react-hook-form";
 import Image from "next/image";
 import toast, { Toaster } from "react-hot-toast";
 import { AuthService } from "@/services/auth-service";
+import { isRoleAllowed } from "@/constants/roles";
 
 const setCookie = (name: string, value: string) => {
   document.cookie = `${name}=${value}; Path=/; Secure; SameSite=Lax; Max-Age=86400`;
@@ -43,16 +44,19 @@ const AdminLogin = () => {
       });
       if (response.success) {
         const token = response.data.token;
-        const role = response.data.roles[0].name;
+        const role = response.data.roles?.[0]?.name;
         if (typeof window !== "undefined") {
-          setCookie("token", token);
-
-          if (role === "SUPERADMIN") {
+          if (isRoleAllowed(role)) {
+            setCookie("token", token);
             setCookie("role", role);
             setRedirect(true);
             toast.success("Login Success");
           } else {
-            toast.error("User is not SuperAdmin");
+            toast.error(
+              `Access denied: "${
+                role || "no role assigned"
+              }" accounts cannot log in. Only Super Admin and HR can access the dashboard.`
+            );
           }
         }
       } else {
