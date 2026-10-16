@@ -5,6 +5,8 @@ import { blogService } from "@/services/blog-service";
 import moment from "moment";
 import BackButton from "@/components/button/back-button";
 
+export const dynamic = "force-dynamic";
+
 export async function generateStaticParams() {
   try {
     const posts = await blogService.fetchAllBlogs();
@@ -32,7 +34,7 @@ export async function generateMetadata({
     const { slug } = await params;
     const post = await blogService.fetchBySlug(slug);
 
-    if (!post) {
+    if (!post || typeof post !== "object" || !post.title) {
       return {
         title: "Post not found",
         description: "The requested blog post could not be found.",
@@ -40,8 +42,8 @@ export async function generateMetadata({
     }
 
     return {
-      title: post.title,
-      description: post.description,
+      title: String(post.title),
+      description: post.description ? String(post.description) : undefined,
       keywords: [
         post.title,
         "Nepal Tech Innovations",
@@ -55,20 +57,24 @@ export async function generateMetadata({
         description: post.description,
         type: "article",
         url: `${process.env.NEXT_PUBLIC_SERVER_URL}/blogs/${slug}`,
-        images: [
-          {
-            url: `${post.image}`,
-            width: 1200,
-            height: 630,
-            alt: post.title,
-          },
-        ],
+        ...(post.image
+          ? {
+              images: [
+                {
+                  url: `${post.image}`,
+                  width: 1200,
+                  height: 630,
+                  alt: post.title,
+                },
+              ],
+            }
+          : {}),
       },
       twitter: {
         card: "summary_large_image" as const,
         title: post.title,
         description: post.description,
-        images: [post.image],
+        ...(post.image ? { images: [post.image] } : {}),
       },
       alternates: {
         canonical: `${process.env.NEXT_PUBLIC_SERVER_URL}/blogs/${slug}`,
@@ -76,6 +82,10 @@ export async function generateMetadata({
     };
   } catch (error) {
     console.error("Error generating metadata:", error);
+    return {
+      title: "Post not found",
+      description: "The requested blog post could not be found.",
+    };
   }
 }
 
@@ -84,7 +94,14 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
     const { slug } = await params;
     const post = await blogService.fetchBySlug(slug);
 
-    const { title, description, image, createdAt } = post;
+    if (!post || typeof post !== "object" || !post.title) {
+      throw new Error(`Blog not found: ${slug}`);
+    }
+
+    const title = String(post.title);
+    const description = post.description ? String(post.description) : "";
+    const image = post.image ? String(post.image) : "";
+    const createdAt = post.createdAt;
 
     const jsonLd = {
       "@context": "https://schema.org",
@@ -136,9 +153,11 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
                     <span className="font-medium">5 min read</span>
                   </span>
                   <span className="text-slate-300">•</span>
-                  <time className="font-medium">
-                    {moment(createdAt).format("MMMM Do, YYYY")}
-                  </time>
+                  {moment(createdAt).isValid() && (
+                    <time className="font-medium">
+                      {moment(createdAt).format("MMMM Do, YYYY")}
+                    </time>
+                  )}
                 </div>
 
                 <div className="flex items-center gap-2 px-2 py-1 bg-slate-50 rounded-full border w-fit border-slate-200">
@@ -158,14 +177,20 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
             </div>
 
             <div className="relative mx-6 sm:mx-8 lg:mx-12 md:my-10 my-4 rounded-lg overflow-hidden shadow-md">
-              <Image
-                src={image}
-                alt={title}
-                width={1000}
-                height={500}
-                priority
-                className="w-full lg:h-[30em] md:h-[20em] h-[15em] object-cover rounded-lg"
-              />
+              {image ? (
+                <Image
+                  src={image}
+                  alt={title}
+                  width={1000}
+                  height={500}
+                  priority
+                  className="w-full lg:h-[30em] md:h-[20em] h-[15em] object-cover rounded-lg"
+                />
+              ) : (
+                <div className="w-full lg:h-[30em] md:h-[20em] h-[15em] bg-slate-100 flex items-center justify-center text-slate-400 text-sm rounded-lg">
+                  No image available
+                </div>
+              )}
             </div>
 
             {/* Content Body */}
@@ -360,7 +385,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
             We could not load this blog post. Please try again later.
           </p>
           <a
-            href="/blog"
+            href="/blogs"
             className="inline-block mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
           >
             Back to Blog
