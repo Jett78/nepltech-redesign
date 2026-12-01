@@ -89,7 +89,7 @@ const PlanCard = ({
 
   return (
     <div
-      className={`group relative flex h-full flex-col overflow-hidden rounded-[1.4rem] bg-gradient-to-b from-white to-[#F8FBFF] p-7 shadow-[0_10px_36px_-14px_rgba(22,75,159,0.22)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_44px_-14px_rgba(22,75,159,0.32)] ${
+      className={`group relative flex h-full flex-col overflow-hidden rounded-[1.4rem] bg-gradient-to-b from-white to-[#F8FBFF] p-7 transition duration-300 hover:-translate-y-1.5 hover: ${
         ribbon === "popular"
           ? "border-2 border-secondarymain"
           : "border border-secondarymain/15"
@@ -97,12 +97,12 @@ const PlanCard = ({
     >
       <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-secondarymain via-[#3E7CB1] to-primarymain" />
       {ribbon === "popular" && (
-        <span className="absolute left-7 top-4 rounded-full bg-gradient-to-r from-secondarymain to-[#0B2E5C] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white shadow-md shadow-secondarymain/30">
+        <span className="absolute left-7 top-4 rounded-full bg-gradient-to-r from-secondarymain to-[#0B2E5C] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white">
           Most Popular
         </span>
       )}
       {ribbon === "best-value" && (
-        <span className="absolute left-7 top-4 rounded-full border-[1.5px] border-primarymain bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-primarymain shadow-sm">
+        <span className="absolute left-7 top-4 rounded-full border-[1.5px] border-primarymain bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-primarymain">
           Best Value
         </span>
       )}
@@ -111,7 +111,7 @@ const PlanCard = ({
         <span
           className={`grid h-11 w-11 place-items-center rounded-xl ${
             ribbon === "popular"
-              ? "bg-gradient-to-br from-secondarymain to-[#0B2E5C] text-white shadow-md shadow-secondarymain/30"
+              ? "bg-gradient-to-br from-secondarymain to-[#0B2E5C] text-white"
               : "bg-secondarymain/10 text-secondarymain"
           }`}
         >
@@ -194,10 +194,10 @@ const PlanCard = ({
       <div className="mt-auto pt-7">
         <button
           onClick={() => onChoose(plan)}
-          className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-3.5 text-[15px] font-bold text-white shadow-md transition ${
+          className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-3.5 text-[15px] font-bold text-white transition ${
             ribbon === "popular"
-              ? "bg-gradient-to-r from-[#0B2E5C] to-secondarymain shadow-secondarymain/30 hover:from-primarymain hover:to-[#A5121D]"
-              : "bg-gradient-to-r from-secondarymain to-[#0B2E5C] shadow-secondarymain/25 hover:from-primarymain hover:to-[#A5121D]"
+              ? "bg-gradient-to-r from-[#0B2E5C] to-secondarymain hover:from-primarymain hover:to-[#A5121D]"
+              : "bg-gradient-to-r from-secondarymain to-[#0B2E5C] hover:from-primarymain hover:to-[#A5121D]"
           }`}
         >
           Choose Plan <ArrowRight className="h-4 w-4" />
@@ -234,7 +234,7 @@ const PlanCard = ({
               exit={{ scale: 0.95, y: 12, opacity: 0 }}
               transition={{ type: "spring", stiffness: 260, damping: 22 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[88vh] w-full max-w-3xl cursor-default overflow-y-auto rounded-[1.6rem] bg-white p-7 shadow-2xl sm:p-9"
+              className="relative max-h-[88vh] w-full max-w-3xl cursor-default overflow-y-auto rounded-[1.6rem] border border-secondarymain/15 bg-white p-7 sm:p-9"
             >
               <span className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-secondarymain via-[#3E7CB1] to-primarymain" />
               <button
@@ -246,7 +246,7 @@ const PlanCard = ({
               </button>
 
               <div className="mb-4 flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-secondarymain to-[#0B2E5C] text-white shadow-md shadow-secondarymain/30">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-secondarymain to-[#0B2E5C] text-white">
                   <Icon className="h-5 w-5" />
                 </span>
                 <span className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-400">
@@ -347,7 +347,7 @@ const PlanCard = ({
                     setDetailsOpen(false);
                     onChoose(plan);
                   }}
-                  className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-secondarymain to-[#0B2E5C] py-3.5 text-[15px] font-bold text-white shadow-md shadow-secondarymain/30 transition hover:from-primarymain hover:to-[#A5121D]"
+                  className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-secondarymain to-[#0B2E5C] py-3.5 text-[15px] font-bold text-white transition hover:from-primarymain hover:to-[#A5121D]"
                 >
                   Choose Plan <ArrowRight className="h-4 w-4" />
                 </button>
@@ -597,12 +597,12 @@ const MarketingPrice = () => {
       {pricing.length > 0 ? (
         <>
           <div className="mb-12 flex justify-center">
-            <div className="inline-flex flex-wrap justify-center gap-1 rounded-full border border-secondarymain/15 bg-white p-1.5 shadow-[0_10px_30px_-12px_rgba(22,75,159,0.25)]">
+            <div className="inline-flex flex-wrap justify-center gap-1 rounded-full border border-secondarymain/15 bg-white p-1.5">
               <button
                 onClick={() => setActiveCategory("all")}
                 className={`cursor-pointer rounded-full px-5 py-2.5 text-sm font-semibold transition ${
                   activeCategory === "all"
-                    ? "bg-gradient-to-r from-secondarymain to-[#0B2E5C] text-white shadow-md shadow-secondarymain/30"
+                    ? "bg-gradient-to-r from-secondarymain to-[#0B2E5C] text-white"
                     : "text-zinc-800 hover:text-secondarymain"
                 }`}
               >
@@ -615,7 +615,7 @@ const MarketingPrice = () => {
                   onClick={() => setActiveCategory(cat.name)}
                   className={`cursor-pointer rounded-full px-5 py-2.5 text-sm font-semibold transition ${
                     activeCategory === cat.name
-                      ? "bg-gradient-to-r from-secondarymain to-[#0B2E5C] text-white shadow-md shadow-secondarymain/30"
+                      ? "bg-gradient-to-r from-secondarymain to-[#0B2E5C] text-white"
                       : "text-zinc-800 hover:text-secondarymain"
                   }`}
                 >
