@@ -89,25 +89,32 @@ const PlanCard = ({
 
   return (
     <div
-      className={`relative flex h-full flex-col rounded-[1.4rem] bg-white p-7 ${
+      className={`group relative flex h-full flex-col overflow-hidden rounded-[1.4rem] bg-gradient-to-b from-white to-[#F8FBFF] p-7 shadow-[0_10px_36px_-14px_rgba(22,75,159,0.22)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_44px_-14px_rgba(22,75,159,0.32)] ${
         ribbon === "popular"
           ? "border-2 border-secondarymain"
           : "border border-secondarymain/15"
       }`}
     >
+      <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-secondarymain via-[#3E7CB1] to-primarymain" />
       {ribbon === "popular" && (
-        <span className="absolute -top-3.5 left-7 rounded-full bg-secondarymain px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white">
+        <span className="absolute left-7 top-4 rounded-full bg-gradient-to-r from-secondarymain to-[#0B2E5C] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white shadow-md shadow-secondarymain/30">
           Most Popular
         </span>
       )}
       {ribbon === "best-value" && (
-        <span className="absolute -top-3.5 left-7 rounded-full border-[1.5px] border-secondarymain bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-secondarymain">
+        <span className="absolute left-7 top-4 rounded-full border-[1.5px] border-primarymain bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-primarymain shadow-sm">
           Best Value
         </span>
       )}
 
-      <div className="mb-4 flex items-center gap-3">
-        <span className="grid h-10 w-10 place-items-center rounded-[0.65rem] bg-secondarymain/10 text-secondarymain">
+      <div className={`mb-4 flex items-center gap-3 ${ribbon ? "mt-8" : ""}`}>
+        <span
+          className={`grid h-11 w-11 place-items-center rounded-xl ${
+            ribbon === "popular"
+              ? "bg-gradient-to-br from-secondarymain to-[#0B2E5C] text-white shadow-md shadow-secondarymain/30"
+              : "bg-secondarymain/10 text-secondarymain"
+          }`}
+        >
           <Icon className="h-5 w-5" />
         </span>
         <span className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-400">
@@ -132,9 +139,14 @@ const PlanCard = ({
           </>
         )}
       </div>
-      <p className="mt-1 text-[2rem] font-extrabold leading-tight text-[#0B2E5C]">
-        NPR {displayPrice.toLocaleString()}
-        <span className="ml-2 text-sm font-medium text-zinc-500">
+      <p className="mt-1 flex items-baseline gap-2 text-[#0B2E5C]">
+        <span className="text-sm font-bold uppercase tracking-wide text-secondarymain">
+          NPR
+        </span>
+        <span className="text-[2.1rem] font-extrabold leading-none tracking-tight">
+          {displayPrice.toLocaleString()}
+        </span>
+        <span className="text-sm font-medium text-zinc-500">
           {priceSuffix(plan.serviceCategory)}
         </span>
       </p>
@@ -157,7 +169,13 @@ const PlanCard = ({
       <ul className="grid gap-2.5">
         {visibleFeatures.map((feature, idx) => (
           <li key={idx} className="flex items-start gap-2.5 text-sm text-zinc-700">
-            <span className="mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-full bg-secondarymain/10 text-secondarymain">
+            <span
+              className={`mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-full ${
+                ribbon === "popular"
+                  ? "bg-secondarymain text-white"
+                  : "bg-secondarymain/10 text-secondarymain"
+              }`}
+            >
               <Check className="h-3 w-3" strokeWidth={3.5} />
             </span>
             <span>{feature.title}</span>
@@ -176,10 +194,10 @@ const PlanCard = ({
       <div className="mt-auto pt-7">
         <button
           onClick={() => onChoose(plan)}
-          className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-3.5 text-[15px] font-bold text-white transition ${
+          className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-3.5 text-[15px] font-bold text-white shadow-md transition ${
             ribbon === "popular"
-              ? "bg-[#0B2E5C] hover:bg-primarymain"
-              : "bg-secondarymain hover:bg-primarymain"
+              ? "bg-gradient-to-r from-[#0B2E5C] to-secondarymain shadow-secondarymain/30 hover:from-primarymain hover:to-[#A5121D]"
+              : "bg-gradient-to-r from-secondarymain to-[#0B2E5C] shadow-secondarymain/25 hover:from-primarymain hover:to-[#A5121D]"
           }`}
         >
           Choose Plan <ArrowRight className="h-4 w-4" />
@@ -216,8 +234,9 @@ const PlanCard = ({
               exit={{ scale: 0.95, y: 12, opacity: 0 }}
               transition={{ type: "spring", stiffness: 260, damping: 22 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[88vh] w-full max-w-3xl cursor-default overflow-y-auto rounded-[1.4rem] bg-white p-7 shadow-2xl sm:p-9"
+              className="relative max-h-[88vh] w-full max-w-3xl cursor-default overflow-y-auto rounded-[1.6rem] bg-white p-7 shadow-2xl sm:p-9"
             >
+              <span className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-secondarymain via-[#3E7CB1] to-primarymain" />
               <button
                 onClick={() => setDetailsOpen(false)}
                 aria-label="Close details"
@@ -227,7 +246,7 @@ const PlanCard = ({
               </button>
 
               <div className="mb-4 flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-[0.65rem] bg-secondarymain/10 text-secondarymain">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-secondarymain to-[#0B2E5C] text-white shadow-md shadow-secondarymain/30">
                   <Icon className="h-5 w-5" />
                 </span>
                 <span className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-400">
@@ -246,7 +265,7 @@ const PlanCard = ({
               </h3>
               <p className="mt-2 text-sm text-zinc-500">{plan.description}</p>
               {plan.idealFor && (
-                <div className="mt-4 flex items-start gap-3 rounded-2xl bg-secondarymain/5 px-4 py-3.5">
+                <div className="mt-4 flex items-start gap-3 rounded-2xl border-l-4 border-primarymain bg-gradient-to-r from-primarymain/5 to-secondarymain/5 px-4 py-3.5">
                   <Users className="mt-0.5 h-5 w-5 flex-none text-secondarymain" />
                   <p className="text-sm text-zinc-600">
                     <span className="font-bold text-[#0B2E5C]">
@@ -314,7 +333,7 @@ const PlanCard = ({
                     key={idx}
                     className="flex items-start gap-2.5 text-sm text-zinc-700"
                   >
-                    <span className="mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-full bg-secondarymain/10 text-secondarymain">
+                    <span className="mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-full bg-secondarymain text-white">
                       <Check className="h-3 w-3" strokeWidth={3.5} />
                     </span>
                     <span>{feature.title}</span>
@@ -328,7 +347,7 @@ const PlanCard = ({
                     setDetailsOpen(false);
                     onChoose(plan);
                   }}
-                  className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-secondarymain py-3.5 text-[15px] font-bold text-white transition hover:bg-primarymain"
+                  className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-secondarymain to-[#0B2E5C] py-3.5 text-[15px] font-bold text-white shadow-md shadow-secondarymain/30 transition hover:from-primarymain hover:to-[#A5121D]"
                 >
                   Choose Plan <ArrowRight className="h-4 w-4" />
                 </button>
@@ -425,21 +444,21 @@ const CompareTable = ({
       <div className="mt-9 overflow-x-auto rounded-[1.4rem] border border-secondarymain/15 bg-white">
         <table className="w-full min-w-160 border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-secondarymain/10 bg-[#F4F8FE]">
-              <th className="px-5 py-4 font-semibold text-zinc-500">Package</th>
+            <tr className="border-b border-secondarymain/10 bg-gradient-to-r from-[#0B2E5C] to-secondarymain text-white">
+              <th className="px-5 py-4 font-semibold text-white/70">Package</th>
               {plans.map((plan) => (
                 <th key={plan.id ?? plan.name} className="min-w-44 px-5 py-4">
                   {plan.id != null && plan.id === popularId && (
-                    <span className="mb-1 block text-[11px] font-bold uppercase tracking-[0.14em] text-secondarymain">
+                    <span className="mb-1 block text-[11px] font-bold uppercase tracking-[0.14em] text-white/70">
                       Most Popular
                     </span>
                   )}
                   {plan.id != null && plan.id === bestValueId && (
-                    <span className="mb-1 block text-[11px] font-bold uppercase tracking-[0.14em] text-secondarymain">
+                    <span className="mb-1 block text-[11px] font-bold uppercase tracking-[0.14em] text-white/70">
                       Best Value
                     </span>
                   )}
-                  <span className="text-[15px] font-bold text-[#0B2E5C]">
+                  <span className="text-[15px] font-bold text-white">
                     {plan.name}
                   </span>
                 </th>
@@ -450,7 +469,7 @@ const CompareTable = ({
             {rows.map((row) => (
               <tr
                 key={row.label}
-                className="border-b border-zinc-100 last:border-0"
+                className="border-b border-zinc-100 transition last:border-0 hover:bg-[#F4F8FE]/70"
               >
                 <td className="px-5 py-3.5 font-semibold text-zinc-500">
                   {row.label}
@@ -482,7 +501,7 @@ const CompareTable = ({
                 >
                   <button
                     onClick={() => onChoose(plan)}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-secondarymain px-4 py-2 text-[13px] font-bold text-white transition hover:bg-primarymain"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-gradient-to-r from-secondarymain to-[#0B2E5C] px-4 py-2 text-[13px] font-bold text-white transition hover:from-primarymain hover:to-[#A5121D]"
                   >
                     Choose Plan <ArrowRight className="h-3.5 w-3.5" />
                   </button>
@@ -578,12 +597,12 @@ const MarketingPrice = () => {
       {pricing.length > 0 ? (
         <>
           <div className="mb-12 flex justify-center">
-            <div className="inline-flex flex-wrap justify-center gap-1 rounded-full border border-secondarymain/15 bg-white p-1.5">
+            <div className="inline-flex flex-wrap justify-center gap-1 rounded-full border border-secondarymain/15 bg-white p-1.5 shadow-[0_10px_30px_-12px_rgba(22,75,159,0.25)]">
               <button
                 onClick={() => setActiveCategory("all")}
                 className={`cursor-pointer rounded-full px-5 py-2.5 text-sm font-semibold transition ${
                   activeCategory === "all"
-                    ? "bg-secondarymain text-white"
+                    ? "bg-gradient-to-r from-secondarymain to-[#0B2E5C] text-white shadow-md shadow-secondarymain/30"
                     : "text-zinc-800 hover:text-secondarymain"
                 }`}
               >
@@ -596,7 +615,7 @@ const MarketingPrice = () => {
                   onClick={() => setActiveCategory(cat.name)}
                   className={`cursor-pointer rounded-full px-5 py-2.5 text-sm font-semibold transition ${
                     activeCategory === cat.name
-                      ? "bg-secondarymain text-white"
+                      ? "bg-gradient-to-r from-secondarymain to-[#0B2E5C] text-white shadow-md shadow-secondarymain/30"
                       : "text-zinc-800 hover:text-secondarymain"
                   }`}
                 >
