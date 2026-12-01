@@ -125,7 +125,7 @@ const Footer = () => {
             </div>
 
             <div className="mt-7 rounded-2xl border border-white/12 bg-white/5 p-5">
-              <p className="text-sm font-bold text-white">
+              <p className="text-sm font-semibold text-white">
                 Have a project in mind?
               </p>
               <p className="mt-1 text-xs leading-relaxed text-white/65">
@@ -133,7 +133,7 @@ const Footer = () => {
               </p>
               <Link
                 href="/contact"
-                className="mt-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primarymain to-[#A5121D] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:from-secondarymain hover:to-[#0B2E5C]"
+                className="mt-4 inline-flex items-center gap-2 rounded-md bg-gradient-to-r from-primarymain to-[#A5121D] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:from-secondarymain hover:to-[#0B2E5C]"
               >
                 Let&apos;s Talk
                 <Icon icon="mdi:arrow-right" width="16" height="16" />
