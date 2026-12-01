@@ -42,6 +42,15 @@ export const MESSAGES = {
     NOT_FOUND: "Portfolio not found",
     EXIST: "Already exist",
   },
+  DEMO_SITES: {
+    CREATE_SUCCESS: "Demo site created successfully",
+    UPDATE_SUCCESS: "Demo site updated successfully",
+    DELETE_SUCCESS: "Demo site deleted successfully",
+    FETCH_SUCCESS: "Demo site fetch successfully",
+    ERROR: "Unable to Fetch Demo Site",
+    NOT_FOUND: "Demo site not found",
+    EXIST: "Already exist",
+  },
   BRAND: {
     CREATE_SUCCESS: "Brand created successfully",
     UPDATE_SUCCESS: "Brand updated successfully",

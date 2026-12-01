@@ -35,6 +35,20 @@ export const API_ROUTES = {
     DELETE_PORTFOLIO: withBase("/portfolio/delete-portfolio"),
   },
 
+  DEMO_SITES: {
+    CREATE_DEMO_SITE: withBase("/demo-sites/create-demo-site"),
+    FETCH_ALL_DEMO_SITES: withBase("/demo-sites/fetch-all-demo-sites"),
+    FETCH_ALL_DEMO_SITE_CATEGORY: withBase(
+      "/demo-sites/fetch-all-demo-site-category"
+    ),
+    FETCH_DEMO_SITE_BY_CATEGORY: withBase(
+      "/demo-sites/fetch-demo-site-by-category"
+    ),
+    FETCH_DEMO_SITE_BY_ID: withBase("/demo-sites/fetch-demo-site-by-id"),
+    UPDATE_DEMO_SITE_BY_ID: withBase("/demo-sites/update-demo-site"),
+    DELETE_DEMO_SITE: withBase("/demo-sites/delete-demo-site"),
+  },
+
   BRAND: {
     CREATE_BRAND: withBase("/brand/create-brand"),
     FETCH_ALL_BRAND: withBase("/brand/fetch-all-brand"),

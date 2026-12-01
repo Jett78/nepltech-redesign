@@ -154,6 +154,11 @@ const Sidebar = ({ role }: SidebarProps) => {
       icon: "/icons/portfolio.png",
     },
     {
+      title: "Demo Sites",
+      path: "/dashboard/demo-sites",
+      icon: "/icons/portfolio.png",
+    },
+    {
       title: "Brands",
       path: "/dashboard/brands",
       icon: "/icons/brand.png",
