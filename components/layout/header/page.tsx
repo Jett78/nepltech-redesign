@@ -63,7 +63,7 @@ const Header = () => {
         </div>
       </div>
 
-      <div className="w-full border-b border-secondarymain/10 bg-white/95 shadow-sm backdrop-blur">
+      <div className="w-full border-b border-secondarymain/10 bg-white/95 shadow-xs backdrop-blur">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-3">
         <Link href="/">
           <Image
@@ -172,7 +172,7 @@ const Header = () => {
 
         <Link
           href="/contact"
-          className="hidden items-center gap-2 rounded-full bg-primarymain px-6 py-2.5 text-sm font-semibold tracking-wide text-white transition hover:bg-secondarymain sm:inline-flex"
+          className="hidden items-center gap-2 rounded-full bg-primarymain px-4 py-2.5 text-sm font-semibold tracking-wide text-white transition hover:bg-secondarymain sm:inline-flex"
         >
           LET’S TALK
           <svg

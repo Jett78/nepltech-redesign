@@ -142,7 +142,7 @@ const Hero = () => {
         >
           <motion.p
             variants={itemVariantsX}
-            className="text-center text-xs font-semibold uppercase tracking-[0.25em] text-black/50 md:text-start"
+            className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-black/50 md:text-start"
           >
             Web <span className="text-primarymain">•</span> Mobile{" "}
             <span className="text-primarymain">•</span> Marketing{" "}
@@ -151,7 +151,7 @@ const Hero = () => {
 
           <motion.h2
             variants={itemVariantsX}
-            className="mt-5 text-center text-3xl font-bold leading-[1.12] text-black sm:text-4xl lg:text-[3.4rem] md:text-start"
+            className="mt-5 text-center text-3xl font-bold leading-[1.12] text-black sm:text-4xl lg:text-[3.3rem] md:text-start"
           >
             <span className="text-secondarymain">Code</span> is our craft,
             <span className="text-black">
@@ -190,7 +190,7 @@ const Hero = () => {
             variants={itemVariantsX}
             className="mt-9 flex flex-wrap items-center justify-center gap-5 md:justify-start"
           >
-            <span className="[&_span]:rounded-full [&_span]:px-7 [&_span]:py-3">
+            <span className="[&_span]:rounded-md [&_span]:px-3 [&_span]:py-2">
               <PrimaryButton title="Contact Now" href="/contact" />
             </span>
             <Link
