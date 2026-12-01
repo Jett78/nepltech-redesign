@@ -3,15 +3,195 @@
 import NoData from "@/app/dashboard/no-data";
 import { usePricingFormActions } from "@/context/pricingFormContext";
 import { Pricing } from "@/types/pricing";
-import Image from "next/image";
 import PricingForm from "./pricing-form";
 import { pricingService } from "@/services/pricing-service";
 import { MESSAGES } from "@/constants/messages";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { PricingSkeleton } from "./pricing-skeleton";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Check,
+  Clock,
+  Globe,
+  Headphones,
+  ListPlus,
+  Megaphone,
+  MessageCircle,
+  Package,
+  Palette,
+  RefreshCw,
+  Smartphone,
+} from "lucide-react";
+
+const VISIBLE_FEATURES = 6;
+
+const categoryIcon = (category: string) => {
+  const c = category.toLowerCase();
+  if (c.includes("market")) return Megaphone;
+  if (c.includes("web") || c.includes("develop")) return Globe;
+  if (c.includes("app") || c.includes("mobile")) return Smartphone;
+  if (c.includes("design") || c.includes("graphic")) return Palette;
+  return Package;
+};
+
+const priceSuffix = (category: string) => {
+  const c = category.toLowerCase();
+  if (c.includes("web") || c.includes("develop") || c.includes("wordpress"))
+    return "one-time";
+  return "/month";
+};
+
+const PlanCard = ({
+  plan,
+  ribbon,
+  onChoose,
+}: {
+  plan: Pricing;
+  ribbon: "popular" | "best-value" | null;
+  onChoose: (plan: Pricing) => void;
+}) => {
+  const [expanded, setExpanded] = useState(false);
+  const Icon = categoryIcon(plan.serviceCategory);
+  const discounted = plan.discountedPrice ?? null;
+  const hasDiscount = discounted !== null && discounted < plan.price;
+  const displayPrice = hasDiscount ? (discounted as number) : plan.price;
+  const savePercent = hasDiscount
+    ? Math.round((1 - (discounted as number) / plan.price) * 100)
+    : 0;
+  const hiddenCount = Math.max(0, plan.features.length - VISIBLE_FEATURES);
+  const visibleFeatures = expanded
+    ? plan.features
+    : plan.features.slice(0, VISIBLE_FEATURES);
+
+  const meta = [
+    { icon: Clock, label: "Delivery", value: plan.delivery },
+    { icon: RefreshCw, label: "Revisions", value: plan.revision },
+    { icon: Headphones, label: "Support", value: plan.support },
+  ].filter((row) => row.value);
+
+  return (
+    <div
+      className={`relative flex h-full flex-col rounded-[1.4rem] bg-white p-7 ${
+        ribbon === "popular"
+          ? "border-2 border-secondarymain"
+          : "border border-secondarymain/15"
+      }`}
+    >
+      {ribbon === "popular" && (
+        <span className="absolute -top-3.5 left-7 rounded-full bg-secondarymain px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white">
+          Most Popular
+        </span>
+      )}
+      {ribbon === "best-value" && (
+        <span className="absolute -top-3.5 left-7 rounded-full border-[1.5px] border-secondarymain bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-secondarymain">
+          Best Value
+        </span>
+      )}
+
+      <div className="mb-4 flex items-center gap-3">
+        <span className="grid h-10 w-10 place-items-center rounded-[0.65rem] bg-secondarymain/10 text-secondarymain">
+          <Icon className="h-5 w-5" />
+        </span>
+        <span className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-400">
+          {plan.serviceCategory}
+        </span>
+      </div>
+
+      <h3 className="text-xl font-bold text-[#0B2E5C]">{plan.name}</h3>
+      <p className="mb-5 mt-2 min-h-11 text-sm text-zinc-500">
+        {plan.description}
+      </p>
+
+      <div className="flex min-h-7 items-center gap-2.5">
+        {hasDiscount && (
+          <>
+            <span className="text-sm font-semibold text-[#B0564F] line-through">
+              NPR {plan.price.toLocaleString()}
+            </span>
+            <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-0.5 text-xs font-bold text-emerald-700">
+              Save {savePercent}%
+            </span>
+          </>
+        )}
+      </div>
+      <p className="mt-1 text-[2rem] font-extrabold leading-tight text-[#0B2E5C]">
+        NPR {displayPrice.toLocaleString()}
+        <span className="ml-2 text-sm font-medium text-zinc-500">
+          {priceSuffix(plan.serviceCategory)}
+        </span>
+      </p>
+
+      {meta.length > 0 && (
+        <div className="mt-5 grid gap-2.5 rounded-2xl bg-[#F2F7F9] px-4 py-4">
+          {meta.map((row) => (
+            <div key={row.label} className="flex items-center gap-2.5 text-sm">
+              <row.icon className="h-4 w-4 flex-none text-secondarymain" />
+              <span className="w-20 flex-none text-zinc-500">{row.label}</span>
+              <span className="font-bold text-zinc-800">{row.value}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <p className="mb-3.5 mt-6 text-xs font-bold uppercase tracking-[0.18em] text-[#0B2E5C]">
+        What&apos;s Included
+      </p>
+      <ul className="grid gap-2.5">
+        {visibleFeatures.map((feature, idx) => (
+          <li key={idx} className="flex items-start gap-2.5 text-sm text-zinc-700">
+            <span className="mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-full bg-secondarymain/10 text-secondarymain">
+              <Check className="h-3 w-3" strokeWidth={3.5} />
+            </span>
+            <span>{feature.title}</span>
+          </li>
+        ))}
+      </ul>
+      {hiddenCount > 0 && !expanded && (
+        <button
+          onClick={() => setExpanded(true)}
+          className="mt-3.5 inline-flex cursor-pointer items-center gap-1.5 self-start text-sm font-bold text-secondarymain hover:text-primarymain"
+        >
+          <ListPlus className="h-4 w-4" />+ {hiddenCount} more features
+        </button>
+      )}
+
+      <div className="mt-auto pt-7">
+        <button
+          onClick={() => onChoose(plan)}
+          className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-3.5 text-[15px] font-bold text-white transition ${
+            ribbon === "popular"
+              ? "bg-[#0B2E5C] hover:bg-primarymain"
+              : "bg-secondarymain hover:bg-primarymain"
+          }`}
+        >
+          Choose Plan <ArrowRight className="h-4 w-4" />
+        </button>
+        <div className="mt-2.5 flex gap-2.5">
+          <button
+            onClick={() => setExpanded((v) => !v)}
+            className="flex-1 cursor-pointer rounded-xl border border-secondarymain/20 bg-white py-3 text-sm font-semibold text-zinc-800 transition hover:border-secondarymain hover:text-secondarymain"
+          >
+            View full details
+          </button>
+          <Link
+            href="https://wa.me/9703808520"
+            target="_blank"
+            aria-label="Chat on WhatsApp"
+            className="grid w-12 flex-none place-items-center rounded-xl border-[1.5px] border-emerald-200 bg-emerald-50 text-emerald-600 transition hover:bg-emerald-100"
+          >
+            <MessageCircle className="h-5 w-5" />
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const MarketingPrice = () => {
   const [pricing, setPricing] = useState<Pricing[]>([]);
   const [loading, setLoading] = useState(false);
+  const [activeCategory, setActiveCategory] = useState<string>("all");
   const setPricingFormState = usePricingFormActions();
 
   const getPricingData = async () => {
@@ -28,132 +208,113 @@ const MarketingPrice = () => {
     }
   };
 
-  const bgColors = [
-    "bg-cyan-400",
-    "bg-rose-400",
-    "bg-green-400",
-    "bg-yellow-300",
-    "bg-purple-300",
-  ];
-
-  const pinImages = [
-    "/pins/purple.png",
-    "/pins/purple.png",
-    "/pins/purple.png",
-    "/pins/purple.png",
-    "/pins/purple.png",
-  ];
-
   useEffect(() => {
     getPricingData();
   }, []);
 
+  const categories = useMemo(() => {
+    const counts = new Map<string, number>();
+    pricing.forEach((pkg) => {
+      counts.set(pkg.serviceCategory, (counts.get(pkg.serviceCategory) ?? 0) + 1);
+    });
+    return Array.from(counts.entries()).map(([name, count]) => ({
+      name,
+      count,
+    }));
+  }, [pricing]);
+
+  const bestValueId = useMemo(
+    () =>
+      pricing.find(
+        (pkg) =>
+          pkg.discountedPrice != null && pkg.discountedPrice < pkg.price
+      )?.id,
+    [pricing]
+  );
+
+  const ribbonFor = (plan: Pricing): "popular" | "best-value" | null => {
+    if (plan.id == null) return null;
+    if (plan.id === popularId) return "popular";
+    if (plan.id === bestValueId) return "best-value";
+    return null;
+  };
+
+  const popularId = useMemo(() => {
+    if (categories.length === 0) return undefined;
+    const largest = categories.reduce((a, b) => (b.count > a.count ? b : a));
+    const group = pricing.filter(
+      (pkg) => pkg.serviceCategory === largest.name
+    );
+    return group[Math.floor(group.length / 2)]?.id;
+  }, [pricing, categories]);
+
+  const visiblePricing =
+    activeCategory === "all"
+      ? pricing
+      : pricing.filter((pkg) => pkg.serviceCategory === activeCategory);
+
+  const handleChoose = (plan: Pricing) => {
+    setPricingFormState(true);
+    localStorage.setItem(
+      "choosed_plan",
+      JSON.stringify({
+        id: plan.id,
+        name: plan.name,
+      })
+    );
+  };
+
   if (loading) return <PricingSkeleton />;
   return (
-    <div className="">
+    <div className="w-full">
       {pricing.length > 0 ? (
-        <div className="grid lg:grid-cols-3 sm:grid-cols-2  items-center justify-center gap-14 mt-12">
-          {pricing.map((plan, index) => (
-            <div
-              key={index}
-              className="relative w-full h-full flex flex-col  items-center"
-            >
-              <Image
-                src={pinImages[index % pinImages.length]}
-                alt="pin"
-                height={50}
-                width={50}
-                className="absolute  z-1 brightness-50 md:-top-8 left-1/2 -top-4 -translate-x-1/2 md:w-8 md:h-12 h-8 w-6"
-              />
-              <div
-                className={`md:min-w-72 w-full min-h-90 h-full  relative shadow-[0px_3px_1px_rgba(0,0,0,0.6)] overflow-hidden rounded-2xl  p-6 ${
-                  bgColors[index % bgColors.length]
+        <>
+          <div className="mb-12 flex justify-center">
+            <div className="inline-flex flex-wrap justify-center gap-1 rounded-full border border-secondarymain/15 bg-white p-1.5">
+              <button
+                onClick={() => setActiveCategory("all")}
+                className={`cursor-pointer rounded-full px-5 py-2.5 text-sm font-semibold transition ${
+                  activeCategory === "all"
+                    ? "bg-secondarymain text-white"
+                    : "text-zinc-800 hover:text-secondarymain"
                 }`}
               >
-                <h3 className="md:text-2xl font-bold text-center border-b border-zinc-700 ">
-                  {plan.name}
-                </h3>
-
-                <div className="py-6">
-                  {plan.discountedPrice ? (
-                    <>
-                      <p className="text-xl font-extrabold text-center">
-                        NPR {plan.discountedPrice.toLocaleString()}
-                        <span className="text-sm font-bold"> {" "}+VAT</span>
-                        <span className="text-sm font-medium"> /month</span>
-                      </p>
-                      <p className="text-sm text-center text-zinc-600 line-through">
-                        NPR {plan.price.toLocaleString()}
-                      </p>
-                    </>
-                  ) : (
-                    <p className="text-xl font-extrabold text-center">
-                      NPR {plan.price.toLocaleString()}
-                      <span className="text-sm font-bold"> {" "}+VAT</span>
-                      <span className="text-sm font-medium"> /month</span>
-                    </p>
-                  )}
-                  <p className="text-sm text-zinc-800 text-center">
-                    {plan.description}
-                  </p>
-                  {(plan.delivery || plan.revision || plan.support) && (
-                    <div className="flex flex-col gap-1 text-sm text-center text-zinc-800 pt-3">
-                      {plan.delivery && (
-                        <p>
-                          <span className="font-semibold">Delivery:</span>{" "}
-                          {plan.delivery}
-                        </p>
-                      )}
-                      {plan.revision && (
-                        <p>
-                          <span className="font-semibold">Revision:</span>{" "}
-                          {plan.revision}
-                        </p>
-                      )}
-                      {plan.support && (
-                        <p>
-                          <span className="font-semibold">Support:</span>{" "}
-                          {plan.support}
-                        </p>
-                      )}
-                    </div>
-                  )}
-                </div>
-
-                <ul className="space-y-1 mb-6 md:min-h-90  bg-white rounded-md p-4  ">
-                  {plan.features.map((feature, idx) => (
-                    <li key={idx} className="flex gap-2  text-sm">
-                      <span
-                        className={`text-[0.5em] aspect-square  rounded-full h-3 justify-center p-[0.6] flex shrink-0 ${
-                          bgColors[index % bgColors.length]
-                        }`}
-                      >
-                        ✔️
-                      </span>
-                      <span>{feature.title}</span>
-                    </li>
-                  ))}
-                </ul>
-
+                All Packages
+                <span className="ml-1.5 opacity-70">{pricing.length}</span>
+              </button>
+              {categories.map((cat) => (
                 <button
-                  onClick={() => {
-                    setPricingFormState(true);
-                    localStorage.setItem(
-                      "choosed_plan",
-                      JSON.stringify({
-                        id: plan.id,
-                        name: plan.name,
-                      }),
-                    );
-                  }}
-                  className="w-full bg-black cursor-pointer hover:bg-black/80 text-white py-2 rounded-full text-sm font-medium"
+                  key={cat.name}
+                  onClick={() => setActiveCategory(cat.name)}
+                  className={`cursor-pointer rounded-full px-5 py-2.5 text-sm font-semibold transition ${
+                    activeCategory === cat.name
+                      ? "bg-secondarymain text-white"
+                      : "text-zinc-800 hover:text-secondarymain"
+                  }`}
                 >
-                  Choose Plan
+                  {cat.name}
+                  <span className="ml-1.5 opacity-70">{cat.count}</span>
                 </button>
-              </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </div>
+
+          <div className="grid items-stretch justify-center gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            {visiblePricing.map((plan) => (
+              <PlanCard
+                key={plan.id ?? plan.name}
+                plan={plan}
+                ribbon={ribbonFor(plan)}
+                onChoose={handleChoose}
+              />
+            ))}
+          </div>
+
+          <p className="mt-11 text-center text-sm text-zinc-500">
+            All prices are in Nepalese Rupees (NPR). Prices may vary depending
+            on the scope of work and complexity of the project.
+          </p>
+        </>
       ) : (
         <NoData />
       )}

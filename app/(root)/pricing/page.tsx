@@ -1,7 +1,6 @@
 import MarketingPrice from "./marketing-price";
 import Cta from "../home/cta";
 import Testimonials from "../home/testimonials";
-import Image from "next/image";
 
 export const metadata = {
   metadataBase: new URL(
@@ -57,37 +56,23 @@ export const metadata = {
 const Pricing = () => {
   return (
     <main className="flex flex-col gap-y-10">
-      <div className="lg:mt-28 mt-26 mb-10 space-y-4 max-w-6xl xl:mx-auto mx-4 md:py-16 flex flex-col items-center relative">
-        {/* background image*/}
-        <figure className="hidden md:block absolute inset-0 h-full w-full -z-1">
-          <Image
-            src="/bg-layout.png"
-            alt="pattern background image"
-            height={500}
-            width={500}
-            className="h-full w-full "
-          />
-        </figure>
-
-        {/* overlay */}
-        <div className="hidden md:block absolute w-full h-10 bg-linear-to-b top-0 left-0 f  from-[#FBFAF6] via-[#FBFAF6]/80 to-transparent" />
-        <div className="hidden md:block absolute w-full h-10 bg-linear-to-t -bottom-4 left-0 from-[#FBFAF6] via-[#FBFAF6]/80 to-transparent" />
-        <div className="hidden md:block absolute w-10 h-full bg-linear-to-r top-0 left-0 from-[#FBFAF6] via-[#FBFAF6]/80 to-transparent" />
-        <div className="hidden md:block absolute w-10 h-full bg-linear-to-l top-0 right-0 from-[#FBFAF6] via-[#FBFAF6]/80 to-transparent" />
-
-        <div className="flex flex-col justify-center items-center">
-          <h2 className=" sm:text-3xl text-xl font-bold text-center">
-            {" "}
-            <span className="text-primarymain ">Digital Marketing </span>
-            Packages
+      <div className="mb-10 mt-32 flex w-full flex-col items-center bg-[#F4F8FE] px-4 pb-20 pt-10 md:pt-14 lg:mt-36">
+        <div className="flex max-w-2xl flex-col items-center justify-center text-center">
+          <span className="rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-secondarymain">
+            Packages &amp; Pricing
+          </span>
+          <h2 className="mt-6 text-3xl font-extrabold text-[#0B2E5C] sm:text-5xl">
+            Choose the Right <span className="text-primarymain">Package</span>
           </h2>
-          <p className=" mt-2 text-center sm:text-sm text-xs">
-            Prices may vary depending on the scope of work and complexity of the
-            project.
+          <p className="mt-4 text-sm text-zinc-500 sm:text-base">
+            Prices may vary depending on the scope of work and complexity of
+            the project. Transparent packages with no hidden costs.
           </p>
         </div>
 
-        <MarketingPrice />
+        <div className="mt-12 w-full max-w-7xl">
+          <MarketingPrice />
+        </div>
       </div>
       <Testimonials />
       <Cta />
