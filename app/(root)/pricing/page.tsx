@@ -62,7 +62,7 @@ const Pricing = () => {
           <span className="rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-secondarymain">
             Packages &amp; Pricing
           </span>
-          <h2 className="mt-6 text-3xl font-extrabold tracking-tight text-[#0B2E5C] sm:text-5xl">
+          <h2 className="mt-6 text-3xl font-extrabold tracking-tight text-[#0B2E5C] sm:text-4xl">
             Choose the Right <span className="text-primarymain">Package</span>
           </h2>
           <span className="mt-5 flex gap-1.5">
