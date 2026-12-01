@@ -215,7 +215,7 @@ const PlanCard = ({
               exit={{ scale: 0.95, y: 12, opacity: 0 }}
               transition={{ type: "spring", stiffness: 260, damping: 22 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[88vh] w-full max-w-lg cursor-default overflow-y-auto rounded-[1.4rem] bg-white p-7 shadow-2xl"
+              className="relative max-h-[88vh] w-full max-w-3xl cursor-default overflow-y-auto rounded-[1.4rem] bg-white p-7 shadow-2xl sm:p-9"
             >
               <button
                 onClick={() => setDetailsOpen(false)}
@@ -231,15 +231,27 @@ const PlanCard = ({
                 </span>
                 <span className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-400">
                   {plan.serviceCategory}
+                  {ribbon === "popular" && (
+                    <span className="text-secondarymain"> · Most Popular</span>
+                  )}
+                  {ribbon === "best-value" && (
+                    <span className="text-secondarymain"> · Best Value</span>
+                  )}
                 </span>
               </div>
 
-              <h3 className="pr-10 text-2xl font-bold text-[#0B2E5C]">
+              <h3 className="pr-10 text-2xl font-bold text-[#0B2E5C] sm:text-3xl">
                 {plan.name}
               </h3>
               <p className="mt-2 text-sm text-zinc-500">{plan.description}</p>
+              <div className="mt-6 border-t border-zinc-100" />
 
-              <div className="mt-5 flex items-center gap-2.5">
+              <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-zinc-400">
+                {priceSuffix(plan.serviceCategory) === "one-time"
+                  ? "Starting at"
+                  : "Per month"}
+              </p>
+              <div className="mt-2 flex items-center gap-2.5">
                 {hasDiscount && (
                   <>
                     <span className="text-sm font-semibold text-[#B0564F] line-through">
@@ -259,28 +271,26 @@ const PlanCard = ({
               </p>
 
               {meta.length > 0 && (
-                <div className="mt-5 grid gap-2.5 rounded-2xl bg-[#F2F7F9] px-4 py-4">
+                <div className="mt-6 grid gap-4 rounded-2xl bg-[#F2F7F9] px-5 py-5 sm:grid-cols-3">
                   {meta.map((row) => (
-                    <div
-                      key={row.label}
-                      className="flex items-center gap-2.5 text-sm"
-                    >
-                      <row.icon className="h-4 w-4 flex-none text-secondarymain" />
-                      <span className="w-20 flex-none text-zinc-500">
-                        {row.label}
-                      </span>
-                      <span className="font-bold text-zinc-800">
-                        {row.value}
-                      </span>
+                    <div key={row.label} className="flex items-start gap-3">
+                      <row.icon className="mt-0.5 h-5 w-5 flex-none text-secondarymain" />
+                      <div>
+                        <p className="text-sm text-zinc-500">{row.label}</p>
+                        <p className="font-bold text-zinc-800">{row.value}</p>
+                      </div>
                     </div>
                   ))}
                 </div>
               )}
 
-              <p className="mb-3.5 mt-6 text-xs font-bold uppercase tracking-[0.18em] text-[#0B2E5C]">
-                What&apos;s Included
+              <p className="mb-3.5 mt-7 text-base font-bold text-[#0B2E5C]">
+                What&apos;s Included{" "}
+                <span className="font-medium text-zinc-400">
+                  ({plan.features.length})
+                </span>
               </p>
-              <ul className="grid gap-2.5">
+              <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
                 {plan.features.map((feature, idx) => (
                   <li
                     key={idx}
@@ -294,7 +304,7 @@ const PlanCard = ({
                 ))}
               </ul>
 
-              <div className="mt-7 flex gap-2.5">
+              <div className="mt-8 flex gap-3 border-t border-zinc-100 pt-6">
                 <button
                   onClick={() => {
                     setDetailsOpen(false);
@@ -307,10 +317,9 @@ const PlanCard = ({
                 <Link
                   href="https://wa.me/9703808520"
                   target="_blank"
-                  aria-label="Chat on WhatsApp"
-                  className="grid w-12 flex-none place-items-center rounded-xl border-[1.5px] border-emerald-200 bg-emerald-50 text-emerald-600 transition hover:bg-emerald-100"
+                  className="flex flex-1 items-center justify-center gap-2 rounded-xl border-[1.5px] border-emerald-300 bg-white py-3.5 text-[15px] font-bold text-emerald-600 transition hover:bg-emerald-50"
                 >
-                  <MessageCircle className="h-5 w-5" />
+                  <MessageCircle className="h-5 w-5" /> WhatsApp
                 </Link>
               </div>
             </motion.div>
