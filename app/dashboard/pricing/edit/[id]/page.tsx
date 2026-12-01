@@ -30,6 +30,10 @@ const PricingEdit = () => {
     name: "",
     serviceCategory: "",
     price: 0,
+    discountedPrice: 0,
+    delivery: "",
+    revision: "",
+    support: "",
     order: "",
     description: "",
     features: [] as Feature[],
@@ -49,7 +53,10 @@ const PricingEdit = () => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
-      [name]: name === "price" || name === "order" ? Number(value) : value,
+      [name]:
+        name === "price" || name === "order" || name === "discountedPrice"
+          ? Number(value)
+          : value,
     }));
   };
 
@@ -64,6 +71,10 @@ const PricingEdit = () => {
         name: packageData.name || "",
         description: packageData.description || "",
         price: packageData.price || "",
+        discountedPrice: packageData.discountedPrice ?? "",
+        delivery: packageData.delivery || "",
+        revision: packageData.revision || "",
+        support: packageData.support || "",
         order: packageData.order || "",
         serviceCategory: packageData.serviceCategory || "",
         isActive: packageData.isActive || "",
@@ -123,6 +134,12 @@ const PricingEdit = () => {
 
       const payload = {
         ...formData,
+        discountedPrice: formData.discountedPrice
+          ? Number(formData.discountedPrice)
+          : null,
+        delivery: formData.delivery || null,
+        revision: formData.revision || null,
+        support: formData.support || null,
         features: formData.features.map((f) => ({
           title: f.title,
         })),
@@ -193,6 +210,43 @@ const PricingEdit = () => {
               value={formData.price}
               onChange={handleChange}
               placeholder="5000"
+            />
+          </div>
+          <div className="space-y-3">
+            <Label>Discounted Price (Rs.)</Label>
+            <Input
+              type="number"
+              name="discountedPrice"
+              value={formData.discountedPrice}
+              onChange={handleChange}
+              placeholder="4500 (optional)"
+            />
+          </div>
+          <div className="space-y-3">
+            <Label>Delivery</Label>
+            <Input
+              name="delivery"
+              value={formData.delivery}
+              onChange={handleChange}
+              placeholder="7 days"
+            />
+          </div>
+          <div className="space-y-3">
+            <Label>Revision</Label>
+            <Input
+              name="revision"
+              value={formData.revision}
+              onChange={handleChange}
+              placeholder="2 rounds"
+            />
+          </div>
+          <div className="space-y-3">
+            <Label>Support</Label>
+            <Input
+              name="support"
+              value={formData.support}
+              onChange={handleChange}
+              placeholder="30 days"
             />
           </div>
           <div className="space-y-3">

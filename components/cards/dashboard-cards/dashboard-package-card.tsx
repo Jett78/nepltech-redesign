@@ -54,8 +54,44 @@ const DashboardPackageCard = ({ pkg }: Props) => {
       <CardContent className="text-sm text-gray-600 space-y-2">
         <div className="flex justify-between">
           <span className="font-medium text-gray-800">Package Price:</span>
-          <span className="text-gray-700">Rs. {pkg.price}</span>
+          <span className="text-gray-700">
+            {pkg.discountedPrice ? (
+              <>
+                <span className="font-semibold">
+                  Rs. {pkg.discountedPrice}
+                </span>{" "}
+                <span className="line-through text-gray-400">
+                  Rs. {pkg.price}
+                </span>
+              </>
+            ) : (
+              <>Rs. {pkg.price}</>
+            )}
+          </span>
         </div>
+
+        {(pkg.delivery || pkg.revision || pkg.support) && (
+          <div className="space-y-1">
+            {pkg.delivery && (
+              <div className="flex justify-between">
+                <span className="font-medium text-gray-800">Delivery:</span>
+                <span>{pkg.delivery}</span>
+              </div>
+            )}
+            {pkg.revision && (
+              <div className="flex justify-between">
+                <span className="font-medium text-gray-800">Revision:</span>
+                <span>{pkg.revision}</span>
+              </div>
+            )}
+            {pkg.support && (
+              <div className="flex justify-between">
+                <span className="font-medium text-gray-800">Support:</span>
+                <span>{pkg.support}</span>
+              </div>
+            )}
+          </div>
+        )}
 
         <div className="flex justify-between">
           <span className="font-medium text-gray-800">Created:</span>

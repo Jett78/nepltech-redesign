@@ -75,14 +75,49 @@ const MarketingPrice = () => {
                 </h3>
 
                 <div className="py-6">
-                  <p className="text-xl font-extrabold text-center">
-                    NPR {plan.price.toLocaleString()}
-                    <span className="text-sm font-bold"> {" "}+VAT</span>
-                    <span className="text-sm font-medium"> /month</span>
-                  </p>
+                  {plan.discountedPrice ? (
+                    <>
+                      <p className="text-xl font-extrabold text-center">
+                        NPR {plan.discountedPrice.toLocaleString()}
+                        <span className="text-sm font-bold"> {" "}+VAT</span>
+                        <span className="text-sm font-medium"> /month</span>
+                      </p>
+                      <p className="text-sm text-center text-zinc-600 line-through">
+                        NPR {plan.price.toLocaleString()}
+                      </p>
+                    </>
+                  ) : (
+                    <p className="text-xl font-extrabold text-center">
+                      NPR {plan.price.toLocaleString()}
+                      <span className="text-sm font-bold"> {" "}+VAT</span>
+                      <span className="text-sm font-medium"> /month</span>
+                    </p>
+                  )}
                   <p className="text-sm text-zinc-800 text-center">
                     {plan.description}
                   </p>
+                  {(plan.delivery || plan.revision || plan.support) && (
+                    <div className="flex flex-col gap-1 text-sm text-center text-zinc-800 pt-3">
+                      {plan.delivery && (
+                        <p>
+                          <span className="font-semibold">Delivery:</span>{" "}
+                          {plan.delivery}
+                        </p>
+                      )}
+                      {plan.revision && (
+                        <p>
+                          <span className="font-semibold">Revision:</span>{" "}
+                          {plan.revision}
+                        </p>
+                      )}
+                      {plan.support && (
+                        <p>
+                          <span className="font-semibold">Support:</span>{" "}
+                          {plan.support}
+                        </p>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <ul className="space-y-1 mb-6 md:min-h-90  bg-white rounded-md p-4  ">

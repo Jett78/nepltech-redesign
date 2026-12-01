@@ -12,6 +12,10 @@ export interface Pricing {
   serviceCategory: string;
   description: string;
   price: number;
+  discountedPrice?: number | null;
+  delivery?: string | null;
+  revision?: string | null;
+  support?: string | null;
   createdAt?: string;
   updatedAt?: string;
   isActive?: boolean;
