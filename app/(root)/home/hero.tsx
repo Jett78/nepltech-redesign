@@ -244,7 +244,7 @@ const Hero = () => {
             </Slider>
 
             {/* Floating stat card — completed projects */}
-            <div className="absolute -left-8 bottom-16 z-[3] w-48 rounded-2xl bg-white p-4 shadow-[0_18px_44px_rgba(8,42,92,0.16)]">
+            <div className="absolute -left-6 bottom-24 z-[3] w-48 rounded-2xl border border-secondarymain/10 bg-white p-4 shadow-[0_18px_44px_rgba(8,42,92,0.16)] lg:-left-14">
               <p className="text-xs font-medium text-black/50">
                 Completed Projects
               </p>
@@ -270,7 +270,7 @@ const Hero = () => {
             </div>
 
             {/* Floating stat card — satisfied clients */}
-            <div className="absolute -right-4 top-6 z-[3] w-44 rounded-2xl bg-white p-4 shadow-[0_18px_44px_rgba(8,42,92,0.16)]">
+            <div className="absolute -right-5 -top-7 z-[3] w-44 rounded-2xl border border-secondarymain/10 bg-white p-4 shadow-[0_18px_44px_rgba(8,42,92,0.16)] lg:-right-9">
               <p className="text-xs font-medium text-black/50">
                 Satisfied Clients
               </p>
@@ -296,7 +296,7 @@ const Hero = () => {
             </div>
 
             {/* Floating tag card — current service */}
-            <div className="absolute bottom-5 left-6 z-[3] flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-[0_18px_44px_rgba(8,42,92,0.16)]">
+            <div className="absolute -bottom-6 left-1/2 z-[3] flex -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-2xl border border-secondarymain/10 bg-white px-4 py-3 shadow-[0_18px_44px_rgba(8,42,92,0.16)]">
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-secondarymain/10 text-secondarymain">
                 <TrendingUp className="h-5 w-5" />
               </span>
