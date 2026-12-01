@@ -23,6 +23,7 @@ import {
   Palette,
   RefreshCw,
   Smartphone,
+  Users,
   X,
 } from "lucide-react";
 
@@ -244,6 +245,17 @@ const PlanCard = ({
                 {plan.name}
               </h3>
               <p className="mt-2 text-sm text-zinc-500">{plan.description}</p>
+              {plan.idealFor && (
+                <div className="mt-4 flex items-start gap-3 rounded-2xl bg-secondarymain/5 px-4 py-3.5">
+                  <Users className="mt-0.5 h-5 w-5 flex-none text-secondarymain" />
+                  <p className="text-sm text-zinc-600">
+                    <span className="font-bold text-[#0B2E5C]">
+                      Ideal for:{" "}
+                    </span>
+                    {plan.idealFor}
+                  </p>
+                </div>
+              )}
               <div className="mt-6 border-t border-zinc-100" />
 
               <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-zinc-400">
@@ -282,6 +294,12 @@ const PlanCard = ({
                     </div>
                   ))}
                 </div>
+              )}
+
+              {plan.longDescription && (
+                <p className="mt-6 text-[15px] leading-relaxed text-zinc-600">
+                  {plan.longDescription}
+                </p>
               )}
 
               <p className="mb-3.5 mt-7 text-base font-bold text-[#0B2E5C]">
