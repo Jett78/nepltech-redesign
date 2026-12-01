@@ -15,12 +15,15 @@ const TestimonialSlider = ({ testimonial }: { testimonial: Testimonial[] }) => {
     infinite: true,
     arrows: false,
     autoplay: true,
-    autoplaySpeed: 0,
-    speed: 8000,
-    pauseOnHover: false,
+    autoplaySpeed: 3000,
+    speed: 600,
+    pauseOnHover: true,
+    pauseOnFocus: true,
+    draggable: true,
+    swipe: true,
     slidesToShow: 3,
     slidesToScroll: 1,
-    cssEase: "linear",
+    cssEase: "ease",
 
     responsive: [
       {
