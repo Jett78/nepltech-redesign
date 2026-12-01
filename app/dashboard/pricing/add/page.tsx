@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -28,6 +29,8 @@ const PricingAdd = () => {
     price: 0,
     discountedPrice: 0,
     description: "",
+    longDescription: "",
+    idealFor: "",
     delivery: "",
     revision: "",
     support: "",
@@ -99,6 +102,8 @@ const PricingAdd = () => {
         delivery: formData.delivery || null,
         revision: formData.revision || null,
         support: formData.support || null,
+        idealFor: formData.idealFor || null,
+        longDescription: formData.longDescription || null,
         features: formData.features.map((f) => ({
           title: f.title,
         })),
@@ -220,7 +225,25 @@ const PricingAdd = () => {
               placeholder="Best for small business"
             />
           </div>
+          <div className="space-y-3">
+            <Label>Ideal For</Label>
+            <Input
+              name="idealFor"
+              value={formData.idealFor}
+              onChange={handleChange}
+              placeholder="Startups and small businesses"
+            />
+          </div>
         </section>
+        <div className="space-y-3">
+          <Label>Long Description</Label>
+          <Textarea
+            name="longDescription"
+            value={formData.longDescription}
+            onChange={handleChange}
+            placeholder="Detailed description of the package..."
+          />
+        </div>
         <div className="space-y-3">
           <Label>Package Features</Label>
           <FeatureList

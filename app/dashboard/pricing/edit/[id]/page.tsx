@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -36,6 +37,8 @@ const PricingEdit = () => {
     support: "",
     order: "",
     description: "",
+    longDescription: "",
+    idealFor: "",
     features: [] as Feature[],
     isActive: true,
   });
@@ -70,6 +73,8 @@ const PricingEdit = () => {
         id: packageData.id || "",
         name: packageData.name || "",
         description: packageData.description || "",
+        longDescription: packageData.longDescription || "",
+        idealFor: packageData.idealFor || "",
         price: packageData.price || "",
         discountedPrice: packageData.discountedPrice ?? "",
         delivery: packageData.delivery || "",
@@ -140,6 +145,8 @@ const PricingEdit = () => {
         delivery: formData.delivery || null,
         revision: formData.revision || null,
         support: formData.support || null,
+        idealFor: formData.idealFor || null,
+        longDescription: formData.longDescription || null,
         features: formData.features.map((f) => ({
           title: f.title,
         })),
@@ -269,6 +276,24 @@ const PricingEdit = () => {
             value={formData.description}
             onChange={handleChange}
             placeholder="Best for small business"
+          />
+        </div>
+        <div className="space-y-3">
+          <Label>Ideal For</Label>
+          <Input
+            name="idealFor"
+            value={formData.idealFor}
+            onChange={handleChange}
+            placeholder="Startups and small businesses"
+          />
+        </div>
+        <div className="space-y-3">
+          <Label>Long Description</Label>
+          <Textarea
+            name="longDescription"
+            value={formData.longDescription}
+            onChange={handleChange}
+            placeholder="Detailed description of the package..."
           />
         </div>
         <div className="space-y-3">

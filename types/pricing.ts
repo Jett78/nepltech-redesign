@@ -11,6 +11,8 @@ export interface Pricing {
   order?: string;
   serviceCategory: string;
   description: string;
+  longDescription?: string | null;
+  idealFor?: string | null;
   price: number;
   discountedPrice?: number | null;
   delivery?: string | null;
