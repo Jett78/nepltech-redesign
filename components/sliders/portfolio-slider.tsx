@@ -1,6 +1,6 @@
 "use client";
 import { Icon } from "@iconify/react";
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
@@ -11,7 +11,6 @@ import PortfolioCard from "../cards/portfolio-card";
 
 const PortfolioSlider = ({ portfolio }: { portfolio: Portfolio[] }) => {
   const sliderRef = useRef<Slider | null>(null);
-  const [hovered, setHovered] = useState<number | null>(null);
 
   const settings = {
     infinite: true,
@@ -72,16 +71,8 @@ const PortfolioSlider = ({ portfolio }: { portfolio: Portfolio[] }) => {
             <div className="relative">
               <Slider {...settings} ref={sliderRef} className=" md:my-20 my-10">
                 {portfolio.map((item, index) => (
-                  <div
-                    key={index}
-                    className="px-2"
-                    onMouseEnter={() => setHovered(index)}
-                    onMouseLeave={() => setHovered(null)}
-                  >
-                    <PortfolioCard
-                      item={item}
-                      dimmed={hovered !== null && hovered !== index}
-                    />
+                  <div key={index} className="px-2">
+                    <PortfolioCard item={item} />
                   </div>
                 ))}{" "}
               </Slider>
@@ -90,7 +81,7 @@ const PortfolioSlider = ({ portfolio }: { portfolio: Portfolio[] }) => {
                 <button
                   name="prev-arrow"
                   onClick={handlePrev}
-                  className="cursor-pointer rounded-full bg-[#0B2E5C] text-white p-3 hover:bg-primarymain hover:scale-110 ease-in-out duration-300 text-lg"
+                  className="cursor-pointer rounded-full  bg-primarymain/50 shadow-sm   text-white hover:text-white border-primarymain p-3 hover:scale-110 ease-in-out duration-300   text-lg"
                 >
                   <Icon icon="iconamoon:arrow-left-2-light" />
                 </button>
@@ -99,7 +90,7 @@ const PortfolioSlider = ({ portfolio }: { portfolio: Portfolio[] }) => {
                 <button
                   name="next-arrow"
                   onClick={handleNext}
-                  className="cursor-pointer rounded-full bg-[#0B2E5C] text-white p-3 hover:bg-primarymain hover:scale-110 ease-in-out duration-300 text-lg"
+                  className="cursor-pointer rounded-full  bg-primarymain/50 shadow-sm   text-white hover:text-white border-primarymain p-3 hover:scale-110 ease-in-out duration-300   text-lg"
                 >
                   <Icon icon="iconamoon:arrow-right-2-light" />
                 </button>
@@ -112,15 +103,8 @@ const PortfolioSlider = ({ portfolio }: { portfolio: Portfolio[] }) => {
           ) : (
             <div className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-2 gap-6">
               {portfolio.map((item, index) => (
-                <div
-                  key={index}
-                  onMouseEnter={() => setHovered(index)}
-                  onMouseLeave={() => setHovered(null)}
-                >
-                  <PortfolioCard
-                    item={item}
-                    dimmed={hovered !== null && hovered !== index}
-                  />
+                <div key={index}>
+                  <PortfolioCard item={item} />
                 </div>
               ))}
             </div>
