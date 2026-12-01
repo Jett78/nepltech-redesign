@@ -5,6 +5,7 @@ export interface DemoSite {
   description?: string;
   order?: string;
   projectLink?: string;
+  category?: string;
   projectCategory?: string;
   isPublished?: boolean;
   createdAt?: string;
