@@ -29,7 +29,7 @@ const Hero = () => {
           initial="hidden"
           animate="show"
           viewport={{ once: true, amount: 0.2 }}
-          className="relative"
+          className="relative text-center md:text-left"
         >
           <motion.p
             variants={itemVariantsX}
@@ -80,7 +80,7 @@ const Hero = () => {
 
           <motion.p
             variants={itemVariantsX}
-            className="mt-5 max-w-lg text-sm leading-relaxed text-zinc-500 md:text-base"
+            className="mx-auto mt-5 max-w-lg text-sm leading-relaxed text-zinc-500 md:text-base md:mx-0"
           >
             Every line of code, every curve of design — made with purpose.
             Building Digital Possibilities for ambitious brands.
@@ -88,7 +88,7 @@ const Hero = () => {
 
           <motion.div
             variants={itemVariantsX}
-            className="mt-9 flex flex-wrap items-center gap-3.5"
+            className="mt-9 flex flex-wrap items-center justify-center gap-3.5 md:justify-start"
           >
             <Link
               href="/contact"
@@ -111,7 +111,7 @@ const Hero = () => {
           {/* Features as chips on smaller screens (the pill stack takes over on lg) */}
           <motion.div
             variants={itemVariantsX}
-            className="mt-10 flex flex-wrap gap-2.5 lg:hidden"
+            className="mt-10 flex flex-wrap justify-center gap-2.5 md:justify-start lg:hidden"
           >
             {heroFeatures.map((feature) => (
               <span
@@ -136,7 +136,7 @@ const Hero = () => {
           variants={itemVariantsX}
           initial="hidden"
           animate="show"
-          className="relative"
+          className="relative hidden md:block"
         >
           {/* soft blob + ring + dot grids + scattered decorations */}
           <div className="pointer-events-none absolute left-1/2 top-1/2 h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(215,31,43,0.14)_0%,rgba(22,75,159,0.12)_48%,transparent_72%)]" />
