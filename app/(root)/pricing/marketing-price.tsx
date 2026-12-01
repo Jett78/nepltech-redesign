@@ -9,6 +9,7 @@ import { MESSAGES } from "@/constants/messages";
 import { useEffect, useMemo, useState } from "react";
 import { PricingSkeleton } from "./pricing-skeleton";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   Check,
@@ -22,6 +23,7 @@ import {
   Palette,
   RefreshCw,
   Smartphone,
+  X,
 } from "lucide-react";
 
 const VISIBLE_FEATURES = 6;
@@ -52,6 +54,20 @@ const PlanCard = ({
   onChoose: (plan: Pricing) => void;
 }) => {
   const [expanded, setExpanded] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
+
+  useEffect(() => {
+    if (!detailsOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDetailsOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [detailsOpen]);
   const Icon = categoryIcon(plan.serviceCategory);
   const discounted = plan.discountedPrice ?? null;
   const hasDiscount = discounted !== null && discounted < plan.price;
@@ -169,7 +185,7 @@ const PlanCard = ({
         </button>
         <div className="mt-2.5 flex gap-2.5">
           <button
-            onClick={() => setExpanded((v) => !v)}
+            onClick={() => setDetailsOpen(true)}
             className="flex-1 cursor-pointer rounded-xl border border-secondarymain/20 bg-white py-3 text-sm font-semibold text-zinc-800 transition hover:border-secondarymain hover:text-secondarymain"
           >
             View full details
@@ -184,8 +200,126 @@ const PlanCard = ({
           </Link>
         </div>
       </div>
+      <AnimatePresence>
+        {detailsOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setDetailsOpen(false)}
+            className="fixed inset-0 z-50 grid cursor-pointer place-items-center bg-slate-900/30 p-4 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ scale: 0.92, y: 24, opacity: 0 }}
+              animate={{ scale: 1, y: 0, opacity: 1 }}
+              exit={{ scale: 0.95, y: 12, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 260, damping: 22 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-h-[88vh] w-full max-w-lg cursor-default overflow-y-auto rounded-[1.4rem] bg-white p-7 shadow-2xl"
+            >
+              <button
+                onClick={() => setDetailsOpen(false)}
+                aria-label="Close details"
+                className="absolute right-4 top-4 grid h-9 w-9 cursor-pointer place-items-center rounded-full bg-zinc-100 text-zinc-600 transition hover:bg-primarymain hover:text-white"
+              >
+                <X className="h-4.5 w-4.5" />
+              </button>
+
+              <div className="mb-4 flex items-center gap-3">
+                <span className="grid h-10 w-10 place-items-center rounded-[0.65rem] bg-secondarymain/10 text-secondarymain">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <span className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-400">
+                  {plan.serviceCategory}
+                </span>
+              </div>
+
+              <h3 className="pr-10 text-2xl font-bold text-[#0B2E5C]">
+                {plan.name}
+              </h3>
+              <p className="mt-2 text-sm text-zinc-500">{plan.description}</p>
+
+              <div className="mt-5 flex items-center gap-2.5">
+                {hasDiscount && (
+                  <>
+                    <span className="text-sm font-semibold text-[#B0564F] line-through">
+                      NPR {plan.price.toLocaleString()}
+                    </span>
+                    <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-0.5 text-xs font-bold text-emerald-700">
+                      Save {savePercent}%
+                    </span>
+                  </>
+                )}
+              </div>
+              <p className="mt-1 text-[2rem] font-extrabold leading-tight text-[#0B2E5C]">
+                NPR {displayPrice.toLocaleString()}
+                <span className="ml-2 text-sm font-medium text-zinc-500">
+                  {priceSuffix(plan.serviceCategory)}
+                </span>
+              </p>
+
+              {meta.length > 0 && (
+                <div className="mt-5 grid gap-2.5 rounded-2xl bg-[#F2F7F9] px-4 py-4">
+                  {meta.map((row) => (
+                    <div
+                      key={row.label}
+                      className="flex items-center gap-2.5 text-sm"
+                    >
+                      <row.icon className="h-4 w-4 flex-none text-secondarymain" />
+                      <span className="w-20 flex-none text-zinc-500">
+                        {row.label}
+                      </span>
+                      <span className="font-bold text-zinc-800">
+                        {row.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <p className="mb-3.5 mt-6 text-xs font-bold uppercase tracking-[0.18em] text-[#0B2E5C]">
+                What&apos;s Included
+              </p>
+              <ul className="grid gap-2.5">
+                {plan.features.map((feature, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2.5 text-sm text-zinc-700"
+                  >
+                    <span className="mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-full bg-secondarymain/10 text-secondarymain">
+                      <Check className="h-3 w-3" strokeWidth={3.5} />
+                    </span>
+                    <span>{feature.title}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-7 flex gap-2.5">
+                <button
+                  onClick={() => {
+                    setDetailsOpen(false);
+                    onChoose(plan);
+                  }}
+                  className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-secondarymain py-3.5 text-[15px] font-bold text-white transition hover:bg-primarymain"
+                >
+                  Choose Plan <ArrowRight className="h-4 w-4" />
+                </button>
+                <Link
+                  href="https://wa.me/9703808520"
+                  target="_blank"
+                  aria-label="Chat on WhatsApp"
+                  className="grid w-12 flex-none place-items-center rounded-xl border-[1.5px] border-emerald-200 bg-emerald-50 text-emerald-600 transition hover:bg-emerald-100"
+                >
+                  <MessageCircle className="h-5 w-5" />
+                </Link>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
+
 };
 
 const MarketingPrice = () => {
