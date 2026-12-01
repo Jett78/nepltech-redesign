@@ -331,6 +331,153 @@ const PlanCard = ({
 
 };
 
+const CompareTable = ({
+  plans,
+  popularId,
+  bestValueId,
+  onChoose,
+}: {
+  plans: Pricing[];
+  popularId?: string;
+  bestValueId?: string;
+  onChoose: (plan: Pricing) => void;
+}) => {
+  if (plans.length < 2) return null;
+
+  const offerPrice = (plan: Pricing) =>
+    plan.discountedPrice != null && plan.discountedPrice < plan.price
+      ? plan.discountedPrice
+      : plan.price;
+
+  const rows: {
+    label: string;
+    render: (plan: Pricing) => React.ReactNode;
+  }[] = [
+    {
+      label: "Offer price",
+      render: (plan) => (
+        <span className="font-bold text-[#0B2E5C]">
+          NPR {offerPrice(plan).toLocaleString()}
+          <span className="ml-1 text-xs font-medium text-zinc-500">
+            {priceSuffix(plan.serviceCategory)}
+          </span>
+        </span>
+      ),
+    },
+    {
+      label: "Regular price",
+      render: (plan) =>
+        plan.discountedPrice != null && plan.discountedPrice < plan.price ? (
+          <span className="text-[#B0564F] line-through">
+            NPR {plan.price.toLocaleString()}
+          </span>
+        ) : (
+          <span className="text-zinc-400">—</span>
+        ),
+    },
+    {
+      label: "Delivery",
+      render: (plan) => plan.delivery || <span className="text-zinc-400">—</span>,
+    },
+    {
+      label: "Revisions",
+      render: (plan) => plan.revision || <span className="text-zinc-400">—</span>,
+    },
+    {
+      label: "Support",
+      render: (plan) => plan.support || <span className="text-zinc-400">—</span>,
+    },
+    {
+      label: "Features included",
+      render: (plan) => `${plan.features.length} features`,
+    },
+  ];
+
+  return (
+    <div className="mt-20">
+      <div className="text-center">
+        <h3 className="text-2xl font-extrabold text-[#0B2E5C] sm:text-3xl">
+          Compare Packages <span className="text-primarymain">at a Glance</span>
+        </h3>
+        <p className="mt-2 text-sm text-zinc-500">
+          See how the packages stack up side by side.
+        </p>
+      </div>
+
+      <div className="mt-9 overflow-x-auto rounded-[1.4rem] border border-secondarymain/15 bg-white">
+        <table className="w-full min-w-160 border-collapse text-left text-sm">
+          <thead>
+            <tr className="border-b border-secondarymain/10 bg-[#F4F8FE]">
+              <th className="px-5 py-4 font-semibold text-zinc-500">Package</th>
+              {plans.map((plan) => (
+                <th key={plan.id ?? plan.name} className="min-w-44 px-5 py-4">
+                  {plan.id != null && plan.id === popularId && (
+                    <span className="mb-1 block text-[11px] font-bold uppercase tracking-[0.14em] text-secondarymain">
+                      Most Popular
+                    </span>
+                  )}
+                  {plan.id != null && plan.id === bestValueId && (
+                    <span className="mb-1 block text-[11px] font-bold uppercase tracking-[0.14em] text-secondarymain">
+                      Best Value
+                    </span>
+                  )}
+                  <span className="text-[15px] font-bold text-[#0B2E5C]">
+                    {plan.name}
+                  </span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr
+                key={row.label}
+                className="border-b border-zinc-100 last:border-0"
+              >
+                <td className="px-5 py-3.5 font-semibold text-zinc-500">
+                  {row.label}
+                </td>
+                {plans.map((plan) => (
+                  <td
+                    key={plan.id ?? plan.name}
+                    className={`px-5 py-3.5 text-zinc-700 ${
+                      plan.id != null && plan.id === popularId
+                        ? "bg-secondarymain/5"
+                        : ""
+                    }`}
+                  >
+                    {row.render(plan)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+            <tr>
+              <td className="px-5 py-4" />
+              {plans.map((plan) => (
+                <td
+                  key={plan.id ?? plan.name}
+                  className={`px-5 py-4 ${
+                    plan.id != null && plan.id === popularId
+                      ? "bg-secondarymain/5"
+                      : ""
+                  }`}
+                >
+                  <button
+                    onClick={() => onChoose(plan)}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-secondarymain px-4 py-2 text-[13px] font-bold text-white transition hover:bg-primarymain"
+                  >
+                    Choose Plan <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                </td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+};
+
 const MarketingPrice = () => {
   const [pricing, setPricing] = useState<Pricing[]>([]);
   const [loading, setLoading] = useState(false);
@@ -452,6 +599,13 @@ const MarketingPrice = () => {
               />
             ))}
           </div>
+
+          <CompareTable
+            plans={visiblePricing}
+            popularId={popularId}
+            bestValueId={bestValueId}
+            onChoose={handleChoose}
+          />
 
           <p className="mt-11 text-center text-sm text-zinc-500">
             All prices are in Nepalese Rupees (NPR). Prices may vary depending
