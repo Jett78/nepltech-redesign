@@ -12,31 +12,6 @@ import {
   Play,
   Target,
 } from "lucide-react";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import Slider from "react-slick";
-
-const heroSlides = [
-  { src: "/web.webp", alt: "Web development service" },
-  { src: "/digital-marketting.webp", alt: "Digital marketing service" },
-  { src: "/seo.webp", alt: "SEO service" },
-];
-
-const sliderSettings = {
-  infinite: true,
-  speed: 700,
-  slidesToShow: 1,
-  swipt: false,
-  draggable: false,
-  slidesToScroll: 1,
-  autoplay: true,
-  autoplaySpeed: 3200,
-  arrows: false,
-  pauseOnHover: false,
-  touchMove: false,
-  dots: false,
-};
-
 const heroFeatures = [
   { icon: BarChart3, label: "Data-Driven Strategies", tint: "blue" },
   { icon: Lightbulb, label: "Creative Execution", tint: "red" },
@@ -163,10 +138,12 @@ const Hero = () => {
           animate="show"
           className="relative"
         >
-          {/* soft blob + dot grids + scattered decorations */}
-          <div className="pointer-events-none absolute left-1/2 top-1/2 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(215,31,43,0.10)_0%,rgba(22,75,159,0.10)_45%,transparent_70%)]" />
-          <div className="pointer-events-none absolute -left-4 top-2 h-24 w-24 bg-[radial-gradient(rgba(22,75,159,0.35)_1.5px,transparent_1.5px)] bg-[size:12px_12px]" />
-          <div className="pointer-events-none absolute -bottom-4 right-16 h-24 w-24 bg-[radial-gradient(rgba(215,31,43,0.35)_1.5px,transparent_1.5px)] bg-[size:12px_12px]" />
+          {/* soft blob + ring + dot grids + scattered decorations */}
+          <div className="pointer-events-none absolute left-1/2 top-1/2 h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(215,31,43,0.14)_0%,rgba(22,75,159,0.12)_48%,transparent_72%)]" />
+          <div className="pointer-events-none absolute left-1/2 top-1/2 h-[27rem] w-[27rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-secondarymain/15" />
+          <div className="pointer-events-none absolute -left-4 top-2 h-28 w-28 bg-[radial-gradient(rgba(22,75,159,0.45)_1.5px,transparent_1.5px)] bg-[size:12px_12px]" />
+          <div className="pointer-events-none absolute -bottom-4 right-16 h-28 w-28 bg-[radial-gradient(rgba(215,31,43,0.45)_1.5px,transparent_1.5px)] bg-[size:12px_12px]" />
+          <div className="pointer-events-none absolute -right-2 top-10 h-20 w-20 bg-[radial-gradient(rgba(22,75,159,0.4)_1.5px,transparent_1.5px)] bg-[size:11px_11px]" />
           <span className="pointer-events-none absolute -top-3 right-24 text-xl font-bold text-primarymain/60">
             ×
           </span>
@@ -177,20 +154,14 @@ const Hero = () => {
           <span className="pointer-events-none absolute bottom-4 left-24 h-2.5 w-2.5 rounded-full bg-secondarymain/50" />
 
           <div className="relative mx-auto max-w-[35rem] lg:mr-14">
-            <Slider {...sliderSettings}>
-              {heroSlides.map((slide) => (
-                <div key={slide.src} className="px-1">
-                  <Image
-                    src={slide.src}
-                    alt={slide.alt}
-                    width={1600}
-                    height={1200}
-                    className="h-[20rem] w-full rounded-[1.75rem] object-cover lg:h-[25rem]"
-                    priority={slide.src === "/web.webp"}
-                  />
-                </div>
-              ))}
-            </Slider>
+            <Image
+              src="/megaphone.png"
+              alt="Nepal Tech Innovations — digital marketing megaphone"
+              width={1024}
+              height={1024}
+              priority
+              className="h-auto w-full object-contain drop-shadow-2xl"
+            />
 
             {/* Floating pill stack — joined by a dotted line */}
             <div className="absolute -right-16 top-1/2 z-[3] hidden -translate-y-1/2 lg:block">
