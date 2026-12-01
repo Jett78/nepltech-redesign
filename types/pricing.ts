@@ -13,6 +13,8 @@ export interface Pricing {
   description: string;
   price: number;
   discountedPrice?: number | null;
+  idealFor?: string | null;
+  longDescription?: string | null;
   delivery?: string | null;
   revision?: string | null;
   support?: string | null;
