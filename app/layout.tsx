@@ -1,15 +1,10 @@
-import { Montserrat } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
 import Script from "next/script";
 import "./globals.css";
 import { PricingFormProvider } from "@/context/pricingFormContext";
 import PricingForm from "./(root)/pricing/pricing-form";
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["100", "300", "400", "500", "700", "900"],
-  variable: "--font-montserrat",
-  display: "swap",
-});
+// Geist variable font (self-hosted via the geist package) — weights 100-900.
 
 const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Nepal Tech Innovations";
 
@@ -84,7 +79,7 @@ export default function RootLayout({
           content="EadohFQ6tDSp4vaQKIPHGJYkSwxgT7azGZrt49_cOAg"
         />
       </head>
-      <body className={`${montserrat.variable} ${montserrat.className}`}>
+      <body className={`${GeistSans.variable} ${GeistSans.className}`}>
         <Script
           id="google-tag-manager"
           strategy="afterInteractive"
