@@ -33,6 +33,7 @@ const DemoSiteEdit = () => {
     title: "",
     imageUrl: "",
     description: "",
+    category: "",
     order: "",
     projectCategory: "",
     projectLink: "",
@@ -42,6 +43,7 @@ const DemoSiteEdit = () => {
     title: "",
     imageUrl: "",
     description: "",
+    category: "",
     projectCategory: "",
     projectLink: "",
   });
@@ -97,6 +99,7 @@ const DemoSiteEdit = () => {
         id: demoSiteData.id || "",
         title: demoSiteData.title || "",
         description: demoSiteData.description || "",
+        category: demoSiteData.category || "",
         order: demoSiteData.order || "",
         projectCategory: demoSiteData.projectCategory || "",
         projectLink: demoSiteData.projectLink || "",
@@ -161,6 +164,15 @@ const DemoSiteEdit = () => {
         </section>
         <section className="grid md:grid-cols-2 md:gap-8 gap-4">
           <div className="space-y-3">
+            <Label>Category</Label>
+            <Input
+              name="category"
+              value={formData.category}
+              onChange={handleChange}
+              placeholder="ecommerce"
+            />
+          </div>
+          <div className="space-y-3">
             <Label>Project Type</Label>
             <Select
               value={formData.projectCategory}
@@ -187,6 +199,8 @@ const DemoSiteEdit = () => {
               </SelectContent>
             </Select>
           </div>
+        </section>
+        <section className="grid md:grid-cols-2 md:gap-8 gap-4">
           <div className="space-y-3">
             <Label>Order (1, 2, 3) </Label>
             <Input

@@ -44,6 +44,9 @@ const DemoSitePage = async () => {
               <TableHead>Demo Site Name</TableHead>
               <TableHead>Category</TableHead>
               <TableHead className="hidden md:table-cell">
+                Project Type
+              </TableHead>
+              <TableHead className="hidden md:table-cell">
                 Cover Image
               </TableHead>
               <TableHead className="hidden md:table-cell">Status</TableHead>

@@ -3,6 +3,7 @@ export interface DemoSite {
   imageUrl: string;
   title: string;
   description?: string;
+  category?: string;
   order?: string;
   projectLink?: string;
   projectCategory?: string;

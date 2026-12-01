@@ -39,7 +39,10 @@ const DemoSiteTable = ({ site }: { site: DemoSite }) => {
     <>
       <TableRow>
         <TableCell>{site.title}</TableCell>
-        <TableCell>{site.projectCategory}</TableCell>
+        <TableCell>{site.category}</TableCell>
+        <TableCell className="hidden md:table-cell">
+          {site.projectCategory}
+        </TableCell>
 
         <TableCell className="hidden md:table-cell">
           <Image

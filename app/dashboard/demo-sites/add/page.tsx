@@ -25,6 +25,7 @@ const DemoSiteAdd = () => {
     title: "",
     imageUrl: "",
     description: "",
+    category: "",
     projectCategory: "",
     projectLink: "",
   });
@@ -32,6 +33,7 @@ const DemoSiteAdd = () => {
     title: "",
     imageUrl: "",
     description: "",
+    category: "",
     projectCategory: "",
     projectLink: "",
   });
@@ -125,32 +127,43 @@ const DemoSiteAdd = () => {
             />
           </div>
         </section>
-        <div className="space-y-3">
-          <Label>Project Type</Label>
-          <Select
-            onValueChange={(value) =>
-              setFormData((prev) => ({
-                ...prev,
-                projectCategory: value,
-              }))
-            }
-          >
-            <SelectTrigger className="w-full bg-white">
-              <SelectValue
-                placeholder="Project Type"
-                defaultValue={formData.projectCategory}
-              />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="web-development">Web Development</SelectItem>
-              <SelectItem value="digital-marketing">
-                Digital marketing
-              </SelectItem>
-              <SelectItem value="seo">SEO</SelectItem>
-              <SelectItem value="graphic-design">Graphic Design</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
+        <section className="grid md:grid-cols-2 md:gap-8 gap-4">
+          <div className="space-y-3">
+            <Label>Category</Label>
+            <Input
+              name="category"
+              value={formData.category}
+              onChange={handleChange}
+              placeholder="ecommerce"
+            />
+          </div>
+          <div className="space-y-3">
+            <Label>Project Type</Label>
+            <Select
+              onValueChange={(value) =>
+                setFormData((prev) => ({
+                  ...prev,
+                  projectCategory: value,
+                }))
+              }
+            >
+              <SelectTrigger className="w-full bg-white">
+                <SelectValue
+                  placeholder="Project Type"
+                  defaultValue={formData.projectCategory}
+                />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="web-development">Web Development</SelectItem>
+                <SelectItem value="digital-marketing">
+                  Digital marketing
+                </SelectItem>
+                <SelectItem value="seo">SEO</SelectItem>
+                <SelectItem value="graphic-design">Graphic Design</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </section>
         <div className="space-y-3">
           <Label>Description</Label>
           <textarea
