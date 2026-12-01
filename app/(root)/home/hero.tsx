@@ -1,10 +1,19 @@
 "use client";
 import { motion } from "motion/react";
 import { LayoutTextFlip } from "@/components/ui/layout-text-flip";
-import { Button } from "@/components/ui/moving-border";
 import PrimaryButton from "@/components/button/primary-button";
 import { containerVariants, itemVariantsX } from "@/lib/motion";
 import Image from "next/image";
+import Link from "next/link";
+import {
+  BarChart3,
+  HeartHandshake,
+  Lightbulb,
+  Play,
+  Target,
+  TrendingUp,
+  Users,
+} from "lucide-react";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
@@ -100,89 +109,125 @@ const sliderSettings = {
   dots: false,
 };
 
+const heroFeatures = [
+  { icon: BarChart3, label: "Data-Driven Strategies" },
+  { icon: Lightbulb, label: "Creative Execution" },
+  { icon: Target, label: "Measurable Results" },
+  { icon: HeartHandshake, label: "Dedicated Support" },
+];
+
+const chartBars = [35, 50, 42, 66, 58, 82, 100];
+
 const Hero = () => {
   return (
-    <main className="relative  md:h-[45em] h-[32em] flex justify-center items-center ">
+    <main className="relative overflow-hidden bg-[#F4F8FE]">
       <figure>
         <Image
           src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
           alt="Slide 1"
           width={1000}
           height={1000}
-          className="h-full w-full object-cover absolute top-0 opacity-10"
+          className="h-full w-full object-cover absolute top-0 opacity-[0.07]"
         />
-        <div className="z-0 pointer-events-none bg-blue-500/20 absolute h-full w-full inset-0" />
+        <div className="z-0 pointer-events-none bg-secondarymain/5 absolute h-full w-full inset-0" />
       </figure>
-      <div className=" grid md:grid-cols-2 items-center w-full gap-8 max-w-7xl xl:mx-auto mx-4 ">
+
+      <div className="relative z-[2] mx-auto grid w-full max-w-7xl items-center gap-12 px-4 pb-24 pt-36 md:grid-cols-2 md:pt-44">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="show"
           viewport={{ once: true, amount: 0.2 }}
-          className="space-y-8 relative z-2 "
+          className="relative"
         >
-          <div>
-            <motion.div
+          <motion.p
+            variants={itemVariantsX}
+            className="text-center text-xs font-semibold uppercase tracking-[0.25em] text-black/50 md:text-start"
+          >
+            Web <span className="text-primarymain">•</span> Mobile{" "}
+            <span className="text-primarymain">•</span> Marketing{" "}
+            <span className="text-primarymain">•</span> Real Results
+          </motion.p>
+
+          <motion.h2
+            variants={itemVariantsX}
+            className="mt-5 text-center text-3xl font-bold leading-[1.12] text-black sm:text-4xl lg:text-[3.4rem] md:text-start"
+          >
+            <span className="text-secondarymain">Code</span> is our craft,
+            <span className="text-black">
+              <br /> Design
+            </span>{" "}
+            is our <br />{" "}
+            <motion.span
               variants={itemVariantsX}
-              className="flex md:justify-start justify-center w-full"
+              className="mt-3 inline-block text-3xl text-primarymain sm:text-4xl lg:text-[3.4rem]"
             >
-              <Button
-                borderRadius="1.75rem"
-                className="bg-white   text-black/70  border-neutral-200 "
-              >
-                Building Digital Possibilities
-              </Button>
-            </motion.div>
-            <motion.h2
-              variants={itemVariantsX}
-              className="mt-2 text-black font-bold lg:text-5xl  md:text-start text-center  sm:text-4xl text-2xl   leading-[1.1]"
-            >
-              <span className="text-red-600   ">Code</span> is our craft,
-              <span className="text-black">
-                <br /> Design
-              </span>{" "}
-              is our <br />{" "}
-              <motion.div
-                variants={itemVariantsX}
-                className=" mt-4 lg:text-5xl  sm:text-4xl text-2xl  "
-              >
-                <LayoutTextFlip
-                  text=" "
-                  words={[
-                    "Innovation",
-                    "Identity",
-                    "Signature",
-                    "Expertise",
-                    "Imagination",
-                    "Expression",
-                    "Art",
-                    "Vision",
-                  ]}
-                />
-              </motion.div>
-            </motion.h2>
-          </div>
+              <LayoutTextFlip
+                text=" "
+                words={[
+                  "Innovation",
+                  "Identity",
+                  "Signature",
+                  "Expertise",
+                  "Imagination",
+                  "Expression",
+                  "Art",
+                  "Vision",
+                ]}
+              />
+            </motion.span>
+          </motion.h2>
 
           <motion.p
             variants={itemVariantsX}
-            className="text-black/80  md:text-start text-center md:text-base text-sm"
+            className="mt-6 max-w-lg text-center text-sm text-black/70 md:text-start md:text-base"
           >
             Every line of code, every curve of design — made with purpose.
+            Building Digital Possibilities for ambitious brands.
           </motion.p>
+
           <motion.div
             variants={itemVariantsX}
-            className="flex  md:justify-start justify-center gap-2"
+            className="mt-9 flex flex-wrap items-center justify-center gap-5 md:justify-start"
           >
-            <PrimaryButton title="Contact Now" href="/contact" />
+            <span className="[&_span]:rounded-full [&_span]:px-7 [&_span]:py-3">
+              <PrimaryButton title="Contact Now" href="/contact" />
+            </span>
+            <Link
+              href="/portfolio"
+              className="group inline-flex items-center gap-3 text-[15px] font-semibold text-black"
+            >
+              <span className="grid h-12 w-12 place-items-center rounded-full border border-secondarymain/25 bg-white text-secondarymain transition group-hover:bg-secondarymain group-hover:text-white">
+                <Play className="ml-0.5 h-4 w-4 fill-current" />
+              </span>
+              View Our Works
+            </Link>
+          </motion.div>
+
+          <motion.div
+            variants={itemVariantsX}
+            className="mt-12 grid grid-cols-2 gap-5 border-t border-secondarymain/10 pt-7 sm:grid-cols-4"
+          >
+            {heroFeatures.map((feature) => (
+              <div key={feature.label} className="flex items-start gap-2.5">
+                <span className="grid h-9 w-9 flex-none place-items-center rounded-lg bg-secondarymain/10 text-secondarymain">
+                  <feature.icon className="h-4.5 w-4.5" />
+                </span>
+                <span className="text-[13px] font-medium leading-snug text-black/80">
+                  {feature.label}
+                </span>
+              </div>
+            ))}
           </motion.div>
         </motion.div>
+
         <motion.div
           variants={itemVariantsX}
           initial="hidden"
           animate="show"
-          className="hidden md:block relative z-2 w-full"
+          className="relative z-[2] hidden w-full md:block"
         >
-          <div className="max-w-[35rem] mx-auto">
+          <div className="relative mx-auto max-w-[35rem]">
             <Slider {...sliderSettings}>
               {heroSlides.map((slide) => (
                 <div key={slide.src} className="px-2">
@@ -191,12 +236,79 @@ const Hero = () => {
                     alt={slide.alt}
                     width={1600}
                     height={1200}
-                    className="h-[21em] lg:h-[24em] w-full object-cover rounded-2xl shadow-xl"
+                    className="h-[21em] w-full rounded-[1.75rem] object-cover shadow-xl lg:h-[26em]"
                     priority={slide.src === "/webd.jpeg"}
                   />
                 </div>
               ))}
             </Slider>
+
+            {/* Floating stat card — completed projects */}
+            <div className="absolute -left-8 bottom-16 z-[3] w-48 rounded-2xl bg-white p-4 shadow-[0_18px_44px_rgba(8,42,92,0.16)]">
+              <p className="text-xs font-medium text-black/50">
+                Completed Projects
+              </p>
+              <p className="mt-1 flex items-center gap-2 text-2xl font-bold leading-none text-black">
+                1,200+
+                <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-green-600">
+                  <TrendingUp className="h-3.5 w-3.5" /> Growing
+                </span>
+              </p>
+              <div className="mt-3 flex h-9 items-end gap-1.5">
+                {chartBars.map((height, index) => (
+                  <span
+                    key={index}
+                    style={{ height: `${height}%` }}
+                    className={`flex-1 rounded-t ${
+                      index === chartBars.length - 1
+                        ? "bg-primarymain"
+                        : "bg-secondarymain"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* Floating stat card — satisfied clients */}
+            <div className="absolute -right-4 top-6 z-[3] w-44 rounded-2xl bg-white p-4 shadow-[0_18px_44px_rgba(8,42,92,0.16)]">
+              <p className="text-xs font-medium text-black/50">
+                Satisfied Clients
+              </p>
+              <p className="mt-1 text-2xl font-bold leading-none text-black">
+                200+
+              </p>
+              <div className="mt-3 flex items-center gap-3">
+                <span
+                  className="grid h-12 w-12 flex-none place-items-center rounded-full"
+                  style={{
+                    background:
+                      "conic-gradient(#D71F2B 0 68%, #164B9F 68% 88%, #DCE8F8 88% 100%)",
+                  }}
+                >
+                  <span className="grid h-9 w-9 place-items-center rounded-full bg-white text-secondarymain">
+                    <Users className="h-4 w-4" />
+                  </span>
+                </span>
+                <p className="text-xs leading-snug text-black/50">
+                  50+ Industry Sectors Served
+                </p>
+              </div>
+            </div>
+
+            {/* Floating tag card — current service */}
+            <div className="absolute bottom-5 left-6 z-[3] flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-[0_18px_44px_rgba(8,42,92,0.16)]">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-secondarymain/10 text-secondarymain">
+                <TrendingUp className="h-5 w-5" />
+              </span>
+              <span>
+                <span className="block text-sm font-semibold leading-tight text-black">
+                  SEO Optimization
+                </span>
+                <span className="block text-xs text-black/50">
+                  Digital Marketing Service
+                </span>
+              </span>
+            </div>
           </div>
         </motion.div>
       </div>

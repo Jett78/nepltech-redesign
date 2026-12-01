@@ -48,7 +48,23 @@ const Header = () => {
         showNavbar ? "translate-y-0" : "-translate-y-full"
       }`}
     >
-      <div className="lg:max-w-4xl md:max-w-3xl  w-full bg-white backdrop-filter backdrop-blur-sm bg-opacity-10 md:mt-4 p-2  md:rounded-full border-b md:border border-primarymain/20  mx-auto  flex justify-between items-center">
+      <div className="w-full bg-secondarymain text-white">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 py-2 text-center text-[13px]">
+          <span>
+            <span className="mr-1 text-yellow-300">✦</span> For modern website
+            design contact us
+          </span>
+          <Link
+            href="/contact"
+            className="rounded-full bg-white px-4 py-1 text-xs font-semibold text-secondarymain transition hover:bg-primarymain hover:text-white"
+          >
+            Get a Free Quote
+          </Link>
+        </div>
+      </div>
+
+      <div className="w-full border-b border-secondarymain/10 bg-white/95 shadow-sm backdrop-blur">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-3">
         <Link href="/">
           <Image
             src="/logo/logo.png"
@@ -66,14 +82,14 @@ const Header = () => {
                 <span
                   className={`${
                     item.path === pathname ? "text-secondarymain " : ""
-                  } font-medium text-xs block transition-transform duration-300 group-hover:-translate-y-full`}
+                  } font-medium text-sm block transition-transform duration-300 group-hover:-translate-y-full`}
                 >
                   {item.name}
                 </span>
                 <span
                   className={`${
                     item.path === pathname ? "text-secondarymain " : ""
-                  } font-medium text-xs absolute top-full left-0 transition-transform duration-300 group-hover:-translate-y-full`}
+                  } font-medium text-sm absolute top-full left-0 transition-transform duration-300 group-hover:-translate-y-full`}
                 >
                   {item.name}
                 </span>
@@ -104,6 +120,7 @@ const Header = () => {
           ))}
         </nav>
 
+        <div className="flex items-center gap-3 sm:gap-4">
         <Link href="https://wa.me/9703808520" target="_blank">
           <button
             name="whatsapp"
@@ -153,6 +170,28 @@ const Header = () => {
           </button>
         </Link>
 
+        <Link
+          href="/contact"
+          className="hidden items-center gap-2 rounded-full bg-primarymain px-6 py-2.5 text-sm font-semibold tracking-wide text-white transition hover:bg-secondarymain sm:inline-flex"
+        >
+          LET’S TALK
+          <svg
+            className="h-4 w-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              d="M14 5l7 7m0 0l-7 7m7-7H3"
+            />
+          </svg>
+        </Link>
+        </div>
+
         <div onClick={() => setIsOpen(true)} className="sm:hidden block">
           <Icon icon="system-uicons:menu-hamburger" width="32" height="32" />
         </div>
@@ -176,6 +215,7 @@ const Header = () => {
              `}
           />
         )}
+        </div>
       </div>
     </main>
   );
