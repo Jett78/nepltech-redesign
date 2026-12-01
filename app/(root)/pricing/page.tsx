@@ -1,4 +1,5 @@
 import MarketingPrice from "./marketing-price";
+import DemoSites from "./demo-sites";
 import Cta from "../home/cta";
 import Testimonials from "../home/testimonials";
 
@@ -78,6 +79,7 @@ const Pricing = () => {
           <MarketingPrice />
         </div>
       </div>
+      <DemoSites />
       <Testimonials />
       <Cta />
     </main>
