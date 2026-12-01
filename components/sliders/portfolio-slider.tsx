@@ -13,16 +13,19 @@ const PortfolioSlider = ({ portfolio }: { portfolio: Portfolio[] }) => {
   const sliderRef = useRef<Slider | null>(null);
 
   const settings = {
+    dots: false,
     infinite: true,
-    speed: 1000,
+    speed: 600,
     slidesToShow: 3,
     slidesToScroll: 1,
     autoplay: true,
-    autoplaySpeed: 2500,
+    autoplaySpeed: 2000,
     arrows: false,
-    cssEase: "linear",
-    pauseOnHover: false,
-    pauseOnFocus: false,
+    cssEase: "ease",
+    pauseOnHover: true,
+    pauseOnFocus: true,
+    draggable: true,
+    swipe: true,
 
     responsive: [
       {
