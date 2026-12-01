@@ -20,7 +20,7 @@ const Brands = async () => {
 
       <div className="max-w-7xl xl:mx-auto mx-4 relative z-[1]">
         <div className="flex flex-col justify-center items-center">
-          <h2 className=" sm:text-3xl text-xl font-bold text-center text-white">
+          <h2 className="text-center text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
             Trusted by Leading {""}
             <span className="  ">Brands</span>{" "}
           </h2>

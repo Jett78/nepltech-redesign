@@ -27,7 +27,7 @@ const AboutUs = () => {
         <h3 className="uppercase font-semibold text-secondarymain  text-sm">
           About Us
         </h3>
-        <h2 className="font-semibold  lg:text-4xl sm:text-3xl text-xl leading-[1.2]">
+        <h2 className="text-3xl font-extrabold leading-[1.2] tracking-tight text-[#0B2E5C] sm:text-4xl">
           Building Digital <span className="text-primarymain  ">Solutions</span>{" "}
           That Matter
         </h2>

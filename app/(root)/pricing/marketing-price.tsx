@@ -440,7 +440,7 @@ const CompareTable = ({
   return (
     <div className="mt-20">
       <div className="text-center">
-        <h3 className="text-2xl font-extrabold text-[#0B2E5C] sm:text-3xl">
+        <h3 className="text-3xl font-extrabold tracking-tight text-[#0B2E5C] sm:text-4xl">
           Compare Packages <span className="text-primarymain">at a Glance</span>
         </h3>
         <p className="mt-2 text-sm text-zinc-500">
