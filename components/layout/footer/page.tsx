@@ -7,7 +7,7 @@ import React from "react";
 const Footer = () => {
   const currentYear = new Date().getFullYear();
   return (
-    <footer className="relative bg-gradient-to-b from-[#0f3f7d] to-[#061A33] text-white">
+    <footer className="relative bg-gradient-to-b from-[#0f3f7d] to-[#124584] text-white">
       <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-secondarymain via-[#3E7CB1] to-primarymain" />
       <div className="mx-auto w-full max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
         <section className="grid gap-12 pb-14 lg:grid-cols-12 lg:gap-8">
