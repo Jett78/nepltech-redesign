@@ -49,7 +49,7 @@ const Header = () => {
       }`}
     >
       <div className="w-full bg-secondarymain text-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 py-2 text-center text-[13px]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 py-1 text-center text-[13px]">
           <span>
             <span className="mr-1 text-yellow-300">✦</span> For modern website
             design contact us
@@ -64,7 +64,7 @@ const Header = () => {
       </div>
 
       <div className="w-full border-b border-secondarymain/10 bg-white/95 shadow-xs backdrop-blur">
-        <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-3">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-2">
         <Link href="/">
           <Image
             src="/logo/logo.png"
@@ -120,7 +120,7 @@ const Header = () => {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3 sm:gap-4">
+        <div className="flex items-center gap-2">
         <Link href="https://wa.me/9703808520" target="_blank">
           <button
             name="whatsapp"
@@ -172,7 +172,7 @@ const Header = () => {
 
         <Link
           href="/contact"
-          className="hidden items-center gap-2 rounded-full bg-primarymain px-4 py-2.5 text-sm font-semibold tracking-wide text-white transition hover:bg-secondarymain sm:inline-flex"
+          className="hidden items-center gap-2 rounded-md bg-primarymain px-4 py-2.5 text-xs font-semibold tracking-wide text-white transition hover:bg-secondarymain sm:inline-flex"
         >
           LET’S TALK
           <svg
