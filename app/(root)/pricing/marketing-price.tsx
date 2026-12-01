@@ -10,6 +10,8 @@ import { useEffect, useMemo, useState } from "react";
 import { PricingSkeleton } from "./pricing-skeleton";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
+import { createPortal } from "react-dom";
+import { Icon as IconifyIcon } from "@iconify/react";
 import {
   ArrowRight,
   Check,
@@ -18,7 +20,6 @@ import {
   Headphones,
   ListPlus,
   Megaphone,
-  MessageCircle,
   Package,
   Palette,
   RefreshCw,
@@ -54,8 +55,12 @@ const PlanCard = ({
   ribbon: "popular" | "best-value" | null;
   onChoose: (plan: Pricing) => void;
 }) => {
-  const [expanded, setExpanded] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!detailsOpen) return;
@@ -77,9 +82,7 @@ const PlanCard = ({
     ? Math.round((1 - (discounted as number) / plan.price) * 100)
     : 0;
   const hiddenCount = Math.max(0, plan.features.length - VISIBLE_FEATURES);
-  const visibleFeatures = expanded
-    ? plan.features
-    : plan.features.slice(0, VISIBLE_FEATURES);
+  const visibleFeatures = plan.features.slice(0, VISIBLE_FEATURES);
 
   const meta = [
     { icon: Clock, label: "Delivery", value: plan.delivery },
@@ -89,7 +92,7 @@ const PlanCard = ({
 
   return (
     <div
-      className={`group relative flex h-full flex-col overflow-hidden rounded-[1.4rem] bg-gradient-to-b from-white to-[#F8FBFF] p-7 transition duration-300 hover:-translate-y-1.5 hover: ${
+      className={`group relative flex h-full flex-col overflow-hidden rounded-[1.4rem] bg-gradient-to-b from-white to-[#F8FBFF] p-7 transition duration-300 hover:-translate-y-1.5 ${
         ribbon === "popular"
           ? "border-2 border-secondarymain"
           : "border border-secondarymain/15"
@@ -182,9 +185,9 @@ const PlanCard = ({
           </li>
         ))}
       </ul>
-      {hiddenCount > 0 && !expanded && (
+      {hiddenCount > 0 && (
         <button
-          onClick={() => setExpanded(true)}
+          onClick={() => setDetailsOpen(true)}
           className="mt-3.5 inline-flex cursor-pointer items-center gap-1.5 self-start text-sm font-bold text-secondarymain hover:text-primarymain"
         >
           <ListPlus className="h-4 w-4" />+ {hiddenCount} more features
@@ -215,12 +218,14 @@ const PlanCard = ({
             aria-label="Chat on WhatsApp"
             className="grid w-12 flex-none place-items-center rounded-xl border-[1.5px] border-emerald-200 bg-emerald-50 text-emerald-600 transition hover:bg-emerald-100"
           >
-            <MessageCircle className="h-5 w-5" />
+            <IconifyIcon icon="mdi:whatsapp" width="21" height="21" />
           </Link>
         </div>
       </div>
-      <AnimatePresence>
-        {detailsOpen && (
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {detailsOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -356,13 +361,15 @@ const PlanCard = ({
                   target="_blank"
                   className="flex flex-1 items-center justify-center gap-2 rounded-xl border-[1.5px] border-emerald-300 bg-white py-3.5 text-[15px] font-bold text-emerald-600 transition hover:bg-emerald-50"
                 >
-                  <MessageCircle className="h-5 w-5" /> WhatsApp
+                  <IconifyIcon icon="mdi:whatsapp" width="21" height="21" /> WhatsApp
                 </Link>
               </div>
             </motion.div>
-          </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </div>
   );
 
