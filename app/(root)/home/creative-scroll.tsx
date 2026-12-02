@@ -1,8 +1,7 @@
 "use client";
 import { motion, MotionValue, useScroll, useTransform } from "motion/react";
-import { ArrowRight, MoveRight } from "lucide-react";
+import { MoveRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import React, { useRef } from "react";
 
 // A pinned horizontal-scroll showcase in the "creative panels" style:
@@ -40,9 +39,9 @@ const PANELS = [
   },
 ];
 
-// Track width: intro 100vw + 4 panels x 72vw + closing 100vw = 488vw,
-// so the row travels 388vw while the section is pinned.
-const TRAVEL_VW = 388;
+// Track width: intro 100vw + 4 panels x 72vw = 388vw,
+// so the row travels 288vw while the section is pinned.
+const TRAVEL_VW = 288;
 
 function WordPanel({
   panel,
@@ -86,7 +85,7 @@ const CreativeScroll = () => {
   return (
     <section aria-label="What we do">
       {/* Desktop: pinned horizontal scroll */}
-      <div ref={containerRef} className="relative hidden h-[420vh] lg:block">
+      <div ref={containerRef} className="relative hidden h-[340vh] lg:block">
         <div className="sticky top-0 h-screen overflow-hidden">
           <motion.div style={{ x }} className="flex h-full w-max">
             {/* Intro panel */}
@@ -113,23 +112,6 @@ const CreativeScroll = () => {
               <WordPanel key={panel.word} panel={panel} drift={drift} />
             ))}
 
-            {/* Closing panel */}
-            <div className="flex h-full w-screen flex-none flex-col items-center justify-center bg-primarymain px-6 text-center">
-              <h2 className="text-5xl font-extrabold text-white xl:text-6xl">
-                Let&apos;s build yours.
-              </h2>
-              <p className="mt-4 max-w-md text-base text-white/85">
-                Websites, apps, marketing and design — tell us where you want
-                to go, we&apos;ll build the way there.
-              </p>
-              <Link
-                href="/contact"
-                className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-primarymain transition hover:bg-zinc-100"
-              >
-                Start a project
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
           </motion.div>
         </div>
       </div>
@@ -174,21 +156,6 @@ const CreativeScroll = () => {
               </div>
             </div>
           ))}
-          <div className="flex h-[70vh] w-[88vw] flex-none snap-start flex-col items-center justify-center bg-primarymain px-6 text-center">
-            <h2 className="text-4xl font-extrabold text-white">
-              Let&apos;s build yours.
-            </h2>
-            <p className="mt-3 max-w-xs text-sm text-white/85">
-              Tell us where you want to go, we&apos;ll build the way there.
-            </p>
-            <Link
-              href="/contact"
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-primarymain"
-            >
-              Start a project
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
         </div>
       </div>
     </section>
