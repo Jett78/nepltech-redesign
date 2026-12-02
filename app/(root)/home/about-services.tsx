@@ -101,7 +101,12 @@ const blocks: StickyScrollBlock[] = [
         We offer a wide range of web development services, including website
         design, development, and maintenance. Our team of experienced
         developers is dedicated to providing high-quality work that meets your
-        needs.
+        needs. From business websites and e-commerce stores to custom web
+        applications, we build fast, secure and mobile-friendly products with
+        clean, modern code. Every project is optimized for search engines and
+        performance, so your site loads quickly and ranks better. And with
+        ongoing support and maintenance after launch, your website keeps
+        growing with your business.
       </p>
     ),
   },
@@ -132,7 +137,13 @@ const blocks: StickyScrollBlock[] = [
       <p className="text-sm font-medium leading-[1.8] text-lighttext sm:text-base">
         We offer mobile app development services, including app design,
         development, and maintenance. Our team of experienced developers is
-        dedicated to providing high-quality work that meets your needs.
+        dedicated to providing high-quality work that meets your needs. We
+        design and develop intuitive Android and iOS apps that your customers
+        will love to use every day. From the first wireframe to publishing on
+        the Play Store and App Store, we handle the complete journey for you.
+        Our apps are built for speed, security and smooth performance, even
+        as your user base grows, with regular updates and maintenance so your
+        app always stays current.
       </p>
     ),
   },
@@ -163,7 +174,13 @@ const blocks: StickyScrollBlock[] = [
       <p className="text-sm font-medium leading-[1.8] text-lighttext sm:text-base">
         We offer digital marketing services, including SEO, PPC, social media
         marketing, and content creation. Our team of experienced marketers is
-        dedicated to providing high-quality work that meets your needs.
+        dedicated to providing high-quality work that meets your needs. We
+        help your brand get found by the right people at the right time,
+        turning visitors into loyal customers. With data-driven campaigns and
+        clear monthly reporting, you always know exactly what your budget is
+        doing. From startups to established companies, we create strategies
+        that fit your goals — bringing you more traffic, more leads and more
+        sales.
       </p>
     ),
   },
@@ -193,7 +210,13 @@ const blocks: StickyScrollBlock[] = [
         Elevate your brand with our graphic design service, delivering
         captivating visuals that leave a lasting impression on your audience.
         From stunning logos and eye-catching social media graphics to
-        professional marketing materials.
+        professional marketing materials. Our designers blend creativity with
+        strategy, so every visual not only looks beautiful but also speaks
+        your brand's language. We design for both digital and print — from
+        business cards and brochures to complete brand identity packages.
+        Every design is delivered in high quality, ready to use across all
+        your platforms, so your brand looks consistent and professional
+        everywhere it appears.
       </p>
     ),
   },
