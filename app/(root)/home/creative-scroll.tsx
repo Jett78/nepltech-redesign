@@ -89,23 +89,51 @@ const CreativeScroll = () => {
         <div className="sticky top-0 h-screen overflow-hidden">
           <motion.div style={{ x }} className="flex h-full w-max">
             {/* Intro panel */}
-            <div className="relative flex h-full w-screen flex-none flex-col justify-center bg-[#0B2E5C] px-10 xl:px-24">
-              <p className="text-sm font-bold uppercase tracking-[0.3em] text-red-300">
-                What we do
-              </p>
-              <h2 className="mt-5 max-w-3xl text-5xl font-extrabold leading-[1.05] text-white xl:text-6xl">
-                Four crafts.
-                <br />
-                One team.
-              </h2>
-              <p className="mt-5 max-w-md text-base leading-relaxed text-white/70">
-                Everything your brand needs to go digital — designed, built
-                and marketed under one roof in Kathmandu.
-              </p>
-              <p className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-white/80">
-                Keep scrolling
-                <MoveRight className="h-4 w-4 animate-pulse" />
-              </p>
+            <div className="relative grid h-full w-screen flex-none grid-cols-2 items-center gap-14 bg-[#0B2E5C] px-10 xl:px-24">
+              <div>
+                <p className="text-sm font-bold uppercase tracking-[0.3em] text-red-300">
+                  What we do
+                </p>
+                <h2 className="mt-5 max-w-3xl text-5xl font-extrabold leading-[1.05] text-white xl:text-6xl">
+                  Four crafts.
+                  <br />
+                  One team.
+                </h2>
+                <p className="mt-5 max-w-md text-base leading-relaxed text-white/70">
+                  Everything your brand needs to go digital — designed, built
+                  and marketed under one roof in Kathmandu.
+                </p>
+                <p className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-white/80">
+                  Keep scrolling
+                  <MoveRight className="h-4 w-4 animate-pulse" />
+                </p>
+              </div>
+              <div className="relative h-[62vh]">
+                <span className="absolute -right-4 -top-4 h-full w-full rounded-3xl border-2 border-white/25" />
+                <Image
+                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1400&auto=format&fit=crop"
+                  alt="Nepal Tech team collaborating"
+                  fill
+                  className="rounded-3xl object-cover"
+                  sizes="45vw"
+                />
+                <span className="absolute -left-7 top-10 rounded-2xl bg-white px-4 py-3 shadow-[0_18px_44px_rgba(8,42,92,0.35)]">
+                  <span className="block text-lg font-extrabold leading-none text-[#0B2E5C]">
+                    1,200+
+                  </span>
+                  <span className="mt-1 block text-[11px] font-medium text-zinc-500">
+                    Completed Projects
+                  </span>
+                </span>
+                <span className="absolute -right-5 bottom-10 rounded-2xl bg-white px-4 py-3 shadow-[0_18px_44px_rgba(8,42,92,0.35)]">
+                  <span className="block text-lg font-extrabold leading-none text-[#0B2E5C]">
+                    200+
+                  </span>
+                  <span className="mt-1 block text-[11px] font-medium text-zinc-500">
+                    Satisfied Clients
+                  </span>
+                </span>
+              </div>
             </div>
 
             {PANELS.map((panel) => (
