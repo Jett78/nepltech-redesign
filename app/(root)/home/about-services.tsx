@@ -212,7 +212,7 @@ const blocks: StickyScrollBlock[] = [
         From stunning logos and eye-catching social media graphics to
         professional marketing materials. Our designers blend creativity with
         strategy, so every visual not only looks beautiful but also speaks
-        your brand's language. We design for both digital and print — from
+        your brand&apos;s language. We design for both digital and print — from
         business cards and brochures to complete brand identity packages.
         Every design is delivered in high quality, ready to use across all
         your platforms, so your brand looks consistent and professional
