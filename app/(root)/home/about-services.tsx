@@ -69,14 +69,14 @@ const blocks: StickyScrollBlock[] = [
           <PrimaryButton title="Know More" href="/about" />
         </div>
         <p className="mt-10 hidden items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-zinc-400 lg:flex">
-          Keep scrolling — our services
+          Keep scrolling — how we work
           <span className="inline-block animate-bounce">↓</span>
         </p>
       </div>
     ),
   },
   {
-    eyebrow: "Our Services",
+    eyebrow: "How We Work",
     title: (
       <>
         Web <span className="text-primarymain">Development</span>
@@ -111,7 +111,7 @@ const blocks: StickyScrollBlock[] = [
     ),
   },
   {
-    eyebrow: "Our Services",
+    eyebrow: "How We Work",
     title: (
       <>
         Mobile App <span className="text-primarymain">Development</span>
@@ -148,7 +148,7 @@ const blocks: StickyScrollBlock[] = [
     ),
   },
   {
-    eyebrow: "Our Services",
+    eyebrow: "How We Work",
     title: (
       <>
         Digital <span className="text-primarymain">Marketing</span>
@@ -185,7 +185,7 @@ const blocks: StickyScrollBlock[] = [
     ),
   },
   {
-    eyebrow: "Our Services",
+    eyebrow: "How We Work",
     title: (
       <>
         Graphic <span className="text-primarymain">Design</span>
