@@ -1,49 +1,47 @@
 import { Blog } from "@/types/blogs";
-import { Icon } from "@iconify/react";
+import { ArrowRight, CalendarDays } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+
+const excerptOf = (html: string, length: number) => {
+  const text = html.replace(/<[^>]*>/g, "").trim();
+  return text.length > length ? `${text.slice(0, length).trim()}…` : text;
+};
 
 const BlogsCard = ({ item }: { item: Blog }) => {
   return (
     <Link
       href={`/blogs/${item.slug}`}
-      className="relative group cursor-pointer block"
+      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-colors duration-300 hover:border-secondarymain/50"
     >
-      <figure className="overflow-hidden rounded-md">
+      <figure className="relative aspect-[16/10] overflow-hidden">
         <Image
           src={item.image}
-          alt="avatar"
-          width={1000}
-          height={1000}
+          alt={item.title}
+          fill
           loading="lazy"
-          className="md:h-80 h-60 object-cover   brightness-50 group-hover:brightness-75 group-hover:scale-110 ease-in-out duration-300 w-full"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         />
       </figure>
-      <div className="w-[90%] absolute inset-4 flex flex-col justify-between h-[calc(100%-2rem)]">
-        <div className="space-y-2 md:space-y-4">
-          <p className="sm:text-sm text-xs font-medium text-white">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        {item.date && (
+          <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-secondarymain">
+            <CalendarDays className="h-3.5 w-3.5" />
             {item.date}
           </p>
-          <h2 className="font-semibold text-white group-hover:underline sm:text-lg text-sm line-clamp-2">
-            {item.title}
-          </h2>
-        </div>
-
-        <button
-          name="read-more"
-          className="text-white font-medium sm:text-sm text-xs hover:scale-105 ease-in-out duration-200 flex items-center gap-2 cursor-pointer mt-auto"
-        >
-          <span className="p-1 text-black rounded-full bg-white">
-            <Icon
-              icon="stash:arrow-up-duotone"
-              width="14"
-              height="14"
-              className="rotate-45 group-hover:rotate-90 ease-in-out duration-300"
-            />
-          </span>
+        )}
+        <h3 className="mt-2.5 line-clamp-2 text-lg font-bold leading-snug text-[#0B2E5C] transition-colors group-hover:text-secondarymain">
+          {item.title}
+        </h3>
+        <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-lighttext">
+          {excerptOf(item.description, 180)}
+        </p>
+        <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-primarymain">
           Read More
-        </button>
+          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+        </span>
       </div>
     </Link>
   );
