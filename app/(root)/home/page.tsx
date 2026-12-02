@@ -22,9 +22,9 @@ const Homemain = () => {
           <Brands />
           <Faq />
         </div>
+        <Cta />
         <Testimonials />
 
-        <Cta />
       </div>
     </div>
   );

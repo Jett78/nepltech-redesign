@@ -49,8 +49,8 @@ const RecentWorksSwap = ({ portfolio }: { portfolio: Portfolio[] }) => {
         {portfolio.length > 0 ? (
           <CardSwap
             items={items}
-            width={460}
-            height={340}
+            width={500}
+            height={350}
             cardDistance={60}
             verticalDistance={70}
             depth={90}
