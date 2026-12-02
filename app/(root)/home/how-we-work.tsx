@@ -55,7 +55,7 @@ const HowWeWork = () => {
   });
 
   return (
-    <section className="mx-auto w-full max-w-7xl mx-4">
+    <section className="mx-auto w-full max-w-7xl px-5 sm:px-8">
       <span className="inline-flex items-center gap-2 rounded-full bg-secondarymain/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-secondarymain">
         <span className="h-1.5 w-1.5 rounded-full bg-primarymain" />
         How We Work
@@ -111,16 +111,16 @@ const HowWeWork = () => {
               <h3 className="mt-1 text-2xl font-extrabold text-[#0B2E5C] md:hidden">
                 {step.title}
               </h3>
-              <p className="mt-1 w-full text-base leading-[1.8] text-lighttext md:mt-0">
+              <p className="mt-1 max-w-3xl text-base leading-[1.8] text-lighttext md:mt-0">
                 {step.body}
               </p>
-              <div className="relative mt-6 aspect-[16/9] w-full  overflow-hidden rounded-2xl">
+              <div className="relative mt-6 aspect-[16/9] w-full max-w-3xl overflow-hidden rounded-2xl">
                 <Image
                   src={step.image}
                   alt={step.imageAlt}
                   fill
                   className="object-cover"
-                  sizes="(max-width: 768px) 90vw, 640px"
+                  sizes="(max-width: 768px) 90vw, 768px"
                 />
               </div>
             </div>
