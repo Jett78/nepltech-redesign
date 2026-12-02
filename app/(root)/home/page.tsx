@@ -3,7 +3,6 @@ import Brands from "./brands";
 import Cta from "./cta";
 import CountStats from "../about/count-stats";
 import RecentPortfolio from "./recent-portfolio";
-import Process from "./process";
 import Hero from "./hero";
 import AboutServices from "./about-services";
 import Faq from "./faq";
@@ -17,7 +16,6 @@ const Homemain = () => {
         <AboutServices />
         <CountStats />
         <RecentPortfolio />
-        <Process />
         <div>
           <Brands />
           <Faq />
