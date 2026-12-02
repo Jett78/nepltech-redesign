@@ -55,7 +55,7 @@ function WordPanel({
     <div
       className={`relative h-full w-[72vw] flex-none overflow-hidden ${panel.tint}`}
     >
-      <span className="absolute inset-x-0 top-1/2 -translate-y-[110%] whitespace-nowrap text-center text-[10.5vw] font-black uppercase leading-none tracking-tight text-zinc-900">
+      <span className="absolute inset-x-0 top-1/2 -translate-y-[195%] whitespace-nowrap text-center text-[10.5vw] font-black uppercase leading-none tracking-tight text-zinc-900">
         {panel.word}
       </span>
       <motion.div
@@ -160,7 +160,7 @@ const CreativeScroll = () => {
               key={panel.word}
               className={`relative h-[70vh] w-[85vw] flex-none snap-start overflow-hidden ${panel.tint}`}
             >
-              <span className="absolute inset-x-0 top-[16%] whitespace-nowrap text-center text-[13vw] font-black uppercase leading-none tracking-tight text-zinc-900">
+              <span className="absolute inset-x-0 top-[9%] whitespace-nowrap text-center text-[13vw] font-black uppercase leading-none tracking-tight text-zinc-900">
                 {panel.word}
               </span>
               <div className="absolute bottom-0 left-1/2 h-[68%] w-[62%] -translate-x-1/2">
