@@ -12,7 +12,7 @@ const RecentPortfolio = async () => {
     portfolio = [];
   }
   return (
-    <div className="max-w-7xl xl:mx-auto mx-4 py-8">
+    <div className="max-w-7xl xl:mx-auto mx-4 ">
       <RecentWorksSwap portfolio={portfolio} />
     </div>
   );

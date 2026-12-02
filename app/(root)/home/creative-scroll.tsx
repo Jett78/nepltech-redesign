@@ -17,14 +17,14 @@ const PANELS = [
     imageAlt: "Developer building a website",
   },
   {
-    word: "MOBILE",
+    word: "MOBILE APP",
     tint: "bg-[#FDE3E5]",
     image:
       "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=1200&auto=format&fit=crop",
     imageAlt: "Mobile app on a phone",
   },
   {
-    word: "MARKETING",
+    word: "DIGITAL MARKETING",
     tint: "bg-[#FCEFC7]",
     image:
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop",
@@ -54,7 +54,7 @@ function WordPanel({
     <div
       className={`relative h-full w-[72vw] flex-none overflow-hidden ${panel.tint}`}
     >
-      <span className="absolute inset-x-0 top-1/2 -translate-y-[152%] whitespace-nowrap text-center text-[10.5vw] font-black uppercase leading-none tracking-tight text-zinc-900">
+      <span className="absolute inset-x-0 top-1/2 -translate-y-[220%] whitespace-nowrap text-center text-[6.8vw] font-black uppercase leading-none tracking-tight text-zinc-900">
         {panel.word}
       </span>
       <motion.div
