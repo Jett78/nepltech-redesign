@@ -160,7 +160,7 @@ const Hero = () => {
               width={1024}
               height={1024}
               priority
-              className="h-auto w-full object-contain drop-shadow-2xl"
+              className="h-auto w-full animate-bounce object-contain drop-shadow-2xl [animation-duration:2.5s]"
             />
 
             {/* Floating pill stack — joined by a dotted line */}
