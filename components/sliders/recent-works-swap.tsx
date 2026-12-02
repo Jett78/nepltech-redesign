@@ -45,7 +45,7 @@ const RecentWorksSwap = ({ portfolio }: { portfolio: Portfolio[] }) => {
       </div>
 
       {/* Right — card swap stack */}
-      <div className="relative h-[480px] sm:h-[540px] lg:h-[600px]">
+      <div className="relative h-[350px] sm:h-[540px] lg:h-[550px]">
         {portfolio.length > 0 ? (
           <CardSwap
             items={items}

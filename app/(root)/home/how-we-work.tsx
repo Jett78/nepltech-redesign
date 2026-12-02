@@ -89,7 +89,7 @@ const HowWeWork = () => {
                 <p className="text-sm font-extrabold tracking-[0.2em] text-primarymain">
                   STEP {String(i + 1).padStart(2, "0")}
                 </p>
-                <h3 className="mt-2 text-2xl font-extrabold leading-tight uppercase text-[#0B2E5C]">
+                <h3 className="mt-2 text-2xl font-extrabold leading-tight  text-[#0B2E5C]">
                   {step.title}
                 </h3>
               </div>

@@ -111,7 +111,7 @@ const Hero = () => {
           {/* Features as chips on smaller screens (the pill stack takes over on lg) */}
           <motion.div
             variants={itemVariantsX}
-            className="mt-10 flex flex-wrap justify-center gap-2.5 md:justify-start lg:hidden"
+            className="mt-10 sm:flex hidden flex-wrap justify-center gap-2.5 md:justify-start lg:hidden "
           >
             {heroFeatures.map((feature) => (
               <span

@@ -75,21 +75,21 @@ const Header = () => {
           />
         </Link>
 
-        <nav className="sm:flex hidden items-center lg:gap-10 md:gap-8 gap-6  overflow-hidden">
+        <nav className="sm:flex hidden items-center lg:gap-10 md:gap-6 gap-4  overflow-hidden">
           {navdata.map((item, index) => (
             <div key={index}>
               <Link href={item.path} className="group relative ">
                 <span
                   className={`${
                     item.path === pathname ? "text-secondarymain " : ""
-                  } font-medium text-sm block transition-transform duration-300 group-hover:-translate-y-full`}
+                  } font-medium lg:text-sm text-xs block transition-transform duration-300 group-hover:-translate-y-full`}
                 >
                   {item.name}
                 </span>
                 <span
                   className={`${
                     item.path === pathname ? "text-secondarymain " : ""
-                  } font-medium text-sm absolute top-full left-0 transition-transform duration-300 group-hover:-translate-y-full`}
+                  } font-medium lg:text-sm text-xs absolute top-full left-0 transition-transform duration-300 group-hover:-translate-y-full`}
                 >
                   {item.name}
                 </span>
@@ -172,7 +172,7 @@ const Header = () => {
 
         <Link
           href="/contact"
-          className="hidden items-center gap-2 rounded-md bg-primarymain px-4 py-2.5 text-xs font-semibold tracking-wide text-white transition hover:bg-secondarymain sm:inline-flex"
+          className="hidden items-center gap-2 rounded-md bg-primarymain px-2 lg:px-4 py-2.5 whitespace-nowrap text-xs font-semibold tracking-wide text-white transition hover:bg-secondarymain sm:inline-flex"
         >
           LET’S TALK
           <svg
