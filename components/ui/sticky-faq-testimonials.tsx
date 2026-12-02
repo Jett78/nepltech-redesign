@@ -39,7 +39,7 @@ function StickyTestimonial({
       style={{ opacity: isFirst ? undefined : opacity, scale, y }}
       className="absolute inset-0 flex items-center justify-center px-4"
     >
-      <div className="w-full max-w-2xl">
+      <div className="w-full max-w-2xl [@media(max-height:860px)]:scale-[0.85]">
         <TestimonialCard item={item} />
       </div>
     </motion.div>
@@ -80,7 +80,7 @@ const StickyFaqTestimonials = ({
                   strategies.
                 </p>
               </div>
-              <div className="max-h-[42vh] overflow-y-auto pr-2">
+              <div>
                 <Accordion
                   type="single"
                   collapsible
@@ -89,7 +89,7 @@ const StickyFaqTestimonials = ({
                 >
                   {agencyFAQs.map((item) => (
                     <AccordionItem key={item.id} value={item.id}>
-                      <AccordionTrigger className="cursor-pointer text-sm font-semibold text-black/90 sm:text-base">
+                      <AccordionTrigger className="cursor-pointer py-3 text-sm font-semibold text-black/90">
                         {item.title}
                       </AccordionTrigger>
                       <AccordionContent className="flex w-full flex-col gap-4">
@@ -109,12 +109,12 @@ const StickyFaqTestimonials = ({
             </section>
 
             {/* Testimonials — cross-fade with scroll, like the sticky hero images */}
-            <section className="relative mt-4 min-h-0 flex-1">
-              <h2 className="pt-2 text-center text-3xl font-extrabold tracking-tight text-[#0B2E5C] sm:text-4xl">
+            <section className="relative mt-2 flex min-h-0 flex-1 flex-col">
+              <h2 className="flex-none pt-1 text-center text-2xl font-extrabold tracking-tight text-[#0B2E5C] sm:text-3xl">
                 What Our {""}
                 <span className="text-primarymain">Clients</span> Have to Say
               </h2>
-              <div className="relative h-full">
+              <div className="relative min-h-0 flex-1">
                 {testimonials.length > 0 ? (
                   testimonials.map((item, index) => (
                     <StickyTestimonial
