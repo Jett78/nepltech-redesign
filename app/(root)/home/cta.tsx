@@ -7,15 +7,15 @@ import Link from "next/link";
 
 const Cta = () => {
   return (
-    <section className="bg-gradient-to-br from-[#0B2E5C] via-secondarymain to-[#0B2E5C] px-4 py-16 sm:px-6 md:py-20 lg:px-8">
+    <section className="px-4 py-16 sm:px-6 md:py-20 lg:px-8">
       <motion.div
         variants={containerVariants}
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.2 }}
-        className="mx-auto max-w-7xl rounded-[2rem] border border-white/30 bg-white/15 p-1 shadow-xs"
+        className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-zinc-200 bg-white"
       >
-        <div className="grid overflow-hidden rounded-[1.6rem] bg-white md:grid-cols-2">
+        <div className="grid md:grid-cols-2">
           {/* Text column */}
           <div className="flex flex-col justify-center p-8 sm:p-12 lg:p-14">
             <motion.p
@@ -27,7 +27,7 @@ const Cta = () => {
 
             <motion.h2
               variants={itemVariantsY}
-              className="mt-3 text-3xl font-extrabold leading-[1.15] tracking-tight text-gray-800 sm:text-4xl"
+              className="mt-3 text-3xl font-extrabold leading-[1.15] tracking-tight text-[#0B2E5C] sm:text-4xl"
             >
               Ready to Build Your Next Digital Product?
             </motion.h2>
@@ -52,7 +52,7 @@ const Cta = () => {
               </Link>
               <Link
                 href="tel:015922332"
-                className="inline-flex items-center justify-center rounded-lg border border-zinc-200 bg-white px-7 py-3.5 text-sm font-semibold text-gray-800 transition hover:bg-zinc-50"
+                className="inline-flex items-center justify-center rounded-lg border border-zinc-200 bg-white px-7 py-3.5 text-sm font-semibold text-[#0B2E5C] transition hover:bg-zinc-50"
               >
                 01-5922332
               </Link>
