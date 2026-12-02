@@ -64,7 +64,7 @@ const Faq = () => {
 
 export default Faq;
 
-export const agencyFAQs = [
+const agencyFAQs = [
   {
     id: "services",
     title: "Our Digital Marketing Services",
