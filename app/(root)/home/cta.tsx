@@ -7,13 +7,13 @@ import Link from "next/link";
 
 const Cta = () => {
   return (
-    <section className=" px-4 py-16 sm:px-6 md:py-20 lg:px-8">
+    <section className="bg-gradient-to-br from-[#0B2E5C] via-secondarymain to-[#0B2E5C] px-4 py-16 sm:px-6 md:py-20 lg:px-8">
       <motion.div
         variants={containerVariants}
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.2 }}
-        className="mx-auto max-w-7xl rounded-[2rem] border border-white/30 bg-secondarymain/20 p-1 shadow-xs"
+        className="mx-auto max-w-7xl rounded-[2rem] border border-white/30 bg-white/15 p-1 shadow-xs"
       >
         <div className="grid overflow-hidden rounded-[1.6rem] bg-white md:grid-cols-2">
           {/* Text column */}
