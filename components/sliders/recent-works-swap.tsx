@@ -16,7 +16,6 @@ const RecentWorksSwap = ({ portfolio }: { portfolio: Portfolio[] }) => {
   }));
 
   const handleCardClick = (index: number) => {
-    if (index !== frontRef.current) return;
     const link = portfolio[index]?.projectLink;
     if (link) window.open(link, "_blank", "noopener,noreferrer");
   };
@@ -56,7 +55,7 @@ const RecentWorksSwap = ({ portfolio }: { portfolio: Portfolio[] }) => {
             verticalDistance={70}
             depth={90}
             skewAmount={6}
-            visibleCards={4}
+            visibleCards={5}
             cardRadius={18}
             delay={4000}
             speed={1}
