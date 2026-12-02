@@ -1,14 +1,8 @@
 "use client";
 import PrimaryButton from "@/components/button/primary-button";
 import StickyScroll, { StickyScrollBlock } from "@/components/ui/sticky-scroll";
-import {
-  Award,
-  CheckCircle2,
-  ClipboardList,
-  Code2,
-  PenTool,
-  Rocket,
-} from "lucide-react";
+import { Icon } from "@iconify/react";
+import { Award, CheckCircle2 } from "lucide-react";
 import React from "react";
 
 const highlights = [
@@ -75,139 +69,154 @@ const blocks: StickyScrollBlock[] = [
           <PrimaryButton title="Know More" href="/about" />
         </div>
         <p className="mt-10 hidden items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-zinc-400 lg:flex">
-          Keep scrolling — how we work
+          Keep scrolling — our services
           <span className="inline-block animate-bounce">↓</span>
         </p>
       </div>
     ),
   },
   {
-    eyebrow: "How We Work",
+    eyebrow: "Our Services",
     title: (
       <>
-        Planning & <span className="text-primarymain">Discovery</span>
+        Web <span className="text-primarymain">Development</span>
       </>
     ),
     image:
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1170&auto=format&fit=crop",
-    imageAlt: "Planning a project with the client team",
+      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1170&auto=format&fit=crop",
+    imageAlt: "Web development code on a laptop",
     chip: (
       <span className={chipShell}>
         <span
           className="grid h-10 w-10 place-items-center rounded-xl text-white"
           style={{ backgroundColor: "#2ec6ec85" }}
         >
-          <ClipboardList className="h-5 w-5" />
+          <Icon icon="streamline-plump:web" width="20" height="20" />
         </span>
-        <span className="text-sm font-bold text-[#0B2E5C]">
-          Planning & Discovery
-        </span>
+        <span className="text-sm font-bold text-[#0B2E5C]">Web Development</span>
       </span>
     ),
     body: (
       <p className="text-sm font-medium leading-[1.8] text-lighttext sm:text-base">
-        Every project starts with listening. We learn your business, your
-        customers and your goals, research your market and your competitors,
-        and turn it all into a clear plan — scope, sitemap, timeline and
-        cost — agreed with you before any work begins. No guesswork and no
-        hidden surprises later: you know exactly what will be built, what it
-        costs and when it will be ready.
+        We offer a wide range of web development services, including website
+        design, development, and maintenance. Our team of experienced
+        developers is dedicated to providing high-quality work that meets your
+        needs. From business websites and e-commerce stores to custom web
+        applications, we build fast, secure and mobile-friendly products with
+        clean, modern code. Every project is optimized for search engines and
+        performance, so your site loads quickly and ranks better. And with
+        ongoing support and maintenance after launch, your website keeps
+        growing with your business.
       </p>
     ),
   },
   {
-    eyebrow: "How We Work",
+    eyebrow: "Our Services",
     title: (
       <>
-        <span className="text-primarymain">Designing</span>
+        Mobile App <span className="text-primarymain">Development</span>
       </>
     ),
     image:
-      "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=1170&auto=format&fit=crop",
-    imageAlt: "Designer working on interface visuals",
+      "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=1170&auto=format&fit=crop",
+    imageAlt: "Mobile app on a phone",
     chip: (
       <span className={chipShell}>
         <span
           className="grid h-10 w-10 place-items-center rounded-xl text-white"
           style={{ backgroundColor: "#88f02d8d" }}
         >
-          <PenTool className="h-5 w-5" />
+          <Icon icon="radix-icons:mobile" width="20" height="20" />
         </span>
-        <span className="text-sm font-bold text-[#0B2E5C]">Designing</span>
+        <span className="text-sm font-bold text-[#0B2E5C]">
+          Mobile App Development
+        </span>
       </span>
     ),
     body: (
       <p className="text-sm font-medium leading-[1.8] text-lighttext sm:text-base">
-        Next we sketch wireframes and design the full interface in your
-        brand&apos;s colours — every screen, every button, every detail. You
-        review the designs with us and we refine them together until they
-        feel exactly right. Only when you approve the design do we move to
-        building it, so what you see at this stage is what you get at
-        launch.
+        We offer mobile app development services, including app design,
+        development, and maintenance. Our team of experienced developers is
+        dedicated to providing high-quality work that meets your needs. We
+        design and develop intuitive Android and iOS apps that your customers
+        will love to use every day. From the first wireframe to publishing on
+        the Play Store and App Store, we handle the complete journey for you.
+        Our apps are built for speed, security and smooth performance, even
+        as your user base grows, with regular updates and maintenance so your
+        app always stays current.
       </p>
     ),
   },
   {
-    eyebrow: "How We Work",
+    eyebrow: "Our Services",
     title: (
       <>
-        <span className="text-primarymain">Development</span>
+        Digital <span className="text-primarymain">Marketing</span>
       </>
     ),
     image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1170&auto=format&fit=crop",
-    imageAlt: "Developer writing code on a laptop",
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1170&auto=format&fit=crop",
+    imageAlt: "Digital marketing analytics on a laptop",
     chip: (
       <span className={chipShell}>
         <span
           className="grid h-10 w-10 place-items-center rounded-xl text-white"
           style={{ backgroundColor: "#ee2ef58a" }}
         >
-          <Code2 className="h-5 w-5" />
+          <Icon icon="fluent-mdl2:market" width="20" height="20" />
         </span>
-        <span className="text-sm font-bold text-[#0B2E5C]">Development</span>
+        <span className="text-sm font-bold text-[#0B2E5C]">
+          Digital Marketing
+        </span>
       </span>
     ),
     body: (
       <p className="text-sm font-medium leading-[1.8] text-lighttext sm:text-base">
-        Then our developers build it with clean, fast and scalable code.
-        You are never left in the dark: we share regular progress demos as
-        we go, so you can see your product taking shape and give feedback
-        early. Everything is tested across devices and browsers before it
-        ever reaches your customers.
+        We offer digital marketing services, including SEO, PPC, social media
+        marketing, and content creation. Our team of experienced marketers is
+        dedicated to providing high-quality work that meets your needs. We
+        help your brand get found by the right people at the right time,
+        turning visitors into loyal customers. With data-driven campaigns and
+        clear monthly reporting, you always know exactly what your budget is
+        doing. From startups to established companies, we create strategies
+        that fit your goals — bringing you more traffic, more leads and more
+        sales.
       </p>
     ),
   },
   {
-    eyebrow: "How We Work",
+    eyebrow: "Our Services",
     title: (
       <>
-        Launch & <span className="text-primarymain">Support</span>
+        Graphic <span className="text-primarymain">Design</span>
       </>
     ),
     image:
-      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1170&auto=format&fit=crop",
-    imageAlt: "Team celebrating a successful launch",
+      "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=1170&auto=format&fit=crop",
+    imageAlt: "Graphic design workspace",
     chip: (
       <span className={chipShell}>
         <span
           className="grid h-10 w-10 place-items-center rounded-xl text-white"
           style={{ backgroundColor: "#f5c918e2" }}
         >
-          <Rocket className="h-5 w-5" />
+          <Icon icon="iconoir:design-nib" width="20" height="20" />
         </span>
-        <span className="text-sm font-bold text-[#0B2E5C]">
-          Launch & Support
-        </span>
+        <span className="text-sm font-bold text-[#0B2E5C]">Graphic Design</span>
       </span>
     ),
     body: (
       <p className="text-sm font-medium leading-[1.8] text-lighttext sm:text-base">
-        Finally we deploy, double-check everything live and hand the
-        product over to you — with training if you need it. And launch day
-        is not goodbye: we stay with you for updates, fixes, improvements
-        and growth, keeping your product secure, fast and up to date long
-        after it goes live.
+        Elevate your brand with our graphic design service, delivering
+        captivating visuals that leave a lasting impression on your audience.
+        From stunning logos and eye-catching social media graphics to
+        professional marketing materials. Our designers blend creativity with
+        strategy, so every visual not only looks beautiful but also speaks
+        your brand&apos;s language. We design for both digital and print — from
+        business cards and brochures to complete brand identity packages.
+        Every design is delivered in high quality, ready to use across all
+        your platforms, so your brand looks consistent and professional
+        everywhere it appears.
       </p>
     ),
   },

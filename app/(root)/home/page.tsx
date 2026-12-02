@@ -6,6 +6,7 @@ import RecentPortfolio from "./recent-portfolio";
 import Hero from "./hero";
 import CreativeScroll from "./creative-scroll";
 import AboutServices from "./about-services";
+import HowWeWork from "./how-we-work";
 import Faq from "./faq";
 import Testimonials from "./testimonials";
 
@@ -16,6 +17,7 @@ const Homemain = () => {
       <CreativeScroll />
       <div className="lg:space-y-20 md:space-y-16 space-y-10 md:mt-12 mt-8">
         <AboutServices />
+        <HowWeWork />
         <CountStats />
         <RecentPortfolio />
         <div>
