@@ -1,4 +1,4 @@
-import TestimonialStagger from "@/components/sliders/testimonial-stagger";
+import TestimonialSlider from "@/components/sliders/testimonial-slider";
 import { MESSAGES } from "@/constants/messages";
 import { testimonialService } from "@/services/testimonial-service";
 import { Testimonial } from "@/types/testimonial";
@@ -23,7 +23,7 @@ const Testimonials = async () => {
         </p>
       </div>
 
-      <TestimonialStagger testimonial={testimonial} />
+      <TestimonialSlider testimonial={testimonial} />
     </div>
   );
 };
