@@ -13,7 +13,7 @@ type Step = {
 
 const steps: Step[] = [
   {
-    title: "Planning & Discovery",
+    title: "Planning",
     body: "Every project starts with listening. We learn your business, your customers and your goals, research your market and your competitors, and turn it all into a clear plan — scope, sitemap, timeline and cost — agreed with you upfront, so there are no surprises later.",
     image:
       "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1400&auto=format&fit=crop",
@@ -34,7 +34,7 @@ const steps: Step[] = [
     imageAlt: "Developing the product with clean code",
   },
   {
-    title: "Launch & Support",
+    title: "Launch/Support",
     body: "Finally we deploy, double-check everything live and hand the product over to you — with training if you need it. And launch day is not goodbye: we stay available for updates, improvements and support as your business grows.",
     image:
       "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1400&auto=format&fit=crop",
@@ -89,7 +89,7 @@ const HowWeWork = () => {
                 <p className="text-sm font-extrabold tracking-[0.2em] text-primarymain">
                   STEP {String(i + 1).padStart(2, "0")}
                 </p>
-                <h3 className="mt-2 text-3xl font-extrabold leading-tight text-[#0B2E5C]">
+                <h3 className="mt-2 text-2xl font-extrabold leading-tight uppercase text-[#0B2E5C]">
                   {step.title}
                 </h3>
               </div>

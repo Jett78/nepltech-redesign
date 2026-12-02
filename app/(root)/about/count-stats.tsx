@@ -14,7 +14,7 @@ const CountStats = () => {
       <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border-[30px] border-white/5" />
       <div className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full border-[36px] border-white/5" />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-16 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-24 lg:px-8">
         <motion.div
           variants={containerVariants}
           initial="hidden"

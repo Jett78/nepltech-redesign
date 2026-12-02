@@ -34,7 +34,7 @@ const RecentWorksSwap = ({ portfolio }: { portfolio: Portfolio[] }) => {
           <span className="h-1.5 w-12 rounded-full bg-secondarymain" />
           <span className="h-1.5 w-5 rounded-full bg-primarymain" />
         </span>
-        <p className="mx-auto mt-4 max-w-md text-sm font-medium leading-relaxed text-lighttext lg:mx-0">
+        <p className="mx-auto mt-4 max-w-md text-base font-medium leading-relaxed text-lighttext lg:mx-0">
           A look at some of the websites, apps and brands we have recently
           designed and built for our clients. Drag or fling the front card,
           or click a card behind to bring it forward.
