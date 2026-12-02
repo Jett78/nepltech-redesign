@@ -56,7 +56,7 @@ export const metadata = {
 
 const page = () => {
   return (
-    <div className="lg:mt-32  mt-26 md:space-y-20 space-y-10">
+    <div className="  mt-20 md:space-y-20 space-y-10">
       <CompanyStory />
       <Cta />
     </div>

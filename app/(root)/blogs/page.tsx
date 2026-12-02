@@ -1,6 +1,5 @@
 import Image from "next/image";
 import React from "react";
-import Cta from "../home/cta";
 import { ArrowRight, CalendarDays, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { Blog } from "@/types/blogs";
@@ -88,7 +87,7 @@ const page = async () => {
             <span className="h-1.5 w-1.5 rounded-full bg-primarymain" />
             Our Blogs
           </span>
-          <h1 className="mt-5 text-4xl font-extrabold text-[#0B2E5C] sm:text-5xl">
+          <h1 className="mt-5 text-3xl font-extrabold text-[#0B2E5C] sm:text-4xl">
             Trending Tech <span className="text-primarymain">Blogs</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-lighttext">
@@ -130,7 +129,7 @@ const page = async () => {
                       {featured.date}
                     </p>
                   )}
-                  <h2 className="mt-3 line-clamp-3 text-2xl font-extrabold leading-snug text-[#0B2E5C] transition-colors group-hover:text-secondarymain sm:text-3xl">
+                  <h2 className="mt-3 line-clamp-3 text-xl font-extrabold leading-snug text-black transition-colors group-hover:text-secondarymain sm:text-2xl">
                     {featured.title}
                   </h2>
                   <p className="mt-3 line-clamp-3 leading-relaxed text-lighttext">
@@ -147,7 +146,7 @@ const page = async () => {
             {/* All posts */}
             {rest.length > 0 && (
               <div className="my-16">
-                <h2 className="text-3xl font-extrabold text-[#0B2E5C] sm:text-4xl">
+                <h2 className="text-2xl font-extrabold text-[#0B2E5C] sm:text-3xl">
                   Latest <span className="text-primarymain">Articles</span>
                 </h2>
                 <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -160,7 +159,6 @@ const page = async () => {
           </>
         )}
       </section>
-      <Cta />
     </main>
   );
 };
