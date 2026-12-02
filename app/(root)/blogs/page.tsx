@@ -79,7 +79,7 @@ const page = async () => {
   const rest = blogs.slice(1);
 
   return (
-    <main className="lg:mt-32 mt-26">
+    <main className=" mt-32">
       <section className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Page header */}
         <div className="pt-4 text-center">
@@ -129,7 +129,7 @@ const page = async () => {
                       {featured.date}
                     </p>
                   )}
-                  <h2 className="mt-3 line-clamp-3 text-xl font-extrabold leading-snug text-black transition-colors group-hover:text-secondarymain sm:text-2xl">
+                  <h2 className="mt-3 line-clamp-3 text-lg font-semibold leading-snug text-black transition-colors group-hover:text-secondarymain sm:text-xl">
                     {featured.title}
                   </h2>
                   <p className="mt-3 line-clamp-3 leading-relaxed text-lighttext">

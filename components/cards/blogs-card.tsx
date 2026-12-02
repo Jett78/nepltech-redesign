@@ -32,7 +32,7 @@ const BlogsCard = ({ item }: { item: Blog }) => {
             {item.date}
           </p>
         )}
-        <h3 className="mt-2.5 line-clamp-2 text-lg font-bold leading-snug text-black transition-colors group-hover:text-secondarymain">
+        <h3 className="mt-2.5 line-clamp-2 text-base font-semibold leading-snug text-black transition-colors group-hover:text-secondarymain">
           {item.title}
         </h3>
         <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-lighttext">
