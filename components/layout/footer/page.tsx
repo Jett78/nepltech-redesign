@@ -37,7 +37,7 @@ const Footer = () => {
                   href={item.path}
                   target="_blank"
                   aria-label={item.name}
-                  className="grid h-10 w-10 place-items-center rounded-xl border border-zinc-200 bg-white text-zinc-500 transition hover:border-primarymain hover:bg-primarymain hover:text-white"
+                  className="grid h-10 w-10 place-items-center rounded-xl border border-zinc-200 bg-white transition hover:scale-105 hover:border-zinc-300 hover:bg-zinc-50"
                 >
                   {item.icon}
                 </Link>
@@ -197,24 +197,24 @@ const connectdata = [
   {
     name: "Facebook",
     path: "https://www.facebook.com/nepaltechinnov/ ",
-    icon: <Icon icon="simple-icons:facebook" width="24" height="24" />,
+    icon: <Icon icon="logos:facebook" width="24" height="24" />,
   },
   {
     name: "Instagram",
     path: "https://www.instagram.com/nepaltechinnov ",
 
-    icon: <Icon icon="iconoir:instagram" width="24" height="24" />,
+    icon: <Icon icon="logos:instagram-icon" width="24" height="24" />,
   },
   {
     name: "LinkedIn",
     path: "https://www.linkedin.com/company/100920011 ",
 
-    icon: <Icon icon="circum:linkedin" width="24" height="24" />,
+    icon: <Icon icon="logos:linkedin-icon" width="24" height="24" />,
   },
   {
     name: "Whatsapp",
     path: "https://wa.me/9703808520",
 
-    icon: <Icon icon="mdi:whatsapp" width="24" height="24" />,
+    icon: <Icon icon="logos:whatsapp-icon" width="24" height="24" />,
   },
 ];
