@@ -7,6 +7,17 @@
   --color-primarymain: #D71F2B;
   --color-secondarymain: #164B9F;
   --color-lighttext: #71717B;
+  --animate-gentle-bounce: gentle-bounce 2.5s ease-in-out infinite;
+}
+
+@keyframes gentle-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
 }
 
 body {
