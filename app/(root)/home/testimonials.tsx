@@ -14,7 +14,7 @@ const Testimonials = async () => {
   return (
     <div className="max-w-7xl xl:mx-auto mx-4">
       <div className="flex flex-col justify-center items-center">
-        <h2 className="text-center text-3xl font-extrabold tracking-tight text-[#0B2E5C] sm:text-4xl">
+        <h2 className="text-center text-3xl font-extrabold tracking-tight text-gray-800 sm:text-4xl">
           What Our {""}
           <span className="text-primarymain  ">Clients</span> Have to Say
         </h2>

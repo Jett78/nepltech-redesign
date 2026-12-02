@@ -84,7 +84,7 @@ const CompanyStory = () => {
           <span className="inline-block rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-secondarymain">
             Who We Are
           </span>
-          <h2 className="text-3xl font-extrabold leading-[1.2] tracking-tight text-[#0B2E5C] sm:text-4xl">
+          <h2 className="text-3xl font-extrabold leading-[1.2] tracking-tight text-gray-800 sm:text-4xl">
             Innovators, Strategists &{" "}
             <span className="text-primarymain">Problem-Solvers</span>
           </h2>
@@ -121,7 +121,7 @@ const CompanyStory = () => {
               <Award className="h-5 w-5" />
             </span>
             <span>
-              <span className="block text-sm font-bold leading-tight text-[#0B2E5C]">
+              <span className="block text-sm font-bold leading-tight text-gray-800">
                 4+ Years
               </span>
               <span className="block text-xs text-zinc-500">
@@ -140,7 +140,7 @@ const CompanyStory = () => {
           <span className="inline-block rounded-full bg-primarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-primarymain">
             What Drives Us
           </span>
-          <h2 className="mt-5 text-3xl font-extrabold text-[#0B2E5C] sm:text-4xl">
+          <h2 className="mt-5 text-3xl font-extrabold text-gray-800 sm:text-4xl">
             Our Mission & <span className="text-primarymain">Vision</span>
           </h2>
         </motion.div>
@@ -153,7 +153,7 @@ const CompanyStory = () => {
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-secondarymain text-white">
               <Target className="h-6 w-6" />
             </span>
-            <h3 className="mt-5 text-2xl font-extrabold text-[#0B2E5C]">
+            <h3 className="mt-5 text-2xl font-extrabold text-gray-800">
               Our Mission
             </h3>
             <p className="mt-3 text-sm font-medium leading-[1.8] text-lighttext sm:text-base">
@@ -173,7 +173,7 @@ const CompanyStory = () => {
               {missionPoints.map((item) => (
                 <li
                   key={item}
-                  className="flex items-center gap-2.5 text-sm font-semibold text-[#0B2E5C]"
+                  className="flex items-center gap-2.5 text-sm font-semibold text-gray-800"
                 >
                   <CheckCircle2 className="h-5 w-5 flex-none text-primarymain" />
                   {item}
@@ -189,7 +189,7 @@ const CompanyStory = () => {
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-primarymain text-white">
               <Eye className="h-6 w-6" />
             </span>
-            <h3 className="mt-5 text-2xl font-extrabold text-[#0B2E5C]">
+            <h3 className="mt-5 text-2xl font-extrabold text-gray-800">
               Our Vision
             </h3>
             <p className="mt-3 text-sm font-medium leading-[1.8] text-lighttext sm:text-base">
@@ -214,7 +214,7 @@ const CompanyStory = () => {
           <span className="inline-block rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-secondarymain">
             Core Values
           </span>
-          <h2 className="mt-5 text-3xl font-extrabold text-[#0B2E5C] sm:text-4xl">
+          <h2 className="mt-5 text-3xl font-extrabold text-gray-800 sm:text-4xl">
             How We Work, <span className="text-primarymain">Every Day</span>
           </h2>
         </motion.div>
@@ -238,7 +238,7 @@ const CompanyStory = () => {
               >
                 <value.icon className="h-6 w-6" />
               </span>
-              <h3 className="mt-4 text-lg font-bold text-[#0B2E5C]">
+              <h3 className="mt-4 text-lg font-bold text-gray-800">
                 {value.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-lighttext">

@@ -20,7 +20,7 @@ const blocks: StickyScrollBlock[] = [
     eyebrow: "About Us",
     title: (
       <>
-        Building Digital <span className="text-primarymain">Solutions</span>{" "}
+        Building Digital <span className="text-gray-800">Solutions</span>{" "}
         That Matter
       </>
     ),
@@ -29,11 +29,11 @@ const blocks: StickyScrollBlock[] = [
     imageAlt: "Nepal Tech Innovations team at work",
     chip: (
       <span className={chipShell}>
-        <span className="grid h-10 w-10 place-items-center rounded-xl bg-primarymain/10 text-primarymain">
+        <span className="grid h-10 w-10 place-items-center rounded-xl bg-primarymain/10 text-gray-800">
           <Award className="h-5 w-5" />
         </span>
         <span>
-          <span className="block text-sm font-bold leading-tight text-[#0B2E5C]">
+          <span className="block text-sm font-bold leading-tight text-gray-800">
             4+ Years
           </span>
           <span className="block text-xs text-zinc-500">
@@ -58,9 +58,9 @@ const blocks: StickyScrollBlock[] = [
           {highlights.map((item) => (
             <li
               key={item}
-              className="flex items-center gap-2.5 text-sm font-semibold text-[#0B2E5C]"
+              className="flex items-center gap-2.5 text-sm font-semibold text-gray-800"
             >
-              <CheckCircle2 className="h-5 w-5 flex-none text-primarymain" />
+              <CheckCircle2 className="h-5 w-5 flex-none text-gray-800" />
               {item}
             </li>
           ))}
@@ -79,7 +79,7 @@ const blocks: StickyScrollBlock[] = [
     eyebrow: "Our Services",
     title: (
       <>
-        Web <span className="text-primarymain">Development</span>
+        Web <span className="text-gray-800">Development</span>
       </>
     ),
     image:
@@ -93,7 +93,7 @@ const blocks: StickyScrollBlock[] = [
         >
           <Icon icon="streamline-plump:web" width="20" height="20" />
         </span>
-        <span className="text-sm font-bold text-[#0B2E5C]">Web Development</span>
+        <span className="text-sm font-bold text-gray-800">Web Development</span>
       </span>
     ),
     body: (
@@ -111,7 +111,7 @@ const blocks: StickyScrollBlock[] = [
     eyebrow: "Our Services",
     title: (
       <>
-        Mobile App <span className="text-primarymain">Development</span>
+        Mobile App <span className="text-gray-800">Development</span>
       </>
     ),
     image:
@@ -125,7 +125,7 @@ const blocks: StickyScrollBlock[] = [
         >
           <Icon icon="radix-icons:mobile" width="20" height="20" />
         </span>
-        <span className="text-sm font-bold text-[#0B2E5C]">
+        <span className="text-sm font-bold text-gray-800">
           Mobile App Development
         </span>
       </span>
@@ -146,7 +146,7 @@ const blocks: StickyScrollBlock[] = [
     eyebrow: "Our Services",
     title: (
       <>
-        Digital <span className="text-primarymain">Marketing</span>
+        Digital <span className="text-gray-800">Marketing</span>
       </>
     ),
     image:
@@ -160,7 +160,7 @@ const blocks: StickyScrollBlock[] = [
         >
           <Icon icon="fluent-mdl2:market" width="20" height="20" />
         </span>
-        <span className="text-sm font-bold text-[#0B2E5C]">
+        <span className="text-sm font-bold text-gray-800">
           Digital Marketing
         </span>
       </span>
@@ -181,7 +181,7 @@ const blocks: StickyScrollBlock[] = [
     eyebrow: "Our Services",
     title: (
       <>
-        Graphic <span className="text-primarymain">Design</span>
+        Graphic <span className="text-gray-800">Design</span>
       </>
     ),
     image:
@@ -195,7 +195,7 @@ const blocks: StickyScrollBlock[] = [
         >
           <Icon icon="iconoir:design-nib" width="20" height="20" />
         </span>
-        <span className="text-sm font-bold text-[#0B2E5C]">Graphic Design</span>
+        <span className="text-sm font-bold text-gray-800">Graphic Design</span>
       </span>
     ),
     body: (

@@ -18,7 +18,7 @@ const Faq = () => {
           transition={{ duration: 0.5, ease: "easeOut" }}
           viewport={{ once: true, amount: 0.4 }}
         >
-          <h2 className="text-center md:text-start text-3xl font-extrabold tracking-tight text-[#0B2E5C] sm:text-4xl">
+          <h2 className="text-center md:text-start text-3xl font-extrabold tracking-tight text-gray-800 sm:text-4xl">
             Frequently Asked {""}
             <span className="text-primarymain  ">Questions</span>
           </h2>

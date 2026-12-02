@@ -27,7 +27,7 @@ const RecentWorksSwap = ({ portfolio }: { portfolio: Portfolio[] }) => {
         <span className="rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-secondarymain">
           Our Portfolio
         </span>
-        <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-[#0B2E5C] sm:text-4xl">
+        <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-gray-800 sm:text-4xl">
           Recent <span className="text-primarymain">Works</span>
         </h2>
         <span className="mt-5 flex justify-center gap-1.5 lg:justify-start">

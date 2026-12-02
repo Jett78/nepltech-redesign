@@ -37,7 +37,7 @@ const steps: Step[] = [
     title: "Launch/Support",
     body: "Finally we deploy, double-check everything live and hand the product over to you — with training if you need it. And launch day is not goodbye: we stay available for updates, improvements and support as your business grows.",
     image:
-      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1400&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1766066014237-00645c74e9c6?q=80&w=1170&auto=format&fit=crop",
     imageAlt: "The team launching and supporting the product",
   },
 ];
@@ -60,8 +60,8 @@ const HowWeWork = () => {
         <span className="h-1.5 w-1.5  rounded-full bg-primarymain" />
         How We Work
       </span>
-      <h2 className="mt-5 text-3xl font-extrabold text-center text-[#0B2E5C] sm:text-4xl">
-        From Idea to <span className="text-primarymain">Launch</span>
+      <h2 className="mt-5 text-3xl font-extrabold text-center text-gray-800 sm:text-4xl">
+        From Idea to <span className="text-gray-800">Launch</span>
       </h2>
      
 
@@ -89,7 +89,7 @@ const HowWeWork = () => {
                 <p className="text-sm font-extrabold tracking-[0.2em] text-primarymain">
                   STEP {String(i + 1).padStart(2, "0")}
                 </p>
-                <h3 className="mt-2 text-2xl font-extrabold leading-tight  text-[#0B2E5C]">
+                <h3 className="mt-2 text-2xl font-extrabold leading-tight  text-gray-800">
                   {step.title}
                 </h3>
               </div>
@@ -105,7 +105,7 @@ const HowWeWork = () => {
               <p className="text-sm font-extrabold tracking-[0.2em] text-primarymain md:hidden">
                 STEP {String(i + 1).padStart(2, "0")}
               </p>
-              <h3 className="mt-1 text-2xl font-extrabold text-[#0B2E5C] md:hidden">
+              <h3 className="mt-1 text-2xl font-extrabold text-gray-800 md:hidden">
                 {step.title}
               </h3>
               <p className="mt-1  text-base leading-[1.8] text-lighttext md:mt-0">

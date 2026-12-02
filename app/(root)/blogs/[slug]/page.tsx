@@ -148,7 +148,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
               <span className="h-1.5 w-1.5 rounded-full bg-primarymain" />
               Nepal Tech Blog
             </span>
-            <h1 className="mt-5 text-2xl font-extrabold leading-[1.15] tracking-tight text-[#0B2E5C] sm:text-3xl lg:text-[2.5rem]">
+            <h1 className="mt-5 text-2xl font-extrabold leading-[1.15] tracking-tight text-gray-800 sm:text-3xl lg:text-[2.5rem]">
               {title}
             </h1>
 
@@ -163,7 +163,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
                   className="h-10 w-10 rounded-full border border-zinc-200 bg-white object-contain p-1"
                 />
                 <div>
-                  <p className="text-sm font-bold leading-tight text-[#0B2E5C]">
+                  <p className="text-sm font-bold leading-tight text-gray-800">
                     Admin
                   </p>
                   <p className="text-xs text-zinc-500">
@@ -202,7 +202,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
 
           {/* Article body — Geist throughout, brand-styled raw HTML */}
           <div
-            className="mt-10 text-base leading-[1.9] text-zinc-600 [&_a]:font-semibold [&_a]:text-secondarymain [&_a]:underline [&_a]:underline-offset-2 [&_blockquote]:my-6 [&_blockquote]:border-l-4 [&_blockquote]:border-primarymain [&_blockquote]:bg-[#FDF3F4] [&_blockquote]:px-5 [&_blockquote]:py-3 [&_blockquote]:italic [&_h2]:mb-4 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:leading-snug [&_h2]:text-[#0B2E5C] [&_h3]:mb-3 [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-[#0B2E5C] [&_h4]:mb-2 [&_h4]:mt-6 [&_h4]:text-lg [&_h4]:font-bold [&_h4]:text-[#0B2E5C] [&_img]:my-6 [&_img]:w-full [&_img]:rounded-2xl [&_li]:mb-1.5 [&_ol]:my-5 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mb-5 [&_strong]:font-bold [&_strong]:text-[#0B2E5C] [&_ul]:my-5 [&_ul]:list-disc [&_ul]:pl-6"
+            className="mt-10 text-base leading-[1.9] text-zinc-600 [&_a]:font-semibold [&_a]:text-secondarymain [&_a]:underline [&_a]:underline-offset-2 [&_blockquote]:my-6 [&_blockquote]:border-l-4 [&_blockquote]:border-primarymain [&_blockquote]:bg-[#FDF3F4] [&_blockquote]:px-5 [&_blockquote]:py-3 [&_blockquote]:italic [&_h2]:mb-4 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:leading-snug [&_h2]:text-gray-800 [&_h3]:mb-3 [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-gray-800 [&_h4]:mb-2 [&_h4]:mt-6 [&_h4]:text-lg [&_h4]:font-bold [&_h4]:text-gray-800 [&_img]:my-6 [&_img]:w-full [&_img]:rounded-2xl [&_li]:mb-1.5 [&_ol]:my-5 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mb-5 [&_strong]:font-bold [&_strong]:text-gray-800 [&_ul]:my-5 [&_ul]:list-disc [&_ul]:pl-6"
             dangerouslySetInnerHTML={{ __html: description }}
           />
 
@@ -223,7 +223,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
                     className="h-12 w-12 rounded-full border border-zinc-200 bg-white object-contain p-1"
                   />
                   <div>
-                    <p className="font-bold text-[#0B2E5C]">Admin</p>
+                    <p className="font-bold text-gray-800">Admin</p>
                     <p className="text-xs text-zinc-500">Content Creator</p>
                   </div>
                 </div>

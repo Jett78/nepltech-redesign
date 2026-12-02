@@ -33,14 +33,14 @@ const Hero = () => {
         >
           <motion.p
             variants={itemVariantsX}
-            className="inline-block rounded-full bg-secondarymain/10 px-5 py-2 text-[11px] font-bold uppercase tracking-[0.22em] text-secondarymain"
+            className="inline-block rounded-full bg-secondarymain/10 px-5 py-2 text-[11px] font-bold uppercase tracking-[0.1em] text-gray-800"
           >
             Web • Mobile • Marketing • Real Results
           </motion.p>
 
           <motion.h1
             variants={itemVariantsX}
-            className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-[#0B2E5C] sm:text-5xl lg:text-[3.6rem]"
+            className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-gray-800 sm:text-5xl lg:text-[3.6rem]"
           >
             Code is our craft,
             <br />
@@ -99,7 +99,7 @@ const Hero = () => {
             </Link>
             <Link
               href="/portfolio"
-              className="group inline-flex items-center gap-3 rounded-lg border border-zinc-200 bg-white py-2 pl-6 pr-2 text-sm font-semibold text-[#0B2E5C] transition hover:bg-zinc-50"
+              className="group inline-flex items-center gap-3 rounded-lg border border-zinc-200 bg-white py-2 pl-6 pr-2 text-sm font-semibold text-gray-800 transition hover:bg-zinc-50"
             >
               View Our Works
               <span className="grid h-9 w-9 place-items-center rounded-full border border-secondarymain/30 text-secondarymain transition group-hover:bg-secondarymain group-hover:text-white">
@@ -181,7 +181,7 @@ const Hero = () => {
                     >
                       <feature.icon className="h-4.5 w-4.5" />
                     </span>
-                    <span className="whitespace-nowrap text-[13px] font-semibold text-[#0B2E5C]">
+                    <span className="whitespace-nowrap text-[13px] font-semibold text-gray-800">
                       {feature.label}
                     </span>
                   </span>

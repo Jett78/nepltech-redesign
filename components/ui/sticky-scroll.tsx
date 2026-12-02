@@ -126,7 +126,7 @@ const StickyScroll = ({ blocks }: { blocks: StickyScrollBlock[] }) => {
               <span className="inline-block rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-secondarymain">
                 {block.eyebrow}
               </span>
-              <h3 className="mt-5 text-3xl font-extrabold leading-[1.15] tracking-tight text-[#0B2E5C] sm:text-4xl">
+              <h3 className="mt-5 text-3xl font-extrabold leading-[1.15] tracking-tight text-gray-800 sm:text-4xl">
                 {block.title}
               </h3>
               <span className="mt-5 flex gap-1.5">

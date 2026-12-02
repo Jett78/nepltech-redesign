@@ -30,7 +30,7 @@ const PortfolioCard = ({ item }: { item: Portfolio }) => {
 
       <div className="flex items-start justify-between gap-3 px-1 pt-4">
         <div>
-          <h3 className="text-base font-bold text-[#0B2E5C]">{item.title}</h3>
+          <h3 className="text-base font-bold text-gray-800">{item.title}</h3>
           {item.projectCategory ? (
             <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-zinc-400">
               {item.projectCategory}

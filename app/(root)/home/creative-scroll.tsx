@@ -118,7 +118,7 @@ const CreativeScroll = () => {
                   sizes="45vw"
                 />
                 <span className="absolute -left-7 top-10 rounded-2xl bg-white px-4 py-3 shadow-[0_18px_44px_rgba(8,42,92,0.35)]">
-                  <span className="block text-lg font-extrabold leading-none text-[#0B2E5C]">
+                  <span className="block text-lg font-extrabold leading-none text-gray-800">
                     1,200+
                   </span>
                   <span className="mt-1 block text-[11px] font-medium text-zinc-500">
@@ -126,7 +126,7 @@ const CreativeScroll = () => {
                   </span>
                 </span>
                 <span className="absolute -right-5 bottom-10 rounded-2xl bg-white px-4 py-3 shadow-[0_18px_44px_rgba(8,42,92,0.35)]">
-                  <span className="block text-lg font-extrabold leading-none text-[#0B2E5C]">
+                  <span className="block text-lg font-extrabold leading-none text-gray-800">
                     200+
                   </span>
                   <span className="mt-1 block text-[11px] font-medium text-zinc-500">

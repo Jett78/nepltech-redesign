@@ -32,7 +32,7 @@ const AboutUs = () => {
             <Award className="h-5 w-5" />
           </span>
           <span>
-            <span className="block text-sm font-bold leading-tight text-[#0B2E5C]">
+            <span className="block text-sm font-bold leading-tight text-gray-800">
               4+ Years
             </span>
             <span className="block text-xs text-zinc-500">
@@ -52,7 +52,7 @@ const AboutUs = () => {
         <span className="inline-block rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-secondarymain">
           About Us
         </span>
-        <h2 className="text-3xl font-extrabold leading-[1.2] tracking-tight text-[#0B2E5C] sm:text-4xl">
+        <h2 className="text-3xl font-extrabold leading-[1.2] tracking-tight text-gray-800 sm:text-4xl">
           Building Digital <span className="text-primarymain">Solutions</span>{" "}
           That Matter
         </h2>
@@ -75,7 +75,7 @@ const AboutUs = () => {
           {highlights.map((item) => (
             <li
               key={item}
-              className="flex items-center gap-2.5 text-sm font-semibold text-[#0B2E5C]"
+              className="flex items-center gap-2.5 text-sm font-semibold text-gray-800"
             >
               <CheckCircle2 className="h-5 w-5 flex-none text-primarymain" />
               {item}

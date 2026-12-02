@@ -9,7 +9,7 @@ const Services = () => {
           <span className="rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-secondarymain">
             Our Services
           </span>
-          <h2 className="mt-5 text-center text-3xl font-extrabold tracking-tight text-[#0B2E5C] sm:text-4xl">
+          <h2 className="mt-5 text-center text-3xl font-extrabold tracking-tight text-gray-800 sm:text-4xl">
             We provide {""}
             <span className="text-primarymain">Best IT Services</span>
           </h2>
@@ -46,7 +46,7 @@ const Services = () => {
                   {item.icon}
                 </span>
                 <div>
-                  <h3 className="text-lg font-bold text-[#0B2E5C]">
+                  <h3 className="text-lg font-bold text-gray-800">
                     {item.title}
                   </h3>
                   <p className="mt-2 text-sm leading-[1.8] text-zinc-500">

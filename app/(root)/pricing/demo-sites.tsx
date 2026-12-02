@@ -44,7 +44,7 @@ const DemoSites = async () => {
         <span className="rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-secondarymain">
           See It Live
         </span>
-        <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-[#0B2E5C] sm:text-4xl">
+        <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-gray-800 sm:text-4xl">
           Explore Our <span className="text-primarymain">Demo Websites</span>
         </h2>
         <span className="mt-5 flex gap-1.5">
@@ -99,7 +99,7 @@ const DemoSites = async () => {
 
               <div className="flex flex-1 flex-col p-5">
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-base font-bold text-[#0B2E5C] transition group-hover:text-secondarymain">
+                  <h3 className="text-base font-bold text-gray-800 transition group-hover:text-secondarymain">
                     {site.title}
                   </h3>
                   {(site.category || site.projectCategory) && (

@@ -125,7 +125,7 @@ const PlanCard = ({
         </span>
       </div>
 
-      <h3 className="text-xl font-bold text-[#0B2E5C]">{plan.name}</h3>
+      <h3 className="text-xl font-bold text-gray-800">{plan.name}</h3>
       <p className="mb-5 mt-2 min-h-11 text-sm text-zinc-500">
         {plan.description}
       </p>
@@ -145,7 +145,7 @@ const PlanCard = ({
       <p className="mt-3 text-xs font-bold uppercase tracking-[0.18em] text-zinc-400">
         Starting from
       </p>
-      <p className="mt-1 flex items-baseline gap-2 text-[#0B2E5C]">
+      <p className="mt-1 flex items-baseline gap-2 text-gray-800">
         <span className="text-sm font-bold uppercase tracking-wide text-secondarymain">
           NPR
         </span>
@@ -169,7 +169,7 @@ const PlanCard = ({
         </div>
       )}
 
-      <p className="mb-3.5 mt-6 text-xs font-bold uppercase tracking-[0.18em] text-[#0B2E5C]">
+      <p className="mb-3.5 mt-6 text-xs font-bold uppercase tracking-[0.18em] text-gray-800">
         What&apos;s Included
       </p>
       <ul className="grid gap-2.5">
@@ -268,7 +268,7 @@ const PlanCard = ({
                 </span>
               </div>
 
-              <h3 className="pr-10 text-2xl font-bold text-[#0B2E5C] sm:text-3xl">
+              <h3 className="pr-10 text-2xl font-bold text-gray-800 sm:text-3xl">
                 {plan.name}
               </h3>
               <p className="mt-2 text-sm text-zinc-500">{plan.description}</p>
@@ -276,7 +276,7 @@ const PlanCard = ({
                 <div className="mt-4 flex items-start gap-3 rounded-2xl border-l-4 border-primarymain bg-gradient-to-r from-primarymain/5 to-secondarymain/5 px-4 py-3.5">
                   <Users className="mt-0.5 h-5 w-5 flex-none text-secondarymain" />
                   <p className="text-sm text-zinc-600">
-                    <span className="font-bold text-[#0B2E5C]">
+                    <span className="font-bold text-gray-800">
                       Ideal for:{" "}
                     </span>
                     {plan.idealFor}
@@ -300,7 +300,7 @@ const PlanCard = ({
                   </>
                 )}
               </div>
-              <p className="mt-1 text-[2rem] font-extrabold leading-tight text-[#0B2E5C]">
+              <p className="mt-1 text-[2rem] font-extrabold leading-tight text-gray-800">
                 NPR {displayPrice.toLocaleString()}
                 <span className="ml-2 text-sm font-medium text-zinc-500">
                   {priceSuffix(plan.serviceCategory)}
@@ -327,7 +327,7 @@ const PlanCard = ({
                 </p>
               )}
 
-              <p className="mb-3.5 mt-7 text-base font-bold text-[#0B2E5C]">
+              <p className="mb-3.5 mt-7 text-base font-bold text-gray-800">
                 What&apos;s Included{" "}
                 <span className="font-medium text-zinc-400">
                   ({plan.features.length})
@@ -401,7 +401,7 @@ const CompareTable = ({
     {
       label: "Offer price",
       render: (plan) => (
-        <span className="font-bold text-[#0B2E5C]">
+        <span className="font-bold text-gray-800">
           NPR {offerPrice(plan).toLocaleString()}
           <span className="ml-1 text-xs font-medium text-zinc-500">
             {priceSuffix(plan.serviceCategory)}
@@ -441,7 +441,7 @@ const CompareTable = ({
   return (
     <div className="mt-20">
       <div className="text-center">
-        <h3 className="text-3xl font-extrabold tracking-tight text-[#0B2E5C] sm:text-4xl">
+        <h3 className="text-3xl font-extrabold tracking-tight text-gray-800 sm:text-4xl">
           Compare Packages <span className="text-primarymain">at a Glance</span>
         </h3>
         <p className="mt-2 text-sm text-zinc-500">

@@ -1,6 +1,5 @@
 import React from "react";
 import CompanyStory from "./company-story";
-import Cta from "../home/cta";
 
 export const metadata = {
   metadataBase: new URL(
@@ -58,7 +57,6 @@ const page = () => {
   return (
     <div className="  mt-20 md:space-y-20 space-y-10">
       <CompanyStory />
-      <Cta />
     </div>
   );
 };
