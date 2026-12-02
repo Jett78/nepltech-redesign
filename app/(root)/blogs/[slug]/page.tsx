@@ -148,7 +148,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
               <span className="h-1.5 w-1.5 rounded-full bg-primarymain" />
               Nepal Tech Blog
             </span>
-            <h1 className="mt-5 text-3xl font-extrabold leading-[1.15] tracking-tight text-[#0B2E5C] sm:text-4xl lg:text-[2.75rem]">
+            <h1 className="mt-5 text-2xl font-extrabold leading-[1.15] tracking-tight text-[#0B2E5C] sm:text-3xl lg:text-[2.5rem]">
               {title}
             </h1>
 

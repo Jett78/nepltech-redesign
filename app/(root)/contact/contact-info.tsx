@@ -86,7 +86,7 @@ const ContactInfo = () => {
           </div> */}
         </div>
         <div className="col-span-4 h-fit sticky top-26">
-          <h2 className=" md:text-2xl text-xl font-semibold">
+          <h2 className=" md:text-2xl text-xl font-extrabold">
             Fill Out This <span className="text-primarymain  ">Form</span>
           </h2>
           <p className=" mt-2 font-medium text-lighttext  text-xs">
