@@ -7,25 +7,24 @@ const Services = () => {
       <div className="mx-4 max-w-7xl xl:mx-auto">
         <div className="flex flex-col items-center justify-center text-center">
           <span className="rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-secondarymain">
-            How We Work
+            Our Services
           </span>
           <h2 className="mt-5 text-center text-3xl font-extrabold tracking-tight text-[#0B2E5C] sm:text-4xl">
-            From Idea to {""}
-            <span className="text-primarymain">Launch</span>
+            We provide {""}
+            <span className="text-primarymain">Best IT Services</span>
           </h2>
           <span className="mt-5 flex gap-1.5">
             <span className="h-1.5 w-12 rounded-full bg-secondarymain" />
             <span className="h-1.5 w-5 rounded-full bg-primarymain" />
           </span>
           <p className="mt-4 max-w-xl text-center text-sm font-medium text-lighttext">
-            Every project follows the same honest rhythm — we plan together,
-            design together, build in the open and launch with support. No
-            surprises, no disappearing acts.
+            We are a purpose-driven company offering cost-effective marketing
+            tools for ambitious individuals and teams.
           </p>
         </div>
 
         <div className="my-12 grid grid-cols-1 gap-7 md:grid-cols-2 md:my-14">
-          {stepsdata.map((item, index) => (
+          {servicesdata.map((item, index) => (
             <article
               key={item.title}
               className="group relative overflow-hidden rounded-3xl border border-secondarymain/15 bg-white p-7 transition duration-300 hover:-translate-y-1.5 hover:border-secondarymain/40 sm:p-8"
@@ -65,33 +64,34 @@ const Services = () => {
 
 export default Services;
 
-const stepsdata = [
+const servicesdata = [
   {
-    title: "Planning & Discovery",
+    title: "Web Development",
     description:
-      "Every project starts with listening. We learn your business, your customers and your goals, research your market, and turn it all into a clear plan — scope, sitemap, timeline and cost — before any work begins.",
-    icon: <Icon icon="lucide:clipboard-list" width="26" height="26" />,
+      "We offer a wide range of web development services, including website design, development, and maintenance. Our team of experienced developers is dedicated to providing high-quality work that meets your needs.",
+    icon: <Icon icon="streamline-plump:web" width="26" height="26" />,
     Color: "#2ec6ec85",
   },
   {
-    title: "Designing",
+    title: "Mobile App Development",
     description:
-      "Next we sketch wireframes and design the full interface in your brand's colours. You review every screen with us and we refine together, so the final design is exactly what you approved — no surprises later.",
-    icon: <Icon icon="lucide:pen-tool" width="26" height="26" />,
+      "We offer mobile app development services, including app design, development, and maintenance. Our team of experienced developers is dedicated to providing high-quality work that meets your needs.",
+    icon: <Icon icon="radix-icons:mobile" width="26" height="26" />,
     Color: "#88f02d8d",
   },
   {
-    title: "Development",
+    title: "Digital Marketing",
     description:
-      "Then our developers build it with clean, fast and scalable code. You get regular progress demos as we go, and everything is tested across devices and browsers before it ever reaches your customers.",
-    icon: <Icon icon="lucide:code" width="26" height="26" />,
+      "We offer digital marketing services, including SEO, PPC, social media marketing, and content creation. Our team of experienced marketers is dedicated to providing high-quality work that meets your needs.",
+    icon: <Icon icon="fluent-mdl2:market" width="26" height="26" />,
     Color: "#ee2ef58a",
   },
+
   {
-    title: "Launch & Support",
+    title: "Graphic Design",
     description:
-      "We deploy, double-check everything live and hand it over with training if you need it. After launch we stay with you — updates, fixes, improvements and growth — so your product keeps getting better.",
-    icon: <Icon icon="lucide:rocket" width="26" height="26" />,
+      "Elevate your brand with our graphic design service, delivering captivating visuals that leave a lasting impression on your audience. From stunning logos and eye-catching social media graphics to professional marketing materials.",
+    icon: <Icon icon="iconoir:design-nib" width="26" height="26" />,
     Color: "#f5c918e2",
   },
 ];

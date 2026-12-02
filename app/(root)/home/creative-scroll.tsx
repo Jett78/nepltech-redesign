@@ -54,12 +54,12 @@ function WordPanel({
     <div
       className={`relative h-full w-[72vw] flex-none overflow-hidden ${panel.tint}`}
     >
-      <span className="absolute inset-x-0 top-1/2 -translate-y-[165%] whitespace-nowrap text-center text-[10.5vw] font-black uppercase leading-none tracking-tight text-zinc-900">
+      <span className="absolute inset-x-0 top-1/2 -translate-y-[140%] whitespace-nowrap text-center text-[10.5vw] font-black uppercase leading-none tracking-tight text-zinc-900">
         {panel.word}
       </span>
       <motion.div
         style={{ x: drift }}
-        className="absolute -bottom-[4%] left-1/2 h-[74%] w-[46%] -translate-x-1/2"
+        className="absolute -bottom-[8%] left-1/2 h-[74%] w-[46%] -translate-x-1/2"
       >
         <Image
           src={panel.image}
@@ -142,10 +142,10 @@ const CreativeScroll = () => {
               key={panel.word}
               className={`relative h-[70vh] w-[85vw] flex-none snap-start overflow-hidden ${panel.tint}`}
             >
-              <span className="absolute inset-x-0 top-[13%] whitespace-nowrap text-center text-[13vw] font-black uppercase leading-none tracking-tight text-zinc-900">
+              <span className="absolute inset-x-0 top-[17%] whitespace-nowrap text-center text-[13vw] font-black uppercase leading-none tracking-tight text-zinc-900">
                 {panel.word}
               </span>
-              <div className="absolute -bottom-[3%] left-1/2 h-[68%] w-[62%] -translate-x-1/2">
+              <div className="absolute -bottom-[6%] left-1/2 h-[68%] w-[62%] -translate-x-1/2">
                 <Image
                   src={panel.image}
                   alt={panel.imageAlt}
