@@ -142,6 +142,9 @@ const PlanCard = ({
           </>
         )}
       </div>
+      <p className="mt-3 text-xs font-bold uppercase tracking-[0.18em] text-zinc-400">
+        Starting from
+      </p>
       <p className="mt-1 flex items-baseline gap-2 text-[#0B2E5C]">
         <span className="text-sm font-bold uppercase tracking-wide text-secondarymain">
           NPR
@@ -283,9 +286,7 @@ const PlanCard = ({
               <div className="mt-6 border-t border-zinc-100" />
 
               <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-zinc-400">
-                {priceSuffix(plan.serviceCategory) === "one-time"
-                  ? "Starting at"
-                  : "Per month"}
+                Starting from
               </p>
               <div className="mt-2 flex items-center gap-2.5">
                 {hasDiscount && (
