@@ -4,6 +4,8 @@ import SocialShare from "../social-share";
 import { blogService } from "@/services/blog-service";
 import moment from "moment";
 import BackButton from "@/components/button/back-button";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -132,232 +134,124 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
     };
 
     return (
-      <main className="min-h-screen ">
+      <main className="min-h-screen">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <article className="relative md:mt-32  mx-auto max-w-6xl   pb-20">
-          {/* Content Card */}
-          <div className="bg-white rounded-lg pt-20 md:pt-0  overflow-hidden backdrop-blur-sm border border-slate-100/50">
-            <div className="px-4 sm:px-8 lg:px-12 md:pt-12 p-6 pb-8 border-b border-slate-100/50">
-              <BackButton />
-              <h1 className="text-2xl  lg:text-3xl font-serif font-bold text-slate-900 md:mb-6 mb-2 leading-tight tracking-tight">
-                {title}
-              </h1>
+        <article className="relative mx-auto max-w-3xl px-4 pb-20 pt-28 md:pt-40">
+          <BackButton />
 
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-4">
-                <div className="flex items-center gap-4 text-sm text-slate-600">
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="w-2 h-2 bg-slate-400 rounded-full" />
-                    <span className="font-medium">5 min read</span>
-                  </span>
-                  <span className="text-slate-300">•</span>
-                  {moment(createdAt).isValid() && (
-                    <time className="font-medium">
-                      {moment(createdAt).format("MMMM Do, YYYY")}
-                    </time>
-                  )}
+          {/* Article header */}
+          <header className="mt-8">
+            <span className="inline-flex items-center gap-2 rounded-full bg-secondarymain/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-secondarymain">
+              <span className="h-1.5 w-1.5 rounded-full bg-primarymain" />
+              Nepal Tech Blog
+            </span>
+            <h1 className="mt-5 text-3xl font-extrabold leading-[1.15] tracking-tight text-[#0B2E5C] sm:text-4xl lg:text-[2.75rem]">
+              {title}
+            </h1>
+
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-y border-zinc-200 py-4">
+              <div className="flex items-center gap-3">
+                <Image
+                  src="/logo/logo.png"
+                  alt="Nepal Tech Innovations"
+                  width={100}
+                  height={100}
+                  loading="lazy"
+                  className="h-10 w-10 rounded-full border border-zinc-200 bg-white object-contain p-1"
+                />
+                <div>
+                  <p className="text-sm font-bold leading-tight text-[#0B2E5C]">
+                    Admin
+                  </p>
+                  <p className="text-xs text-zinc-500">
+                    {moment(createdAt).isValid()
+                      ? moment(createdAt).format("MMMM Do, YYYY")
+                      : "Nepal Tech Innovations"}
+                  </p>
                 </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="mr-1 hidden text-xs font-semibold uppercase tracking-wide text-zinc-400 sm:block">
+                  Share
+                </span>
+                <SocialShare slug={slug} title={title} />
+              </div>
+            </div>
+          </header>
 
-                <div className="flex items-center gap-2 px-2 py-1 bg-slate-50 rounded-full border w-fit border-slate-200">
+          {/* Hero image */}
+          <figure className="relative mt-8 aspect-[16/9] overflow-hidden rounded-3xl bg-zinc-100">
+            {image ? (
+              <Image
+                src={image}
+                alt={title}
+                fill
+                priority
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 768px"
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center text-sm text-zinc-400">
+                No image available
+              </div>
+            )}
+          </figure>
+
+          {/* Article body — Geist throughout, brand-styled raw HTML */}
+          <div
+            className="mt-10 text-base leading-[1.9] text-zinc-600 [&_a]:font-semibold [&_a]:text-secondarymain [&_a]:underline [&_a]:underline-offset-2 [&_blockquote]:my-6 [&_blockquote]:border-l-4 [&_blockquote]:border-primarymain [&_blockquote]:bg-[#FDF3F4] [&_blockquote]:px-5 [&_blockquote]:py-3 [&_blockquote]:italic [&_h2]:mb-4 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:leading-snug [&_h2]:text-[#0B2E5C] [&_h3]:mb-3 [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-[#0B2E5C] [&_h4]:mb-2 [&_h4]:mt-6 [&_h4]:text-lg [&_h4]:font-bold [&_h4]:text-[#0B2E5C] [&_img]:my-6 [&_img]:w-full [&_img]:rounded-2xl [&_li]:mb-1.5 [&_ol]:my-5 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mb-5 [&_strong]:font-bold [&_strong]:text-[#0B2E5C] [&_ul]:my-5 [&_ul]:list-disc [&_ul]:pl-6"
+            dangerouslySetInnerHTML={{ __html: description }}
+          />
+
+          {/* Footer: author + share */}
+          <footer className="mt-14 rounded-3xl border border-zinc-200 bg-[#F4F8FE] p-6 sm:p-8">
+            <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-400">
+                  Written by
+                </p>
+                <div className="mt-3 flex items-center gap-3">
                   <Image
                     src="/logo/logo.png"
-                    alt="admin"
-                    width={1000}
-                    height={500}
+                    alt="Nepal Tech Innovations"
+                    width={100}
+                    height={100}
                     loading="lazy"
-                    className="rounded-full h-8 w-8 object-contain p-1 bg-white shadow-sm border"
+                    className="h-12 w-12 rounded-full border border-zinc-200 bg-white object-contain p-1"
                   />
-                  <span className="text-sm font-medium text-slate-700">
-                    Admin
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="relative mx-6 sm:mx-8 lg:mx-12 md:my-10 my-4 rounded-lg overflow-hidden shadow-md">
-              {image ? (
-                <Image
-                  src={image}
-                  alt={title}
-                  width={1000}
-                  height={500}
-                  priority
-                  className="w-full lg:h-[30em] md:h-[20em] h-[15em] object-cover rounded-lg"
-                />
-              ) : (
-                <div className="w-full lg:h-[30em] md:h-[20em] h-[15em] bg-slate-100 flex items-center justify-center text-slate-400 text-sm rounded-lg">
-                  No image available
-                </div>
-              )}
-            </div>
-
-            {/* Content Body */}
-            <div className="md:p-8 p-4 ">
-              <div className="prose prose-lg max-w-none">
-                <div
-                  className="text-slate-700 leading-relaxed space-y-6  sm:text-base text-sm font-light"
-                  dangerouslySetInnerHTML={{ __html: description }}
-                />
-              </div>
-
-              {/* Content Divider */}
-              <div className="my-12 flex items-center gap-4">
-                <div className="flex-1 h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent" />
-                <div className="text-slate-400">•</div>
-                <div className="flex-1 h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent" />
-              </div>
-
-              {/* Footer Section */}
-              <footer className="bg-gradient-to-r from-slate-50 to-blue-50/30 rounded-lg p-4 lg:p-8 border border-slate-100/50">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-                  {/* Author Info */}
-                  <div className="space-y-2">
-                    <p className="text-sm text-slate-500 font-medium">
-                      WRITTEN BY
-                    </p>
-                    <div className="flex items-center gap-3">
-                      <Image
-                        src="/logo/logo.png"
-                        alt="admin"
-                        width={1000}
-                        height={500}
-                        loading="lazy"
-                        className="rounded-full h-12 w-12 object-contain p-1 bg-white shadow-sm border"
-                      />
-                      <div>
-                        <p className="font-semibold text-slate-900">Admin</p>
-                        <p className="text-xs text-slate-500">
-                          Content Creator
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Share Section */}
-                  <div className="flex flex-col items-start sm:items-end gap-2">
-                    <p className="text-sm text-slate-500 font-medium">
-                      SHARE THIS POST
-                    </p>
-                    <div className="flex gap-2">
-                      <SocialShare slug={slug} title={title} />
-                    </div>
+                  <div>
+                    <p className="font-bold text-[#0B2E5C]">Admin</p>
+                    <p className="text-xs text-zinc-500">Content Creator</p>
                   </div>
                 </div>
-              </footer>
+              </div>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-400 sm:text-right">
+                  Share this post
+                </p>
+                <div className="mt-3 flex gap-2">
+                  <SocialShare slug={slug} title={title} />
+                </div>
+              </div>
             </div>
-          </div>
+          </footer>
 
-          {/* Navigation Hints */}
-          <div className="mt-16 pt-8 border-t border-slate-200/50">
-            <p className="text-center text-sm text-slate-500">
-              Thank you for reading. Stay curious and keep exploring.
-            </p>
+          <div className="mt-12 text-center">
+            <Link
+              href="/blogs"
+              className="inline-flex items-center gap-2 rounded-full bg-secondarymain px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0B2E5C]"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Back to all blogs
+            </Link>
           </div>
         </article>
-
-        <style>{`
-          :root {
-            --font-serif: Georgia, 'Times New Roman', serif;
-            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-          }
-
-      
-          .prose p {
-            font-weight: 400;
-            letter-spacing: 0.025em;
-          }
-          .prose li {
-            font-weight: 400;
-            letter-spacing: 0.025em;
-          }
-          .prose {
-            font-size: 1.110rem;
-          }
-
-       
-
-          .prose h2 {
-            font-family: var(--font-serif);
-            font-size: 2rem;
-            font-weight: 700;
-            margin-top: 1.3em;
-            margin-bottom: 0.4em;
-            letter-spacing: -0.01em;
-            color: #111827;
-          }
-
-           .prose h3 {
-            font-family: var(--font-serif);
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-top: 1em;
-            margin-bottom: 0.2em;
-            letter-spacing: -0.01em;
-            color: #1f2937;
-          }
-
-           .prose h4 {
-            font-family: var(--font-serif);
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-top: 1em;
-            margin-bottom: 0.2em;
-            color: #374151;
-          }
-
-          .prose h5 {
-            font-family: var(--font-serif);
-            font-size: 1.125rem;
-            font-weight: 600;
-            margin-top: 0.8em;
-            margin-bottom: 0.1em;
-            color: #4b5563;
-          }
-
-            .prose h6 {
-            font-family: var(--font-serif);
-            font-size: 1rem;
-            font-weight: 600;
-            margin-top: 0.6em;
-            margin-bottom: 0.2em;
-            color: #6b7280;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-          }
-
-          @media (max-width: 640px) {
-  .prose h2 {
-    font-size: 1.4rem;
-  }
-
-  .prose h3 {
-    font-size: 1.2rem;
-  }
-
-  .prose h4 {
-    font-size: 1.05rem;
-  }
-
-  .prose h5 {
-    font-size: 0.95rem;
-  }
-
-  .prose h6 {
-    font-size: 0.75rem;
-  }
-}
-         
-
-          /* Custom text selection */
-          ::selection {
-            background-color: rgba(59, 130, 246, 0.3);
-            color: inherit;
-          }
-        `}</style>
       </main>
     );
+
   } catch (error) {
     console.error("Error loading blog post:", error);
     return (
@@ -384,12 +278,12 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
           <p className="text-slate-600">
             We could not load this blog post. Please try again later.
           </p>
-          <a
+          <Link
             href="/blogs"
-            className="inline-block mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            className="inline-block mt-4 px-6 py-2 bg-secondarymain text-white rounded-full font-semibold hover:bg-[#0B2E5C] transition-colors"
           >
             Back to Blog
-          </a>
+          </Link>
         </div>
       </main>
     );
