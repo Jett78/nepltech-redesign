@@ -31,48 +31,7 @@ const StickyScroll = ({ blocks }: { blocks: StickyScrollBlock[] }) => {
 
   return (
     <div ref={containerRef} className="relative lg:grid lg:grid-cols-2 lg:gap-16">
-      {/* Scrolling text blocks */}
-      <div>
-        {blocks.map((block, index) => (
-          <div
-            key={index}
-            className="flex items-center py-10 lg:min-h-[85vh] lg:py-0"
-          >
-            <motion.div
-              animate={{
-                opacity: active === index ? 1 : 0.3,
-                y: active === index ? 0 : 12,
-              }}
-              transition={{ duration: 0.45, ease: "easeOut" }}
-              className="w-full"
-            >
-              {/* Inline visual on smaller screens (the sticky panel is lg-only) */}
-              <figure className="relative mb-7 overflow-hidden rounded-[1.75rem] lg:hidden">
-                <Image
-                  src={block.image}
-                  width={1000}
-                  height={700}
-                  alt={block.imageAlt}
-                  className="h-60 w-full object-cover sm:h-72"
-                />
-                <span className="absolute bottom-4 left-4">{block.chip}</span>
-              </figure>
-
-              <span className="inline-block rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-secondarymain">
-                {block.eyebrow}
-              </span>
-              <h3 className="mt-5 text-3xl font-extrabold leading-[1.15] tracking-tight text-[#0B2E5C] sm:text-4xl">
-                {block.title}
-              </h3>
-              <span className="mt-5 flex gap-1.5">
-                <span className="h-1.5 w-12 rounded-full bg-secondarymain" />
-                <span className="h-1.5 w-5 rounded-full bg-primarymain" />
-              </span>
-              <div className="mt-5">{block.body}</div>
-            </motion.div>
-          </div>
-        ))}
-      </div>
+   
 
       {/* Sticky visual (desktop) */}
       <div className="relative hidden lg:block">
@@ -135,6 +94,49 @@ const StickyScroll = ({ blocks }: { blocks: StickyScrollBlock[] }) => {
             </div>
           </div>
         </div>
+      </div>
+
+         {/* Scrolling text blocks */}
+      <div>
+        {blocks.map((block, index) => (
+          <div
+            key={index}
+            className="flex items-center py-10 lg:min-h-[85vh] lg:py-0"
+          >
+            <motion.div
+              animate={{
+                opacity: active === index ? 1 : 0.3,
+                y: active === index ? 0 : 12,
+              }}
+              transition={{ duration: 0.45, ease: "easeOut" }}
+              className="w-full"
+            >
+              {/* Inline visual on smaller screens (the sticky panel is lg-only) */}
+              <figure className="relative mb-7 overflow-hidden rounded-[1.75rem] lg:hidden">
+                <Image
+                  src={block.image}
+                  width={1000}
+                  height={700}
+                  alt={block.imageAlt}
+                  className="h-60 w-full object-cover sm:h-72"
+                />
+                <span className="absolute bottom-4 left-4">{block.chip}</span>
+              </figure>
+
+              <span className="inline-block rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-secondarymain">
+                {block.eyebrow}
+              </span>
+              <h3 className="mt-5 text-3xl font-extrabold leading-[1.15] tracking-tight text-[#0B2E5C] sm:text-4xl">
+                {block.title}
+              </h3>
+              <span className="mt-5 flex gap-1.5">
+                <span className="h-1.5 w-12 rounded-full bg-secondarymain" />
+                <span className="h-1.5 w-5 rounded-full bg-primarymain" />
+              </span>
+              <div className="mt-5">{block.body}</div>
+            </motion.div>
+          </div>
+        ))}
       </div>
     </div>
   );
