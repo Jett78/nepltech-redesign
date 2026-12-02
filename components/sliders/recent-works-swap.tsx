@@ -57,7 +57,7 @@ const RecentWorksSwap = ({ portfolio }: { portfolio: Portfolio[] }) => {
             skewAmount={6}
             visibleCards={5}
             cardRadius={18}
-            delay={4000}
+            delay={1500}
             speed={1}
             bounce={0.5}
             parallax={0.55}
