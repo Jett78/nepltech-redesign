@@ -37,7 +37,7 @@ const CountStats = () => {
                 {inView && (
                   <CountUp start={0} end={item.num} duration={2} />
                 )}
-                <span className="text-primarymain">{item.suffix}</span>
+                <span>{item.suffix}</span>
               </h2>
               <p className="text-xs font-medium text-white/70 md:text-sm">
                 {item.text}
