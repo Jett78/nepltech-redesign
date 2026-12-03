@@ -56,7 +56,7 @@ const fadeUp = {
 
 const CompanyStory = () => {
   return (
-    <main className="space-y-16 md:space-y-24">
+    <main className="space-y-16 pb-16 md:space-y-24 md:pb-24">
       {/* Page hero */}
       <section className="bg-gradient-to-br from-[#0B2E5C] via-secondarymain to-[#0B2E5C] py-16 md:py-24">
         <div className="mx-4 max-w-7xl xl:mx-auto">
