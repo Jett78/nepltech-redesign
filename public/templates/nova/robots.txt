@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /dev/
+Disallow: /qa/
+
+Sitemap: https://webscale.pl/preview/nova/sitemap-index.xml
