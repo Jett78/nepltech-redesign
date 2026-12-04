@@ -1,9 +1,7 @@
 "use client";
 
 import NoData from "@/app/dashboard/no-data";
-import { usePricingFormActions } from "@/context/pricingFormContext";
 import { Pricing } from "@/types/pricing";
-import PricingForm from "./pricing-form";
 import { pricingService } from "@/services/pricing-service";
 import { MESSAGES } from "@/constants/messages";
 import { useEffect, useMemo, useState } from "react";
@@ -13,7 +11,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { createPortal } from "react-dom";
 import { Icon as IconifyIcon } from "@iconify/react";
 import {
-  ArrowRight,
   Check,
   Clock,
   Globe,
@@ -46,14 +43,21 @@ const priceSuffix = (category: string) => {
   return "/month";
 };
 
+const whatsappLink = (plan: Pricing) => {
+  const price =
+    plan.discountedPrice != null && plan.discountedPrice < plan.price
+      ? plan.discountedPrice
+      : plan.price;
+  const text = `Hi Nepal Tech, I'm interested in the "${plan.name}" plan (Rs ${price.toLocaleString("en-IN")}). Please share more details.`;
+  return `https://wa.me/9703808520?text=${encodeURIComponent(text)}`;
+};
+
 const PlanCard = ({
   plan,
   ribbon,
-  onChoose,
 }: {
   plan: Pricing;
   ribbon: "popular" | "best-value" | null;
-  onChoose: (plan: Pricing) => void;
 }) => {
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -125,7 +129,7 @@ const PlanCard = ({
         </span>
       </div>
 
-      <h3 className="text-xl font-bold text-gray-800">{plan.name}</h3>
+      <h3 className="text-xl font-bold text-[#0B2E5C]">{plan.name}</h3>
       <p className="mb-5 mt-2 min-h-11 text-sm text-zinc-500">
         {plan.description}
       </p>
@@ -145,7 +149,7 @@ const PlanCard = ({
       <p className="mt-3 text-xs font-bold uppercase tracking-[0.18em] text-zinc-400">
         Starting from
       </p>
-      <p className="mt-1 flex items-baseline gap-2 text-gray-800">
+      <p className="mt-1 flex items-baseline gap-2 text-[#0B2E5C]">
         <span className="text-sm font-bold uppercase tracking-wide text-secondarymain">
           NPR
         </span>
@@ -169,7 +173,7 @@ const PlanCard = ({
         </div>
       )}
 
-      <p className="mb-3.5 mt-6 text-xs font-bold uppercase tracking-[0.18em] text-gray-800">
+      <p className="mb-3.5 mt-6 text-xs font-bold uppercase tracking-[0.18em] text-[#0B2E5C]">
         What&apos;s Included
       </p>
       <ul className="grid gap-2.5">
@@ -198,32 +202,20 @@ const PlanCard = ({
       )}
 
       <div className="mt-auto pt-7">
-        <button
-          onClick={() => onChoose(plan)}
-          className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-3.5 text-[15px] font-bold text-white transition ${
-            ribbon === "popular"
-              ? "bg-gradient-to-r from-[#0B2E5C] to-secondarymain hover:from-primarymain hover:to-[#A5121D]"
-              : "bg-gradient-to-r from-secondarymain to-[#0B2E5C] hover:from-primarymain hover:to-[#A5121D]"
-          }`}
+        <Link
+          href={whatsappLink(plan)}
+          target="_blank"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 py-3.5 text-[15px] font-bold text-white transition hover:bg-emerald-600"
         >
-          Choose Plan <ArrowRight className="h-4 w-4" />
+          <IconifyIcon icon="mdi:whatsapp" width="21" height="21" /> Chat on
+          WhatsApp
+        </Link>
+        <button
+          onClick={() => setDetailsOpen(true)}
+          className="mt-2.5 w-full cursor-pointer rounded-xl border border-secondarymain/20 bg-white py-3 text-sm font-semibold text-zinc-800 transition hover:border-secondarymain hover:text-secondarymain"
+        >
+          View full details
         </button>
-        <div className="mt-2.5 flex gap-2.5">
-          <button
-            onClick={() => setDetailsOpen(true)}
-            className="flex-1 cursor-pointer rounded-xl border border-secondarymain/20 bg-white py-3 text-sm font-semibold text-zinc-800 transition hover:border-secondarymain hover:text-secondarymain"
-          >
-            View full details
-          </button>
-          <Link
-            href="https://wa.me/9703808520"
-            target="_blank"
-            aria-label="Chat on WhatsApp"
-            className="grid w-12 flex-none place-items-center rounded-xl border-[1.5px] border-emerald-200 bg-emerald-50 text-emerald-600 transition hover:bg-emerald-100"
-          >
-            <IconifyIcon icon="mdi:whatsapp" width="21" height="21" />
-          </Link>
-        </div>
       </div>
       {mounted &&
         createPortal(
@@ -268,7 +260,7 @@ const PlanCard = ({
                 </span>
               </div>
 
-              <h3 className="pr-10 text-2xl font-bold text-gray-800 sm:text-3xl">
+              <h3 className="pr-10 text-2xl font-bold text-[#0B2E5C] sm:text-3xl">
                 {plan.name}
               </h3>
               <p className="mt-2 text-sm text-zinc-500">{plan.description}</p>
@@ -276,7 +268,7 @@ const PlanCard = ({
                 <div className="mt-4 flex items-start gap-3 rounded-2xl border-l-4 border-primarymain bg-gradient-to-r from-primarymain/5 to-secondarymain/5 px-4 py-3.5">
                   <Users className="mt-0.5 h-5 w-5 flex-none text-secondarymain" />
                   <p className="text-sm text-zinc-600">
-                    <span className="font-bold text-gray-800">
+                    <span className="font-bold text-[#0B2E5C]">
                       Ideal for:{" "}
                     </span>
                     {plan.idealFor}
@@ -300,7 +292,7 @@ const PlanCard = ({
                   </>
                 )}
               </div>
-              <p className="mt-1 text-[2rem] font-extrabold leading-tight text-gray-800">
+              <p className="mt-1 text-[2rem] font-extrabold leading-tight text-[#0B2E5C]">
                 NPR {displayPrice.toLocaleString()}
                 <span className="ml-2 text-sm font-medium text-zinc-500">
                   {priceSuffix(plan.serviceCategory)}
@@ -327,7 +319,7 @@ const PlanCard = ({
                 </p>
               )}
 
-              <p className="mb-3.5 mt-7 text-base font-bold text-gray-800">
+              <p className="mb-3.5 mt-7 text-base font-bold text-[#0B2E5C]">
                 What&apos;s Included{" "}
                 <span className="font-medium text-zinc-400">
                   ({plan.features.length})
@@ -347,22 +339,15 @@ const PlanCard = ({
                 ))}
               </ul>
 
-              <div className="mt-8 flex gap-3 border-t border-zinc-100 pt-6">
-                <button
-                  onClick={() => {
-                    setDetailsOpen(false);
-                    onChoose(plan);
-                  }}
-                  className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-secondarymain to-[#0B2E5C] py-3.5 text-[15px] font-bold text-white transition hover:from-primarymain hover:to-[#A5121D]"
-                >
-                  Choose Plan <ArrowRight className="h-4 w-4" />
-                </button>
+              <div className="mt-8 border-t border-zinc-100 pt-6">
                 <Link
-                  href="https://wa.me/9703808520"
+                  href={whatsappLink(plan)}
                   target="_blank"
-                  className="flex flex-1 items-center justify-center gap-2 rounded-xl border-[1.5px] border-emerald-300 bg-white py-3.5 text-[15px] font-bold text-emerald-600 transition hover:bg-emerald-50"
+                  onClick={() => setDetailsOpen(false)}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 py-3.5 text-[15px] font-bold text-white transition hover:bg-emerald-600"
                 >
-                  <IconifyIcon icon="mdi:whatsapp" width="21" height="21" /> WhatsApp
+                  <IconifyIcon icon="mdi:whatsapp" width="21" height="21" /> Chat
+                  on WhatsApp
                 </Link>
               </div>
             </motion.div>
@@ -380,12 +365,10 @@ const CompareTable = ({
   plans,
   popularId,
   bestValueId,
-  onChoose,
 }: {
   plans: Pricing[];
   popularId?: string;
   bestValueId?: string;
-  onChoose: (plan: Pricing) => void;
 }) => {
   if (plans.length < 2) return null;
 
@@ -401,7 +384,7 @@ const CompareTable = ({
     {
       label: "Offer price",
       render: (plan) => (
-        <span className="font-bold text-gray-800">
+        <span className="font-bold text-[#0B2E5C]">
           NPR {offerPrice(plan).toLocaleString()}
           <span className="ml-1 text-xs font-medium text-zinc-500">
             {priceSuffix(plan.serviceCategory)}
@@ -441,7 +424,7 @@ const CompareTable = ({
   return (
     <div className="mt-20">
       <div className="text-center">
-        <h3 className="text-3xl font-extrabold tracking-tight text-gray-800 sm:text-4xl">
+        <h3 className="text-3xl font-extrabold tracking-tight text-[#0B2E5C] sm:text-4xl">
           Compare Packages <span className="text-primarymain">at a Glance</span>
         </h3>
         <p className="mt-2 text-sm text-zinc-500">
@@ -507,12 +490,14 @@ const CompareTable = ({
                       : ""
                   }`}
                 >
-                  <button
-                    onClick={() => onChoose(plan)}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-gradient-to-r from-secondarymain to-[#0B2E5C] px-4 py-2 text-[13px] font-bold text-white transition hover:from-primarymain hover:to-[#A5121D]"
+                  <Link
+                    href={whatsappLink(plan)}
+                    target="_blank"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-4 py-2 text-[13px] font-bold text-white transition hover:bg-emerald-600"
                   >
-                    Choose Plan <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
+                    <IconifyIcon icon="mdi:whatsapp" width="15" height="15" />{" "}
+                    WhatsApp
+                  </Link>
                 </td>
               ))}
             </tr>
@@ -527,7 +512,6 @@ const MarketingPrice = () => {
   const [pricing, setPricing] = useState<Pricing[]>([]);
   const [loading, setLoading] = useState(false);
   const [activeCategory, setActiveCategory] = useState<string>("all");
-  const setPricingFormState = usePricingFormActions();
 
   const getPricingData = async () => {
     try {
@@ -588,17 +572,6 @@ const MarketingPrice = () => {
       ? pricing
       : pricing.filter((pkg) => pkg.serviceCategory === activeCategory);
 
-  const handleChoose = (plan: Pricing) => {
-    setPricingFormState(true);
-    localStorage.setItem(
-      "choosed_plan",
-      JSON.stringify({
-        id: plan.id,
-        name: plan.name,
-      })
-    );
-  };
-
   if (loading) return <PricingSkeleton />;
   return (
     <div className="w-full">
@@ -640,17 +613,15 @@ const MarketingPrice = () => {
                 key={plan.id ?? plan.name}
                 plan={plan}
                 ribbon={ribbonFor(plan)}
-                onChoose={handleChoose}
               />
             ))}
           </div>
 
-          {/* <CompareTable
+          <CompareTable
             plans={visiblePricing}
             popularId={popularId}
             bestValueId={bestValueId}
-            onChoose={handleChoose}
-          /> */}
+          />
 
           <p className="mt-11 text-center text-sm text-zinc-500">
             All prices are in Nepalese Rupees (NPR). Prices may vary depending
@@ -660,7 +631,6 @@ const MarketingPrice = () => {
       ) : (
         <NoData />
       )}
-      <PricingForm />
     </div>
   );
 };
