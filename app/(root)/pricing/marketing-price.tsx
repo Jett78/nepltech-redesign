@@ -616,12 +616,12 @@ const MarketingPrice = () => {
               />
             ))}
           </div>
-
+{/* 
           <CompareTable
             plans={visiblePricing}
             popularId={popularId}
             bestValueId={bestValueId}
-          />
+          /> */}
 
           <p className="mt-11 text-center text-sm text-zinc-500">
             All prices are in Nepalese Rupees (NPR). Prices may vary depending
