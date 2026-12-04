@@ -173,7 +173,7 @@ img {
   color: var(--primary);
 }
 .nav-cta {
-  background: linear-gradient(135deg, var(--primary), #c01e12);
+  background: linear-gradient(135deg, var(--primary), #D71F2B);
   color: #fff !important;
   border-radius: 8px;
   padding: 10px 20px !important;
@@ -226,7 +226,7 @@ section {
   line-height: 1.8;
 }
 .btn-red {
-  background: linear-gradient(135deg, var(--primary), #c01e12);
+  background: linear-gradient(135deg, var(--primary), #D71F2B);
   color: #fff;
   border: none;
   border-radius: 50px;
@@ -830,7 +830,7 @@ section {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), #c01e12);
+  background: linear-gradient(135deg, var(--primary), #D71F2B);
   border: none;
   color: #fff;
   font-size: 1rem;
@@ -1825,7 +1825,7 @@ footer {
   width: 44px;
   height: 44px;
   border-radius: 11px;
-  background: linear-gradient(135deg, var(--primary), #c01e12);
+  background: linear-gradient(135deg, var(--primary), #D71F2B);
   color: #fff;
   border: none;
   cursor: pointer;
@@ -1969,7 +1969,7 @@ footer {
   transition: 0.3s;
 }
 .sovinput button:hover {
-  background: #c01e12;
+  background: #D71F2B;
 }
 .sovcats {
   display: flex;
@@ -2211,7 +2211,7 @@ footer {
 }
 .mpaddcart {
   width: 100%;
-  background: linear-gradient(135deg, var(--primary), #c01e12);
+  background: linear-gradient(135deg, var(--primary), #D71F2B);
   color: #fff;
   border: none;
   border-radius: 12px;
