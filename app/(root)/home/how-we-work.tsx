@@ -55,13 +55,13 @@ const HowWeWork = () => {
   });
 
   return (
-    <section className="mx-auto w-full max-w-7xl mx-4">
+    <section className="mx-auto w-full max-w-5xl mx-4">
       <span className="flex justify-center w-fit mx-auto items-center gap-2 rounded-full bg-secondarymain/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-secondarymain">
         <span className="h-1.5 w-1.5  rounded-full bg-primarymain" />
         How We Work
       </span>
       <h2 className="mt-5 text-3xl font-extrabold text-center text-gray-800 sm:text-4xl">
-        From Idea to <span className="text-gray-800">Launch</span>
+        From Idea to <span className="text-primarymain">Launch</span>
       </h2>
      
 
@@ -97,7 +97,7 @@ const HowWeWork = () => {
 
             {/* Dot on the line */}
             <div className="relative">
-              <span className="absolute left-1/2 top-2 z-10 h-5 w-5 -translate-x-1/2 rounded-full bg-zinc-100 ring-2 ring-zinc-300" />
+              <span className="absolute left-1/2 top-2 z-8 h-5 w-5 -translate-x-1/2 rounded-full bg-zinc-100 ring-2 ring-zinc-300" />
             </div>
 
             {/* Content */}

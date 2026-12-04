@@ -133,7 +133,7 @@ const StickyScroll = ({ blocks }: { blocks: StickyScrollBlock[] }) => {
                 <span className="h-1.5 w-12 rounded-full bg-secondarymain" />
                 <span className="h-1.5 w-5 rounded-full bg-primarymain" />
               </span>
-              <div className="mt-5">{block.body}</div>
+              <div className="mt-5  ">{block.body}</div>
             </motion.div>
           </div>
         ))}
