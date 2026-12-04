@@ -55,7 +55,7 @@ const HowWeWork = () => {
   });
 
   return (
-    <section className="md:mx-auto w-full max-w-5xl ">
+    <section className="md:mx-auto w-full max-w-6xl ">
       <span className="flex justify-center w-fit mx-auto items-center gap-2 rounded-full bg-secondarymain/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-secondarymain">
         <span className="h-1.5 w-1.5  rounded-full bg-primarymain" />
         How We Work
