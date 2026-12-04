@@ -57,7 +57,7 @@ export const metadata = {
 const Pricing = () => {
   return (
     <main className="flex flex-col gap-y-10">
-      <div className="mb-10 mt-32 flex w-full flex-col items-center  px-4 pb-20 pt-10 md:pt-14 lg:mt-36">
+      <div className="mb-10 flex w-full flex-col items-center  px-4 pb-20  mt-36">
         <div className="flex max-w-2xl flex-col items-center justify-center text-center">
           <span className="rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-secondarymain">
             Packages &amp; Pricing
