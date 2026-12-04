@@ -88,18 +88,18 @@ const Hero = () => {
 
           <motion.div
             variants={itemVariantsX}
-            className="mt-9 flex flex-wrap items-center justify-center gap-3.5 md:justify-start"
+            className="mt-9 flex  items-center justify-center gap-3.5 md:justify-start"
           >
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-lg bg-primarymain px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#b81a24]"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-primarymain px-4 md:px-7  py-3.5 text-sm font-semibold text-white transition hover:bg-[#b81a24]"
             >
               Contact Now
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/portfolio"
-              className="group inline-flex items-center gap-3 rounded-lg border border-zinc-200 bg-white py-2 pl-6 pr-2 text-sm font-semibold text-gray-800 transition hover:bg-zinc-50"
+              className="group inline-flex items-center gap-3 whitespace-nowrap rounded-lg border border-zinc-200 bg-white py-2 pl-6 pr-2 text-sm font-semibold text-gray-800 transition hover:bg-zinc-50"
             >
               View Our Works
               <span className="grid h-9 w-9 place-items-center rounded-full border border-secondarymain/30 text-secondarymain transition group-hover:bg-secondarymain group-hover:text-white">

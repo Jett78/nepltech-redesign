@@ -645,12 +645,12 @@ const MarketingPrice = () => {
             ))}
           </div>
 
-          <CompareTable
+          {/* <CompareTable
             plans={visiblePricing}
             popularId={popularId}
             bestValueId={bestValueId}
             onChoose={handleChoose}
-          />
+          /> */}
 
           <p className="mt-11 text-center text-sm text-zinc-500">
             All prices are in Nepalese Rupees (NPR). Prices may vary depending

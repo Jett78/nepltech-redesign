@@ -139,7 +139,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <article className="relative mx-auto max-w-3xl px-4 pb-20 pt-28 md:pt-40">
+        <article className="relative mx-auto max-w-3xl px-4 pb-20 pt-36 md:pt-40">
           <BackButton />
 
           {/* Article header */}

@@ -27,7 +27,7 @@ const CourseSlugBanner = ({
   return (
     <div
       style={{ backgroundImage: `url(${banner})` }}
-      className=" bg-fixed  bg-cover  md:h-[25em] h-[23em]  relative"
+      className=" bg-fixed  bg-cover  md:h-[28em] h-[25em]  relative"
     >
       <div className="bg-gradient-to-br from-red-800/70 to-blue-900/70  absolute inset-0" />
       <div className="text-white z-[1] w-full lg:w-[50%] absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/4 text-center space-y-6 flex flex-col items-center">

@@ -15,7 +15,7 @@ const Homemain = () => {
     <div>
       <Hero />
       {/* <CreativeScroll /> */}
-      <div className="lg:space-y-20 md:space-y-16 space-y-10 md:mt-12 mt-8">
+      <div className="lg:space-y-20 md:space-y-16 space-y-10 md:mt-12 mt-6">
         <AboutServices />
         <HowWeWork />
         <CountStats />
