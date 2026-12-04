@@ -89,8 +89,12 @@ const CourseCard = ({ course }: { course: Course }) => {
           </div>
         ))}
       </div>
-      <div className="flex justify-center">
-        <PrimaryButton title="View More" href={`/courses/${course.slug}`} />
+      <div className="[&>a]:block">
+        <PrimaryButton
+          title="View More"
+          href={`/courses/${course.slug}`}
+          className="w-full"
+        />
       </div>{" "}
     </div>
   );

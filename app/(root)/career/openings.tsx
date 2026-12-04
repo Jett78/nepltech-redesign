@@ -18,16 +18,18 @@ const Openings = async () => {
   }
   return (
     <div className="max-w-6xl xl:mx-auto mx-4 min-h-[60vh]">
-      <div className="flex flex-col justify-center items-center">
-        <h2 className=" sm:text-3xl text-xl font-extrabold text-center">
-          Current <span className="text-primarymain ">Openings</span>
-        </h2>
-        {jobs.length > 0 && (
-          <p className=" mt-2 font-medium text-lighttext text-center  text-xs">
-            Do you think you are a good fit? Apply now. We would love to meet
-            you.
-          </p>
-        )}
+      <div className="pt-4 text-center">
+        <span className="inline-flex items-center gap-2 rounded-full bg-secondarymain/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-secondarymain">
+            <span className="h-1.5 w-1.5 rounded-full bg-primarymain" />
+            Careers
+          </span>
+        <h1 className="mt-5 text-3xl font-extrabold text-[#0B2E5C] sm:text-4xl">
+          Current <span className="text-primarymain">Openings</span>
+        </h1>
+        <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-lighttext">
+          Do you think you are a good fit? Apply now. We would love to meet
+              you.
+        </p>
       </div>
 
       {jobs.length > 0 ? (

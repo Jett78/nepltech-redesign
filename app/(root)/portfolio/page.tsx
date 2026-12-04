@@ -58,13 +58,17 @@ const page = () => {
   return (
     <div className="lg:mt-32  mt-26 md:space-y-20 space-y-10">
       <div className="max-w-7xl xl:mx-auto mx-4">
-        <div className="flex flex-col justify-center items-center">
-          <h2 className=" sm:text-3xl text-xl font-bold text-center">
-            Some of Our <span className="text-primarymain ">Recent Work</span>
-          </h2>
-        <p className=" mt-2 font-medium text-lighttext text-center text-xs">
-            Prices may vary depending on the scope of work and complexity of the
-            project.
+        <div className="pt-4 text-center">
+          <span className="inline-flex items-center gap-2 rounded-full bg-secondarymain/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-secondarymain">
+            <span className="h-1.5 w-1.5 rounded-full bg-primarymain" />
+            Our Portfolio
+          </span>
+          <h1 className="mt-5 text-3xl font-extrabold text-[#0B2E5C] sm:text-4xl">
+            Some of Our <span className="text-primarymain">Recent Work</span>
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-lighttext">
+            A selection of websites, brands and digital products we have
+              designed and built for clients in Nepal and beyond.
           </p>
         </div>
 
