@@ -7,7 +7,7 @@ import React from "react";
 const Footer = () => {
   const currentYear = new Date().getFullYear();
   return (
-    <footer className="relative border-t border-zinc-200 bg-white text-[#0B2E5C]">
+    <footer className="relative border-t border-zinc-200 bg-white text-gray-800">
       <div className="mx-auto w-full max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
         <section className="grid gap-12 pb-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
@@ -45,7 +45,7 @@ const Footer = () => {
           </div>
 
           <div className="lg:col-span-2">
-            <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-[#0B2E5C]">
+            <h2 className="text-sm font-bold uppercase tracking-[0.10em] text-gray-800">
               Quick Links
             </h2>
             <span className="mt-3 flex gap-1">
@@ -57,7 +57,7 @@ const Footer = () => {
                 <div key={index}>
                   <Link
                     href={item.path}
-                    className="group inline-flex items-center gap-1.5 text-sm font-medium text-zinc-500 transition hover:text-[#0B2E5C]"
+                    className="group inline-flex items-center gap-1.5 text-sm font-medium text-zinc-500 transition hover:text-gray-800"
                   >
                     <Icon
                       icon="mdi:chevron-right"
@@ -73,7 +73,7 @@ const Footer = () => {
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-[#0B2E5C]">
+            <h2 className="text-sm font-bold uppercase tracking-[0.10em] text-gray-800">
               Get in Touch
             </h2>
             <span className="mt-3 flex gap-1">
@@ -90,7 +90,7 @@ const Footer = () => {
                   <p className="text-xs text-zinc-400">Call us</p>
                   <a
                     href="tel:015922332"
-                    className="text-sm font-semibold text-[#0B2E5C] hover:text-primarymain"
+                    className="text-sm font-semibold text-gray-800 hover:text-primarymain"
                   >
                     01-5922332
                   </a>
@@ -104,7 +104,7 @@ const Footer = () => {
                   <p className="text-xs text-zinc-400">Email us</p>
                   <a
                     href="mailto:info@nepaltechinnov.com"
-                    className="text-sm font-semibold text-[#0B2E5C] hover:text-primarymain"
+                    className="text-sm font-semibold text-gray-800 hover:text-primarymain"
                   >
                     info@nepaltechinnov.com
                   </a>
@@ -116,7 +116,7 @@ const Footer = () => {
                 </span>
                 <div>
                   <p className="text-xs text-zinc-400">Visit us</p>
-                  <span className="text-sm font-semibold text-[#0B2E5C]">
+                  <span className="text-sm font-semibold text-gray-800">
                     Khumaltar, Lalitpur
                   </span>
                 </div>
@@ -124,7 +124,7 @@ const Footer = () => {
             </div>
 
             <div className="mt-7 rounded-2xl border border-zinc-200 bg-[#F4F8FE] p-5">
-              <p className="text-sm font-semibold text-[#0B2E5C]">
+              <p className="text-sm font-semibold text-gray-800">
                 Have a project in mind?
               </p>
               <p className="mt-1 text-xs leading-relaxed text-zinc-500">
@@ -141,7 +141,7 @@ const Footer = () => {
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-[#0B2E5C]">
+            <h2 className="text-sm font-bold uppercase tracking-[0.10em] text-gray-800">
               Find Us Here
             </h2>
             <span className="mt-3 flex gap-1">
@@ -168,7 +168,7 @@ const Footer = () => {
               <div key={index}>
                 <Link
                   href={item.path}
-                  className="text-xs text-zinc-500 transition duration-200 hover:text-[#0B2E5C]"
+                  className="text-xs text-zinc-500 transition duration-200 hover:text-gray-800"
                 >
                   {item.name}
                 </Link>

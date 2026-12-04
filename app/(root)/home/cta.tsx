@@ -27,7 +27,7 @@ const Cta = () => {
 
             <motion.h2
               variants={itemVariantsY}
-              className="mt-3 text-3xl font-extrabold leading-[1.15] tracking-tight text-[#0B2E5C] sm:text-4xl"
+              className="mt-3 text-3xl font-extrabold leading-[1.15] tracking-tight text-gray-800 sm:text-4xl"
             >
               Ready to Build Your Next Digital Product?
             </motion.h2>
@@ -52,7 +52,7 @@ const Cta = () => {
               </Link>
               <Link
                 href="tel:015922332"
-                className="inline-flex items-center justify-center rounded-lg border border-zinc-200 bg-white px-7 py-3.5 text-sm font-semibold text-[#0B2E5C] transition hover:bg-zinc-50"
+                className="inline-flex items-center justify-center rounded-lg border border-zinc-200 bg-white px-7 py-3.5 text-sm font-semibold text-gray-800 transition hover:bg-zinc-50"
               >
                 01-5922332
               </Link>

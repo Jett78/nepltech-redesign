@@ -38,7 +38,7 @@ const BlogsCard = ({ item }: { item: Blog }) => {
         <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-lighttext">
           {excerptOf(item.description, 180)}
         </p>
-        <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-primarymain">
+        <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-secondarymain/80">
           Read More
           <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
         </span>

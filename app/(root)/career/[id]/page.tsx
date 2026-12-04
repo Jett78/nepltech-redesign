@@ -27,7 +27,7 @@ const page = async ({ params }: { params: Promise<{ id: string }> }) => {
   const { title, jobDescription, jobRequirement, location, type, salary } = job;
   return (
     <main>
-      <div className='bg-[url("https://images.unsplash.com/photo-1556740714-a8395b3bf30f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170")] bg-fixed  bg-cover  h-[40vh]  relative'>
+      <div className='bg-[url("https://images.unsplash.com/photo-1556740714-a8395b3bf30f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170")] bg-fixed  bg-cover  h-[50vh]  relative'>
         <div className="bg-gradient-to-br from-red-600/50 to-blue-600/50  absolute inset-0" />
         <div className="text-white z-[1] w-full lg:w-[50%] absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/4 text-center space-y-6 flex flex-col items-center">
           <h2 className=" sm:text-3xl text-2xl font-bold leading-[1.2]">

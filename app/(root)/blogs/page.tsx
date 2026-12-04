@@ -135,7 +135,7 @@ const page = async () => {
                   <p className="mt-3 line-clamp-3 leading-relaxed text-lighttext">
                     {excerptOf(featured.description, 240)}
                   </p>
-                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primarymain">
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-secondarymain/80">
                     Read More
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </span>

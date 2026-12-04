@@ -19,7 +19,7 @@ const Openings = async () => {
   return (
     <div className="max-w-6xl xl:mx-auto mx-4 min-h-[60vh]">
       <div className="flex flex-col justify-center items-center">
-        <h2 className=" sm:text-3xl text-xl font-bold text-center">
+        <h2 className=" sm:text-3xl text-xl font-extrabold text-center">
           Current <span className="text-primarymain ">Openings</span>
         </h2>
         {jobs.length > 0 && (
