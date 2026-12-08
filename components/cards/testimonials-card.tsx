@@ -5,7 +5,7 @@ import React from "react";
 
 const TestimonialCard = ({ item }: { item: Testimonial }) => {
   return (
-    <div className="relative bg-white border border-primarymain/20 shadow-sm   text-center   md:p-6 p-4  rounded-md  ">
+    <div className="testimonial-card relative bg-white border border-primarymain/20 shadow-sm   text-center   md:p-6 p-4  rounded-md  ">
       <div className="absolute inset-0 z-[0] pointer-events-none top-0 h-full w-full bg-[radial-gradient(#6767671f_1px,#f3f3f311_1px)] bg-[size:8px_8px]" />
 
       <div className=" md:space-y-8 space-y-6 flex flex-col items-center justify-center">

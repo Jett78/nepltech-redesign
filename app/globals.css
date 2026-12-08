@@ -32,7 +32,7 @@ body {
    These overrides flip the common light surfaces used across the public
    pages; brand colors stay the same in both themes. */
 .dark .public-site .bg-white {
-  background-color: #0c0c0d;
+  background-color: #18181b;
 }
 .dark .public-site .bg-zinc-50 {
   background-color: #18181b;
@@ -175,6 +175,10 @@ body {
 /* Testimonial quote text: bright and easy to read on the dark card. */
 .dark .public-site .testimonial-message {
   color: #ececf1;
+}
+/* Testimonial cards go deeper black in dark mode. */
+.dark .public-site .testimonial-card {
+  background-color: #0a0a0b;
 }
 /* Keep logos readable on dark surfaces. */
 .dark .public-site .theme-logo-chip {
