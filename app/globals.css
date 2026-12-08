@@ -32,7 +32,7 @@ body {
    These overrides flip the common light surfaces used across the public
    pages; brand colors stay the same in both themes. */
 .dark .public-site .bg-white {
-  background-color: #18181b;
+  background-color: #0c0c0d;
 }
 .dark .public-site .bg-zinc-50 {
   background-color: #18181b;
