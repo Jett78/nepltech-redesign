@@ -66,8 +66,9 @@ const PricingAccessCard = () => {
         Pricing Page Access
       </h3>
       <p className="text-sm text-zinc-500 mt-1 mb-5">
-        The public /pricing page asks visitors for this username and password.
-        Change it here anytime.
+        The public /pricing page asks visitors for this username and
+        password. After logging in, they can view the page for 24 hours
+        before being asked again. Change it here anytime.
       </p>
       <form
         onSubmit={handleSave}

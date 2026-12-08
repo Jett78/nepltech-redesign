@@ -7,6 +7,8 @@ import {
 
 const PRICING_PATH = "/pricing";
 const PRICING_REALM = "Nepal Tech Pricing";
+const PRICING_COOKIE = "pricing_access_token";
+const PRICING_SESSION_SECONDS = 24 * 60 * 60;
 
 function isPricingPath(pathname: string) {
   return pathname === PRICING_PATH || pathname.startsWith(`${PRICING_PATH}/`);
@@ -57,32 +59,58 @@ function pricingUnauthorized() {
   });
 }
 
+async function postToPricingApi(apiBase: string, path: string, body: unknown) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 3000);
+  try {
+    const res = await fetch(`${apiBase}${path}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+    const data = await res.json().catch(() => null);
+    return { status: res.status, data };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 async function handlePricingAuth(req: NextRequest) {
   const apiBase =
     process.env.NEXT_PUBLIC_SERVER_API || "http://localhost:3005/v1";
-  const { username, password } = parseBasicAuth(req);
 
   try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 3000);
-
-    const res = await fetch(
-      `${apiBase}/pricing-access/verify-pricing-access`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password }),
-        signal: controller.signal,
+    // A login stays valid for 24 hours via this cookie — check it first
+    // so the visitor is not asked for the password again.
+    const sessionToken = req.cookies.get(PRICING_COOKIE)?.value;
+    if (sessionToken) {
+      const { status, data } = await postToPricingApi(
+        apiBase,
+        "/pricing-access/verify-pricing-token",
+        { token: sessionToken }
+      );
+      if (status !== 404) {
+        const result = data?.pricingAccess ?? data;
+        if (!result?.configured || result.valid) {
+          return NextResponse.next();
+        }
+        // Session expired or password changed — fall through to login.
       }
+    }
+
+    const { username, password } = parseBasicAuth(req);
+    const { status, data } = await postToPricingApi(
+      apiBase,
+      "/pricing-access/verify-pricing-access",
+      { username, password }
     );
-    clearTimeout(timeout);
 
     // Backend not deployed yet — leave the page as it is today.
-    if (res.status === 404) {
+    if (status === 404) {
       return NextResponse.next();
     }
 
-    const data = await res.json().catch(() => null);
     const result = data?.pricingAccess ?? data;
 
     // No credentials saved in the dashboard yet — gate stays off.
@@ -91,7 +119,17 @@ async function handlePricingAuth(req: NextRequest) {
     }
 
     if (result.valid) {
-      return NextResponse.next();
+      const response = NextResponse.next();
+      if (result.token) {
+        response.cookies.set(PRICING_COOKIE, result.token, {
+          httpOnly: true,
+          sameSite: "lax",
+          secure: req.nextUrl.protocol === "https:",
+          path: "/",
+          maxAge: PRICING_SESSION_SECONDS,
+        });
+      }
+      return response;
     }
 
     return pricingUnauthorized();
