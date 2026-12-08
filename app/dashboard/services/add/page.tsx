@@ -50,10 +50,6 @@ const ServiceAdd = () => {
       toast.error("Service description is required");
       return false;
     }
-    if (!formData.coverImage) {
-      toast.error("Cover image is required");
-      return false;
-    }
     return true;
   };
 
@@ -125,12 +121,12 @@ const ServiceAdd = () => {
           />
         </div>
         <div className="space-y-3">
-          <Label>Cover Image</Label>
+          <Label>Cover Image (Optional)</Label>
           <S3UploadForm
             id={"service-image"}
             multiple={false}
             onUploadComplete={handleUploadServiceImage}
-            isrequired={true}
+            isrequired={false}
           />
         </div>
         <SubServicesEditor value={subServices} onChange={setSubServices} />

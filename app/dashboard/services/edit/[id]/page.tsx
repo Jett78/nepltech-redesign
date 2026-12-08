@@ -58,10 +58,6 @@ const ServiceEdit = () => {
       toast.error("Service description is required");
       return false;
     }
-    if (!formData.coverImage && !serviceImage) {
-      toast.error("Cover image is required");
-      return false;
-    }
     return true;
   };
 
