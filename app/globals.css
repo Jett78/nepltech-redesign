@@ -40,23 +40,116 @@ body {
 .dark .public-site .bg-zinc-100 {
   background-color: #27272a;
 }
+.dark .public-site .bg-zinc-200 {
+  background-color: #27272a;
+}
+.dark .public-site .bg-gray-50 {
+  background-color: #18181b;
+}
+.dark .public-site .bg-gray-100 {
+  background-color: #27272a;
+}
+/* Light section washes become deep surfaces in dark mode. */
+.dark .public-site .bg-\[\#F4F8FE\] {
+  background-color: #131720;
+}
+.dark .public-site .bg-\[\#F2F7F9\] {
+  background-color: #131720;
+}
+.dark .public-site .bg-\[\#FDF3F4\] {
+  background-color: #27272a;
+}
+/* Pastel tint panels (creative scroll, demo sites) go to deep tints. */
+.dark .public-site .bg-\[\#DCE9FA\] {
+  background-color: #1e3a5f;
+}
+.dark .public-site .bg-\[\#FDE3E5\] {
+  background-color: #4c1d21;
+}
+.dark .public-site .bg-\[\#FCEFC7\] {
+  background-color: #453a10;
+}
+.dark .public-site .bg-\[\#DFF3E0\] {
+  background-color: #1d4023;
+}
 .dark .public-site .text-gray-800 {
   color: #f4f4f5;
 }
 .dark .public-site .text-gray-700 {
   color: #d4d4d8;
 }
+.dark .public-site .text-gray-900 {
+  color: #fafafa;
+}
+.dark .public-site .text-gray-600 {
+  color: #d4d4d8;
+}
+.dark .public-site .text-gray-500 {
+  color: #a1a1aa;
+}
+.dark .public-site .text-zinc-800 {
+  color: #f4f4f5;
+}
+.dark .public-site .text-zinc-900 {
+  color: #fafafa;
+}
+.dark .public-site .text-zinc-600 {
+  color: #d4d4d8;
+}
 .dark .public-site .text-zinc-500 {
   color: #a1a1aa;
 }
+.dark .public-site .text-black {
+  color: #fafafa;
+}
+.dark .public-site .text-black\/90 {
+  color: rgba(250, 250, 250, 0.9);
+}
 .dark .public-site .text-lighttext {
   color: #a1a1aa;
+}
+/* Navy heading color used on several pages. */
+.dark .public-site .text-\[\#0B2E5C\] {
+  color: #e8eef7;
+}
+/* Brand blue is too dark to read on black; lighten it for dark mode. */
+.dark .public-site .text-secondarymain {
+  color: #7aa7e8;
 }
 .dark .public-site .border-zinc-200 {
   border-color: #27272a;
 }
 .dark .public-site .border-zinc-100 {
   border-color: #27272a;
+}
+.dark .public-site .border-zinc-300 {
+  border-color: #3f3f46;
+}
+.dark .public-site .border-gray-200 {
+  border-color: #27272a;
+}
+/* Form fields on public pages (contact / enquiry). */
+.dark .public-site input,
+.dark .public-site textarea,
+.dark .public-site select {
+  color: #f4f4f5;
+}
+.dark .public-site input::placeholder,
+.dark .public-site textarea::placeholder {
+  color: #71717a;
+}
+/* Blog article body: stored HTML can carry light inline backgrounds and
+   dark inline text from the editor — strip them in dark mode. */
+.dark .public-site .article-body :where(p, li, span, strong, em) {
+  background-color: transparent !important;
+  color: inherit;
+}
+.dark .public-site .article-body :where(h2, h3, h4) {
+  background-color: transparent !important;
+  color: #f4f4f5;
+}
+.dark .public-site .article-body blockquote {
+  background-color: #27272a !important;
 }
 /* Keep logos readable on dark surfaces. */
 .dark .public-site .theme-logo-chip {

@@ -21,7 +21,7 @@ const heroFeatures = [
 
 const Hero = () => {
   return (
-    <main className="relative overflow-hidden bg-white">
+    <main className="relative overflow-hidden bg-white dark:bg-zinc-950">
       <div className="relative z-[2] mx-auto grid w-full max-w-7xl items-center gap-14 px-4 pb-24 pt-36 md:grid-cols-2 md:pt-32 lg:gap-10">
         {/* Left — text */}
         <motion.div
