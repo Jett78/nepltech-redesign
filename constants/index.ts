@@ -38,3 +38,11 @@ export const navdata = [
     path: "/contact",
   },
 ];
+
+// Courses is commented out of the navbar for now. The /courses page and the
+// footer quick link stay live; only the top navigation hides it.
+// const coursesNavbarItem = {
+//   name: "Courses",
+//   path: "/courses",
+// };
+export const navbarNavData = navdata.filter((item) => item.path !== "/courses");

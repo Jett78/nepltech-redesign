@@ -1,5 +1,5 @@
 "use client";
-import { navdata } from "@/constants";
+import { navbarNavData as navdata } from "@/constants";
 import { careerService } from "@/services/career-service";
 import { Career } from "@/types/career";
 import { Icon } from "@iconify/react";

@@ -1,5 +1,5 @@
 "use client";
-import { navdata } from "@/constants";
+import { navbarNavData as navdata } from "@/constants";
 import { Icon } from "@iconify/react";
 import Image from "next/image";
 import Link from "next/link";
