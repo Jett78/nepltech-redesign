@@ -1,6 +1,8 @@
 import React from "react";
+import { getSiteSetting } from "@/lib/site-setting";
 
-const TermsAndServicesPage = () => {
+const TermsAndServicesPage = async () => {
+  const setting = await getSiteSetting();
   return (
     <div className="lg:mt-32  mt-26 mb-10 max-w-4xl mx-auto px-6  text-gray-700 leading-relaxed">
       <h1 className="lg:text-3xl text-center sm:text-2xl text-xl font-semibold text-primarymain mb-6">
@@ -107,10 +109,10 @@ const TermsAndServicesPage = () => {
           <p className="mt-2">
             📧{" "}
             <a
-              href="mailto:info@nepaltechinnov.com"
+              href={`mailto:${setting.contactEmail}`}
               className="text-secondarymain underline"
             >
-              info@nepaltechinnov.com
+              {setting.contactEmail}
             </a>
             <br />
             📍 Kathmandu, Nepal

@@ -4,14 +4,20 @@ import { SiteSetting } from "@/types/site-setting";
 
 /** Server-side fetch of the company profile with static fallbacks. */
 export async function getSiteSetting(): Promise<SiteSetting> {
+  const raw = await getRawSiteSetting();
+  return mergeSiteSetting(raw);
+}
+
+/** The saved profile row only (null when nothing was saved yet). */
+export async function getRawSiteSetting(): Promise<SiteSetting | null> {
   try {
     const res = await fetch(API_ROUTES.SITE_SETTING.FETCH_SITE_SETTING, {
       next: { revalidate: 120 },
     });
-    if (!res.ok) return mergeSiteSetting(null);
+    if (!res.ok) return null;
     const data = await res.json();
-    return mergeSiteSetting(data?.setting ?? null);
+    return (data?.setting as SiteSetting) ?? null;
   } catch {
-    return mergeSiteSetting(null);
+    return null;
   }
 }

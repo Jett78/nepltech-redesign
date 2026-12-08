@@ -1,6 +1,8 @@
 import React from "react";
+import { getSiteSetting } from "@/lib/site-setting";
 
-const PrivacyPolicyPage = () => {
+const PrivacyPolicyPage = async () => {
+  const setting = await getSiteSetting();
   return (
     <div className="lg:mt-32  mt-26 mb-10 max-w-4xl mx-auto px-6  text-gray-700 leading-relaxed">
       <h1 className="text-3xl font-semibold text-primarymain text-center mb-6">
@@ -105,10 +107,10 @@ const PrivacyPolicyPage = () => {
             You have the right to access, correct, or delete your personal
             information. To make a request, please contact us at{" "}
             <a
-              href="mailto:info@nepaltechinnov.com"
+              href={`mailto:${setting.contactEmail}`}
               className="text-secondarymain underline hover:text-secondarymain/80"
             >
-              info@nepaltechinnov.com
+              {setting.contactEmail}
             </a>
             .
           </p>
@@ -148,10 +150,10 @@ const PrivacyPolicyPage = () => {
           <p className="mt-2">
             📧{" "}
             <a
-              href="mailto:info@nepaltechinnov.com"
+              href={`mailto:${setting.contactEmail}`}
               className="text-secondarymain underline"
             >
-              info@nepaltechinnov.com
+              {setting.contactEmail}
             </a>
             <br />
             📍 Kathmandu, Nepal

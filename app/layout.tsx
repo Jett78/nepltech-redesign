@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import { PricingFormProvider } from "@/context/pricingFormContext";
 import PricingForm from "./(root)/pricing/pricing-form";
+import { getRawSiteSetting } from "@/lib/site-setting";
 
 // Geist variable font (self-hosted via the geist package) — weights 100-900.
 
@@ -15,7 +16,7 @@ const APP_DESCRIPTION =
 const SERVER_URL =
   process.env.NEXT_PUBLIC_SERVER_URL || "https://nepaltechinnov.com";
 
-export const metadata = {
+const baseMetadata = {
   metadataBase: new URL(SERVER_URL),
 
   keywords: [
@@ -65,6 +66,25 @@ export const metadata = {
     icon: "/logo/bgwhite-logo.png",
   },
 };
+
+export async function generateMetadata() {
+  const setting = await getRawSiteSetting();
+  if (!setting) return baseMetadata;
+
+  return {
+    ...baseMetadata,
+    title: setting.siteName
+      ? {
+          default: setting.siteName,
+          template: `%s | ${setting.siteName}`,
+        }
+      : baseMetadata.title,
+    description: setting.siteDescription || baseMetadata.description,
+    icons: {
+      icon: setting.faviconUrl || baseMetadata.icons.icon,
+    },
+  };
+}
 
 export default function RootLayout({
   children,
