@@ -49,6 +49,14 @@ export const API_ROUTES = {
     DELETE_DEMO_SITE: withBase("/demo-sites/delete-demo-site"),
   },
 
+  SERVICE: {
+    CREATE_SERVICE: withBase("/services/create-service"),
+    FETCH_ALL_SERVICES: withBase("/services/fetch-all-services"),
+    FETCH_SERVICE_BY_ID: withBase("/services/fetch-service-by-id"),
+    UPDATE_SERVICE_BY_ID: withBase("/services/update-service"),
+    DELETE_SERVICE: withBase("/services/delete-service"),
+  },
+
   BRAND: {
     CREATE_BRAND: withBase("/brand/create-brand"),
     FETCH_ALL_BRAND: withBase("/brand/fetch-all-brand"),

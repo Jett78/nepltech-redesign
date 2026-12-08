@@ -122,6 +122,11 @@ const Sidebar = ({ role }: SidebarProps) => {
       icon: "/icons/price.png",
     },
     {
+      title: "Services",
+      path: "/dashboard/services",
+      icon: "/icons/portfolio.png",
+    },
+    {
       title: "Courses",
       icon: "/icons/course.png",
       count: studentCount ?? 0,

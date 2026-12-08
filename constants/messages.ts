@@ -51,6 +51,15 @@ export const MESSAGES = {
     NOT_FOUND: "Demo site not found",
     EXIST: "Already exist",
   },
+  SERVICES: {
+    CREATE_SUCCESS: "Service created successfully",
+    UPDATE_SUCCESS: "Service updated successfully",
+    DELETE_SUCCESS: "Service deleted successfully",
+    FETCH_SUCCESS: "Service fetch successfully",
+    ERROR: "Unable to Fetch Service",
+    NOT_FOUND: "Service not found",
+    EXIST: "Already exist",
+  },
   BRAND: {
     CREATE_SUCCESS: "Brand created successfully",
     UPDATE_SUCCESS: "Brand updated successfully",

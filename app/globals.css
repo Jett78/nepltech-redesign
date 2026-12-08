@@ -26,6 +26,45 @@ body {
 
 }
 
+/* Dark theme — public site only. The .dark class is set by next-themes,
+   which is mounted solely in the public (root) layout, and every rule
+   below is scoped to .public-site, so the dashboard is never affected.
+   These overrides flip the common light surfaces used across the public
+   pages; brand colors stay the same in both themes. */
+.dark .public-site .bg-white {
+  background-color: #18181b;
+}
+.dark .public-site .bg-zinc-50 {
+  background-color: #18181b;
+}
+.dark .public-site .bg-zinc-100 {
+  background-color: #27272a;
+}
+.dark .public-site .text-gray-800 {
+  color: #f4f4f5;
+}
+.dark .public-site .text-gray-700 {
+  color: #d4d4d8;
+}
+.dark .public-site .text-zinc-500 {
+  color: #a1a1aa;
+}
+.dark .public-site .text-lighttext {
+  color: #a1a1aa;
+}
+.dark .public-site .border-zinc-200 {
+  border-color: #27272a;
+}
+.dark .public-site .border-zinc-100 {
+  border-color: #27272a;
+}
+/* Keep logos readable on dark surfaces. */
+.dark .public-site .theme-logo-chip {
+  background-color: #ffffff;
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.5rem;
+}
+
 .text-gradient {
   @apply bg-clip-text text-transparent bg-gradient-to-r w-fit from-primarymain to-[#1882c4];
 }

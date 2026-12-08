@@ -42,7 +42,7 @@ const Footer = async () => {
       <div className="mx-auto w-full max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
         <section className="grid gap-12 pb-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <Link href="/" className="inline-block rounded-2xl border border-zinc-100 bg-zinc-50 p-3">
+            <Link href="/" className="theme-logo-chip inline-block rounded-2xl border border-zinc-100 bg-zinc-50 p-3">
               <Image
                 src={setting.footerLogoUrl || setting.logoUrl || "/logo/logo.png"}
                 width={100}
@@ -158,7 +158,7 @@ const Footer = async () => {
               </div>
             </div>
 
-            <div className="mt-7 rounded-2xl border border-zinc-200 bg-[#F4F8FE] p-5">
+            <div className="mt-7 rounded-2xl border border-zinc-200 bg-[#F4F8FE] p-5 dark:bg-zinc-900">
               <p className="text-sm font-semibold text-gray-800">
                 Have a project in mind?
               </p>
