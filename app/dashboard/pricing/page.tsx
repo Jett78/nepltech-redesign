@@ -7,6 +7,7 @@ import { Pricing } from "@/types/pricing";
 import NoData from "../no-data";
 import { MESSAGES } from "@/constants/messages";
 import DashboardPackageCard from "@/components/cards/dashboard-cards/dashboard-package-card";
+import PricingAccessCard from "./pricing-access-card";
 
 const page = async () => {
   let pricing: Pricing[] = [];
@@ -30,6 +31,8 @@ const page = async () => {
           </Button>
         </Link>
       </div>
+
+      <PricingAccessCard />
 
       {pricing.length > 0 ? (
         <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">

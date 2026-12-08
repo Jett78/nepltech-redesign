@@ -1,5 +1,7 @@
 "use client";
 import { navbarNavData as navdata } from "@/constants";
+import { whatsappHref } from "@/constants/site-defaults";
+import { useSiteSetting } from "@/lib/use-site-setting";
 import { careerService } from "@/services/career-service";
 import { Career } from "@/types/career";
 import { Icon } from "@iconify/react";
@@ -19,6 +21,7 @@ const MobileSliderNav = ({
 }: {
   setIsOpen: React.Dispatch<boolean>;
 }) => {
+  const { setting } = useSiteSetting();
   const pathname = usePathname();
 
   const { data: career = [] } = useSWR(["career"], fetchCareer, {
@@ -33,7 +36,7 @@ const MobileSliderNav = ({
       <div className="flex justify-between">
         <Link href="/">
           <Image
-            src="/logo/logo.png"
+            src={setting.logoUrl || "/logo/logo.png"}
             alt="logo"
             width={500}
             height={500}
@@ -86,7 +89,7 @@ const MobileSliderNav = ({
         ))}
       </nav>
 
-      <Link href="https://wa.me/9703808520" target="_blank">
+      <Link href={whatsappHref(setting.whatsappNumber)} target="_blank">
         <button
           name="whatsapp"
           className="rounded-full bg-green-500 hover:bg-green-400  cursor-pointer hover:scale-110 ease-in-out duration-200 py-2 px-4 text-white text-sm font-medium flex items-center gap-2"

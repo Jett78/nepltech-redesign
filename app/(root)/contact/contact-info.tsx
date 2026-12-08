@@ -4,8 +4,11 @@ import Image from "next/image";
 import React from "react";
 import ContactForm from "./contact-form";
 import { motion } from "framer-motion";
+import { useSiteSetting } from "@/lib/use-site-setting";
+import { mapEmbedSrc, telHref } from "@/constants/site-defaults";
 
 const ContactInfo = () => {
+  const { setting } = useSiteSetting();
   return (
     <main className="mb-8 md:space-y-20 space-y-10">
       <section className="grid md:grid-cols-7 gap-8 ">
@@ -33,10 +36,10 @@ const ContactInfo = () => {
                 <Icon icon="fluent:call-48-regular" width="24" height="24" />
               </span>
               <a
-                href="tel:015922332"
+                href={telHref(setting.phoneNumber)}
                 className="font-medium text-sm text-zinc-800"
               >
-                01-5922332
+                {setting.phoneNumber}
               </a>
             </div>
             <div className="flex items-center gap-2">
@@ -44,10 +47,10 @@ const ContactInfo = () => {
                 <Icon icon="mdi-light:email" width="24" height="24" />{" "}
               </span>
               <a
-                href="mailto:info@nepaltechinnov.com"
+                href={`mailto:${setting.contactEmail}`}
                 className="font-medium text-sm text-zinc-800"
               >
-                info@nepaltechinnov.com
+                {setting.contactEmail}
               </a>
             </div>
             <div className="flex items-center gap-2">
@@ -55,7 +58,7 @@ const ContactInfo = () => {
                 <Icon icon="humbleicons:location" width="24" height="24" />{" "}
               </span>
               <span className="font-medium text-sm text-zinc-800">
-                Khumaltar, Lalitpur
+                {setting.address}
               </span>
             </div>
             <p className="md:text-sm text-xs ">
@@ -100,7 +103,7 @@ const ContactInfo = () => {
       <div>
         <iframe
           name="google-map"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3533.4958153073253!2d85.3151778753565!3d27.67106667620333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb17000477c865%3A0xc8d8ea8f33bee317!2sNepal%20Tech%20Innovations%20Pvt.%20Ltd.!5e0!3m2!1sen!2snp!4v1762856675835!5m2!1sen!2snp"
+          src={mapEmbedSrc(setting.googleMap)}
           loading="lazy"
           height="full"
           className="w-full md:h-[70vh] h-[50vh] mx-auto rounded-lg shadow-md"

@@ -1,11 +1,41 @@
 import { navdata } from "@/constants";
+import { getSiteSetting } from "@/lib/site-setting";
+import {
+  mapEmbedSrc,
+  telHref,
+  whatsappHref,
+} from "@/constants/site-defaults";
 import { Icon } from "@iconify/react";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
-const Footer = () => {
+const Footer = async () => {
+  const setting = await getSiteSetting();
   const currentYear = new Date().getFullYear();
+
+  const connectdata = [
+    {
+      name: "Facebook",
+      path: setting.facebookUrl ?? "",
+      icon: <Icon icon="logos:facebook" width="24" height="24" />,
+    },
+    {
+      name: "Instagram",
+      path: setting.instagramUrl ?? "",
+      icon: <Icon icon="logos:instagram-icon" width="24" height="24" />,
+    },
+    {
+      name: "LinkedIn",
+      path: setting.linkedinUrl ?? "",
+      icon: <Icon icon="logos:linkedin-icon" width="24" height="24" />,
+    },
+    {
+      name: "Whatsapp",
+      path: whatsappHref(setting.whatsappNumber),
+      icon: <Icon icon="logos:whatsapp-icon" width="24" height="24" />,
+    },
+  ].filter((item) => item.path && item.path.trim() !== "");
   return (
     <footer className="relative border-t border-zinc-200 bg-white text-gray-800">
       <div className="mx-auto w-full max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
@@ -13,7 +43,7 @@ const Footer = () => {
           <div className="lg:col-span-4">
             <Link href="/" className="inline-block rounded-2xl border border-zinc-100 bg-zinc-50 p-3">
               <Image
-                src="/logo/logo.png"
+                src={setting.footerLogoUrl || setting.logoUrl || "/logo/logo.png"}
                 width={100}
                 height={100}
                 alt="logo"
@@ -21,9 +51,7 @@ const Footer = () => {
             </Link>
 
             <p className="my-6 max-w-sm text-sm leading-[1.8] text-zinc-500">
-              Driven by innovation, we merge design and technology to build
-              seamless, scalable, and impactful digital products for the
-              modern world
+              {setting.siteDescription}
             </p>
 
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-zinc-400">
@@ -89,10 +117,10 @@ const Footer = () => {
                 <div>
                   <p className="text-xs text-zinc-400">Call us</p>
                   <a
-                    href="tel:015922332"
+                    href={telHref(setting.phoneNumber)}
                     className="text-sm font-semibold text-gray-800 hover:text-primarymain"
                   >
-                    01-5922332
+                    {setting.phoneNumber}
                   </a>
                 </div>
               </div>
@@ -103,10 +131,10 @@ const Footer = () => {
                 <div>
                   <p className="text-xs text-zinc-400">Email us</p>
                   <a
-                    href="mailto:info@nepaltechinnov.com"
+                    href={`mailto:${setting.contactEmail}`}
                     className="text-sm font-semibold text-gray-800 hover:text-primarymain"
                   >
-                    info@nepaltechinnov.com
+                    {setting.contactEmail}
                   </a>
                 </div>
               </div>
@@ -117,7 +145,7 @@ const Footer = () => {
                 <div>
                   <p className="text-xs text-zinc-400">Visit us</p>
                   <span className="text-sm font-semibold text-gray-800">
-                    Khumaltar, Lalitpur
+                    {setting.address}
                   </span>
                 </div>
               </div>
@@ -150,7 +178,7 @@ const Footer = () => {
             </span>
             <iframe
               name="google-map"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3533.4958153073253!2d85.3151778753565!3d27.67106667620333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb17000477c865%3A0xc8d8ea8f33bee317!2sNepal%20Tech%20Innovations%20Pvt.%20Ltd.!5e0!3m2!1sen!2snp!4v1762856675835!5m2!1sen!2snp"
+              src={mapEmbedSrc(setting.googleMap)}
               loading="lazy"
               className="mt-6 h-64 w-full rounded-2xl border border-zinc-200 lg:h-[calc(100%-3.5rem)] lg:min-h-64"
             ></iframe>
@@ -190,30 +218,5 @@ const companydata = [
   {
     name: "Privacy Policy",
     path: "/privacy-policy",
-  },
-];
-const connectdata = [
-  {
-    name: "Facebook",
-    path: "https://www.facebook.com/nepaltechinnov/ ",
-    icon: <Icon icon="logos:facebook" width="24" height="24" />,
-  },
-  {
-    name: "Instagram",
-    path: "https://www.instagram.com/nepaltechinnov ",
-
-    icon: <Icon icon="logos:instagram-icon" width="24" height="24" />,
-  },
-  {
-    name: "LinkedIn",
-    path: "https://www.linkedin.com/company/100920011 ",
-
-    icon: <Icon icon="logos:linkedin-icon" width="24" height="24" />,
-  },
-  {
-    name: "Whatsapp",
-    path: "https://wa.me/9703808520",
-
-    icon: <Icon icon="logos:whatsapp-icon" width="24" height="24" />,
   },
 ];

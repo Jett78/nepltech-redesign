@@ -10,6 +10,8 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { createPortal } from "react-dom";
 import { Icon as IconifyIcon } from "@iconify/react";
+import { whatsappHref } from "@/constants/site-defaults";
+import { useSiteSetting } from "@/lib/use-site-setting";
 import {
   Check,
   Clock,
@@ -43,13 +45,13 @@ const priceSuffix = (category: string) => {
   return "/month";
 };
 
-const whatsappLink = (plan: Pricing) => {
+const whatsappLink = (plan: Pricing, whatsappNumber?: string) => {
   const price =
     plan.discountedPrice != null && plan.discountedPrice < plan.price
       ? plan.discountedPrice
       : plan.price;
   const text = `Hi Nepal Tech, I'm interested in the "${plan.name}" plan (Rs ${price.toLocaleString("en-IN")}). Please share more details.`;
-  return `https://wa.me/9703808520?text=${encodeURIComponent(text)}`;
+  return whatsappHref(whatsappNumber || "9703808520", text);
 };
 
 const PlanCard = ({
@@ -59,6 +61,7 @@ const PlanCard = ({
   plan: Pricing;
   ribbon: "popular" | "best-value" | null;
 }) => {
+  const { setting } = useSiteSetting();
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -203,7 +206,7 @@ const PlanCard = ({
 
       <div className="mt-auto pt-7">
         <Link
-          href={whatsappLink(plan)}
+          href={whatsappLink(plan, setting.whatsappNumber)}
           target="_blank"
           className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 py-3.5 text-[15px] font-bold text-white transition hover:bg-emerald-600"
         >
@@ -341,7 +344,7 @@ const PlanCard = ({
 
               <div className="mt-8 border-t border-zinc-100 pt-6">
                 <Link
-                  href={whatsappLink(plan)}
+                  href={whatsappLink(plan, setting.whatsappNumber)}
                   target="_blank"
                   onClick={() => setDetailsOpen(false)}
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 py-3.5 text-[15px] font-bold text-white transition hover:bg-emerald-600"
@@ -370,6 +373,7 @@ const CompareTable = ({
   popularId?: string;
   bestValueId?: string;
 }) => {
+  const { setting } = useSiteSetting();
   if (plans.length < 2) return null;
 
   const offerPrice = (plan: Pricing) =>
@@ -491,7 +495,7 @@ const CompareTable = ({
                   }`}
                 >
                   <Link
-                    href={whatsappLink(plan)}
+                    href={whatsappLink(plan, setting.whatsappNumber)}
                     target="_blank"
                     className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-4 py-2 text-[13px] font-bold text-white transition hover:bg-emerald-600"
                   >

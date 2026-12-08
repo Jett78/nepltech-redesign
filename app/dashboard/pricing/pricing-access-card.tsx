@@ -1,0 +1,114 @@
+"use client";
+import React, { useEffect, useState } from "react";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { pricingAccessService } from "@/services/pricing-access-service";
+import toast from "react-hot-toast";
+import { Loader } from "lucide-react";
+
+const PricingAccessCard = () => {
+  const [loading, setLoading] = useState(false);
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [passwordSet, setPasswordSet] = useState(false);
+
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const access = await pricingAccessService.fetchPricingAccess();
+        setUsername(access.username ?? "");
+        setPasswordSet(!!access.passwordSet);
+      } catch {
+        // card still works for first-time setup
+      }
+    };
+    load();
+  }, []);
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!username.trim()) {
+      toast.error("Username is required");
+      return;
+    }
+    if (!passwordSet && !password) {
+      toast.error("Password is required");
+      return;
+    }
+    setLoading(true);
+    try {
+      const access = await pricingAccessService.updatePricingAccess({
+        username: username.trim(),
+        password: password || undefined,
+      });
+      setPasswordSet(!!access.passwordSet);
+      setPassword("");
+      toast.success("Pricing page access saved");
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Failed to save access"
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <section className="bg-white rounded-md border border-zinc-200 p-6 mb-6">
+      <h3 className="text-sm font-semibold text-zinc-800">
+        Pricing Page Access
+      </h3>
+      <p className="text-sm text-zinc-500 mt-1 mb-5">
+        The public /pricing page asks visitors for this username and password.
+        Change it here anytime.
+      </p>
+      <form
+        onSubmit={handleSave}
+        className="grid md:grid-cols-[1fr_1fr_auto] gap-4 items-end"
+      >
+        <div className="space-y-3">
+          <Label>Username</Label>
+          <Input
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            placeholder="e.g. nepaltech"
+            className="bg-white"
+            autoComplete="off"
+          />
+        </div>
+        <div className="space-y-3">
+          <Label>{passwordSet ? "New Password" : "Password"}</Label>
+          <Input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder={
+              passwordSet ? "Leave blank to keep current password" : "Set a password"
+            }
+            className="bg-white"
+            autoComplete="new-password"
+          />
+        </div>
+        <Button type="submit" disabled={loading}>
+          {loading ? (
+            <div className="flex gap-2">
+              <Loader className="animate-spin h-4 w-4" />
+              Saving
+            </div>
+          ) : (
+            "Save Access"
+          )}
+        </Button>
+      </form>
+      <p className="text-xs text-zinc-400 mt-3">
+        Status:{" "}
+        {passwordSet
+          ? "Password is set — /pricing is protected once the access check is live."
+          : "No password set yet."}
+      </p>
+    </section>
+  );
+};
+
+export default PricingAccessCard;

@@ -121,6 +121,19 @@ export const API_ROUTES = {
     FETCH_ANALYTICS: withBase("/analytics/fetch-analytics"),
   },
 
+  SITE_SETTING: {
+    FETCH_SITE_SETTING: withBase("/site-setting/fetch-site-setting"),
+    CREATE_OR_UPDATE_SETTING: withBase("/site-setting/create-or-update-setting"),
+  },
+
+  PRICING_ACCESS: {
+    FETCH_PRICING_ACCESS: withBase("/pricing-access/fetch-pricing-access"),
+    CREATE_OR_UPDATE_PRICING_ACCESS: withBase(
+      "/pricing-access/create-or-update-pricing-access"
+    ),
+    VERIFY_PRICING_ACCESS: withBase("/pricing-access/verify-pricing-access"),
+  },
+
   S3: {
     S3_UPLOAD: withBase("/upload"),
   },

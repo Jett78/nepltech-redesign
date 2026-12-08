@@ -1,5 +1,7 @@
 "use client";
 import { navbarNavData as navdata } from "@/constants";
+import { whatsappHref } from "@/constants/site-defaults";
+import { useSiteSetting } from "@/lib/use-site-setting";
 import { Icon } from "@iconify/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,6 +18,7 @@ const fetchCareer = async (): Promise<Career[]> => {
   return res;
 };
 const Header = () => {
+  const { setting } = useSiteSetting();
   const [showNavbar, setShowNavbar] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
   const pathname = usePathname();
@@ -67,7 +70,7 @@ const Header = () => {
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-2">
         <Link href="/">
           <Image
-            src="/logo/logo.png"
+            src={setting.logoUrl || "/logo/logo.png"}
             alt="logo"
             width={500}
             height={500}
@@ -121,7 +124,7 @@ const Header = () => {
         </nav>
 
         <div className="flex items-center gap-2">
-        <Link href="https://wa.me/9703808520" target="_blank">
+        <Link href={whatsappHref(setting.whatsappNumber)} target="_blank">
           <button
             name="whatsapp"
             className="sm:flex hidden     cursor-pointer hover:scale-110 ease-in-out duration-200 "

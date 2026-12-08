@@ -4,8 +4,11 @@ import React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { useSiteSetting } from "@/lib/use-site-setting";
+import { telHref } from "@/constants/site-defaults";
 
 const Cta = () => {
+  const { setting } = useSiteSetting();
   return (
     <section className="px-4 py-16 sm:px-6 md:py-20 lg:px-8">
       <motion.div
@@ -51,10 +54,10 @@ const Cta = () => {
                 Contact Now
               </Link>
               <Link
-                href="tel:015922332"
+                href={telHref(setting.phoneNumber)}
                 className="inline-flex items-center justify-center rounded-lg border border-zinc-200 bg-white px-7 py-3.5 text-sm font-semibold text-gray-800 transition hover:bg-zinc-50"
               >
-                01-5922332
+                {setting.phoneNumber}
               </Link>
             </motion.div>
           </div>
