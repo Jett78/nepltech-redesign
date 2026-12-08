@@ -39,7 +39,7 @@ const Faq = () => {
           >
             {agencyFAQs.map((item) => (
               <AccordionItem key={item.id} value={item.id}>
-                <AccordionTrigger className="font-semibold cursor-pointer text-black/90 sm:text-base text-sm">
+                <AccordionTrigger className="faq-question font-semibold cursor-pointer text-black/90 sm:text-base text-sm">
                   {item.title}
                 </AccordionTrigger>
 

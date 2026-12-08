@@ -59,7 +59,7 @@ const BrandSlider = ({ brand }: { brand: Brand[] }) => {
         <div>
           <Slider {...settings}>
             {brand.map((item, index) => (
-              <div key={index} className="bg-white px-4 py-2 rounded-md mx-4">
+              <div key={index} className="brand-logo-card bg-white px-4 py-2 rounded-md mx-4">
                 <figure className="px-2">
                   <Image
                     src={item.imageUrl}
@@ -79,7 +79,7 @@ const BrandSlider = ({ brand }: { brand: Brand[] }) => {
           {brand.map((item, index) => (
             <div
               key={index}
-              className="bg-white ease-in-out duration-100 hover:scale-105 px-4 py-2 rounded-md"
+              className="brand-logo-card bg-white ease-in-out duration-100 hover:scale-105 px-4 py-2 rounded-md"
             >
               <Image
                 src={item.imageUrl}
