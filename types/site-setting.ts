@@ -20,4 +20,5 @@ export interface SiteSetting {
 export interface PricingAccess {
   username: string;
   passwordSet: boolean;
+  password?: string | null;
 }

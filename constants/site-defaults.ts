@@ -40,6 +40,15 @@ export function mergeSiteSetting(
 export const telHref = (phone?: string) =>
   `tel:${(phone || "").replace(/[^0-9]/g, "")}`;
 
+/** Split a comma-separated dashboard value into clean single entries. */
+export function splitCommaList(value?: string | null): string[] {
+  if (!value) return [];
+  return value
+    .split(",")
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
 export const whatsappHref = (number?: string, text?: string) => {
   const base = `https://wa.me/${(number || "").replace(/[^0-9]/g, "")}`;
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;

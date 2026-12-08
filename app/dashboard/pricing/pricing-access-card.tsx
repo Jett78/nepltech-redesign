@@ -20,6 +20,9 @@ const PricingAccessCard = () => {
         const access = await pricingAccessService.fetchPricingAccess();
         setUsername(access.username ?? "");
         setPasswordSet(!!access.passwordSet);
+        if (access.password) {
+          setPassword(access.password);
+        }
       } catch {
         // card still works for first-time setup
       }
@@ -44,7 +47,9 @@ const PricingAccessCard = () => {
         password: password || undefined,
       });
       setPasswordSet(!!access.passwordSet);
-      setPassword("");
+      if (access.password) {
+        setPassword(access.password);
+      }
       toast.success("Pricing page access saved");
     } catch (error) {
       toast.error(
@@ -79,17 +84,13 @@ const PricingAccessCard = () => {
           />
         </div>
         <div className="space-y-3">
-          <Label>{passwordSet ? "New Password" : "Password"}</Label>
+          <Label>Password</Label>
           <div className="relative">
             <Input
               type={showPassword ? "text" : "password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder={
-                passwordSet
-                  ? "Leave blank to keep current password"
-                  : "Set a password"
-              }
+              placeholder="Set a password"
               className="bg-white pr-10"
               autoComplete="new-password"
             />
@@ -121,7 +122,7 @@ const PricingAccessCard = () => {
       <p className="text-xs text-zinc-400 mt-3">
         Status:{" "}
         {passwordSet
-          ? "Password is set — /pricing is protected once the access check is live."
+          ? "Password is set — it's shown in the field above, use the eye icon to view it. Saving with the field emptied keeps the current password."
           : "No password set yet."}
       </p>
     </section>

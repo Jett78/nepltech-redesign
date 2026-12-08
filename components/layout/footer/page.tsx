@@ -2,6 +2,7 @@ import { navdata } from "@/constants";
 import { getSiteSetting } from "@/lib/site-setting";
 import {
   mapEmbedSrc,
+  splitCommaList,
   telHref,
   whatsappHref,
 } from "@/constants/site-defaults";
@@ -116,12 +117,15 @@ const Footer = async () => {
                 </span>
                 <div>
                   <p className="text-xs text-zinc-400">Call us</p>
-                  <a
-                    href={telHref(setting.phoneNumber)}
-                    className="text-sm font-semibold text-gray-800 hover:text-primarymain"
-                  >
-                    {setting.phoneNumber}
-                  </a>
+                  {splitCommaList(setting.phoneNumber).map((phone) => (
+                    <a
+                      key={phone}
+                      href={telHref(phone)}
+                      className="block text-sm font-semibold text-gray-800 hover:text-primarymain"
+                    >
+                      {phone}
+                    </a>
+                  ))}
                 </div>
               </div>
               <div className="flex items-center gap-3">
@@ -130,12 +134,15 @@ const Footer = async () => {
                 </span>
                 <div>
                   <p className="text-xs text-zinc-400">Email us</p>
-                  <a
-                    href={`mailto:${setting.contactEmail}`}
-                    className="text-sm font-semibold text-gray-800 hover:text-primarymain"
-                  >
-                    {setting.contactEmail}
-                  </a>
+                  {splitCommaList(setting.contactEmail).map((email) => (
+                    <a
+                      key={email}
+                      href={`mailto:${email}`}
+                      className="block text-sm font-semibold text-gray-800 hover:text-primarymain"
+                    >
+                      {email}
+                    </a>
+                  ))}
                 </div>
               </div>
               <div className="flex items-center gap-3">
