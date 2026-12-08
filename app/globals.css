@@ -180,6 +180,46 @@ body {
 .dark .public-site .testimonial-card {
   background-color: #0a0a0b;
 }
+/* Pricing plan cards use a white gradient in light mode; go dark. */
+.dark .public-site .pricing-card {
+  background-image: none;
+  background-color: #14181f;
+}
+/* The pricing details modal is portaled to <body>, outside .public-site,
+   so it needs its own dark rules. */
+.dark .pricing-modal {
+  background-color: #14181f;
+}
+.dark .pricing-modal .text-\[\#0B2E5C\] {
+  color: #ffffff;
+}
+.dark .pricing-modal .text-zinc-400 {
+  color: #a1a1aa;
+}
+.dark .pricing-modal .text-zinc-500 {
+  color: #a1a1aa;
+}
+.dark .pricing-modal .text-zinc-600 {
+  color: #d4d4d8;
+}
+.dark .pricing-modal .text-zinc-700 {
+  color: #d4d4d8;
+}
+.dark .pricing-modal .text-zinc-800 {
+  color: #f4f4f5;
+}
+.dark .pricing-modal .text-secondarymain {
+  color: #7aa7e8;
+}
+.dark .pricing-modal .bg-zinc-100 {
+  background-color: #27272a;
+}
+.dark .pricing-modal .border-zinc-100 {
+  border-color: #27272a;
+}
+.dark .pricing-modal .bg-\[\#F2F7F9\] {
+  background-color: #1b2130;
+}
 /* Keep logos readable on dark surfaces. */
 .dark .public-site .theme-logo-chip {
   background-color: #ffffff;

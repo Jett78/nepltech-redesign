@@ -99,7 +99,7 @@ const PlanCard = ({
 
   return (
     <div
-      className={`group relative flex h-full flex-col overflow-hidden rounded-[1.4rem] bg-gradient-to-b from-white to-[#F8FBFF] p-7 transition duration-300 hover:-translate-y-1.5 ${
+      className={`pricing-card group relative flex h-full flex-col overflow-hidden rounded-[1.4rem] bg-gradient-to-b from-white to-[#F8FBFF] p-7 transition duration-300 hover:-translate-y-1.5 ${
         ribbon === "popular"
           ? "border-2 border-secondarymain"
           : "border border-secondarymain/15"
@@ -237,7 +237,7 @@ const PlanCard = ({
               exit={{ scale: 0.95, y: 12, opacity: 0 }}
               transition={{ type: "spring", stiffness: 260, damping: 22 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[88vh] w-full max-w-3xl cursor-default overflow-y-auto rounded-[1.6rem] border border-secondarymain/15 bg-white p-7 sm:p-9"
+              className="pricing-modal relative max-h-[88vh] w-full max-w-3xl cursor-default overflow-y-auto rounded-[1.6rem] border border-secondarymain/15 bg-white p-7 sm:p-9"
             >
               <span className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-secondarymain via-[#3E7CB1] to-primarymain" />
               <button
