@@ -15,7 +15,7 @@ const TestimonialCard = ({ item }: { item: Testimonial }) => {
           height="48"
           className="mx-auto text-secondarymain"
         />
-        <p className=" mx-auto  text-sm leading-[1.7] text-zinc-600  ">{item.message}</p>
+        <p className="testimonial-message mx-auto  text-sm leading-[1.7] text-zinc-600  ">{item.message}</p>
         <div>
           <Image
             src={item.avatar}

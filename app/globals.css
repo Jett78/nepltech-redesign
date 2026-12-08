@@ -110,7 +110,19 @@ body {
 }
 /* Navy heading color used on several pages. */
 .dark .public-site .text-\[\#0B2E5C\] {
-  color: #e8eef7;
+  color: #ffffff;
+}
+.dark .public-site .text-slate-500 {
+  color: #d4d4d8;
+}
+.dark .public-site .text-slate-600 {
+  color: #ffffff;
+}
+.dark .public-site .text-slate-700 {
+  color: #ffffff;
+}
+.dark .public-site .text-slate-800 {
+  color: #ffffff;
 }
 /* Brand blue is too dark to read on black; lighten it for dark mode. */
 .dark .public-site .text-secondarymain {
@@ -159,6 +171,10 @@ body {
 /* FAQ questions go full white in dark mode. */
 .dark .public-site .faq-question {
   color: #ffffff;
+}
+/* Testimonial quote text: bright and easy to read on the dark card. */
+.dark .public-site .testimonial-message {
+  color: #ececf1;
 }
 /* Keep logos readable on dark surfaces. */
 .dark .public-site .theme-logo-chip {
