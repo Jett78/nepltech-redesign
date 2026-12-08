@@ -23,6 +23,14 @@ export const SITE_DEFAULTS: SiteSetting = {
   faviconUrl: "",
 };
 
+const SOCIAL_KEYS: (keyof SiteSetting)[] = [
+  "facebookUrl",
+  "instagramUrl",
+  "tiktokUrl",
+  "twitterUrl",
+  "linkedinUrl",
+];
+
 export function mergeSiteSetting(
   setting?: Partial<SiteSetting> | null
 ): SiteSetting {
@@ -34,6 +42,15 @@ export function mergeSiteSetting(
       merged[key] = value;
     }
   });
+  // Social links are authoritative once a profile row is saved: a link the
+  // admin cleared in Company Profile must stay removed on the site, not
+  // fall back to the built-in default.
+  if (setting.id) {
+    SOCIAL_KEYS.forEach((key) => {
+      const value = setting[key];
+      merged[key] = typeof value === "string" ? value : "";
+    });
+  }
   return merged;
 }
 

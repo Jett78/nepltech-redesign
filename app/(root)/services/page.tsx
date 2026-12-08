@@ -1,6 +1,9 @@
 import React from "react";
 import { Icon } from "@iconify/react";
+import Image from "next/image";
 import Cta from "../home/cta";
+import { serviceService } from "@/services/service-service";
+import { ServiceItem, SubService } from "@/types/service";
 
 export const metadata = {
   metadataBase: new URL(
@@ -53,15 +56,56 @@ export const metadata = {
   },
 };
 
-// Static for now — the same services shown on the homepage. The dashboard
-// Services module is ready for when this page goes dynamic.
-const services = [
+interface ServiceView {
+  title: string;
+  description?: string;
+  coverImage?: string;
+  icon: string;
+  color: string;
+  subServices: SubService[];
+}
+
+// Fallback used until services are added from the dashboard — the same
+// services shown on the homepage, with the sub-services under each one.
+const FALLBACK_SERVICES: ServiceView[] = [
   {
     title: "Web Development",
     description:
       "We offer a wide range of web development services, including website design, development, and maintenance. Our team of experienced developers is dedicated to providing high-quality work that meets your needs.",
     icon: "streamline-plump:web",
     color: "#2ec6ec85",
+    subServices: [
+      {
+        name: "Business Website",
+        description:
+          "Company websites and landing pages that present your brand professionally and turn visitors into enquiries.",
+      },
+      {
+        name: "E-commerce Development",
+        description:
+          "Online stores with product catalogues, Khalti and eSewa payments, and easy order management.",
+      },
+      {
+        name: "Custom Web Applications",
+        description:
+          "Web apps, portals and dashboards built around how your business actually works.",
+      },
+      {
+        name: "CMS Websites",
+        description:
+          "Easy-to-manage websites on WordPress or a custom CMS, so your team can update content anytime.",
+      },
+      {
+        name: "Website Redesign",
+        description:
+          "A modern refresh of your existing website — faster, cleaner and mobile-friendly.",
+      },
+      {
+        name: "Maintenance & Support",
+        description:
+          "Updates, backups, security checks and small changes handled for you every month.",
+      },
+    ],
   },
   {
     title: "Mobile App Development",
@@ -69,6 +113,35 @@ const services = [
       "We offer mobile app development services, including app design, development, and maintenance. Our team of experienced developers is dedicated to providing high-quality work that meets your needs.",
     icon: "radix-icons:mobile",
     color: "#88f02d8d",
+    subServices: [
+      {
+        name: "Android App Development",
+        description:
+          "Native Android apps built for performance and a smooth user experience.",
+      },
+      {
+        name: "iOS App Development",
+        description: "iPhone and iPad apps designed to App Store standards.",
+      },
+      {
+        name: "Cross-Platform Apps",
+        description:
+          "One codebase for Android and iOS with Flutter or React Native — faster and cost-effective.",
+      },
+      {
+        name: "App UI/UX Design",
+        description: "Clean, intuitive app interfaces your users will love.",
+      },
+      {
+        name: "Store Publishing",
+        description:
+          "We prepare and publish your app on Google Play and the App Store.",
+      },
+      {
+        name: "App Maintenance & Updates",
+        description: "Bug fixes, OS updates and new features after launch.",
+      },
+    ],
   },
   {
     title: "Digital Marketing",
@@ -76,6 +149,36 @@ const services = [
       "We offer digital marketing services, including SEO, PPC, social media marketing, and content creation. Our team of experienced marketers is dedicated to providing high-quality work that meets your needs.",
     icon: "fluent-mdl2:market",
     color: "#ee2ef58a",
+    subServices: [
+      {
+        name: "SEO",
+        description:
+          "Rank higher on Google with technical fixes, keyword research and on-page optimisation.",
+      },
+      {
+        name: "Local SEO & Google Business Profile",
+        description:
+          "Get found by nearby customers on Google Search and Maps.",
+      },
+      {
+        name: "Social Media Marketing",
+        description:
+          "Content and campaigns that grow your audience on Facebook, Instagram and TikTok.",
+      },
+      {
+        name: "Meta Ads",
+        description:
+          "Facebook and Instagram ad campaigns targeted to bring enquiries and sales.",
+      },
+      {
+        name: "Google Ads / PPC",
+        description: "Search and display ads that reach customers ready to buy.",
+      },
+      {
+        name: "Content Writing & Marketing",
+        description: "Blogs, website copy and captions written to sell and to rank.",
+      },
+    ],
   },
   {
     title: "Graphic Design",
@@ -83,10 +186,85 @@ const services = [
       "Elevate your brand with our graphic design service, delivering captivating visuals that leave a lasting impression on your audience. From stunning logos and eye-catching social media graphics to professional marketing materials.",
     icon: "iconoir:design-nib",
     color: "#f5c918e2",
+    subServices: [
+      {
+        name: "Logo & Brand Identity",
+        description:
+          "Logos, colour palettes and brand guidelines that make your business look established.",
+      },
+      {
+        name: "Social Media Creatives",
+        description:
+          "Posts, carousels and banners designed for your brand every week.",
+      },
+      {
+        name: "Marketing Materials",
+        description:
+          "Brochures, flyers and print designs that carry your brand consistently.",
+      },
+      {
+        name: "Packaging Design",
+        description: "Product packaging that stands out on the shelf.",
+      },
+      {
+        name: "UI/UX Design",
+        description: "Website and app interfaces designed around your users.",
+      },
+    ],
   },
 ];
 
-const page = () => {
+const ICON_BY_KEYWORD: { match: string[]; icon: string; color: string }[] = [
+  { match: ["web"], icon: "streamline-plump:web", color: "#2ec6ec85" },
+  {
+    match: ["mobile", "app"],
+    icon: "radix-icons:mobile",
+    color: "#88f02d8d",
+  },
+  {
+    match: ["market", "seo", "digital"],
+    icon: "fluent-mdl2:market",
+    color: "#ee2ef58a",
+  },
+  {
+    match: ["design", "graphic", "brand"],
+    icon: "iconoir:design-nib",
+    color: "#f5c918e2",
+  },
+];
+
+function toView(service: ServiceItem): ServiceView {
+  const title = service.title.toLowerCase();
+  const found = ICON_BY_KEYWORD.find((entry) =>
+    entry.match.some((keyword) => title.includes(keyword))
+  );
+  return {
+    title: service.title,
+    description: service.description,
+    coverImage: service.coverImage,
+    icon: found?.icon ?? "mdi:briefcase-outline",
+    color: found?.color ?? "#164b9f59",
+    subServices: Array.isArray(service.subServices)
+      ? service.subServices.filter((s) => s?.name)
+      : [],
+  };
+}
+
+async function getServices(): Promise<ServiceView[]> {
+  try {
+    const services = await serviceService.fetchAllServices();
+    if (services && services.length > 0) {
+      return services.map(toView);
+    }
+  } catch {
+    // API unavailable — fall through to the built-in list.
+  }
+  return FALLBACK_SERVICES;
+}
+
+const page = async () => {
+  const services = await getServices();
+
   return (
     <main className="mt-32">
       <section className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -109,7 +287,7 @@ const page = () => {
           </span>
         </div>
 
-        {/* Services — alternating showcase rows */}
+        {/* Services — alternating showcase rows with their sub-services */}
         <div className="my-16 space-y-8">
           {services.map((service, index) => (
             <article
@@ -118,17 +296,32 @@ const page = () => {
                 index % 2 === 1 ? "md:[direction:rtl]" : ""
               }`}
             >
-              {/* Colored icon panel */}
+              {/* Colored icon panel / cover image */}
               <div
                 className="relative grid min-h-44 place-items-center overflow-hidden [direction:ltr] md:min-h-56"
-                style={{ backgroundColor: service.color }}
+                style={
+                  service.coverImage
+                    ? undefined
+                    : { backgroundColor: service.color }
+                }
               >
-                <span className="pointer-events-none absolute -bottom-7 -right-1 select-none text-[7rem] font-extrabold leading-none text-white/25">
-                  0{index + 1}
-                </span>
-                <span className="grid h-20 w-20 place-items-center rounded-3xl bg-white/20 text-white ring-1 ring-white/40 backdrop-blur-sm transition duration-300 group-hover:scale-110">
-                  <Icon icon={service.icon} width="38" height="38" />
-                </span>
+                {service.coverImage ? (
+                  <Image
+                    src={service.coverImage}
+                    alt={service.title}
+                    fill
+                    className="object-cover"
+                  />
+                ) : (
+                  <>
+                    <span className="pointer-events-none absolute -bottom-7 -right-1 select-none text-[7rem] font-extrabold leading-none text-white/25">
+                      0{index + 1}
+                    </span>
+                    <span className="grid h-20 w-20 place-items-center rounded-3xl bg-white/20 text-white ring-1 ring-white/40 backdrop-blur-sm transition duration-300 group-hover:scale-110">
+                      <Icon icon={service.icon} width="38" height="38" />
+                    </span>
+                  </>
+                )}
               </div>
 
               {/* Content */}
@@ -148,6 +341,28 @@ const page = () => {
                 <p className="mt-3 max-w-2xl text-[15px] leading-[1.85] text-lighttext">
                   {service.description}
                 </p>
+
+                {service.subServices.length > 0 && (
+                  <div className="mt-7 grid gap-x-8 gap-y-4 border-t border-zinc-100 pt-6 sm:grid-cols-2">
+                    {service.subServices.map((sub) => (
+                      <div key={sub.name} className="flex items-start gap-3">
+                        <span className="mt-0.5 grid h-6 w-6 flex-none place-items-center rounded-full bg-secondarymain/10 text-secondarymain">
+                          <Icon icon="mdi:check" width="14" height="14" />
+                        </span>
+                        <div>
+                          <h3 className="text-sm font-bold text-gray-800">
+                            {sub.name}
+                          </h3>
+                          {sub.description && (
+                            <p className="mt-0.5 text-[13px] leading-relaxed text-lighttext">
+                              {sub.description}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </article>
           ))}

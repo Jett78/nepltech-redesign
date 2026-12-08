@@ -24,12 +24,22 @@ const Footer = async () => {
     {
       name: "Instagram",
       path: setting.instagramUrl ?? "",
-      icon: <Icon icon="logos:instagram-icon" width="24" height="24" />,
+      icon: <Icon icon="skill-icons:instagram" width="24" height="24" />,
+    },
+    {
+      name: "TikTok",
+      path: setting.tiktokUrl ?? "",
+      icon: <Icon icon="logos:tiktok-icon" width="24" height="24" />,
     },
     {
       name: "LinkedIn",
       path: setting.linkedinUrl ?? "",
       icon: <Icon icon="logos:linkedin-icon" width="24" height="24" />,
+    },
+    {
+      name: "X",
+      path: setting.twitterUrl ?? "",
+      icon: <Icon icon="simple-icons:x" width="22" height="22" />,
     },
     {
       name: "Whatsapp",

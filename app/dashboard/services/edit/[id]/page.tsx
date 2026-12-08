@@ -12,6 +12,8 @@ import S3UploadForm from "@/lib/s3-upload";
 import Image from "next/image";
 import { MESSAGES } from "@/constants/messages";
 import BreadCrumbs from "@/components/ui/bread-crumb";
+import SubServicesEditor from "../../sub-services-editor";
+import { SubService } from "@/types/service";
 
 const ServiceEdit = () => {
   const params = useParams();
@@ -19,6 +21,7 @@ const ServiceEdit = () => {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [serviceImage, setServiceImage] = useState("");
+  const [subServices, setSubServices] = useState<SubService[]>([]);
 
   const [formData, setFormData] = useState({
     id: "",
@@ -76,6 +79,9 @@ const ServiceEdit = () => {
         sortOrder: serviceData.sortOrder ?? 0,
       });
       setServiceImage(serviceData.coverImage || "");
+      setSubServices(
+        Array.isArray(serviceData.subServices) ? serviceData.subServices : []
+      );
     };
 
     fetchService();
@@ -88,7 +94,10 @@ const ServiceEdit = () => {
     try {
       setLoading(true);
 
-      await serviceService.updateService(formData);
+      await serviceService.updateService({
+        ...formData,
+        subServices: subServices.filter((s) => s.name.trim()),
+      });
       toast.success(MESSAGES.SERVICES.UPDATE_SUCCESS);
       router.push("/dashboard/services");
     } catch (error) {
@@ -160,6 +169,8 @@ const ServiceEdit = () => {
             )}
           </figure>
         </div>
+
+        <SubServicesEditor value={subServices} onChange={setSubServices} />
 
         <Button disabled={loading}>
           {loading ? (
