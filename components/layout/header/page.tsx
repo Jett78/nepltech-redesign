@@ -55,8 +55,7 @@ const Header = () => {
       <div className="w-full bg-secondarymain text-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 py-1 text-center text-[13px]">
           <span>
-            <span className="mr-1 text-yellow-300">✦</span> For modern website
-            design contact us
+            <span className="mr-1 text-yellow-300">✦</span> For modern AI powered Solutions Contact us
           </span>
           <Link
             href="/contact"
