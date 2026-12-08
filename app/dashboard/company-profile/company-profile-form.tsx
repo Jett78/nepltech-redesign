@@ -1,18 +1,40 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import BreadCrumbs from "@/components/ui/bread-crumb";
 import { siteSettingService } from "@/services/site-setting-service";
 import { SiteSetting } from "@/types/site-setting";
+import { mapEmbedSrc } from "@/constants/site-defaults";
 import toast from "react-hot-toast";
-import { Loader } from "lucide-react";
+import { Building2, Images, Loader, MapPin, Share2 } from "lucide-react";
 import S3UploadForm from "@/lib/s3-upload";
 import Image from "next/image";
+import { useState } from "react";
 
 const textareaClass =
   "flex w-full rounded-md border border-input bg-white px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50";
+
+const SectionHeader = ({
+  icon,
+  title,
+  hint,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  hint: string;
+}) => (
+  <div className="flex items-center gap-3 border-b border-zinc-100 pb-4">
+    <span className="grid h-10 w-10 place-items-center rounded-xl bg-secondarymain/10 text-secondarymain">
+      {icon}
+    </span>
+    <div>
+      <h3 className="text-sm font-bold text-zinc-800">{title}</h3>
+      <p className="text-xs text-zinc-400">{hint}</p>
+    </div>
+  </div>
+);
 
 const CompanyProfileForm = ({
   initialSetting,
@@ -55,22 +77,33 @@ const CompanyProfileForm = ({
     }
   };
 
+  const mapSrc = formData.googleMap?.trim()
+    ? mapEmbedSrc(formData.googleMap)
+    : "";
+
   return (
     <div>
       <BreadCrumbs path="company-profile" page="Profile" />
-      <h2 className="text-secondarymain text-base font-semibold mt-4 mb-1">
-        Company Profile
-      </h2>
-      <p className="text-sm text-zinc-500 mb-6">
-        Manage your company information. These details appear across the whole
-        website — footer, contact page and buttons.
-      </p>
+      <div className="mt-4 mb-6 flex items-center gap-3">
+        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-secondarymain text-white">
+          <Building2 className="h-5 w-5" />
+        </span>
+        <div>
+          <h2 className="text-lg font-bold text-zinc-800">Company Profile</h2>
+          <p className="text-sm text-zinc-500">
+            Manage your company information. These details appear across the
+            whole website — footer, contact page and buttons.
+          </p>
+        </div>
+      </div>
 
       <form onSubmit={handleSubmit} className="space-y-8">
-        <section className="bg-white rounded-md border border-zinc-200 p-6 space-y-6">
-          <h3 className="text-sm font-semibold text-zinc-800">
-            Company Information
-          </h3>
+        <section className="space-y-6 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
+          <SectionHeader
+            icon={<Building2 className="h-5 w-5" />}
+            title="Company Information"
+            hint="Name, contact details and address shown across the site"
+          />
           <div className="grid md:grid-cols-2 gap-6">
             <div className="space-y-3">
               <Label>Company Name</Label>
@@ -144,11 +177,31 @@ const CompanyProfileForm = ({
               rows={3}
               className={textareaClass}
             />
+            {mapSrc ? (
+              <div>
+                <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-zinc-500">
+                  <MapPin className="h-3.5 w-3.5 text-primarymain" />
+                  Live preview — this is how the map appears on the website
+                </p>
+                <div className="overflow-hidden rounded-xl border border-zinc-200">
+                  <iframe
+                    src={mapSrc}
+                    title="Google Map preview"
+                    className="h-64 w-full"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            ) : null}
           </div>
         </section>
 
-        <section className="bg-white rounded-md border border-zinc-200 p-6 space-y-6">
-          <h3 className="text-sm font-semibold text-zinc-800">Social Media</h3>
+        <section className="space-y-6 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
+          <SectionHeader
+            icon={<Share2 className="h-5 w-5" />}
+            title="Social Media"
+            hint="Links shown in the footer — clear a field to remove that icon"
+          />
           <div className="grid md:grid-cols-2 gap-6">
             <div className="space-y-3">
               <Label>Facebook</Label>
@@ -203,8 +256,12 @@ const CompanyProfileForm = ({
           </div>
         </section>
 
-        <section className="bg-white rounded-md border border-zinc-200 p-6 space-y-6">
-          <h3 className="text-sm font-semibold text-zinc-800">Logos</h3>
+        <section className="space-y-6 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
+          <SectionHeader
+            icon={<Images className="h-5 w-5" />}
+            title="Logos"
+            hint="Paste a URL or upload — leave empty to keep the current logo"
+          />
           <div className="grid md:grid-cols-3 gap-6">
             {(
               [
@@ -243,9 +300,6 @@ const CompanyProfileForm = ({
               </div>
             ))}
           </div>
-          <p className="text-xs text-zinc-400">
-            Leave a logo empty to keep the current website logo.
-          </p>
         </section>
 
         <Button type="submit" disabled={loading}>

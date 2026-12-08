@@ -10,10 +10,13 @@ import toast from "react-hot-toast";
 import { MESSAGES } from "@/constants/messages";
 import { Loader } from "lucide-react";
 import S3UploadForm from "@/lib/s3-upload";
+import SubServicesEditor from "../sub-services-editor";
+import { SubService } from "@/types/service";
 
 const ServiceAdd = () => {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [subServices, setSubServices] = useState<SubService[]>([]);
   const [formData, setFormData] = useState({
     title: "",
     description: "",
@@ -65,6 +68,7 @@ const ServiceAdd = () => {
         title: formData.title.trim(),
         description: formData.description.trim(),
         coverImage: formData.coverImage,
+        subServices: subServices.filter((s) => s.name.trim()),
         sortOrder:
           formData.sortOrder === "" ? undefined : Number(formData.sortOrder),
       });
@@ -129,6 +133,7 @@ const ServiceAdd = () => {
             isrequired={true}
           />
         </div>
+        <SubServicesEditor value={subServices} onChange={setSubServices} />
         <Button type="submit" disabled={loading}>
           {loading ? (
             <div className="flex gap-2">

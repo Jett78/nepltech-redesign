@@ -60,7 +60,7 @@ const Header = () => {
           </span>
           <Link
             href="/contact"
-            className="rounded-full bg-white px-4 py-1 text-xs font-semibold text-secondarymain transition hover:bg-primarymain hover:text-white dark:bg-white dark:text-secondarymain"
+            className="quote-btn rounded-full bg-white px-4 py-1 text-xs font-semibold text-secondarymain transition hover:bg-primarymain hover:text-white dark:bg-white dark:text-secondarymain"
           >
             Get a Free Quote
           </Link>
