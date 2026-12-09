@@ -58,7 +58,7 @@ const MobileSliderNav = ({
               <span
                 className={`${
                   item.path === pathname ? "text-primarymain " : ""
-                } font-medium py-5 border-b  text-sm block transition-transform duration-300 group-hover:-translate-y-full`}
+                } font-medium py-5 border-b  text-sm block transition-colors duration-300 hover:text-secondarymain`}
               >
                 {item.name}
               </span>
