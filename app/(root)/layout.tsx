@@ -3,8 +3,8 @@ import Header from "@/components/layout/header/page";
 import { ThemeProvider } from "@/components/theme-provider";
 import { getSiteSetting } from "@/lib/site-setting";
 
-const BASE_URL =
-  process.env.NEXT_PUBLIC_SERVER_URL || "https://nepaltechinnov.com.np";
+// Structured data always points at the real production domain.
+const BASE_URL = "https://nepaltechinnov.com";
 
 export default async function RootLayout({
   children,

@@ -4,20 +4,20 @@
 
 ## Services
 
-- [Web Development](https://nepaltechinnov.com.np/services): Business websites, e-commerce development, custom web applications, CMS websites, website redesign, and maintenance.
-- [Mobile App Development](https://nepaltechinnov.com.np/services): Android and iOS apps, cross-platform apps, app UI/UX design, store publishing, and maintenance.
-- [Digital Marketing](https://nepaltechinnov.com.np/services): SEO, local SEO, social media marketing, Meta ads, Google Ads, and content marketing.
-- [Graphic Design](https://nepaltechinnov.com.np/services): Logo and brand identity, social media creatives, marketing materials, packaging design, and UI/UX design.
+- [Web Development](https://nepaltechinnov.com/services): Business websites, e-commerce development, custom web applications, CMS websites, website redesign, and maintenance.
+- [Mobile App Development](https://nepaltechinnov.com/services): Android and iOS apps, cross-platform apps, app UI/UX design, store publishing, and maintenance.
+- [Digital Marketing](https://nepaltechinnov.com/services): SEO, local SEO, social media marketing, Meta ads, Google Ads, and content marketing.
+- [Graphic Design](https://nepaltechinnov.com/services): Logo and brand identity, social media creatives, marketing materials, packaging design, and UI/UX design.
 
 ## Key pages
 
-- [Home](https://nepaltechinnov.com.np/): Overview of the company and its services.
-- [About Us](https://nepaltechinnov.com.np/about): Company background, mission, and vision.
-- [Services](https://nepaltechinnov.com.np/services): All services with their sub-services.
-- [Portfolio](https://nepaltechinnov.com.np/portfolio): Recent work and projects.
-- [Career](https://nepaltechinnov.com.np/career): Open positions.
-- [Blogs](https://nepaltechinnov.com.np/blogs): Articles on technology, marketing, and business growth.
-- [Contact](https://nepaltechinnov.com.np/contact): Contact details and enquiry form.
+- [Home](https://nepaltechinnov.com/): Overview of the company and its services.
+- [About Us](https://nepaltechinnov.com/about): Company background, mission, and vision.
+- [Services](https://nepaltechinnov.com/services): All services with their sub-services.
+- [Portfolio](https://nepaltechinnov.com/portfolio): Recent work and projects.
+- [Career](https://nepaltechinnov.com/career): Open positions.
+- [Blogs](https://nepaltechinnov.com/blogs): Articles on technology, marketing, and business growth.
+- [Contact](https://nepaltechinnov.com/contact): Contact details and enquiry form.
 
 ## Contact
 
