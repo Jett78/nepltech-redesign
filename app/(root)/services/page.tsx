@@ -4,6 +4,8 @@ import Image from "next/image";
 import Cta from "../home/cta";
 import { serviceService } from "@/services/service-service";
 import { ServiceItem, SubService } from "@/types/service";
+import { getSiteSetting } from "@/lib/site-setting";
+import { whatsappHref } from "@/constants/site-defaults";
 
 export const metadata = {
   metadataBase: new URL(
@@ -264,6 +266,7 @@ async function getServices(): Promise<ServiceView[]> {
 
 const page = async () => {
   const services = await getServices();
+  const setting = await getSiteSetting();
 
   return (
     <main className="mt-32">
@@ -363,6 +366,19 @@ const page = async () => {
                     ))}
                   </div>
                 )}
+
+                <a
+                  href={whatsappHref(
+                    setting.whatsappNumber,
+                    `Hello, I am interested in your ${service.title} service. Please share a quote.`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-7 inline-flex w-fit items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-bold text-white transition hover:brightness-95"
+                >
+                  <Icon icon="logos:whatsapp-icon" width="18" height="18" />
+                  Get a Quote
+                </a>
               </div>
             </article>
           ))}
