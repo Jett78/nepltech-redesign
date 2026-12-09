@@ -268,8 +268,44 @@ const page = async () => {
   const services = await getServices();
   const setting = await getSiteSetting();
 
+  const servicesJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: services.map((service, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Service",
+        name: service.title,
+        description: service.description,
+        provider: {
+          "@type": "Organization",
+          name: "Nepal Tech Innovations",
+        },
+        hasOfferCatalog: service.subServices.length
+          ? {
+              "@type": "OfferCatalog",
+              name: service.title,
+              itemListElement: service.subServices.map((sub) => ({
+                "@type": "Offer",
+                itemOffered: {
+                  "@type": "Service",
+                  name: sub.name,
+                  description: sub.description,
+                },
+              })),
+            }
+          : undefined,
+      },
+    })),
+  };
+
   return (
     <main className="mt-32">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }}
+      />
       <section className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Page header */}
         <div className="pt-4 text-center">

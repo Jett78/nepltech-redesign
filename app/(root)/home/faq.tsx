@@ -8,8 +8,25 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 const Faq = () => {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: agencyFAQs.map((item) => ({
+      "@type": "Question",
+      name: item.title,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.content.join(" "),
+      },
+    })),
+  };
+
   return (
     <main className="bg-white py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <section className="  max-w-7xl xl:mx-auto mx-4 grid md:grid-cols-2  gap-8 ">
         <motion.div
           className=" space-y-3 h-fit md:sticky top-20"

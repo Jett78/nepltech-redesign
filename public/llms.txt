@@ -1,0 +1,27 @@
+# Nepal Tech Innovations
+
+> Nepal Tech Innovations is an IT company based in Khumaltar, Lalitpur, Nepal. It provides web development, mobile app development, digital marketing, and graphic design services for startups, SMEs, and enterprises in Nepal and abroad.
+
+## Services
+
+- [Web Development](https://nepaltechinnov.com.np/services): Business websites, e-commerce development, custom web applications, CMS websites, website redesign, and maintenance.
+- [Mobile App Development](https://nepaltechinnov.com.np/services): Android and iOS apps, cross-platform apps, app UI/UX design, store publishing, and maintenance.
+- [Digital Marketing](https://nepaltechinnov.com.np/services): SEO, local SEO, social media marketing, Meta ads, Google Ads, and content marketing.
+- [Graphic Design](https://nepaltechinnov.com.np/services): Logo and brand identity, social media creatives, marketing materials, packaging design, and UI/UX design.
+
+## Key pages
+
+- [Home](https://nepaltechinnov.com.np/): Overview of the company and its services.
+- [About Us](https://nepaltechinnov.com.np/about): Company background, mission, and vision.
+- [Services](https://nepaltechinnov.com.np/services): All services with their sub-services.
+- [Portfolio](https://nepaltechinnov.com.np/portfolio): Recent work and projects.
+- [Career](https://nepaltechinnov.com.np/career): Open positions.
+- [Blogs](https://nepaltechinnov.com.np/blogs): Articles on technology, marketing, and business growth.
+- [Contact](https://nepaltechinnov.com.np/contact): Contact details and enquiry form.
+
+## Contact
+
+- Address: Khumaltar, Lalitpur, Nepal
+- Phone: +977 01-5922332
+- Email: info@nepaltechinnov.com
+- Website: https://nepaltechinnov.com.np
