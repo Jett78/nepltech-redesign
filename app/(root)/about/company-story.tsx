@@ -108,7 +108,7 @@ const CompanyStory = () => {
           <span className="absolute -right-4 -top-4 h-full w-full rounded-[1.75rem] border-2 border-secondarymain/20" />
           <figure className="relative h-full w-full">
             <Image
-              src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170"
+              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
               width={1000}
               height={1000}
               alt="Nepal Tech Innovations team at work"
