@@ -32,7 +32,7 @@ body {
    These overrides flip the common light surfaces used across the public
    pages; brand colors stay the same in both themes. */
 .dark .public-site .bg-white {
-  background-color: #0d0d0f;
+  background-color: #18181b;
 }
 .dark .public-site .bg-zinc-50 {
   background-color: #18181b;
@@ -184,6 +184,10 @@ body {
 .dark .public-site .pricing-card {
   background-image: none;
   background-color: #14181f;
+}
+/* Pricing card feature list reads brighter in dark. */
+.dark .public-site .pricing-card li {
+  color: #e4e4e7;
 }
 /* The header's Get a Free Quote pill keeps its white bg in dark too. */
 .dark .public-site a.quote-btn:not(:hover) {

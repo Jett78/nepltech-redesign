@@ -280,28 +280,6 @@ const PlanCard = ({
               )}
               <div className="mt-6 border-t border-zinc-100" />
 
-              <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-zinc-400">
-                Starting from
-              </p>
-              <div className="mt-2 flex items-center gap-2.5">
-                {hasDiscount && (
-                  <>
-                    <span className="text-sm font-semibold text-[#B0564F] line-through">
-                      NPR {plan.price.toLocaleString()}
-                    </span>
-                    <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-0.5 text-xs font-bold text-emerald-700">
-                      Save {savePercent}%
-                    </span>
-                  </>
-                )}
-              </div>
-              <p className="mt-1 text-[2rem] font-extrabold leading-tight text-[#0B2E5C]">
-                NPR {displayPrice.toLocaleString()}
-                <span className="ml-2 text-sm font-medium text-zinc-500">
-                  {priceSuffix(plan.serviceCategory)}
-                </span>
-              </p>
-
               {meta.length > 0 && (
                 <div className="mt-6 grid gap-4 rounded-2xl bg-[#F2F7F9] px-5 py-5 sm:grid-cols-3">
                   {meta.map((row) => (
