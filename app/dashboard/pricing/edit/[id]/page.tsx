@@ -201,6 +201,14 @@ const PricingEdit = () => {
                   Mobile App Development
                 </SelectItem>
                 <SelectItem value="SEO">SEO</SelectItem>
+                <SelectItem value="Web and Domain Hosting">
+                  Web and Domain Hosting
+                </SelectItem>
+                <SelectItem value="Web App Development">
+                  Web App Development
+                </SelectItem>
+                <SelectItem value="Graphic Design">Graphic Design</SelectItem>
+                <SelectItem value="Branding">Branding</SelectItem>
               </SelectContent>
             </Select>
           </div>

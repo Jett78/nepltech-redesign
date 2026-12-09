@@ -40,6 +40,7 @@ const categoryIcon = (category: string) => {
 
 const priceSuffix = (category: string) => {
   const c = category.toLowerCase();
+  if (c.includes("hosting")) return "/year";
   if (c.includes("web") || c.includes("develop") || c.includes("wordpress"))
     return "one-time";
   return "/month";
