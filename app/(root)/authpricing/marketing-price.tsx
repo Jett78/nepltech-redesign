@@ -210,8 +210,8 @@ const PlanCard = ({
           target="_blank"
           className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 py-3.5 text-[15px] font-bold text-white transition hover:bg-emerald-600"
         >
-          <IconifyIcon icon="mdi:whatsapp" width="21" height="21" /> Chat on
-          WhatsApp
+          <IconifyIcon icon="mdi:whatsapp" width="21" height="21" /> Get a
+          Quote
         </Link>
         <button
           onClick={() => setDetailsOpen(true)}
@@ -327,8 +327,8 @@ const PlanCard = ({
                   onClick={() => setDetailsOpen(false)}
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 py-3.5 text-[15px] font-bold text-white transition hover:bg-emerald-600"
                 >
-                  <IconifyIcon icon="mdi:whatsapp" width="21" height="21" /> Chat
-                  on WhatsApp
+                  <IconifyIcon icon="mdi:whatsapp" width="21" height="21" /> Get
+                  a Quote
                 </Link>
               </div>
             </motion.div>
