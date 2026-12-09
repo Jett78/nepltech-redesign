@@ -38,6 +38,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/pricing",
+        destination: "/authpricing",
+        permanent: true,
+      },
+      {
         source: "/blog",
         destination: "/blogs",
         permanent: true,

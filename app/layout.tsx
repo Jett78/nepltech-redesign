@@ -2,7 +2,7 @@ import { GeistSans } from "geist/font/sans";
 import Script from "next/script";
 import "./globals.css";
 import { PricingFormProvider } from "@/context/pricingFormContext";
-import PricingForm from "./(root)/pricing/pricing-form";
+import PricingForm from "./(root)/authpricing/pricing-form";
 import { getRawSiteSetting } from "@/lib/site-setting";
 
 // Geist variable font (self-hosted via the geist package) — weights 100-900.

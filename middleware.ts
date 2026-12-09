@@ -5,7 +5,7 @@ import {
   isRoleAllowed,
 } from "@/constants/roles";
 
-const PRICING_PATH = "/pricing";
+const PRICING_PATH = "/authpricing";
 const PRICING_REALM = "Nepal Tech Pricing";
 const PRICING_COOKIE = "pricing_access_token";
 const PRICING_SESSION_SECONDS = 24 * 60 * 60;
@@ -179,5 +179,5 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/pricing", "/pricing/:path*"],
+  matcher: ["/dashboard/:path*", "/authpricing", "/authpricing/:path*"],
 };
