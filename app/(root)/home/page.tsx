@@ -9,8 +9,10 @@ import AboutServices from "./about-services";
 import HowWeWork from "./how-we-work";
 import Faq from "./faq";
 import Testimonials from "./testimonials";
+import { getAboutPage } from "@/lib/about-page";
 
-const Homemain = () => {
+const Homemain = async () => {
+  const about = await getAboutPage();
   return (
     <div>
       <Hero />
@@ -18,7 +20,7 @@ const Homemain = () => {
       <div className="lg:space-y-20 md:space-y-16 space-y-10 md:mt-12 mt-6">
         <AboutServices />
         {/* <HowWeWork /> */}
-        <CountStats />
+        <CountStats stats={about.stats} />
         <RecentPortfolio />
         <div>
           <Brands />
