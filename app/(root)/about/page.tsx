@@ -1,5 +1,6 @@
 import React from "react";
 import CompanyStory from "./company-story";
+import { getAboutPage } from "@/lib/about-page";
 
 export const metadata = {
   metadataBase: new URL(
@@ -53,10 +54,11 @@ export const metadata = {
   },
 };
 
-const page = () => {
+const page = async () => {
+  const content = await getAboutPage();
   return (
     <div className="  mt-20 md:space-y-20 space-y-10">
-      <CompanyStory />
+      <CompanyStory content={content} />
     </div>
   );
 };

@@ -1,11 +1,17 @@
 "use client";
 import { containerVariants, itemVariantsY } from "@/lib/motion";
+import { AboutStat } from "@/types/about-page";
+import { ABOUT_DEFAULTS } from "@/constants/about-defaults";
 import React from "react";
 import CountUp from "react-countup";
 import { useInView } from "react-intersection-observer";
 import { motion } from "framer-motion";
 
-const CountStats = () => {
+const CountStats = ({
+  stats = ABOUT_DEFAULTS.stats,
+}: {
+  stats?: AboutStat[];
+}) => {
   const { ref, inView } = useInView({ triggerOnce: true });
   return (
     <main className="relative overflow-hidden bg-gradient-to-br from-[#0B2E5C] to-[#164B9F]">
@@ -22,7 +28,7 @@ const CountStats = () => {
           viewport={{ once: true, amount: 0.2 }}
           className="grid grid-cols-2 gap-y-10 lg:grid-cols-4"
         >
-          {details.map((item, index) => (
+          {stats.map((item, index) => (
             <motion.div
               variants={itemVariantsY}
               key={index}
@@ -51,25 +57,3 @@ const CountStats = () => {
 };
 
 export default CountStats;
-const details = [
-  {
-    num: 4,
-    suffix: "+",
-    text: "Years of Operation",
-  },
-  {
-    num: 50,
-    suffix: "+",
-    text: "Industry Sectors Served",
-  },
-  {
-    num: 200,
-    suffix: "+",
-    text: "Satisfied Clients",
-  },
-  {
-    num: 1200,
-    suffix: "+",
-    text: "Completed Projects",
-  },
-];

@@ -13,39 +13,54 @@ import {
   Target,
   TrendingUp,
 } from "lucide-react";
+import { AboutPageContent } from "@/types/about-page";
 
-const missionPoints = [
-  "Long-term partnerships built on trust & transparency",
-  "Measurable results on every engagement",
-  "Innovation & excellence in every delivery",
+const valueIcons = [ShieldCheck, TrendingUp, Lightbulb, HeartHandshake];
+const valueTints = [
+  "bg-secondarymain/10 text-secondarymain",
+  "bg-primarymain/10 text-primarymain",
 ];
 
-const values = [
-  {
-    icon: ShieldCheck,
-    tint: "bg-secondarymain/10 text-secondarymain",
-    title: "Trust & Transparency",
-    text: "Honest pricing, clear timelines and no surprises — we say what we will do, and then we do it.",
-  },
-  {
-    icon: TrendingUp,
-    tint: "bg-primarymain/10 text-primarymain",
-    title: "Measurable Results",
-    text: "Every project is judged by the growth it creates: more customers, more sales, less manual work.",
-  },
-  {
-    icon: Lightbulb,
-    tint: "bg-secondarymain/10 text-secondarymain",
-    title: "Innovation First",
-    text: "We keep learning and adopting modern tools and practices, so your product never falls behind.",
-  },
-  {
-    icon: HeartHandshake,
-    tint: "bg-primarymain/10 text-primarymain",
-    title: "Long-Term Partnership",
-    text: "Launch day is the start, not the end — we stay with you as your business grows and changes.",
-  },
-];
+/** Renders [bracketed] words in the accent colour. */
+const Highlight = ({
+  text,
+  className,
+}: {
+  text: string;
+  className: string;
+}) => (
+  <>
+    {text.split(/(\[[^\]]+\])/g).map((part, i) =>
+      part.startsWith("[") && part.endsWith("]") ? (
+        <span key={i} className={className}>
+          {part.slice(1, -1)}
+        </span>
+      ) : (
+        <React.Fragment key={i}>{part}</React.Fragment>
+      )
+    )}
+  </>
+);
+
+const Paragraphs = ({
+  text,
+  className,
+}: {
+  text: string;
+  className: string;
+}) => (
+  <>
+    {text
+      .split(/\n\s*\n/)
+      .map((paragraph) => paragraph.trim())
+      .filter(Boolean)
+      .map((paragraph, i) => (
+        <p key={i} className={className}>
+          {paragraph}
+        </p>
+      ))}
+  </>
+);
 
 const fadeUp = {
   initial: { y: 40, opacity: 0 },
@@ -54,7 +69,7 @@ const fadeUp = {
   viewport: { once: true, amount: 0.3 },
 };
 
-const CompanyStory = () => {
+const CompanyStory = ({ content }: { content: AboutPageContent }) => {
   return (
     <main className="space-y-16 pb-16 md:space-y-24 md:pb-24">
       {/* Page hero */}
@@ -63,16 +78,13 @@ const CompanyStory = () => {
           <motion.div {...fadeUp} className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-white">
               <span className="h-1.5 w-1.5 rounded-full bg-primarymain" />
-              About Us
+              {content.heroBadge}
             </span>
             <h1 className="mt-6 text-4xl font-extrabold leading-[1.1] text-white sm:text-5xl">
-              Building Digital{" "}
-              <span className="text-red-300">Solutions</span> That Matter
+              <Highlight text={content.heroTitle} className="text-red-300" />
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/75">
-              Nepal Tech Innovations is a Kathmandu-based IT company helping
-              businesses grow with websites, mobile apps, software and digital
-              marketing — designed, built and supported under one roof.
+              {content.heroDescription}
             </p>
           </motion.div>
         </div>
@@ -82,33 +94,26 @@ const CompanyStory = () => {
       <section className="mx-4 grid max-w-7xl items-center gap-12 md:grid-cols-2 xl:mx-auto">
         <motion.div {...fadeUp} className="space-y-5">
           <span className="inline-block rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-secondarymain">
-            Who We Are
+            {content.whoBadge}
           </span>
           <h2 className="text-3xl font-extrabold leading-[1.2] tracking-tight text-gray-800 sm:text-4xl">
-            Innovators, Strategists &{" "}
-            <span className="text-primarymain">Problem-Solvers</span>
+            <Highlight text={content.whoTitle} className="text-primarymain" />
           </h2>
           <span className="flex gap-1.5">
             <span className="h-1.5 w-12 rounded-full bg-secondarymain" />
             <span className="h-1.5 w-5 rounded-full bg-primarymain" />
           </span>
-          <p className="text-sm font-medium leading-[1.8] text-lighttext sm:text-base">
-            At Nepal Tech , we are a team of innovators, strategists, and
-            problem-solvers dedicated to transforming ideas into powerful
-            digital solutions. Founded with a passion for technology and
-            creativity, we specialize in delivering high-quality IT services
-            that empower businesses to grow in the digital era. From web and
-            mobile app development to cloud solutions, AI integration, and
-            digital transformation consulting, we craft tailored solutions
-            that combine innovation with functionality.
-          </p>
+          <Paragraphs
+            text={content.whoDescription}
+            className="text-sm font-medium leading-[1.8] text-lighttext sm:text-base"
+          />
         </motion.div>
 
         <motion.div {...fadeUp} className="relative">
           <span className="absolute -right-4 -top-4 h-full w-full rounded-[1.75rem] border-2 border-secondarymain/20" />
           <figure className="relative h-full w-full">
             <Image
-              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+              src={content.whoImage}
               width={1000}
               height={1000}
               alt="Nepal Tech Innovations team at work"
@@ -122,26 +127,29 @@ const CompanyStory = () => {
             </span>
             <span>
               <span className="block text-sm font-bold leading-tight text-gray-800">
-                4+ Years
+                {content.badgeTitle}
               </span>
               <span className="block text-xs text-zinc-500">
-                of Operation in Nepal
+                {content.badgeSubtitle}
               </span>
             </span>
           </div>
         </motion.div>
       </section>
 
-      <CountStats />
+      <CountStats stats={content.stats} />
 
       {/* Mission & Vision */}
       <section className="mx-4 max-w-7xl xl:mx-auto">
         <motion.div {...fadeUp} className="text-center">
           <span className="inline-block rounded-full bg-primarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-primarymain">
-            What Drives Us
+            {content.missionBadge}
           </span>
           <h2 className="mt-5 text-3xl font-extrabold text-gray-800 sm:text-4xl">
-            Our Mission & <span className="text-primarymain">Vision</span>
+            <Highlight
+              text={content.missionHeading}
+              className="text-primarymain"
+            />
           </h2>
         </motion.div>
 
@@ -154,23 +162,16 @@ const CompanyStory = () => {
               <Target className="h-6 w-6" />
             </span>
             <h3 className="mt-5 text-2xl font-extrabold text-gray-800">
-              Our Mission
+              {content.missionTitle}
             </h3>
-            <p className="mt-3 text-sm font-medium leading-[1.8] text-lighttext sm:text-base">
-              Our mission is to help organizations enhance efficiency,
-              scalability, and user experience through smart technology. We
-              believe in long-term partnerships built on trust, transparency,
-              and measurable results. With a strong focus on innovation and
-              excellence, Nepal Tech continues to lead businesses toward a
-              smarter, more connected future.
-            </p>
-            <p className="mt-3 text-sm font-medium leading-[1.8] text-lighttext sm:text-base">
-              We aim to bridge the gap between ideas and execution — helping
-              organizations harness the power of modern technology to enhance
-              efficiency, connectivity, and growth.
-            </p>
+            <div className="mt-3 space-y-3">
+              <Paragraphs
+                text={content.missionDescription}
+                className="text-sm font-medium leading-[1.8] text-lighttext sm:text-base"
+              />
+            </div>
             <ul className="mt-5 space-y-3">
-              {missionPoints.map((item) => (
+              {content.missionPoints.map((item) => (
                 <li
                   key={item}
                   className="flex items-center gap-2.5 text-sm font-semibold text-gray-800"
@@ -190,20 +191,14 @@ const CompanyStory = () => {
               <Eye className="h-6 w-6" />
             </span>
             <h3 className="mt-5 text-2xl font-extrabold text-gray-800">
-              Our Vision
+              {content.visionTitle}
             </h3>
-            <p className="mt-3 text-sm font-medium leading-[1.8] text-lighttext sm:text-base">
-              Our vision is to see every Nepali business — from a local shop
-              in Khumaltar to enterprises across the country — competing and
-              winning in the digital world, powered by technology that is
-              beautiful, reliable and made right here in Nepal.
-            </p>
-            <p className="mt-3 text-sm font-medium leading-[1.8] text-lighttext sm:text-base">
-              We are building toward a future where going digital is simple
-              and affordable for everyone: one trusted team for your website,
-              your app, your software and your marketing — so you can focus
-              on running your business while we handle the technology.
-            </p>
+            <div className="mt-3 space-y-3">
+              <Paragraphs
+                text={content.visionDescription}
+                className="text-sm font-medium leading-[1.8] text-lighttext sm:text-base"
+              />
+            </div>
           </motion.div>
         </div>
       </section>
@@ -212,40 +207,48 @@ const CompanyStory = () => {
       <section className="mx-4 max-w-7xl xl:mx-auto">
         <motion.div {...fadeUp}>
           <span className="inline-block rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-secondarymain">
-            Core Values
+            {content.valuesBadge}
           </span>
           <h2 className="mt-5 text-3xl font-extrabold text-gray-800 sm:text-4xl">
-            How We Work, <span className="text-primarymain">Every Day</span>
+            <Highlight
+              text={content.valuesHeading}
+              className="text-primarymain"
+            />
           </h2>
         </motion.div>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {values.map((value, i) => (
-            <motion.div
-              key={value.title}
-              initial={{ y: 40, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              transition={{
-                duration: 0.45,
-                ease: "easeOut",
-                delay: i * 0.08,
-              }}
-              viewport={{ once: true, amount: 0.3 }}
-              className="rounded-3xl border border-zinc-200 bg-white p-6 transition-colors duration-300 hover:border-secondarymain/40 sm:p-7"
-            >
-              <span
-                className={`grid h-12 w-12 place-items-center rounded-2xl ${value.tint}`}
+          {content.coreValues.map((value, i) => {
+            const Icon = valueIcons[i % valueIcons.length];
+            return (
+              <motion.div
+                key={value.title}
+                initial={{ y: 40, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                transition={{
+                  duration: 0.45,
+                  ease: "easeOut",
+                  delay: i * 0.08,
+                }}
+                viewport={{ once: true, amount: 0.3 }}
+                className="rounded-3xl border border-zinc-200 bg-white p-6 transition-colors duration-300 hover:border-secondarymain/40 sm:p-7"
               >
-                <value.icon className="h-6 w-6" />
-              </span>
-              <h3 className="mt-4 text-lg font-bold text-gray-800">
-                {value.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-lighttext">
-                {value.text}
-              </p>
-            </motion.div>
-          ))}
+                <span
+                  className={`grid h-12 w-12 place-items-center rounded-2xl ${
+                    valueTints[i % valueTints.length]
+                  }`}
+                >
+                  <Icon className="h-6 w-6" />
+                </span>
+                <h3 className="mt-4 text-lg font-bold text-gray-800">
+                  {value.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-lighttext">
+                  {value.text}
+                </p>
+              </motion.div>
+            );
+          })}
         </div>
       </section>
     </main>

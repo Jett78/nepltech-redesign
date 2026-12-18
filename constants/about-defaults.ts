@@ -1,0 +1,100 @@
+import { AboutPageContent } from "@/types/about-page";
+
+/**
+ * Current About page content, used as the fallback until the dashboard
+ * About Page form is saved (saved values win, empty fields keep these).
+ * Wrap a word in [brackets] in a title to show it in the accent colour.
+ * Separate paragraphs in a description with a blank line.
+ */
+export const ABOUT_DEFAULTS: AboutPageContent = {
+  heroBadge: "About Us",
+  heroTitle: "Building Digital [Solutions] That Matter",
+  heroDescription:
+    "Nepal Tech Innovations is a Kathmandu-based IT company helping businesses grow with websites, mobile apps, software and digital marketing — designed, built and supported under one roof.",
+  whoBadge: "Who We Are",
+  whoTitle: "Innovators, Strategists & [Problem-Solvers]",
+  whoDescription:
+    "At Nepal Tech , we are a team of innovators, strategists, and problem-solvers dedicated to transforming ideas into powerful digital solutions. Founded with a passion for technology and creativity, we specialize in delivering high-quality IT services that empower businesses to grow in the digital era. From web and mobile app development to cloud solutions, AI integration, and digital transformation consulting, we craft tailored solutions that combine innovation with functionality.",
+  whoImage:
+    "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  badgeTitle: "4+ Years",
+  badgeSubtitle: "of Operation in Nepal",
+  stats: [
+    { num: 4, suffix: "+", text: "Years of Operation" },
+    { num: 50, suffix: "+", text: "Industry Sectors Served" },
+    { num: 200, suffix: "+", text: "Satisfied Clients" },
+    { num: 1200, suffix: "+", text: "Completed Projects" },
+  ],
+  missionBadge: "What Drives Us",
+  missionHeading: "Our Mission & [Vision]",
+  missionTitle: "Our Mission",
+  missionDescription:
+    "Our mission is to help organizations enhance efficiency, scalability, and user experience through smart technology. We believe in long-term partnerships built on trust, transparency, and measurable results. With a strong focus on innovation and excellence, Nepal Tech continues to lead businesses toward a smarter, more connected future.\n\nWe aim to bridge the gap between ideas and execution — helping organizations harness the power of modern technology to enhance efficiency, connectivity, and growth.",
+  missionPoints: [
+    "Long-term partnerships built on trust & transparency",
+    "Measurable results on every engagement",
+    "Innovation & excellence in every delivery",
+  ],
+  visionTitle: "Our Vision",
+  visionDescription:
+    "Our vision is to see every Nepali business — from a local shop in Khumaltar to enterprises across the country — competing and winning in the digital world, powered by technology that is beautiful, reliable and made right here in Nepal.\n\nWe are building toward a future where going digital is simple and affordable for everyone: one trusted team for your website, your app, your software and your marketing — so you can focus on running your business while we handle the technology.",
+  valuesBadge: "Core Values",
+  valuesHeading: "How We Work, [Every Day]",
+  coreValues: [
+    {
+      title: "Trust & Transparency",
+      text: "Honest pricing, clear timelines and no surprises — we say what we will do, and then we do it.",
+    },
+    {
+      title: "Measurable Results",
+      text: "Every project is judged by the growth it creates: more customers, more sales, less manual work.",
+    },
+    {
+      title: "Innovation First",
+      text: "We keep learning and adopting modern tools and practices, so your product never falls behind.",
+    },
+    {
+      title: "Long-Term Partnership",
+      text: "Launch day is the start, not the end — we stay with you as your business grows and changes.",
+    },
+  ],
+};
+
+const pick = (saved: unknown, fallback: string) =>
+  typeof saved === "string" && saved.trim() ? saved : fallback;
+
+export function mergeAboutPage(
+  saved: Partial<AboutPageContent> | null
+): AboutPageContent {
+  if (!saved) return ABOUT_DEFAULTS;
+  const d = ABOUT_DEFAULTS;
+  return {
+    heroBadge: pick(saved.heroBadge, d.heroBadge),
+    heroTitle: pick(saved.heroTitle, d.heroTitle),
+    heroDescription: pick(saved.heroDescription, d.heroDescription),
+    whoBadge: pick(saved.whoBadge, d.whoBadge),
+    whoTitle: pick(saved.whoTitle, d.whoTitle),
+    whoDescription: pick(saved.whoDescription, d.whoDescription),
+    whoImage: pick(saved.whoImage, d.whoImage),
+    badgeTitle: pick(saved.badgeTitle, d.badgeTitle),
+    badgeSubtitle: pick(saved.badgeSubtitle, d.badgeSubtitle),
+    stats:
+      Array.isArray(saved.stats) && saved.stats.length ? saved.stats : d.stats,
+    missionBadge: pick(saved.missionBadge, d.missionBadge),
+    missionHeading: pick(saved.missionHeading, d.missionHeading),
+    missionTitle: pick(saved.missionTitle, d.missionTitle),
+    missionDescription: pick(saved.missionDescription, d.missionDescription),
+    missionPoints:
+      Array.isArray(saved.missionPoints) && saved.missionPoints.length
+        ? saved.missionPoints
+        : d.missionPoints,
+    visionTitle: pick(saved.visionTitle, d.visionTitle),
+    visionDescription: pick(saved.visionDescription, d.visionDescription),
+    valuesBadge: pick(saved.valuesBadge, d.valuesBadge),
+    valuesHeading: pick(saved.valuesHeading, d.valuesHeading),
+    coreValues:
+      Array.isArray(saved.coreValues) && saved.coreValues.length
+        ? saved.coreValues
+        : d.coreValues,
+  };
+}

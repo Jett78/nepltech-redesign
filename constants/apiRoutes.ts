@@ -142,6 +142,13 @@ export const API_ROUTES = {
     VERIFY_PRICING_ACCESS: withBase("/pricing-access/verify-pricing-access"),
   },
 
+  ABOUT_PAGE: {
+    FETCH_ABOUT_PAGE: withBase("/about-page/fetch-about-page"),
+    CREATE_OR_UPDATE_ABOUT_PAGE: withBase(
+      "/about-page/create-or-update-about-page"
+    ),
+  },
+
   S3: {
     S3_UPLOAD: withBase("/upload"),
   },
