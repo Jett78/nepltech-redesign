@@ -21,25 +21,9 @@ const valueTints = [
   "bg-primarymain/10 text-primarymain",
 ];
 
-/** Renders [bracketed] words in the accent colour. */
-const Highlight = ({
-  text,
-  className,
-}: {
-  text: string;
-  className: string;
-}) => (
-  <>
-    {text.split(/(\[[^\]]+\])/g).map((part, i) =>
-      part.startsWith("[") && part.endsWith("]") ? (
-        <span key={i} className={className}>
-          {part.slice(1, -1)}
-        </span>
-      ) : (
-        <React.Fragment key={i}>{part}</React.Fragment>
-      )
-    )}
-  </>
+/** Titles render in one colour — brackets from older saved titles are stripped. */
+const Highlight = ({ text }: { text: string; className?: string }) => (
+  <>{text.replace(/\[([^\]]+)\]/g, "$1")}</>
 );
 
 const Paragraphs = ({

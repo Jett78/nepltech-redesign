@@ -31,4 +31,10 @@ export interface AboutPageContent {
   valuesBadge: string;
   valuesHeading: string;
   coreValues: AboutValue[];
+  ctaEyebrow: string;
+  ctaTitle: string;
+  ctaDescription: string;
+  ctaButtonText: string;
+  ctaButtonLink: string;
+  ctaImage: string;
 }

@@ -65,6 +65,12 @@ const AboutForm = ({
     }
   };
 
+  const handleCtaImageUpload = (urls: string[]) => {
+    if (urls[0]) {
+      setFormData((prev) => ({ ...prev, ctaImage: urls[0] }));
+    }
+  };
+
   // --- repeatable rows ---
   const updateStat = (index: number, field: string, value: string) =>
     setFormData((prev) => ({
@@ -122,9 +128,8 @@ const AboutForm = ({
         <div>
           <h2 className="text-lg font-bold text-zinc-800">About Page</h2>
           <p className="text-sm text-zinc-400">
-            Everything on the public /about page. Wrap a word in [brackets] in
-            a title to show it in red, and leave a blank line between
-            paragraphs.
+            Everything on the public /about page, plus the CTA section shown
+            across the site. Leave a blank line between paragraphs.
           </p>
         </div>
       </div>
@@ -515,6 +520,85 @@ const AboutForm = ({
           >
             <Plus className="mr-2 h-4 w-4" /> Add Value
           </Button>
+        </section>
+
+        {/* CTA */}
+        <section className="space-y-5 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
+          <SectionHeader
+            icon={<Info className="h-5 w-5" />}
+            title="CTA Section"
+            hint="Shown on the homepage, services, portfolio, career and pricing pages"
+          />
+          <div className="grid gap-5 md:grid-cols-2">
+            <div className="space-y-2">
+              <Label>Eyebrow</Label>
+              <Input
+                name="ctaEyebrow"
+                value={formData.ctaEyebrow}
+                onChange={handleChange}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label>Title</Label>
+              <Input
+                name="ctaTitle"
+                value={formData.ctaTitle}
+                onChange={handleChange}
+              />
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label>Description</Label>
+            <textarea
+              name="ctaDescription"
+              rows={3}
+              className={textareaClass}
+              value={formData.ctaDescription}
+              onChange={handleChange}
+            />
+          </div>
+          <div className="grid gap-5 md:grid-cols-2">
+            <div className="space-y-2">
+              <Label>Button Text</Label>
+              <Input
+                name="ctaButtonText"
+                value={formData.ctaButtonText}
+                onChange={handleChange}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label>Button Link</Label>
+              <Input
+                name="ctaButtonLink"
+                value={formData.ctaButtonLink}
+                onChange={handleChange}
+                placeholder="/contact"
+              />
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label>Image URL</Label>
+            <Input
+              name="ctaImage"
+              value={formData.ctaImage}
+              onChange={handleChange}
+            />
+            <S3UploadForm
+              id="about-cta-image"
+              multiple={false}
+              onUploadComplete={handleCtaImageUpload}
+              isrequired={false}
+            />
+            {formData.ctaImage && (
+              <Image
+                src={formData.ctaImage}
+                alt="CTA image preview"
+                width={320}
+                height={200}
+                className="mt-2 h-32 w-auto rounded-lg object-cover"
+              />
+            )}
+          </div>
         </section>
       </div>
 

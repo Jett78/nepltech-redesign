@@ -3,16 +3,15 @@ import { AboutPageContent } from "@/types/about-page";
 /**
  * Current About page content, used as the fallback until the dashboard
  * About Page form is saved (saved values win, empty fields keep these).
- * Wrap a word in [brackets] in a title to show it in the accent colour.
  * Separate paragraphs in a description with a blank line.
  */
 export const ABOUT_DEFAULTS: AboutPageContent = {
   heroBadge: "About Us",
-  heroTitle: "Building Digital [Solutions] That Matter",
+  heroTitle: "Building Digital Solutions That Matter",
   heroDescription:
     "Nepal Tech Innovations is a Kathmandu-based IT company helping businesses grow with websites, mobile apps, software and digital marketing — designed, built and supported under one roof.",
   whoBadge: "Who We Are",
-  whoTitle: "Innovators, Strategists & [Problem-Solvers]",
+  whoTitle: "Innovators, Strategists & Problem-Solvers",
   whoDescription:
     "At Nepal Tech , we are a team of innovators, strategists, and problem-solvers dedicated to transforming ideas into powerful digital solutions. Founded with a passion for technology and creativity, we specialize in delivering high-quality IT services that empower businesses to grow in the digital era. From web and mobile app development to cloud solutions, AI integration, and digital transformation consulting, we craft tailored solutions that combine innovation with functionality.",
   whoImage:
@@ -26,7 +25,7 @@ export const ABOUT_DEFAULTS: AboutPageContent = {
     { num: 1200, suffix: "+", text: "Completed Projects" },
   ],
   missionBadge: "What Drives Us",
-  missionHeading: "Our Mission & [Vision]",
+  missionHeading: "Our Mission & Vision",
   missionTitle: "Our Mission",
   missionDescription:
     "Our mission is to help organizations enhance efficiency, scalability, and user experience through smart technology. We believe in long-term partnerships built on trust, transparency, and measurable results. With a strong focus on innovation and excellence, Nepal Tech continues to lead businesses toward a smarter, more connected future.\n\nWe aim to bridge the gap between ideas and execution — helping organizations harness the power of modern technology to enhance efficiency, connectivity, and growth.",
@@ -39,7 +38,7 @@ export const ABOUT_DEFAULTS: AboutPageContent = {
   visionDescription:
     "Our vision is to see every Nepali business — from a local shop in Khumaltar to enterprises across the country — competing and winning in the digital world, powered by technology that is beautiful, reliable and made right here in Nepal.\n\nWe are building toward a future where going digital is simple and affordable for everyone: one trusted team for your website, your app, your software and your marketing — so you can focus on running your business while we handle the technology.",
   valuesBadge: "Core Values",
-  valuesHeading: "How We Work, [Every Day]",
+  valuesHeading: "How We Work, Every Day",
   coreValues: [
     {
       title: "Trust & Transparency",
@@ -58,6 +57,14 @@ export const ABOUT_DEFAULTS: AboutPageContent = {
       text: "Launch day is the start, not the end — we stay with you as your business grows and changes.",
     },
   ],
+  ctaEyebrow: "Let's Work Together",
+  ctaTitle: "Ready to Build Your Next Digital Product?",
+  ctaDescription:
+    "Tell us about your project — we'll get back to you with a plan, a timeline and honest pricing. The consultation is free.",
+  ctaButtonText: "Contact Now",
+  ctaButtonLink: "/contact",
+  ctaImage:
+    "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
 };
 
 const pick = (saved: unknown, fallback: string) =>
@@ -96,5 +103,11 @@ export function mergeAboutPage(
       Array.isArray(saved.coreValues) && saved.coreValues.length
         ? saved.coreValues
         : d.coreValues,
+    ctaEyebrow: pick(saved.ctaEyebrow, d.ctaEyebrow),
+    ctaTitle: pick(saved.ctaTitle, d.ctaTitle),
+    ctaDescription: pick(saved.ctaDescription, d.ctaDescription),
+    ctaButtonText: pick(saved.ctaButtonText, d.ctaButtonText),
+    ctaButtonLink: pick(saved.ctaButtonLink, d.ctaButtonLink),
+    ctaImage: pick(saved.ctaImage, d.ctaImage),
   };
 }
