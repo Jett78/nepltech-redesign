@@ -71,6 +71,12 @@ const AboutForm = ({
     }
   };
 
+  const handleContactImageUpload = (urls: string[]) => {
+    if (urls[0]) {
+      setFormData((prev) => ({ ...prev, contactImage: urls[0] }));
+    }
+  };
+
   // --- repeatable rows ---
   const updateStat = (index: number, field: string, value: string) =>
     setFormData((prev) => ({
@@ -128,8 +134,9 @@ const AboutForm = ({
         <div>
           <h2 className="text-lg font-bold text-zinc-800">About Page</h2>
           <p className="text-sm text-zinc-400">
-            Everything on the public /about page, plus the CTA section shown
-            across the site. Leave a blank line between paragraphs.
+            Everything on the public /about and /contact pages, plus the CTA
+            section shown across the site. Leave a blank line between
+            paragraphs.
           </p>
         </div>
       </div>
@@ -593,6 +600,74 @@ const AboutForm = ({
               <Image
                 src={formData.ctaImage}
                 alt="CTA image preview"
+                width={320}
+                height={200}
+                className="mt-2 h-32 w-auto rounded-lg object-cover"
+              />
+            )}
+          </div>
+        </section>
+
+        {/* Contact page */}
+        <section className="space-y-5 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
+          <SectionHeader
+            icon={<Info className="h-5 w-5" />}
+            title="Contact Page"
+            hint="Side image and texts on /contact — phone, email, address and map come from Company Profile"
+          />
+          <div className="grid gap-5 md:grid-cols-2">
+            <div className="space-y-2">
+              <Label>Info Title</Label>
+              <Input
+                name="contactInfoTitle"
+                value={formData.contactInfoTitle}
+                onChange={handleChange}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label>Availability Text</Label>
+              <Input
+                name="contactAvailability"
+                value={formData.contactAvailability}
+                onChange={handleChange}
+              />
+            </div>
+          </div>
+          <div className="grid gap-5 md:grid-cols-2">
+            <div className="space-y-2">
+              <Label>Form Title</Label>
+              <Input
+                name="contactFormTitle"
+                value={formData.contactFormTitle}
+                onChange={handleChange}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label>Form Subtitle</Label>
+              <Input
+                name="contactFormSubtitle"
+                value={formData.contactFormSubtitle}
+                onChange={handleChange}
+              />
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label>Side Image URL</Label>
+            <Input
+              name="contactImage"
+              value={formData.contactImage}
+              onChange={handleChange}
+            />
+            <S3UploadForm
+              id="about-contact-image"
+              multiple={false}
+              onUploadComplete={handleContactImageUpload}
+              isrequired={false}
+            />
+            {formData.contactImage && (
+              <Image
+                src={formData.contactImage}
+                alt="Contact image preview"
                 width={320}
                 height={200}
                 className="mt-2 h-32 w-auto rounded-lg object-cover"

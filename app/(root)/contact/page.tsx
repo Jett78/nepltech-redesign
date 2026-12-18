@@ -1,5 +1,6 @@
 import React from "react";
 import ContactInfo from "./contact-info";
+import { getAboutPage } from "@/lib/about-page";
 
 export const metadata = {
   metadataBase: new URL(
@@ -52,12 +53,12 @@ export const metadata = {
   },
 };
 
-const page = () => {
+const page = async () => {
+  const content = await getAboutPage();
   return (
     <div className="lg:mt-32  mt-26  max-w-7xl xl:mx-auto mx-4">
-   
       <div className="mt-12">
-        <ContactInfo />
+        <ContactInfo content={content} />
       </div>
     </div>
   );

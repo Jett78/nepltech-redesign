@@ -65,6 +65,13 @@ export const ABOUT_DEFAULTS: AboutPageContent = {
   ctaButtonLink: "/contact",
   ctaImage:
     "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  contactImage:
+    "https://images.unsplash.com/photo-1703669020883-66f3e77ae929?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+  contactInfoTitle: "Get in Touch",
+  contactAvailability:
+    "We are available Sunday through Friday during working hours.",
+  contactFormTitle: "Fill Out This Form",
+  contactFormSubtitle: "You can expect to hear from us within two business days.",
 };
 
 const pick = (saved: unknown, fallback: string) =>
@@ -109,5 +116,10 @@ export function mergeAboutPage(
     ctaButtonText: pick(saved.ctaButtonText, d.ctaButtonText),
     ctaButtonLink: pick(saved.ctaButtonLink, d.ctaButtonLink),
     ctaImage: pick(saved.ctaImage, d.ctaImage),
+    contactImage: pick(saved.contactImage, d.contactImage),
+    contactInfoTitle: pick(saved.contactInfoTitle, d.contactInfoTitle),
+    contactAvailability: pick(saved.contactAvailability, d.contactAvailability),
+    contactFormTitle: pick(saved.contactFormTitle, d.contactFormTitle),
+    contactFormSubtitle: pick(saved.contactFormSubtitle, d.contactFormSubtitle),
   };
 }

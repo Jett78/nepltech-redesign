@@ -37,4 +37,9 @@ export interface AboutPageContent {
   ctaButtonText: string;
   ctaButtonLink: string;
   ctaImage: string;
+  contactImage: string;
+  contactInfoTitle: string;
+  contactAvailability: string;
+  contactFormTitle: string;
+  contactFormSubtitle: string;
 }

@@ -6,8 +6,9 @@ import ContactForm from "./contact-form";
 import { motion } from "framer-motion";
 import { useSiteSetting } from "@/lib/use-site-setting";
 import { mapEmbedSrc, telHref } from "@/constants/site-defaults";
+import { AboutPageContent } from "@/types/about-page";
 
-const ContactInfo = () => {
+const ContactInfo = ({ content }: { content: AboutPageContent }) => {
   const { setting } = useSiteSetting();
   return (
     <main className="mb-8 md:space-y-20 space-y-10">
@@ -20,7 +21,7 @@ const ContactInfo = () => {
             viewport={{ once: true, amount: 0.4 }}
           >
             <Image
-              src="https://images.unsplash.com/photo-1703669020883-66f3e77ae929?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              src={content.contactImage}
               width={1000}
               height={1000}
               alt="logo"
@@ -30,7 +31,7 @@ const ContactInfo = () => {
           </motion.figure>
 
           <div className="flex flex-col  gap-4">
-            <h2 className="md:text-xl text-lg font-semibold">Get in Touch</h2>
+            <h2 className="md:text-xl text-lg font-semibold">{content.contactInfoTitle}</h2>
             <div className="flex items-center gap-2">
               <span className="p-2 rounded-full bg-green-200">
                 <Icon icon="fluent:call-48-regular" width="24" height="24" />
@@ -61,10 +62,7 @@ const ContactInfo = () => {
                 {setting.address}
               </span>
             </div>
-            <p className="md:text-sm text-xs ">
-              {" "}
-              We are available Sunday through Friday during working hours.
-            </p>
+            <p className="md:text-sm text-xs ">{content.contactAvailability}</p>
           </div>
 
           {/* <div className="space-y-4">
@@ -89,11 +87,11 @@ const ContactInfo = () => {
           </div> */}
         </div>
         <div className="col-span-4 h-fit sticky top-26">
-          <h2 className=" md:text-2xl text-xl font-extrabold">
-            Fill Out This <span className="text-primarymain  ">Form</span>
+          <h2 className=" md:text-2xl text-xl font-extrabold text-gray-800">
+            {content.contactFormTitle}
           </h2>
           <p className=" mt-2 font-medium text-lighttext  text-xs">
-            You can expect to hear from us within two business days.
+            {content.contactFormSubtitle}
           </p>
 
           <ContactForm />
