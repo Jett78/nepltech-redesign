@@ -150,6 +150,7 @@ export const API_ROUTES = {
   },
   AUDIT: {
     RUN_AUDIT: withBase("/audit-requests/run-audit"),
+    RUN_PAGESPEED: withBase("/audit-requests/run-pagespeed"),
     CREATE_AUDIT_REQUEST: withBase("/audit-requests/create-audit-request"),
     FETCH_ALL_AUDIT_REQUESTS: withBase(
       "/audit-requests/fetch-all-audit-requests"

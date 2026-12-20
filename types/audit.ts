@@ -24,3 +24,14 @@ export interface AuditRequest {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface PageSpeedResult {
+  url: string;
+  scores: {
+    performance: number | null;
+    seo: number | null;
+    accessibility: number | null;
+    bestPractices: number | null;
+  };
+  metrics: { label: string; value: string; score: number | null }[];
+}

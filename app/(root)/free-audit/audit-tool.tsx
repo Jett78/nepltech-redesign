@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { auditService } from "@/services/audit-service";
-import { AuditResult } from "@/types/audit";
+import { AuditResult, PageSpeedResult } from "@/types/audit";
 import { AlertTriangle, CheckCircle2, Loader, Search, XCircle } from "lucide-react";
 import toast from "react-hot-toast";
 
@@ -38,6 +38,24 @@ const ScoreRing = ({ score }: { score: number }) => {
   );
 };
 
+const MiniScore = ({ label, score }: { label: string; score: number | null }) => {
+  const color =
+    score === null ? "#a1a1aa" : score >= 90 ? "#16a34a" : score >= 50 ? "#d97706" : "#D71F2B";
+  return (
+    <div className="text-center space-y-1">
+      <div
+        className="mx-auto grid h-16 w-16 place-items-center rounded-full border-4"
+        style={{ borderColor: color }}
+      >
+        <span className="text-lg font-extrabold text-gray-800">
+          {score ?? "—"}
+        </span>
+      </div>
+      <p className="text-xs font-medium text-zinc-500">{label}</p>
+    </div>
+  );
+};
+
 const StatusIcon = ({ status }: { status: "pass" | "warn" | "fail" }) => {
   if (status === "pass")
     return <CheckCircle2 className="h-5 w-5 flex-none text-green-600" />;
@@ -53,6 +71,9 @@ const AuditTool = () => {
   const [lead, setLead] = useState({ name: "", email: "", phone: "" });
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [pageSpeed, setPageSpeed] = useState<PageSpeedResult | null>(null);
+  const [psiLoading, setPsiLoading] = useState(false);
+  const [psiError, setPsiError] = useState<string | null>(null);
 
   const handleRun = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,9 +81,23 @@ const AuditTool = () => {
     setRunning(true);
     setResult(null);
     setSubmitted(false);
+    setPageSpeed(null);
+    setPsiError(null);
     try {
       const audit = await auditService.runAudit(url.trim());
       setResult(audit);
+      setPsiLoading(true);
+      auditService
+        .runPageSpeed(audit.url)
+        .then(setPageSpeed)
+        .catch((error) =>
+          setPsiError(
+            error instanceof Error
+              ? error.message
+              : "Google PageSpeed could not analyze that website."
+          )
+        )
+        .finally(() => setPsiLoading(false));
     } catch (error) {
       toast.error(
         error instanceof Error ? error.message : "Could not audit that website"
@@ -167,6 +202,51 @@ const AuditTool = () => {
                 </div>
               </div>
             ))}
+          </div>
+
+          <div className="bg-white border border-primarymain/20 rounded-md p-6 space-y-5">
+            <div>
+              <h3 className="text-lg font-bold text-gray-800">
+                Google PageSpeed Scores
+              </h3>
+              <p className="text-sm text-zinc-500">
+                Official Google Lighthouse results for mobile.
+              </p>
+            </div>
+            {psiLoading && (
+              <p className="flex items-center gap-2 text-sm text-zinc-500">
+                <Loader className="h-4 w-4 animate-spin" /> Google is
+                analyzing your site — this can take up to a minute...
+              </p>
+            )}
+            {psiError && !psiLoading && (
+              <p className="text-sm text-zinc-500">{psiError}</p>
+            )}
+            {pageSpeed && (
+              <>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                  <MiniScore label="Performance" score={pageSpeed.scores.performance} />
+                  <MiniScore label="SEO" score={pageSpeed.scores.seo} />
+                  <MiniScore label="Accessibility" score={pageSpeed.scores.accessibility} />
+                  <MiniScore label="Best Practices" score={pageSpeed.scores.bestPractices} />
+                </div>
+                {pageSpeed.metrics.length > 0 && (
+                  <div className="grid sm:grid-cols-2 gap-x-8 gap-y-2 border-t border-zinc-100 pt-4">
+                    {pageSpeed.metrics.map((metric) => (
+                      <div
+                        key={metric.label}
+                        className="flex items-center justify-between text-sm"
+                      >
+                        <span className="text-zinc-500">{metric.label}</span>
+                        <span className="font-semibold text-gray-800">
+                          {metric.value}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
           </div>
 
           {submitted ? (

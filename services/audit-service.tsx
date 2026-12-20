@@ -1,7 +1,7 @@
 import { API_ROUTES } from "@/constants/apiRoutes";
 import { MESSAGES } from "@/constants/messages";
 import { apiClient } from "@/lib/api-client";
-import { AuditRequest, AuditResult } from "@/types/audit";
+import { AuditRequest, AuditResult, PageSpeedResult } from "@/types/audit";
 import Cookies from "js-cookie";
 
 export class auditService {
@@ -11,6 +11,14 @@ export class auditService {
       body: { url },
     });
     return res.audit as AuditResult;
+  }
+
+  static async runPageSpeed(url: string): Promise<PageSpeedResult> {
+    const res = await apiClient(`${API_ROUTES.AUDIT.RUN_PAGESPEED}`, {
+      method: "POST",
+      body: { url },
+    });
+    return res.pageSpeed as PageSpeedResult;
   }
 
   static async createAuditRequest(payload: {

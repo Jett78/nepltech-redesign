@@ -55,14 +55,14 @@ const Header = () => {
       <div className="w-full bg-secondarymain text-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 py-1 text-center text-[13px]">
           <span>
-            <span className="mr-1 text-yellow-300">✦</span> For modern website
-            design contact us
+            <span className="mr-1 text-yellow-300">✦</span> Free website
+            audit — check your score
           </span>
           <Link
-            href="/contact"
+            href="/free-audit"
             className="quote-btn rounded-full bg-white px-4 py-1 text-xs font-semibold text-secondarymain transition hover:bg-primarymain hover:text-white dark:bg-white dark:text-secondarymain"
           >
-            Get a Free Quote
+            Audit My Website
           </Link>
         </div>
       </div>
