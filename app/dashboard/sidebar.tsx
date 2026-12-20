@@ -112,27 +112,27 @@ const Sidebar = ({ role }: SidebarProps) => {
     },
     {
       title: "Content",
-      icon: "/icons/blog.png",
+      icon: "/icons/content.png",
       children: [
         {
           title: "About Page",
           path: "/dashboard/about",
-          icon: "/icons/communication.png",
+          icon: "/icons/about.png",
         },
         {
           title: "Contact Page",
           path: "/dashboard/contact",
-          icon: "/icons/gmail.png",
+          icon: "/icons/contact-page.png",
         },
         {
           title: "CTA",
           path: "/dashboard/cta",
-          icon: "/icons/social.png",
+          icon: "/icons/cta.png",
         },
         {
           title: "Count Stats",
           path: "/dashboard/stats",
-          icon: "/icons/query.png",
+          icon: "/icons/stats.png",
         },
       ],
     },
