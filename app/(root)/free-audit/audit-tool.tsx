@@ -150,7 +150,7 @@ const AuditTool = () => {
         <button
           type="submit"
           disabled={running}
-          className="flex items-center justify-center gap-2 rounded-md bg-secondarymain px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primarymain disabled:opacity-60"
+          className="flex flex-none items-center justify-center gap-2 whitespace-nowrap rounded-md bg-secondarymain px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primarymain disabled:opacity-60"
         >
           {running ? (
             <>
@@ -303,7 +303,7 @@ const AuditTool = () => {
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex items-center justify-center gap-2 rounded-md bg-primarymain px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-secondarymain disabled:opacity-60"
+                className="flex flex-none items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primarymain px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-secondarymain disabled:opacity-60"
               >
                 {submitting ? (
                   <>
