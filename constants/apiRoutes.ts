@@ -148,6 +148,17 @@ export const API_ROUTES = {
       "/about-page/create-or-update-about-page"
     ),
   },
+  AUDIT: {
+    RUN_AUDIT: withBase("/audit-requests/run-audit"),
+    CREATE_AUDIT_REQUEST: withBase("/audit-requests/create-audit-request"),
+    FETCH_ALL_AUDIT_REQUESTS: withBase(
+      "/audit-requests/fetch-all-audit-requests"
+    ),
+    UPDATE_AUDIT_REQUEST: (id: string) =>
+      withBase(`/audit-requests/update-audit-request/${id}`),
+    DELETE_AUDIT_REQUEST: (id: string) =>
+      withBase(`/audit-requests/delete-audit-request/${id}`),
+  },
 
   S3: {
     S3_UPLOAD: withBase("/upload"),

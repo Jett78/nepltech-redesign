@@ -9,6 +9,7 @@ import AboutServices from "./about-services";
 import HowWeWork from "./how-we-work";
 import Faq from "./faq";
 import Testimonials from "./testimonials";
+import FreeAuditBanner from "./free-audit-banner";
 import { getAboutPage } from "@/lib/about-page";
 
 const Homemain = async () => {
@@ -26,6 +27,7 @@ const Homemain = async () => {
           <Brands />
           <Faq />
         </div>
+        <FreeAuditBanner />
         <Cta />
         <Testimonials />
 

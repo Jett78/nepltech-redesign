@@ -215,6 +215,11 @@ const Sidebar = ({ role }: SidebarProps) => {
       icon: "/icons/gmail.png",
       count: unreadCount ?? 0,
     },
+    {
+      title: "Audit Requests",
+      path: "/dashboard/audit-requests",
+      icon: "/icons/audit.png",
+    },
   ];
   
   const visibleNavItems = navitems
