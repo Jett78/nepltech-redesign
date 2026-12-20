@@ -88,16 +88,7 @@ const Header = () => {
                     item.path === pathname
                       ? "text-secondarymain dark:text-blue-400"
                       : "dark:text-zinc-200"
-                  } font-medium lg:text-sm text-xs block transition-transform duration-300 group-hover:-translate-y-full`}
-                >
-                  {item.name}
-                </span>
-                <span
-                  className={`${
-                    item.path === pathname
-                      ? "text-secondarymain dark:text-blue-400"
-                      : "dark:text-zinc-200"
-                  } font-medium lg:text-sm text-xs absolute top-full left-0 transition-transform duration-300 group-hover:-translate-y-full`}
+                  } font-medium lg:text-sm text-xs block transition-colors duration-300 hover:text-secondarymain dark:hover:text-blue-400`}
                 >
                   {item.name}
                 </span>

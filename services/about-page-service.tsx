@@ -12,7 +12,7 @@ export class aboutPageService {
     return (res.aboutPage as Partial<AboutPageContent>) ?? null;
   }
 
-  static async updateAboutPage(payload: AboutPageContent) {
+  static async updateAboutPage(payload: Partial<AboutPageContent>) {
     const token = Cookies.get("token");
 
     if (!token) {
