@@ -408,7 +408,7 @@ const CompareTable = ({
     <div className="mt-20">
       <div className="text-center">
         <h3 className="text-3xl font-extrabold tracking-tight text-[#0B2E5C] sm:text-4xl">
-          Compare Packages <span className="text-primarymain">at a Glance</span>
+          Compare Packages at a Glance
         </h3>
         <p className="mt-2 text-sm text-zinc-500">
           See how the packages stack up side by side.

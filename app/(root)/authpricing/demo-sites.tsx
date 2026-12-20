@@ -45,7 +45,7 @@ const DemoSites = async () => {
           See It Live
         </span>
         <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-gray-800 sm:text-4xl">
-          Explore Our <span className="text-primarymain">Demo Websites</span>
+          Explore Our Demo Websites
         </h2>
         <span className="mt-5 flex gap-1.5">
           <span className="h-1.5 w-12 rounded-full bg-secondarymain" />

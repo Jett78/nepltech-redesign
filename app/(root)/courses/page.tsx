@@ -26,7 +26,7 @@ const page = async () => {
             Our Courses
           </span>
             <h1 className="mt-5 text-3xl font-extrabold text-[#0B2E5C] sm:text-4xl">
-              Learn <span className="text-primarymain">Skills</span> That Matter
+              Learn Skills That Matter
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-lighttext">
               Our courses are crafted to help you grow, upskill, and stay ahead
@@ -45,7 +45,7 @@ const page = async () => {
           ) : (
             <div className="h-[60vh] flex flex-col justify-center items-center my-10">
               <Image src="/nojob.png" alt="no data" width={300} height={300} />
-              <h3 className="font-medium md:text-base tracking-wide text-sm text-primarymain md:w-[50%] mx-auto text-center">
+              <h3 className="font-medium md:text-base tracking-wide text-sm text-zinc-500 md:w-[50%] mx-auto text-center">
                 There are no courses available at the moment, but we encourage
                 you to stay tuned for upcoming learning opportunities.
               </h3>

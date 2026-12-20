@@ -24,7 +24,7 @@ const Openings = async () => {
             Careers
           </span>
         <h1 className="mt-5 text-3xl font-extrabold text-[#0B2E5C] sm:text-4xl">
-          Current <span className="text-primarymain">Openings</span>
+          Current Openings
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-lighttext">
           Do you think you are a good fit? Apply now. We would love to meet
@@ -97,7 +97,7 @@ const Openings = async () => {
       ) : (
         <div className="h-[60vh] flex flex-col justify-center items-center my-10">
           <Image src="/nojob.png" alt="no data" width={300} height={300} />
-          <h3 className="font-medium md:text-base tracking-wide text-sm  text-primarymain md:w-[50%] mx-auto text-center">
+          <h3 className="font-medium md:text-base tracking-wide text-sm  text-zinc-500 md:w-[50%] mx-auto text-center">
             There are no open positions at the moment, but we encourage you to
             stay tuned for future career opportunities.
           </h3>

@@ -37,7 +37,7 @@ const Faq = () => {
         >
           <h2 className="text-center md:text-start text-3xl font-extrabold tracking-tight text-gray-800 sm:text-4xl">
             Frequently Asked {""}
-            <span className="text-primarymain  ">Questions</span>
+            Questions
           </h2>
 
           <p className="leading-[1.8] md:text-sm text-xs md:w-[90%] md:text-start text-center font-medium text-lighttext ">

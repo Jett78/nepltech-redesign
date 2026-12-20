@@ -88,7 +88,7 @@ const page = async () => {
             Our Blogs
           </span>
           <h1 className="mt-5 text-3xl font-extrabold text-gray-800 sm:text-4xl">
-            Trending Tech <span className="text-primarymain">Blogs</span>
+            Trending Tech Blogs
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-lighttext">
             Expert insights, tech updates and digital marketing tips from the
@@ -147,7 +147,7 @@ const page = async () => {
             {rest.length > 0 && (
               <div className="my-16">
                 <h2 className="text-2xl font-extrabold text-gray-800 sm:text-3xl">
-                  Latest <span className="text-primarymain">Articles</span>
+                  Latest Articles
                 </h2>
                 <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {rest.map((item, index) => (

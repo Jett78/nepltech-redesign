@@ -16,7 +16,7 @@ const Testimonials = async () => {
       <div className="flex flex-col justify-center items-center">
         <h2 className="text-center text-3xl font-extrabold tracking-tight text-gray-800 sm:text-4xl">
           What Our {""}
-          <span className="text-primarymain  ">Clients</span> Have to Say
+          Clients Have to Say
         </h2>
         <p className=" mt-2 font-medium text-lighttext text-center text-xs">
           Hear from some of our satisfied clients who have been experienced

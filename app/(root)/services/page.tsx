@@ -314,7 +314,7 @@ const page = async () => {
             What We Do
           </span>
           <h1 className="mt-5 text-3xl font-extrabold text-gray-800 sm:text-4xl">
-            Our <span className="text-primarymain">Services</span>
+            Our Services
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-lighttext">
             We are a purpose-driven company offering cost-effective marketing

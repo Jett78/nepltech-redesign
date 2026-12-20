@@ -53,7 +53,7 @@ const AboutUs = () => {
           About Us
         </span>
         <h2 className="text-3xl font-extrabold leading-[1.2] tracking-tight text-gray-800 sm:text-4xl">
-          Building Digital <span className="text-primarymain">Solutions</span>{" "}
+          Building Digital Solutions{" "}
           That Matter
         </h2>
         <span className="flex gap-1.5">

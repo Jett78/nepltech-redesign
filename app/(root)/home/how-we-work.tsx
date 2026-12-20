@@ -50,7 +50,7 @@ const HowWeWork = () => {
         How We Work
       </span>
       <h2 className="mt-5 text-center text-3xl font-extrabold text-gray-800 sm:text-4xl">
-        From Idea to <span className="text-primarymain">Launch</span>
+        From Idea to Launch
       </h2>
       <p className="mx-auto mt-4 max-w-2xl text-center text-base leading-relaxed text-lighttext">
         A simple, transparent process — you always know what is happening with

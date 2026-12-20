@@ -64,7 +64,7 @@ const page = () => {
             Our Portfolio
           </span>
           <h1 className="mt-5 text-3xl font-extrabold text-[#0B2E5C] sm:text-4xl">
-            Some of Our <span className="text-primarymain">Recent Work</span>
+            Some of Our Recent Work
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-lighttext">
             A selection of websites, brands and digital products we have

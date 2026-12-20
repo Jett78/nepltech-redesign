@@ -29,7 +29,7 @@ const TestimonialCard = ({ item }: { item: Testimonial }) => {
             <h2 className="md:text-base text-sm font-medium mt-4 text-gray-800">
               {item.name}
             </h2>
-            <p className="font-medium text-primarymain md:text-base text-xs ">
+            <p className="font-medium text-black md:text-base text-xs ">
               {item.designation}
             </p>
           </div>
