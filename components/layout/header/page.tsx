@@ -190,9 +190,14 @@ const Header = () => {
             />
           </svg>
         </Link>
-        <div onClick={() => setIsOpen(true)} className="sm:hidden block cursor-pointer">
+        <button
+          type="button"
+          aria-label="Open menu"
+          onClick={() => setIsOpen(true)}
+          className="sm:hidden block cursor-pointer"
+        >
           <Icon icon="system-uicons:menu-hamburger" width="32" height="32" />
-        </div>
+        </button>
         </div>
 
         <div

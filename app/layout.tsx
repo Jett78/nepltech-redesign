@@ -76,7 +76,9 @@ export async function generateMetadata() {
     title: setting.siteName
       ? {
           default: setting.siteName,
-          template: `%s | ${setting.siteName}`,
+          // Suffix uses the short brand name only, so a siteName like
+          // "Brand | Tagline" does not repeat itself on every page.
+          template: `%s | ${setting.siteName.split("|")[0].trim()}`,
         }
       : baseMetadata.title,
     description: setting.siteDescription || baseMetadata.description,

@@ -59,13 +59,13 @@ const ContactForm = () => {
       />
       <form onSubmit={handleSubmit} className="space-y-6 my-8">
         <div className="flex flex-col gap-2">
-          <label htmlFor="" className="font-medium text-sm text-zinc-800">
+          <label htmlFor="contact-name" className="font-medium text-sm text-zinc-800">
             Full Name
           </label>
           <input
             type="text"
             value={formData.name}
-            name="name"
+            id="contact-name" name="name"
             onChange={handleChange}
             className="p-3 border outline-none bg-white  rounded-md  focus:border-blue-400 focus:ring-1 focus:ring-blue-200"
             maxLength={30}
@@ -73,12 +73,12 @@ const ContactForm = () => {
           />
         </div>
         <div className="flex flex-col gap-2">
-          <label htmlFor="" className="font-medium text-sm text-zinc-800">
+          <label htmlFor="contact-email" className="font-medium text-sm text-zinc-800">
             Email
           </label>
           <input
             type="email"
-            name="email"
+            id="contact-email" name="email"
             value={formData.email}
             onChange={handleChange}
             className="p-3 border outline-none bg-white  rounded-md  focus:border-blue-400 focus:ring-1 focus:ring-blue-200"
@@ -87,12 +87,12 @@ const ContactForm = () => {
           />
         </div>
         <div className="flex flex-col gap-2">
-          <label htmlFor="" className="font-medium text-sm text-zinc-800">
+          <label htmlFor="contact-phone" className="font-medium text-sm text-zinc-800">
             Contact
           </label>
           <input
             type="number"
-            name="phone"
+            id="contact-phone" name="phone"
             value={formData.phone}
             onChange={handleChange}
             className="p-3 border outline-none bg-white  rounded-md  focus:border-blue-400 focus:ring-1 focus:ring-blue-200"
@@ -100,12 +100,12 @@ const ContactForm = () => {
           />
         </div>
         <div className="flex flex-col gap-2">
-          <label htmlFor="" className="font-medium text-sm text-zinc-800">
+          <label htmlFor="contact-message" className="font-medium text-sm text-zinc-800">
             Message (max 500 characters)
           </label>
           <textarea
             value={formData.message}
-            name="message"
+            id="contact-message" name="message"
             onChange={handleChange}
             rows={8}
             className="p-3 border outline-none bg-white  rounded-md  focus:border-blue-400 focus:ring-1 focus:ring-blue-200"

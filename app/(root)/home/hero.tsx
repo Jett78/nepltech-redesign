@@ -160,6 +160,8 @@ const Hero = () => {
               width={1024}
               height={1024}
               priority
+              sizes="(max-width: 768px) 80vw, 560px"
+              quality={80}
               className="h-auto w-full animate-gentle-bounce object-contain drop-shadow-2xl"
             />
 

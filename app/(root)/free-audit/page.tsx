@@ -2,7 +2,7 @@ import React from "react";
 import AuditTool from "./audit-tool";
 
 export const metadata = {
-  title: "Free Website Audit | Nepal Tech Innovations",
+  title: "Free Website Audit",
   description:
     "Get a free instant audit of your website — SEO basics, mobile setup, structured data and AI search visibility, plus a full report from our team.",
   alternates: {
