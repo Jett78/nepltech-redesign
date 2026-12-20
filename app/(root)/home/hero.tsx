@@ -4,6 +4,7 @@ import { LayoutTextFlip } from "@/components/ui/layout-text-flip";
 import { containerVariants, itemVariantsX } from "@/lib/motion";
 import Image from "next/image";
 import Link from "next/link";
+import { AboutPageContent } from "@/types/about-page";
 import {
   ArrowRight,
   BarChart3,
@@ -12,14 +13,15 @@ import {
   Play,
   Target,
 } from "lucide-react";
-const heroFeatures = [
-  { icon: BarChart3, label: "Data-Driven Strategies", tint: "blue" },
-  { icon: Lightbulb, label: "Creative Execution", tint: "red" },
-  { icon: Target, label: "Measurable Results", tint: "red" },
-  { icon: HeartHandshake, label: "Dedicated Support", tint: "blue" },
-] as const;
+const featureIcons = [BarChart3, Lightbulb, Target, HeartHandshake];
+const featureTints = ["blue", "red", "red", "blue"] as const;
 
-const Hero = () => {
+const Hero = ({ content }: { content: AboutPageContent }) => {
+  const heroFeatures = (content.homeHeroFeatures ?? []).map((label, i) => ({
+    icon: featureIcons[i % featureIcons.length],
+    label,
+    tint: featureTints[i % featureTints.length],
+  }));
   return (
     <main className="relative overflow-hidden bg-white dark:bg-zinc-950">
       <div className="relative z-[2] mx-auto grid w-full max-w-7xl items-center gap-14 px-4 pb-24 pt-36 md:grid-cols-2 md:pt-32 lg:gap-10">
@@ -35,30 +37,21 @@ const Hero = () => {
             variants={itemVariantsX}
             className="inline-block rounded-full bg-secondarymain/10 px-5 py-2 text-[11px] font-bold uppercase tracking-[0.1em] text-gray-800"
           >
-            Web • Mobile • Marketing • Real Results
+            {content.homeHeroBadge}
           </motion.p>
 
           <motion.h1
             variants={itemVariantsX}
             className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-gray-800 sm:text-5xl lg:text-[3.6rem]"
           >
-            Code is our craft,
+            {content.homeHeroTitleLine1}
             <br />
-            Design is our
+            {content.homeHeroTitleLine2}
             <br />
             <span className="relative inline-block pb-4 text-primarymain">
               <LayoutTextFlip
                 text=" "
-                words={[
-                  "Innovation",
-                  "Identity",
-                  "Signature",
-                  "Expertise",
-                  "Imagination",
-                  "Expression",
-                  "Art",
-                  "Vision",
-                ]}
+                words={content.homeHeroFlipWords ?? []}
               />
               <svg
                 className="absolute -bottom-1 left-0 w-full"
@@ -82,8 +75,7 @@ const Hero = () => {
             variants={itemVariantsX}
             className="mx-auto mt-5 max-w-lg text-sm leading-relaxed text-zinc-500 md:text-base md:mx-0"
           >
-            Every line of code, every curve of design — made with purpose.
-            Building Digital Possibilities for ambitious brands.
+            {content.homeHeroDescription}
           </motion.p>
 
           <motion.div
@@ -91,17 +83,17 @@ const Hero = () => {
             className="mt-9 flex  items-center justify-center gap-3.5 md:justify-start"
           >
             <Link
-              href="/contact"
+              href={content.homeHeroPrimaryLink ?? "/contact"}
               className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-primarymain px-4 md:px-7  py-3.5 text-sm font-semibold text-white transition hover:bg-[#b81a24]"
             >
-              Contact Now
+              {content.homeHeroPrimaryText}
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/portfolio"
+              href={content.homeHeroSecondaryLink ?? "/portfolio"}
               className="group inline-flex items-center gap-3 whitespace-nowrap rounded-lg border border-zinc-200 bg-white py-2 pl-6 pr-2 text-sm font-semibold text-gray-800 transition hover:bg-zinc-50"
             >
-              View Our Works
+              {content.homeHeroSecondaryText}
               <span className="grid h-9 w-9 place-items-center rounded-full border border-secondarymain/30 text-secondarymain transition group-hover:bg-secondarymain group-hover:text-white">
                 <Play className="ml-0.5 h-3.5 w-3.5 fill-current" />
               </span>
@@ -155,7 +147,7 @@ const Hero = () => {
 
           <div className="relative mx-auto max-w-[35rem] lg:mr-14">
             <Image
-              src="/megaphone.png"
+              src={content.homeHeroImage ?? "/megaphone.png"}
               alt="Nepal Tech Innovations — digital marketing megaphone"
               width={1024}
               height={1024}

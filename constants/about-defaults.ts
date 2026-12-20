@@ -72,6 +72,48 @@ export const ABOUT_DEFAULTS: AboutPageContent = {
     "We are available Sunday through Friday during working hours.",
   contactFormTitle: "Fill Out This Form",
   contactFormSubtitle: "You can expect to hear from us within two business days.",
+  homeHeroBadge: "Web \u2022 Mobile \u2022 Marketing \u2022 Real Results",
+  homeHeroTitleLine1: "Code is our craft,",
+  homeHeroTitleLine2: "Design is our",
+  homeHeroFlipWords: [
+    "Innovation",
+    "Identity",
+    "Signature",
+    "Expertise",
+    "Imagination",
+    "Expression",
+    "Art",
+    "Vision",
+  ],
+  homeHeroDescription:
+    "Every line of code, every curve of design \u2014 made with purpose. Building Digital Possibilities for ambitious brands.",
+  homeHeroPrimaryText: "Contact Now",
+  homeHeroPrimaryLink: "/contact",
+  homeHeroSecondaryText: "View Our Works",
+  homeHeroSecondaryLink: "/portfolio",
+  homeHeroImage: "/megaphone.png",
+  homeHeroFeatures: [
+    "Data-Driven Strategies",
+    "Creative Execution",
+    "Measurable Results",
+    "Dedicated Support",
+  ],
+  homeAboutEyebrow: "About Us",
+  homeAboutTitle: "Building Digital Solutions That Matter",
+  homeAboutDescription:
+    "At Nepal Tech , we are a team of innovators, strategists, and problem-solvers dedicated to transforming ideas into powerful digital solutions. Founded with a passion for technology and creativity, we specialize in delivering high-quality IT services that empower businesses to grow in the digital era. From web and mobile app development to cloud solutions, AI integration, and digital transformation consulting, we craft tailored solutions that combine innovation with functionality.",
+  homeAboutImage:
+    "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  homeAboutBadgeTitle: "4+ Years",
+  homeAboutBadgeSubtitle: "of Operation in Nepal",
+  homeAboutHighlights: [
+    "Web & Mobile App Development",
+    "Cloud Solutions",
+    "AI Integration",
+    "Digital Transformation Consulting",
+  ],
+  homeAboutButtonText: "Know More",
+  homeAboutButtonLink: "/about",
 };
 
 const pick = (saved: unknown, fallback: string) =>
@@ -121,5 +163,34 @@ export function mergeAboutPage(
     contactAvailability: pick(saved.contactAvailability, d.contactAvailability),
     contactFormTitle: pick(saved.contactFormTitle, d.contactFormTitle),
     contactFormSubtitle: pick(saved.contactFormSubtitle, d.contactFormSubtitle),
+    homeHeroBadge: pick(saved.homeHeroBadge, d.homeHeroBadge),
+    homeHeroTitleLine1: pick(saved.homeHeroTitleLine1, d.homeHeroTitleLine1),
+    homeHeroTitleLine2: pick(saved.homeHeroTitleLine2, d.homeHeroTitleLine2),
+    homeHeroFlipWords:
+      Array.isArray(saved.homeHeroFlipWords) && saved.homeHeroFlipWords.length
+        ? saved.homeHeroFlipWords
+        : d.homeHeroFlipWords,
+    homeHeroDescription: pick(saved.homeHeroDescription, d.homeHeroDescription),
+    homeHeroPrimaryText: pick(saved.homeHeroPrimaryText, d.homeHeroPrimaryText),
+    homeHeroPrimaryLink: pick(saved.homeHeroPrimaryLink, d.homeHeroPrimaryLink),
+    homeHeroSecondaryText: pick(saved.homeHeroSecondaryText, d.homeHeroSecondaryText),
+    homeHeroSecondaryLink: pick(saved.homeHeroSecondaryLink, d.homeHeroSecondaryLink),
+    homeHeroImage: pick(saved.homeHeroImage, d.homeHeroImage),
+    homeHeroFeatures:
+      Array.isArray(saved.homeHeroFeatures) && saved.homeHeroFeatures.length
+        ? saved.homeHeroFeatures
+        : d.homeHeroFeatures,
+    homeAboutEyebrow: pick(saved.homeAboutEyebrow, d.homeAboutEyebrow),
+    homeAboutTitle: pick(saved.homeAboutTitle, d.homeAboutTitle),
+    homeAboutDescription: pick(saved.homeAboutDescription, d.homeAboutDescription),
+    homeAboutImage: pick(saved.homeAboutImage, d.homeAboutImage),
+    homeAboutBadgeTitle: pick(saved.homeAboutBadgeTitle, d.homeAboutBadgeTitle),
+    homeAboutBadgeSubtitle: pick(saved.homeAboutBadgeSubtitle, d.homeAboutBadgeSubtitle),
+    homeAboutHighlights:
+      Array.isArray(saved.homeAboutHighlights) && saved.homeAboutHighlights.length
+        ? saved.homeAboutHighlights
+        : d.homeAboutHighlights,
+    homeAboutButtonText: pick(saved.homeAboutButtonText, d.homeAboutButtonText),
+    homeAboutButtonLink: pick(saved.homeAboutButtonLink, d.homeAboutButtonLink),
   };
 }

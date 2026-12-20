@@ -5,76 +5,62 @@ import { Award, CheckCircle2 } from "lucide-react";
 import React from "react";
 import { serviceService } from "@/services/service-service";
 import { ServiceItem } from "@/types/service";
-
-const highlights = [
-  "Web & Mobile App Development",
-  "Cloud Solutions",
-  "AI Integration",
-  "Digital Transformation Consulting",
-];
+import { AboutPageContent } from "@/types/about-page";
 
 const chipShell =
   "flex items-center gap-3 rounded-2xl border border-secondarymain/10 bg-white px-4 py-3 shadow-[0_18px_44px_rgba(8,42,92,0.16)]";
 
-const aboutBlock: StickyScrollBlock = {
-  eyebrow: "About Us",
-  title: (
-    <>
-      Building Digital <span className="text-gray-800">Solutions</span> That
-      Matter
-    </>
-  ),
-  image:
-    "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-  imageAlt: "Nepal Tech Innovations team at work",
-  chip: (
-    <span className={chipShell}>
-      <span className="grid h-10 w-10 place-items-center rounded-xl bg-primarymain/10 text-gray-800">
-        <Award className="h-5 w-5" />
-      </span>
-      <span>
-        <span className="block text-sm font-bold leading-tight text-gray-800">
-          4+ Years
+function buildAboutBlock(content: AboutPageContent): StickyScrollBlock {
+  return {
+    eyebrow: content.homeAboutEyebrow ?? "About Us",
+    title: <>{content.homeAboutTitle}</>,
+    image: content.homeAboutImage ?? "",
+    imageAlt: "Nepal Tech Innovations team at work",
+    chip: (
+      <span className={chipShell}>
+        <span className="grid h-10 w-10 place-items-center rounded-xl bg-primarymain/10 text-gray-800">
+          <Award className="h-5 w-5" />
         </span>
-        <span className="block text-xs text-zinc-500">
-          of Operation in Nepal
+        <span>
+          <span className="block text-sm font-bold leading-tight text-gray-800">
+            {content.homeAboutBadgeTitle}
+          </span>
+          <span className="block text-xs text-zinc-500">
+            {content.homeAboutBadgeSubtitle}
+          </span>
         </span>
       </span>
-    </span>
-  ),
-  body: (
-    <div>
-      <p className="text-sm font-medium leading-[1.8] text-lighttext sm:text-base">
-        At Nepal Tech , we are a team of innovators, strategists, and
-        problem-solvers dedicated to transforming ideas into powerful digital
-        solutions. Founded with a passion for technology and creativity, we
-        specialize in delivering high-quality IT services that empower
-        businesses to grow in the digital era. From web and mobile app
-        development to cloud solutions, AI integration, and digital
-        transformation consulting, we craft tailored solutions that combine
-        innovation with functionality.
-      </p>
-      <ul className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2">
-        {highlights.map((item) => (
-          <li
-            key={item}
-            className="flex items-center gap-2.5 text-sm font-semibold text-gray-800"
-          >
-            <CheckCircle2 className="h-5 w-5 flex-none text-gray-800" />
-            {item}
-          </li>
-        ))}
-      </ul>
-      <div className="pt-7">
-        <PrimaryButton title="Know More" href="/about" />
+    ),
+    body: (
+      <div>
+        <p className="text-sm font-medium leading-[1.8] text-lighttext sm:text-base">
+          {content.homeAboutDescription}
+        </p>
+        <ul className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+          {(content.homeAboutHighlights ?? []).map((item) => (
+            <li
+              key={item}
+              className="flex items-center gap-2.5 text-sm font-semibold text-gray-800"
+            >
+              <CheckCircle2 className="h-5 w-5 flex-none text-gray-800" />
+              {item}
+            </li>
+          ))}
+        </ul>
+        <div className="pt-7">
+          <PrimaryButton
+            title={content.homeAboutButtonText ?? "Know More"}
+            href={content.homeAboutButtonLink ?? "/about"}
+          />
+        </div>
+        <p className="mt-10 hidden items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-zinc-400 lg:flex">
+          Keep scrolling — our services
+          <span className="inline-block animate-bounce">↓</span>
+        </p>
       </div>
-      <p className="mt-10 hidden items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-zinc-400 lg:flex">
-        Keep scrolling — our services
-        <span className="inline-block animate-bounce">↓</span>
-      </p>
-    </div>
-  ),
-};
+    ),
+  };
+}
 
 // Icon, colour and fallback photo per service, matched by title keyword —
 // used when a dashboard service has no cover image of its own.
@@ -199,8 +185,9 @@ async function getServiceBlocks(): Promise<StickyScrollBlock[]> {
   return FALLBACK_SERVICES.map(serviceBlock);
 }
 
-const AboutServices = async () => {
+const AboutServices = async ({ content }: { content: AboutPageContent }) => {
   const serviceBlocks = await getServiceBlocks();
+  const aboutBlock = buildAboutBlock(content);
 
   return (
     <section id="next-section" className="mx-4 max-w-7xl xl:mx-auto">

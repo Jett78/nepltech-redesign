@@ -115,6 +115,16 @@ const Sidebar = ({ role }: SidebarProps) => {
       icon: "/icons/content.png",
       children: [
         {
+          title: "Homepage Hero",
+          path: "/dashboard/hero",
+          icon: "/icons/hero.png",
+        },
+        {
+          title: "Homepage About",
+          path: "/dashboard/home-about",
+          icon: "/icons/home-about.png",
+        },
+        {
           title: "About Page",
           path: "/dashboard/about",
           icon: "/icons/about.png",

@@ -16,10 +16,10 @@ const Homemain = async () => {
   const about = await getAboutPage();
   return (
     <div>
-      <Hero />
+      <Hero content={about} />
       {/* <CreativeScroll /> */}
       <div className="lg:space-y-20 md:space-y-16 space-y-10 md:mt-12 mt-6">
-        <AboutServices />
+        <AboutServices content={about} />
         {/* <HowWeWork /> */}
         <CountStats stats={about.stats} />
         <RecentPortfolio />

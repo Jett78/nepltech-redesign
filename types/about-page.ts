@@ -42,4 +42,24 @@ export interface AboutPageContent {
   contactAvailability: string;
   contactFormTitle: string;
   contactFormSubtitle: string;
+  homeHeroBadge: string;
+  homeHeroTitleLine1: string;
+  homeHeroTitleLine2: string;
+  homeHeroFlipWords: string[];
+  homeHeroDescription: string;
+  homeHeroPrimaryText: string;
+  homeHeroPrimaryLink: string;
+  homeHeroSecondaryText: string;
+  homeHeroSecondaryLink: string;
+  homeHeroImage: string;
+  homeHeroFeatures: string[];
+  homeAboutEyebrow: string;
+  homeAboutTitle: string;
+  homeAboutDescription: string;
+  homeAboutImage: string;
+  homeAboutBadgeTitle: string;
+  homeAboutBadgeSubtitle: string;
+  homeAboutHighlights: string[];
+  homeAboutButtonText: string;
+  homeAboutButtonLink: string;
 }
