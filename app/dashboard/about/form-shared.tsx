@@ -10,52 +10,34 @@ import { Loader } from "lucide-react";
 export const textareaClass =
   "flex w-full rounded-md border border-input bg-white px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50";
 
+/** Standard dashboard form card, same as pricing/services add pages. */
+export const formCardClass =
+  "bg-white p-6 space-y-8 border border-primarymain/20 rounded-md mt-10";
+
 export const SectionHeader = ({
-  icon,
   title,
   hint,
 }: {
-  icon: React.ReactNode;
+  icon?: React.ReactNode;
   title: string;
-  hint: string;
+  hint?: string;
 }) => (
-  <div className="flex items-center gap-3 border-b border-zinc-100 pb-4">
-    <span className="grid h-10 w-10 place-items-center rounded-xl bg-secondarymain/10 text-secondarymain">
-      {icon}
-    </span>
-    <div>
-      <h3 className="text-sm font-bold text-zinc-800">{title}</h3>
-      <p className="text-xs text-zinc-400">{hint}</p>
-    </div>
+  <div className="border-b border-primarymain/10 pb-3">
+    <h3 className="text-base font-semibold">{title}</h3>
+    {hint && <p className="text-xs text-zinc-400">{hint}</p>}
   </div>
 );
 
 export const ContentPageHeader = ({
   path,
   page,
-  icon,
-  title,
-  subtitle,
 }: {
   path: string;
   page: string;
-  icon: React.ReactNode;
-  title: string;
-  subtitle: string;
-}) => (
-  <>
-    <BreadCrumbs path={path} page={page} />
-    <div className="mt-4 mb-6 flex items-center gap-3">
-      <span className="grid h-11 w-11 place-items-center rounded-2xl bg-secondarymain text-white">
-        {icon}
-      </span>
-      <div>
-        <h2 className="text-lg font-bold text-zinc-800">{title}</h2>
-        <p className="text-sm text-zinc-400">{subtitle}</p>
-      </div>
-    </div>
-  </>
-);
+  icon?: React.ReactNode;
+  title?: string;
+  subtitle?: string;
+}) => <BreadCrumbs path={path} page={page} />;
 
 /** Saves only the given fields; other content sections stay untouched. */
 export function useContentSave(successMessage: string) {
@@ -78,22 +60,15 @@ export function useContentSave(successMessage: string) {
   return { loading, save };
 }
 
-export const SaveRow = ({
-  loading,
-  label,
-}: {
-  loading: boolean;
-  label: string;
-}) => (
-  <div className="mt-6 flex justify-end">
-    <Button type="submit" disabled={loading} className="min-w-36">
-      {loading ? (
-        <>
-          <Loader className="mr-2 h-4 w-4 animate-spin" /> Saving...
-        </>
-      ) : (
-        label
-      )}
-    </Button>
-  </div>
+export const SaveRow = ({ loading }: { loading: boolean; label?: string }) => (
+  <Button type="submit" disabled={loading}>
+    {loading ? (
+      <div className="flex gap-2">
+        <Loader className="animate-spin h-4 w-4" />
+        Submitting
+      </div>
+    ) : (
+      "Submit"
+    )}
+  </Button>
 );

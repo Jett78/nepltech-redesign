@@ -7,6 +7,7 @@ import { AboutPageContent } from "@/types/about-page";
 import { BarChart3, Plus, Trash2 } from "lucide-react";
 import {
   ContentPageHeader,
+  formCardClass,
   SaveRow,
   SectionHeader,
   useContentSave,
@@ -35,7 +36,7 @@ const StatsContentForm = ({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="mx-auto max-w-5xl pb-10">
+    <div>
       <ContentPageHeader
         path="stats"
         page="Count Stats"
@@ -44,7 +45,9 @@ const StatsContentForm = ({
         subtitle="The animated numbers band on the homepage and About page."
       />
 
-      <section className="space-y-5 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
+      <form onSubmit={handleSubmit} className={formCardClass}>
+
+      <section className="space-y-6">
         <SectionHeader
           icon={<BarChart3 className="h-5 w-5" />}
           title="Count Stats"
@@ -104,6 +107,7 @@ const StatsContentForm = ({
 
       <SaveRow loading={loading} label="Save Count Stats" />
     </form>
+    </div>
   );
 };
 

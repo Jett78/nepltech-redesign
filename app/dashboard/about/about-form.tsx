@@ -17,6 +17,7 @@ import S3UploadForm from "@/lib/s3-upload";
 import Image from "next/image";
 import {
   ContentPageHeader,
+  formCardClass,
   SaveRow,
   SectionHeader,
   textareaClass,
@@ -86,7 +87,7 @@ const AboutForm = ({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="mx-auto max-w-5xl pb-10">
+    <div>
       <ContentPageHeader
         path="about"
         page="About Page"
@@ -95,16 +96,17 @@ const AboutForm = ({
         subtitle="Everything on the public /about page. Leave a blank line between paragraphs."
       />
 
-      <div className="space-y-6">
-        {/* Hero */}
-        <section className="space-y-5 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
+      <form onSubmit={handleSubmit} className={formCardClass}>
+
+              {/* Hero */}
+        <section className="space-y-6">
           <SectionHeader
             icon={<Info className="h-5 w-5" />}
             title="Hero"
             hint="Top banner of the About page"
           />
-          <div className="grid gap-5 md:grid-cols-2">
-            <div className="space-y-2">
+          <div className="grid md:grid-cols-2 md:gap-8 gap-4">
+            <div className="space-y-3">
               <Label>Badge</Label>
               <Input
                 name="heroBadge"
@@ -112,7 +114,7 @@ const AboutForm = ({
                 onChange={handleChange}
               />
             </div>
-            <div className="space-y-2">
+            <div className="space-y-3">
               <Label>Title</Label>
               <Input
                 name="heroTitle"
@@ -121,7 +123,7 @@ const AboutForm = ({
               />
             </div>
           </div>
-          <div className="space-y-2">
+          <div className="space-y-3">
             <Label>Description</Label>
             <textarea
               name="heroDescription"
@@ -134,14 +136,14 @@ const AboutForm = ({
         </section>
 
         {/* Who we are */}
-        <section className="space-y-5 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
+        <section className="space-y-6">
           <SectionHeader
             icon={<Users className="h-5 w-5" />}
             title="Who We Are"
             hint="Intro text, image and the floating badge"
           />
-          <div className="grid gap-5 md:grid-cols-2">
-            <div className="space-y-2">
+          <div className="grid md:grid-cols-2 md:gap-8 gap-4">
+            <div className="space-y-3">
               <Label>Badge</Label>
               <Input
                 name="whoBadge"
@@ -149,7 +151,7 @@ const AboutForm = ({
                 onChange={handleChange}
               />
             </div>
-            <div className="space-y-2">
+            <div className="space-y-3">
               <Label>Title</Label>
               <Input
                 name="whoTitle"
@@ -158,7 +160,7 @@ const AboutForm = ({
               />
             </div>
           </div>
-          <div className="space-y-2">
+          <div className="space-y-3">
             <Label>Description</Label>
             <textarea
               name="whoDescription"
@@ -168,8 +170,8 @@ const AboutForm = ({
               onChange={handleChange}
             />
           </div>
-          <div className="grid gap-5 md:grid-cols-2">
-            <div className="space-y-2">
+          <div className="grid md:grid-cols-2 md:gap-8 gap-4">
+            <div className="space-y-3">
               <Label>Image URL</Label>
               <Input
                 name="whoImage"
@@ -193,7 +195,7 @@ const AboutForm = ({
               )}
             </div>
             <div className="space-y-5">
-              <div className="space-y-2">
+              <div className="space-y-3">
                 <Label>Badge Title</Label>
                 <Input
                   name="badgeTitle"
@@ -202,7 +204,7 @@ const AboutForm = ({
                   placeholder="4+ Years"
                 />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-3">
                 <Label>Badge Subtitle</Label>
                 <Input
                   name="badgeSubtitle"
@@ -216,14 +218,14 @@ const AboutForm = ({
         </section>
 
         {/* Mission & Vision */}
-        <section className="space-y-5 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
+        <section className="space-y-6">
           <SectionHeader
             icon={<Target className="h-5 w-5" />}
             title="Mission & Vision"
             hint="Section heading and the two cards"
           />
-          <div className="grid gap-5 md:grid-cols-2">
-            <div className="space-y-2">
+          <div className="grid md:grid-cols-2 md:gap-8 gap-4">
+            <div className="space-y-3">
               <Label>Badge</Label>
               <Input
                 name="missionBadge"
@@ -231,7 +233,7 @@ const AboutForm = ({
                 onChange={handleChange}
               />
             </div>
-            <div className="space-y-2">
+            <div className="space-y-3">
               <Label>Section Heading</Label>
               <Input
                 name="missionHeading"
@@ -241,9 +243,9 @@ const AboutForm = ({
             </div>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2">
-            <div className="space-y-5 rounded-lg border border-zinc-100 p-4">
-              <div className="space-y-2">
+          <div className="grid md:grid-cols-2 md:gap-8 gap-4">
+            <div className="space-y-5 rounded-md border border-primarymain/20 p-4">
+              <div className="space-y-3">
                 <Label>Mission Title</Label>
                 <Input
                   name="missionTitle"
@@ -251,7 +253,7 @@ const AboutForm = ({
                   onChange={handleChange}
                 />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-3">
                 <Label>Mission Description</Label>
                 <textarea
                   name="missionDescription"
@@ -261,9 +263,9 @@ const AboutForm = ({
                   onChange={handleChange}
                 />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-3">
                 <Label>Mission Points</Label>
-                <div className="space-y-2">
+                <div className="space-y-3">
                   {formData.missionPoints.map((point, index) => (
                     <div key={index} className="flex items-center gap-2">
                       <Input
@@ -305,8 +307,8 @@ const AboutForm = ({
               </div>
             </div>
 
-            <div className="space-y-5 rounded-lg border border-zinc-100 p-4">
-              <div className="space-y-2">
+            <div className="space-y-5 rounded-md border border-primarymain/20 p-4">
+              <div className="space-y-3">
                 <Label className="flex items-center gap-2">
                   <Eye className="h-4 w-4" /> Vision Title
                 </Label>
@@ -316,7 +318,7 @@ const AboutForm = ({
                   onChange={handleChange}
                 />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-3">
                 <Label>Vision Description</Label>
                 <textarea
                   name="visionDescription"
@@ -331,14 +333,14 @@ const AboutForm = ({
         </section>
 
         {/* Core values */}
-        <section className="space-y-5 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
+        <section className="space-y-6">
           <SectionHeader
             icon={<HeartHandshake className="h-5 w-5" />}
             title="Core Values"
             hint="The value cards at the bottom"
           />
-          <div className="grid gap-5 md:grid-cols-2">
-            <div className="space-y-2">
+          <div className="grid md:grid-cols-2 md:gap-8 gap-4">
+            <div className="space-y-3">
               <Label>Badge</Label>
               <Input
                 name="valuesBadge"
@@ -346,7 +348,7 @@ const AboutForm = ({
                 onChange={handleChange}
               />
             </div>
-            <div className="space-y-2">
+            <div className="space-y-3">
               <Label>Section Heading</Label>
               <Input
                 name="valuesHeading"
@@ -359,7 +361,7 @@ const AboutForm = ({
             {formData.coreValues.map((value, index) => (
               <div
                 key={index}
-                className="space-y-3 rounded-lg border border-zinc-100 p-4"
+                className="space-y-3 rounded-md border border-primarymain/20 p-4"
               >
                 <div className="flex items-center gap-3">
                   <div className="flex-1 space-y-2">
@@ -388,7 +390,7 @@ const AboutForm = ({
                     <Trash2 className="h-4 w-4" />
                   </Button>
                 </div>
-                <div className="space-y-2">
+                <div className="space-y-3">
                   <Label>Description</Label>
                   <textarea
                     rows={2}
@@ -415,10 +417,10 @@ const AboutForm = ({
             <Plus className="mr-2 h-4 w-4" /> Add Value
           </Button>
         </section>
-      </div>
 
       <SaveRow loading={loading} label="Save About Page" />
     </form>
+    </div>
   );
 };
 

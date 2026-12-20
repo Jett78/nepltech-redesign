@@ -8,6 +8,7 @@ import S3UploadForm from "@/lib/s3-upload";
 import Image from "next/image";
 import {
   ContentPageHeader,
+  formCardClass,
   SaveRow,
   SectionHeader,
   textareaClass,
@@ -48,7 +49,7 @@ const CtaContentForm = ({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="mx-auto max-w-5xl pb-10">
+    <div>
       <ContentPageHeader
         path="cta"
         page="CTA"
@@ -57,14 +58,16 @@ const CtaContentForm = ({
         subtitle="Shown on the homepage, services, portfolio, career and pricing pages."
       />
 
-      <section className="space-y-5 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
+      <form onSubmit={handleSubmit} className={formCardClass}>
+
+      <section className="space-y-6">
         <SectionHeader
           icon={<Megaphone className="h-5 w-5" />}
           title="CTA Section"
           hint="The call-to-action card with the photo"
         />
-        <div className="grid gap-5 md:grid-cols-2">
-          <div className="space-y-2">
+        <div className="grid md:grid-cols-2 md:gap-8 gap-4">
+          <div className="space-y-3">
             <Label>Eyebrow</Label>
             <Input
               name="ctaEyebrow"
@@ -72,7 +75,7 @@ const CtaContentForm = ({
               onChange={handleChange}
             />
           </div>
-          <div className="space-y-2">
+          <div className="space-y-3">
             <Label>Title</Label>
             <Input
               name="ctaTitle"
@@ -81,7 +84,7 @@ const CtaContentForm = ({
             />
           </div>
         </div>
-        <div className="space-y-2">
+        <div className="space-y-3">
           <Label>Description</Label>
           <textarea
             name="ctaDescription"
@@ -91,8 +94,8 @@ const CtaContentForm = ({
             onChange={handleChange}
           />
         </div>
-        <div className="grid gap-5 md:grid-cols-2">
-          <div className="space-y-2">
+        <div className="grid md:grid-cols-2 md:gap-8 gap-4">
+          <div className="space-y-3">
             <Label>Button Text</Label>
             <Input
               name="ctaButtonText"
@@ -100,7 +103,7 @@ const CtaContentForm = ({
               onChange={handleChange}
             />
           </div>
-          <div className="space-y-2">
+          <div className="space-y-3">
             <Label>Button Link</Label>
             <Input
               name="ctaButtonLink"
@@ -110,7 +113,7 @@ const CtaContentForm = ({
             />
           </div>
         </div>
-        <div className="space-y-2">
+        <div className="space-y-3">
           <Label>Image URL</Label>
           <Input
             name="ctaImage"
@@ -137,6 +140,7 @@ const CtaContentForm = ({
 
       <SaveRow loading={loading} label="Save CTA" />
     </form>
+    </div>
   );
 };
 

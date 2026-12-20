@@ -8,6 +8,7 @@ import S3UploadForm from "@/lib/s3-upload";
 import Image from "next/image";
 import {
   ContentPageHeader,
+  formCardClass,
   SaveRow,
   SectionHeader,
   useContentSave,
@@ -46,7 +47,7 @@ const ContactContentForm = ({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="mx-auto max-w-5xl pb-10">
+    <div>
       <ContentPageHeader
         path="contact"
         page="Contact Page"
@@ -55,14 +56,16 @@ const ContactContentForm = ({
         subtitle="Side image and texts on /contact. Phone, email, address and map come from Company Profile."
       />
 
-      <section className="space-y-5 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
+      <form onSubmit={handleSubmit} className={formCardClass}>
+
+      <section className="space-y-6">
         <SectionHeader
           icon={<Mail className="h-5 w-5" />}
           title="Contact Page"
           hint="Shown on the public /contact page"
         />
-        <div className="grid gap-5 md:grid-cols-2">
-          <div className="space-y-2">
+        <div className="grid md:grid-cols-2 md:gap-8 gap-4">
+          <div className="space-y-3">
             <Label>Info Title</Label>
             <Input
               name="contactInfoTitle"
@@ -70,7 +73,7 @@ const ContactContentForm = ({
               onChange={handleChange}
             />
           </div>
-          <div className="space-y-2">
+          <div className="space-y-3">
             <Label>Availability Text</Label>
             <Input
               name="contactAvailability"
@@ -79,8 +82,8 @@ const ContactContentForm = ({
             />
           </div>
         </div>
-        <div className="grid gap-5 md:grid-cols-2">
-          <div className="space-y-2">
+        <div className="grid md:grid-cols-2 md:gap-8 gap-4">
+          <div className="space-y-3">
             <Label>Form Title</Label>
             <Input
               name="contactFormTitle"
@@ -88,7 +91,7 @@ const ContactContentForm = ({
               onChange={handleChange}
             />
           </div>
-          <div className="space-y-2">
+          <div className="space-y-3">
             <Label>Form Subtitle</Label>
             <Input
               name="contactFormSubtitle"
@@ -97,7 +100,7 @@ const ContactContentForm = ({
             />
           </div>
         </div>
-        <div className="space-y-2">
+        <div className="space-y-3">
           <Label>Side Image URL</Label>
           <Input
             name="contactImage"
@@ -124,6 +127,7 @@ const ContactContentForm = ({
 
       <SaveRow loading={loading} label="Save Contact Page" />
     </form>
+    </div>
   );
 };
 
