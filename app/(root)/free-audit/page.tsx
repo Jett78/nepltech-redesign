@@ -12,7 +12,7 @@ export const metadata = {
 
 const FreeAuditPage = () => {
   return (
-    <div className="lg:mt-32 mt-26 max-w-5xl xl:mx-auto mx-4 mb-16">
+    <div className="lg:mt-32 mt-36 max-w-5xl xl:mx-auto mx-4 mb-16">
       <div className="text-center space-y-3">
         <span className="inline-block rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-secondarymain">
           Free Website Audit
