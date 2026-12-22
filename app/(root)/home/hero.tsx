@@ -31,18 +31,18 @@ const Hero = ({ content }: { content: AboutPageContent }) => {
           initial="hidden"
           animate="show"
           viewport={{ once: true, amount: 0.2 }}
-          className="relative text-center md:text-left"
+          className="relative w-full min-w-0 text-center md:text-left"
         >
           <motion.p
             variants={itemVariantsX}
-            className="inline-block rounded-full bg-secondarymain/10 px-5 py-2 text-[11px] font-bold uppercase tracking-[0.1em] text-gray-800"
+            className="inline-block max-w-full rounded-full bg-secondarymain/10 px-4 py-2 text-[10px] font-bold uppercase leading-relaxed tracking-[0.08em] text-gray-800 sm:px-5 sm:text-[11px] sm:tracking-[0.1em]"
           >
             {content.homeHeroBadge}
           </motion.p>
 
           <motion.h1
             variants={itemVariantsX}
-            className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-gray-800 sm:text-5xl lg:text-[3.6rem]"
+            className="mt-6 break-words text-[2rem] font-extrabold leading-[1.12] tracking-tight text-gray-800 min-[400px]:text-4xl sm:text-5xl sm:leading-[1.08] lg:text-[3.6rem]"
           >
             {content.homeHeroTitleLine1}
             <br />
@@ -80,7 +80,7 @@ const Hero = ({ content }: { content: AboutPageContent }) => {
 
           <motion.div
             variants={itemVariantsX}
-            className="mt-9 flex  items-center justify-center gap-3.5 md:justify-start"
+            className="mt-9 flex flex-wrap items-center justify-center gap-3.5 md:justify-start"
           >
             <Link
               href={content.homeHeroPrimaryLink ?? "/contact"}
