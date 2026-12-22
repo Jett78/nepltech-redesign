@@ -65,7 +65,7 @@ const Footer = async () => {
               {setting.siteDescription}
             </p>
 
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-zinc-400">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">
               Follow Us
             </p>
             <div className="flex gap-2.5">
@@ -126,7 +126,7 @@ const Footer = async () => {
                   <Icon icon="fluent:call-48-regular" width="20" height="20" />
                 </span>
                 <div>
-                  <p className="text-xs text-zinc-400">Call us</p>
+                  <p className="text-xs text-zinc-500">Call us</p>
                   {splitCommaList(setting.phoneNumber).map((phone) => (
                     <a
                       key={phone}
@@ -143,7 +143,7 @@ const Footer = async () => {
                   <Icon icon="mdi-light:email" width="20" height="20" />
                 </span>
                 <div>
-                  <p className="text-xs text-zinc-400">Email us</p>
+                  <p className="text-xs text-zinc-500">Email us</p>
                   {splitCommaList(setting.contactEmail).map((email) => (
                     <a
                       key={email}
@@ -160,7 +160,7 @@ const Footer = async () => {
                   <Icon icon="humbleicons:location" width="20" height="20" />
                 </span>
                 <div>
-                  <p className="text-xs text-zinc-400">Visit us</p>
+                  <p className="text-xs text-zinc-500">Visit us</p>
                   <span className="text-sm font-semibold text-gray-800">
                     {setting.address}
                   </span>
@@ -194,6 +194,7 @@ const Footer = async () => {
               <span className="h-1 w-3 rounded-full bg-zinc-300" />
             </span>
             <iframe
+              title="Nepal Tech Innovations location map"
               name="google-map"
               src={mapEmbedSrc(setting.googleMap)}
               loading="lazy"

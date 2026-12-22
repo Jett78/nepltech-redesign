@@ -121,7 +121,7 @@ const Header = () => {
 
         <div className="flex items-center gap-2">
         <ThemeToggle />
-        <Link href={whatsappHref(setting.whatsappNumber)} target="_blank">
+        <Link href={whatsappHref(setting.whatsappNumber)} target="_blank" aria-label="Chat on WhatsApp">
           <button
             name="whatsapp"
             className="sm:flex hidden     cursor-pointer hover:scale-110 ease-in-out duration-200 "

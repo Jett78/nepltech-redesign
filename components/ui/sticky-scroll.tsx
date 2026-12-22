@@ -105,7 +105,7 @@ const StickyScroll = ({ blocks }: { blocks: StickyScrollBlock[] }) => {
           >
             <motion.div
               animate={{
-                opacity: active === index ? 1 : 0.3,
+                opacity: active === index ? 1 : 0.75,
                 y: active === index ? 0 : 12,
               }}
               transition={{ duration: 0.45, ease: "easeOut" }}
@@ -118,6 +118,7 @@ const StickyScroll = ({ blocks }: { blocks: StickyScrollBlock[] }) => {
                   width={1000}
                   height={700}
                   alt={block.imageAlt}
+                  sizes="(max-width: 1024px) 100vw, 600px"
                   className="h-60 w-full object-cover sm:h-72"
                 />
                 <span className="absolute bottom-4 left-4">{block.chip}</span>
@@ -126,9 +127,9 @@ const StickyScroll = ({ blocks }: { blocks: StickyScrollBlock[] }) => {
               <span className="inline-block rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-secondarymain">
                 {block.eyebrow}
               </span>
-              <h3 className="mt-5 text-3xl font-extrabold leading-[1.15] tracking-tight text-gray-800 sm:text-4xl">
+              <h2 className="mt-5 text-3xl font-extrabold leading-[1.15] tracking-tight text-gray-800 sm:text-4xl">
                 {block.title}
-              </h3>
+              </h2>
               <span className="mt-5 flex gap-1.5">
                 <span className="h-1.5 w-12 rounded-full bg-secondarymain" />
                 <span className="h-1.5 w-5 rounded-full bg-primarymain" />

@@ -66,6 +66,8 @@ const BrandSlider = ({ brand }: { brand: Brand[] }) => {
                     height={300}
                     width={300}
                     alt="brand"
+                    sizes="104px"
+                    quality={70}
                     loading="lazy"
                     className="w-26 mx-auto h-20 object-contain"
                   />
@@ -86,6 +88,8 @@ const BrandSlider = ({ brand }: { brand: Brand[] }) => {
                 height={300}
                 width={300}
                 alt="brand"
+                sizes="104px"
+                quality={70}
                 loading="lazy"
                 className="w-26 mx-auto h-20 object-contain"
               />
