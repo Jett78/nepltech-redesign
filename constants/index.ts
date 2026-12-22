@@ -43,8 +43,8 @@ export const navdata = [
   },
 ];
 
-// Courses is commented out of the navbar for now. The /courses page and the
-// footer quick link stay live; only the top navigation hides it.
+// Courses is hidden from the navbar and footer for now. The /courses page
+// itself stays live.
 // const coursesNavbarItem = {
 //   name: "Courses",
 //   path: "/courses",

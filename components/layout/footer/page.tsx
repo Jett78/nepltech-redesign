@@ -1,4 +1,4 @@
-import { navdata } from "@/constants";
+import { navbarNavData } from "@/constants";
 import { getSiteSetting } from "@/lib/site-setting";
 import {
   mapEmbedSrc,
@@ -92,7 +92,7 @@ const Footer = async () => {
               <span className="h-1 w-3 rounded-full bg-zinc-300" />
             </span>
             <div className="mt-6 space-y-3.5">
-              {navdata.map((item, index) => (
+              {navbarNavData.map((item, index) => (
                 <div key={index}>
                   <Link
                     href={item.path}
