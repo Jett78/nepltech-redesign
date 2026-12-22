@@ -12,7 +12,7 @@ export async function getAboutPage(): Promise<AboutPageContent> {
 export async function getRawAboutPage(): Promise<Partial<AboutPageContent> | null> {
   try {
     const res = await fetch(API_ROUTES.ABOUT_PAGE.FETCH_ABOUT_PAGE, {
-      next: { revalidate: 120 },
+      next: { revalidate: 120, tags: ["about-content"] },
     });
     if (!res.ok) return null;
     const data = await res.json();

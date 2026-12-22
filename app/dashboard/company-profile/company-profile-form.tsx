@@ -67,6 +67,7 @@ const CompanyProfileForm = ({
     setLoading(true);
     try {
       await siteSettingService.updateSiteSetting(formData);
+      await fetch("/api/revalidate-content", { method: "POST" }).catch(() => null);
       toast.success("Company profile saved successfully");
     } catch (error) {
       toast.error(

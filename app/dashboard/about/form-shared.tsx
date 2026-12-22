@@ -47,6 +47,10 @@ export function useContentSave(successMessage: string) {
     setLoading(true);
     try {
       await aboutPageService.updateAboutPage(payload);
+      // Bust the public-page cache so the change shows immediately.
+      await fetch("/api/revalidate-content", { method: "POST" }).catch(
+        () => null
+      );
       toast.success(successMessage);
     } catch (error) {
       toast.error(

@@ -12,7 +12,7 @@ export async function getSiteSetting(): Promise<SiteSetting> {
 export async function getRawSiteSetting(): Promise<SiteSetting | null> {
   try {
     const res = await fetch(API_ROUTES.SITE_SETTING.FETCH_SITE_SETTING, {
-      next: { revalidate: 120 },
+      next: { revalidate: 120, tags: ["site-setting"] },
     });
     if (!res.ok) return null;
     const data = await res.json();
