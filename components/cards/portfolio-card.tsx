@@ -23,6 +23,7 @@ const PortfolioCard = ({ item }: { item: Portfolio }) => {
           width={1000}
           height={1000}
           alt={item.title}
+          sizes="(max-width: 768px) 100vw, 400px"
           loading="lazy"
           className="h-60 w-full object-cover duration-500 group-hover:scale-105 sm:h-72"
         />
@@ -32,7 +33,7 @@ const PortfolioCard = ({ item }: { item: Portfolio }) => {
         <div>
           <h3 className="text-base font-bold text-gray-800">{item.title}</h3>
           {item.projectCategory ? (
-            <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+            <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
               {item.projectCategory}
             </p>
           ) : null}
