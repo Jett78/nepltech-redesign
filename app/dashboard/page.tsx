@@ -82,13 +82,46 @@ const DashboardOverview = async () => {
       month: "short",
     });
 
+  const hour = new Date().getHours();
+  const greeting =
+    hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+
   return (
     <div>
+      <div className="mb-6 rounded-3xl bg-gradient-to-br from-[#0B2E5C] to-[#164B9F] p-6 text-white sm:p-8">
+        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/70">
+          Nepal Tech Innovations
+        </p>
+        <h1 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
+          {greeting}
+        </h1>
+        <p className="mt-1 text-sm text-white/80">
+          Here&apos;s what&apos;s happening on your website today.
+        </p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          {[
+            { label: "Views today", value: countValues?.viewsToday ?? 0 },
+            { label: "Unread inbox", value: countValues?.unreadInbox ?? 0 },
+            { label: "New audits", value: countValues?.newAuditRequests ?? 0 },
+          ].map((tile) => (
+            <div
+              key={tile.label}
+              className="rounded-2xl border border-white/25 bg-white/10 px-4 py-3"
+            >
+              <p className="text-xl font-extrabold leading-none">{tile.value}</p>
+              <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white/75">
+                {tile.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {stats.map((item) => {
           const card = (
             <div
-              className="h-full rounded-xl border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300"
+              className="h-full rounded-2xl border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300"
             >
               <div className="flex items-start justify-between">
                 <h2 className="text-3xl font-extrabold text-[#0B2E5C]">
@@ -119,13 +152,13 @@ const DashboardOverview = async () => {
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <div className="overflow-x-hidden rounded-xl border border-zinc-200 bg-white p-5">
+        <div className="overflow-x-hidden rounded-2xl border border-zinc-200 bg-white p-5">
           <h2 className="mb-4 text-[15px] font-bold text-[#0B2E5C]">
             Views — Last 7 Days
           </h2>
           <SimpleBarChart data={countValues?.viewsLast7Days ?? []} />
         </div>
-        <div className="overflow-x-hidden rounded-xl border border-zinc-200 bg-white p-5">
+        <div className="overflow-x-hidden rounded-2xl border border-zinc-200 bg-white p-5">
           <h2 className="mb-4 text-[15px] font-bold text-[#0B2E5C]">
             Visitors by Country
           </h2>
@@ -134,7 +167,7 @@ const DashboardOverview = async () => {
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
-        <div className="rounded-xl border border-zinc-200 bg-white p-5">
+        <div className="rounded-2xl border border-zinc-200 bg-white p-5">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-[15px] font-bold text-[#0B2E5C]">
               Recent Inbox
@@ -174,7 +207,7 @@ const DashboardOverview = async () => {
           )}
         </div>
 
-        <div className="rounded-xl border border-zinc-200 bg-white p-5">
+        <div className="rounded-2xl border border-zinc-200 bg-white p-5">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-[15px] font-bold text-[#0B2E5C]">
               Recent Audit Requests
@@ -212,7 +245,7 @@ const DashboardOverview = async () => {
           )}
         </div>
 
-        <div className="rounded-xl border border-zinc-200 bg-white p-5">
+        <div className="rounded-2xl border border-zinc-200 bg-white p-5">
           <h2 className="mb-3 text-[15px] font-bold text-[#0B2E5C]">
             Top Pages
           </h2>
