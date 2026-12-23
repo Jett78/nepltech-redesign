@@ -141,9 +141,6 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
               height={36}
               className="h-9 w-9 object-contain"
             />
-            <span className="text-sm font-bold text-gray-800">
-              Nepal Tech Innovations
-            </span>
           </Link>
         </div>
 
