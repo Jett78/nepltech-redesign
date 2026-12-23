@@ -43,8 +43,8 @@ const SimpleBarChart = ({ data }: Props) => {
       <Legend />
       <Bar
         dataKey="views"
-        fill="#5a60ac"
-        activeBar={<Rectangle fill="orange" stroke="orange" />}
+        fill="#164B9F"
+        activeBar={<Rectangle fill="#0B2E5C" stroke="#0B2E5C" />}
       />
     </BarChart>
   );
