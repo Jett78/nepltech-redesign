@@ -23,7 +23,8 @@ import { AuthService } from "@/services/auth-service";
 import { allowedHomePath, isRoleAllowed } from "@/constants/roles";
 
 const setCookie = (name: string, value: string) => {
-  document.cookie = `${name}=${value}; Path=/; Secure; SameSite=Lax; Max-Age=86400`;
+  const secure = window.location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `${name}=${encodeURIComponent(value)}; Path=/${secure}; SameSite=Lax; Max-Age=86400`;
 };
 
 const AdminLogin = () => {
@@ -48,6 +49,10 @@ const AdminLogin = () => {
           if (isRoleAllowed(role, response.data.permissions)) {
             setCookie("token", token);
             setCookie("role", role);
+            setCookie(
+              "permissions",
+              JSON.stringify(response.data.permissions ?? [])
+            );
             toast.success("Login Success");
             window.location.href = allowedHomePath(
               role,

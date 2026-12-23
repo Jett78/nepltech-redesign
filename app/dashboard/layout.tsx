@@ -79,9 +79,18 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
       } catch (error) {
         console.log("Error while checking User : ", error);
         const cookieRole = Cookies.get("role") || null;
+        let cookiePermissions: string[] | null = null;
+        try {
+          cookiePermissions = JSON.parse(
+            Cookies.get("permissions") || "null"
+          );
+        } catch {
+          cookiePermissions = null;
+        }
 
-        if (cookieRole && isRoleAllowed(cookieRole)) {
+        if (cookieRole && isRoleAllowed(cookieRole, cookiePermissions)) {
           setRole(cookieRole);
+          setPermissions(cookiePermissions);
           setIsChecking(false);
         } else {
           router.replace("/admin");
