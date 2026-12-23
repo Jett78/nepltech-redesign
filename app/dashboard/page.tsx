@@ -27,7 +27,6 @@ const DashboardOverview = async () => {
       num: countValues?.totalViews ?? 0,
       sub: `${countValues?.viewsToday ?? 0} today`,
       icon: "solar:eye-bold",
-      accent: "border-t-secondarymain",
     },
     {
       title: "Inbox",
@@ -35,7 +34,6 @@ const DashboardOverview = async () => {
       sub: `${countValues?.unreadInbox ?? 0} unread`,
       href: "/dashboard/inbox",
       icon: "solar:inbox-bold",
-      accent: "border-t-primarymain",
     },
     {
       title: "Audit Requests",
@@ -43,7 +41,6 @@ const DashboardOverview = async () => {
       sub: `${countValues?.newAuditRequests ?? 0} new`,
       href: "/dashboard/audit-requests",
       icon: "solar:clipboard-check-bold",
-      accent: "border-t-[#16a34a]",
     },
     {
       title: "Applicants",
@@ -51,28 +48,24 @@ const DashboardOverview = async () => {
       sub: `${countValues?.career ?? 0} open careers`,
       href: "/dashboard/applicants",
       icon: "solar:case-bold",
-      accent: "border-t-secondarymain",
     },
     {
       title: "Portfolio",
       num: countValues?.portfolio ?? 0,
       href: "/dashboard/portfolio",
       icon: "solar:gallery-wide-bold",
-      accent: "border-t-secondarymain",
     },
     {
       title: "Services",
       num: countValues?.service ?? 0,
       href: "/dashboard/services",
       icon: "solar:settings-bold",
-      accent: "border-t-primarymain",
     },
     {
       title: "Blogs",
       num: countValues?.blog ?? 0,
       href: "/dashboard/blogs",
       icon: "solar:notebook-bold",
-      accent: "border-t-[#16a34a]",
     },
     {
       title: "Demo Sites",
@@ -80,7 +73,6 @@ const DashboardOverview = async () => {
       sub: `${countValues?.brand ?? 0} brands · ${countValues?.testimonial ?? 0} testimonials`,
       href: "/dashboard/demo-sites",
       icon: "solar:monitor-bold",
-      accent: "border-t-secondarymain",
     },
   ];
 
@@ -96,13 +88,13 @@ const DashboardOverview = async () => {
         {stats.map((item) => {
           const card = (
             <div
-              className={`h-full rounded-xl border border-zinc-200 border-t-[3px] bg-white p-5 ${item.accent}`}
+              className="h-full rounded-xl border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300"
             >
               <div className="flex items-start justify-between">
                 <h2 className="text-3xl font-extrabold text-[#0B2E5C]">
                   {item.num}
                 </h2>
-                <span className="rounded-full bg-secondarymain/10 p-2 text-secondarymain">
+                <span className="rounded-lg bg-zinc-100 p-2 text-zinc-500">
                   <Icon icon={item.icon} width="20" height="20" />
                 </span>
               </div>
@@ -110,7 +102,7 @@ const DashboardOverview = async () => {
                 {item.title}
               </p>
               {item.sub && (
-                <p className="mt-0.5 text-xs font-semibold text-secondarymain">
+                <p className="mt-0.5 text-xs font-medium text-zinc-400">
                   {item.sub}
                 </p>
               )}
@@ -149,7 +141,7 @@ const DashboardOverview = async () => {
             </h2>
             <Link
               href="/dashboard/inbox"
-              className="text-xs font-bold text-secondarymain hover:text-primarymain"
+              className="text-xs font-semibold text-zinc-500 hover:text-[#0B2E5C]"
             >
               View all
             </Link>
@@ -162,7 +154,7 @@ const DashboardOverview = async () => {
                 <li key={item.id} className="flex items-center gap-2.5">
                   <span
                     className={`h-2 w-2 flex-none rounded-full ${
-                      item.isRead ? "bg-zinc-300" : "bg-primarymain"
+                      item.isRead ? "bg-zinc-200" : "bg-[#0B2E5C]"
                     }`}
                   />
                   <div className="min-w-0 flex-1">
@@ -189,7 +181,7 @@ const DashboardOverview = async () => {
             </h2>
             <Link
               href="/dashboard/audit-requests"
-              className="text-xs font-bold text-secondarymain hover:text-primarymain"
+              className="text-xs font-semibold text-zinc-500 hover:text-[#0B2E5C]"
             >
               View all
             </Link>
@@ -200,7 +192,7 @@ const DashboardOverview = async () => {
             <ul className="space-y-3">
               {countValues.recentAuditRequests!.map((item) => (
                 <li key={item.id} className="flex items-center gap-2.5">
-                  <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-secondarymain/10 text-xs font-extrabold text-[#0B2E5C]">
+                  <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-zinc-100 text-xs font-bold text-[#0B2E5C]">
                     {item.score ?? "—"}
                   </span>
                   <div className="min-w-0 flex-1">
@@ -233,7 +225,7 @@ const DashboardOverview = async () => {
                   <p className="min-w-0 flex-1 truncate text-sm font-medium text-gray-800">
                     {page.path}
                   </p>
-                  <span className="rounded-full bg-secondarymain/10 px-2.5 py-0.5 text-xs font-bold text-[#0B2E5C]">
+                  <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-semibold text-zinc-600">
                     {page.views}
                   </span>
                 </li>
