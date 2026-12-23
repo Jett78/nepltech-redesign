@@ -22,7 +22,7 @@ type AdminLayoutProps = {
 type UserDetailsResponse = {
   success: boolean;
   message?: string;
-  data?: { roles?: { name: string }[] };
+  data?: { roles?: { name: string }[]; permissions?: string[] };
 };
 
 const getRoleNames = (roles?: { name: string }[]): string[] =>
@@ -36,6 +36,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
 
   const [isChecking, setIsChecking] = useState(true);
   const [role, setRole] = useState<string | null>(null);
+  const [permissions, setPermissions] = useState<string[] | null>(null);
 
   useEffect(() => {
     const checkUser = async () => {
@@ -58,17 +59,19 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
         const roleNames = getRoleNames(res.data?.roles);
         const userRole = roleNames[0] || Cookies.get("role") || null;
 
-        if (!userRole || !isRoleAllowed(userRole)) {
+        const userPermissions = res.data?.permissions ?? null;
+        if (!userRole || !isRoleAllowed(userRole, userPermissions)) {
           toast.error("You are not authorized to access the dashboard");
           router.replace("/admin");
           return;
         }
 
         setRole(userRole);
+        setPermissions(userPermissions);
 
-        if (!canAccessPath(userRole, pathname)) {
+        if (!canAccessPath(userRole, pathname, userPermissions)) {
           toast.error("You are not authorized to view this page");
-          router.replace(allowedHomePath(userRole));
+          router.replace(allowedHomePath(userRole, userPermissions));
           return;
         }
 
@@ -93,11 +96,11 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   useEffect(() => {
     if (isChecking || !role) return;
 
-    if (!canAccessPath(role, pathname)) {
+    if (!canAccessPath(role, pathname, permissions)) {
       toast.error("You are not authorized to view this page");
-      router.replace(allowedHomePath(role));
+      router.replace(allowedHomePath(role, permissions));
     }
-  }, [pathname, role, isChecking, router]);
+  }, [pathname, role, permissions, isChecking, router]);
 
   useEffect(() => {
     setOpenSidebar(false);
@@ -127,7 +130,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
 
         {/* sidebar menu items */}
         <div className="p-3">
-          <Sidebar role={role} />
+          <Sidebar role={role} permissions={permissions} />
         </div>
       </aside>
 
@@ -138,7 +141,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
             openSidebar ? "translate-x-0" : "-translate-x-full"
           } ease-in-out duration-300 fixed z-[8] top-0 border-r border-zinc-200 bg-white p-3 pt-6 h-screen overflow-y-scroll w-64 left-0 `}
         >
-          <Sidebar role={role} />
+          <Sidebar role={role} permissions={permissions} />
         </div>
 
         {openSidebar && (

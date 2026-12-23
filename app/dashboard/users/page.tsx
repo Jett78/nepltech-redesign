@@ -1,7 +1,12 @@
 "use client";
 import React, { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { ManagedUser, userService } from "@/services/user-service";
+import {
+  ManagedRole,
+  ManagedUser,
+  PermissionOption,
+  userService,
+} from "@/services/user-service";
 
 const inputClass =
   "w-full rounded-md border border-zinc-300 bg-white p-2.5 text-sm outline-none focus:border-secondarymain focus:ring-1 focus:ring-secondarymain/30";
@@ -16,7 +21,14 @@ const ROLE_DESCRIPTIONS: Record<string, string> = {
 
 const UsersPage = () => {
   const [users, setUsers] = useState<ManagedUser[]>([]);
-  const [roles, setRoles] = useState<string[]>([]);
+  const [roles, setRoles] = useState<ManagedRole[]>([]);
+  const [permissionOptions, setPermissionOptions] = useState<
+    PermissionOption[]
+  >([]);
+  const [roleForm, setRoleForm] = useState({ name: "", permissions: [] as string[] });
+  const [editRole, setEditRole] = useState<ManagedRole | null>(null);
+  const [editPermissions, setEditPermissions] = useState<string[]>([]);
+  const [deleteRoleTarget, setDeleteRoleTarget] = useState<ManagedRole | null>(null);
   const [loading, setLoading] = useState(true);
   const [form, setForm] = useState({
     name: "",
@@ -36,6 +48,7 @@ const UsersPage = () => {
       const data = await userService.listUsers();
       setUsers(data.users);
       setRoles(data.roles);
+      setPermissionOptions(data.permissions ?? []);
     } catch (error) {
       toast.error(
         error instanceof Error ? error.message : "Failed to load users"
@@ -129,6 +142,88 @@ const UsersPage = () => {
     }
   };
 
+  const togglePermission = (
+    list: string[],
+    key: string,
+    setList: (next: string[]) => void
+  ) =>
+    setList(
+      list.includes(key) ? list.filter((k) => k !== key) : [...list, key]
+    );
+
+  const handleCreateRole = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    try {
+      await userService.createRole(roleForm);
+      toast.success(`Role ${roleForm.name.toUpperCase()} created`);
+      setRoleForm({ name: "", permissions: [] });
+      await load();
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Failed to create role"
+      );
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleUpdateRole = async () => {
+    if (!editRole) return;
+    setBusy(true);
+    try {
+      await userService.updateRole(editRole.id, editPermissions);
+      toast.success(`${editRole.name} access updated`);
+      setEditRole(null);
+      await load();
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Failed to update role"
+      );
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleDeleteRole = async () => {
+    if (!deleteRoleTarget) return;
+    setBusy(true);
+    try {
+      await userService.deleteRole(deleteRoleTarget.id);
+      toast.success(`Role ${deleteRoleTarget.name} deleted`);
+      setDeleteRoleTarget(null);
+      await load();
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Failed to delete role"
+      );
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const permissionCheckboxes = (
+    selected: string[],
+    onToggle: (key: string) => void
+  ) => (
+    <div className="grid gap-2 sm:grid-cols-2">
+      {permissionOptions.map((option) => (
+        <label
+          key={option.key}
+          className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-zinc-200 px-3 py-2 text-[13px] font-medium text-zinc-700 transition-colors hover:border-secondarymain/40"
+        >
+          <input
+            type="checkbox"
+            className="h-4 w-4 accent-[#164B9F]"
+            checked={selected.includes(option.key)}
+            onChange={() => onToggle(option.key)}
+          />
+          {option.label}
+        </label>
+      ))}
+    </div>
+  );
+
   return (
     <div className="space-y-6">
       <div>
@@ -189,8 +284,8 @@ const UsersPage = () => {
             onChange={(e) => setForm({ ...form, role: e.target.value })}
           >
             {roles.map((role) => (
-              <option key={role} value={role}>
-                {role}
+              <option key={role.id} value={role.name}>
+                {role.name}
               </option>
             ))}
           </select>
@@ -244,8 +339,8 @@ const UsersPage = () => {
                         }
                       >
                         {roles.map((role) => (
-                          <option key={role} value={role}>
-                            {role}
+                          <option key={role.id} value={role.name}>
+                            {role.name}
                           </option>
                         ))}
                       </select>
@@ -290,6 +385,143 @@ const UsersPage = () => {
           </div>
         )}
       </div>
+
+      <div className="rounded-xl border border-zinc-200 bg-white p-6">
+        <h2 className="text-[15px] font-bold text-[#0B2E5C]">Roles</h2>
+        <p className="mt-1 text-sm text-zinc-500">
+          Create custom roles and choose exactly which sections they can
+          access. Changes apply on the user&apos;s next page load.
+        </p>
+        <div className="mt-4 space-y-3">
+          {roles.map((role) => (
+            <div
+              key={role.id}
+              className="flex flex-wrap items-center gap-3 rounded-lg border border-zinc-200 px-4 py-3"
+            >
+              <span className="rounded-full bg-secondarymain/10 px-2.5 py-0.5 text-[11px] font-extrabold tracking-wide text-[#0B2E5C]">
+                {role.name}
+              </span>
+              <span className="text-xs text-zinc-500">
+                {role.userCount} {role.userCount === 1 ? "user" : "users"} ·{" "}
+                {role.name === "SUPERADMIN"
+                  ? "full access"
+                  : `${role.permissions.length} sections`}
+              </span>
+              <span className="ml-auto flex gap-2">
+                {role.name !== "SUPERADMIN" && (
+                  <button
+                    onClick={() => {
+                      setEditRole(role);
+                      setEditPermissions(role.permissions);
+                    }}
+                    className="rounded-md border border-zinc-300 px-3 py-1.5 text-xs font-semibold text-zinc-700 transition-colors hover:border-secondarymain hover:text-secondarymain"
+                  >
+                    Edit Access
+                  </button>
+                )}
+                {!role.isSystem && (
+                  <button
+                    onClick={() => setDeleteRoleTarget(role)}
+                    className="rounded-md border border-zinc-300 px-3 py-1.5 text-xs font-semibold text-primarymain transition-colors hover:border-primarymain hover:bg-primarymain hover:text-white"
+                  >
+                    Delete
+                  </button>
+                )}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <form onSubmit={handleCreateRole} className="mt-6 border-t border-zinc-100 pt-5">
+          <h3 className="mb-3 text-sm font-bold text-[#0B2E5C]">
+            Create Custom Role
+          </h3>
+          <input
+            className={`${inputClass} mb-3 max-w-xs`}
+            placeholder="Role name (e.g. SALES)"
+            value={roleForm.name}
+            onChange={(e) => setRoleForm({ ...roleForm, name: e.target.value })}
+            required
+          />
+          {permissionCheckboxes(roleForm.permissions, (key) =>
+            togglePermission(roleForm.permissions, key, (next) =>
+              setRoleForm({ ...roleForm, permissions: next })
+            )
+          )}
+          <button
+            type="submit"
+            disabled={busy}
+            className="mt-4 rounded-md bg-secondarymain px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primarymain disabled:opacity-50"
+          >
+            Create Role
+          </button>
+        </form>
+      </div>
+
+      {editRole && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white p-6">
+            <h3 className="text-base font-extrabold text-[#0B2E5C]">
+              Edit access — {editRole.name}
+            </h3>
+            <p className="mb-4 mt-1 text-sm text-zinc-500">
+              Choose which dashboard sections this role can access.
+            </p>
+            {permissionCheckboxes(editPermissions, (key) =>
+              togglePermission(editPermissions, key, setEditPermissions)
+            )}
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                onClick={() => setEditRole(null)}
+                disabled={busy}
+                className="rounded-md border border-zinc-300 px-4 py-2 text-sm font-semibold text-zinc-700 transition-colors hover:bg-zinc-100 disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleUpdateRole}
+                disabled={busy}
+                className="rounded-md bg-secondarymain px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primarymain disabled:opacity-50"
+              >
+                {busy ? "Saving…" : "Save Access"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {deleteRoleTarget && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
+          <div className="w-full max-w-sm rounded-xl bg-white p-6">
+            <h3 className="text-base font-extrabold text-[#0B2E5C]">
+              Delete role?
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-500">
+              The{" "}
+              <span className="font-semibold text-gray-800">
+                {deleteRoleTarget.name}
+              </span>{" "}
+              role will be permanently deleted.
+            </p>
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                onClick={() => setDeleteRoleTarget(null)}
+                disabled={busy}
+                className="rounded-md border border-zinc-300 px-4 py-2 text-sm font-semibold text-zinc-700 transition-colors hover:bg-zinc-100 disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleDeleteRole}
+                disabled={busy}
+                className="rounded-md bg-primarymain px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#b51722] disabled:opacity-50"
+              >
+                {busy ? "Deleting…" : "Delete Role"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {showRoleInfo && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">

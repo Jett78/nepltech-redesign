@@ -3,6 +3,19 @@ import { MESSAGES } from "@/constants/messages";
 import { apiClient } from "@/lib/api-client";
 import Cookies from "js-cookie";
 
+export interface ManagedRole {
+  id: string;
+  name: string;
+  permissions: string[];
+  isSystem: boolean;
+  userCount: number;
+}
+
+export interface PermissionOption {
+  key: string;
+  label: string;
+}
+
 export interface ManagedUser {
   id: string;
   name: string;
@@ -21,13 +34,18 @@ const token = () => {
 export class userService {
   static async listUsers(): Promise<{
     users: ManagedUser[];
-    roles: string[];
+    roles: ManagedRole[];
+    permissions: PermissionOption[];
   }> {
     const res = await apiClient(API_ROUTES.USERS.LIST, {
       method: "GET",
       token: token(),
     });
-    return res.data as { users: ManagedUser[]; roles: string[] };
+    return res.data as {
+      users: ManagedUser[];
+      roles: ManagedRole[];
+      permissions: PermissionOption[];
+    };
   }
 
   static async createUser(payload: {
@@ -59,6 +77,37 @@ export class userService {
       body: payload,
     });
     return res.data as ManagedUser;
+  }
+
+  static async createRole(payload: {
+    name: string;
+    permissions: string[];
+  }): Promise<ManagedRole> {
+    const res = await apiClient(`${API_ROUTES.USERS.CREATE}/roles`, {
+      method: "POST",
+      token: token(),
+      body: payload,
+    });
+    return res.data as ManagedRole;
+  }
+
+  static async updateRole(
+    id: string,
+    permissions: string[]
+  ): Promise<ManagedRole> {
+    const res = await apiClient(`${API_ROUTES.USERS.UPDATE}/roles/${id}`, {
+      method: "PATCH",
+      token: token(),
+      body: { permissions },
+    });
+    return res.data as ManagedRole;
+  }
+
+  static async deleteRole(id: string) {
+    return apiClient(`${API_ROUTES.USERS.DELETE}/roles/${id}`, {
+      method: "DELETE",
+      token: token(),
+    });
   }
 
   static async deleteUser(id: string) {

@@ -46,16 +46,14 @@ const AdminLogin = () => {
         const token = response.data.token;
         const role = response.data.roles?.[0]?.name;
         if (typeof window !== "undefined") {
-          if (isRoleAllowed(role)) {
+          if (isRoleAllowed(role, response.data.permissions)) {
             setCookie("token", token);
             setCookie("role", role);
             setRedirect(true);
             toast.success("Login Success");
           } else {
             toast.error(
-              `Access denied: "${
-                role || "no role assigned"
-              }" accounts cannot log in. Only Super Admin and HR can access the dashboard.`
+              `Access denied: "${role || "no role assigned"}" has no dashboard access. Contact the administrator.`
             );
           }
         }

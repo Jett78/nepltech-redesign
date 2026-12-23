@@ -33,6 +33,7 @@ const fetchCount = async (key: string) => {
 
 type SidebarProps = {
   role?: string | null;
+  permissions?: string[] | null;
 };
 
 type NavChild = {
@@ -51,12 +52,12 @@ type NavItem = {
   children?: NavChild[];
 };
 
-const Sidebar = ({ role }: SidebarProps) => {
+const Sidebar = ({ role, permissions }: SidebarProps) => {
   const pathname = usePathname();
   const router = useRouter();
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
-  const canSee = (path: string) => canAccessPath(role, path);
+  const canSee = (path: string) => canAccessPath(role, path, permissions);
 
   const isPathActive = (path?: string) => {
     if (!path) return false;

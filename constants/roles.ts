@@ -9,78 +9,86 @@ export const Roles = {
 
 export type RoleName = (typeof Roles)[keyof typeof Roles];
 
-export const LOGIN_ROLES: string[] = [
-  Roles.SUPER_ADMIN,
-  Roles.ADMIN,
-  Roles.EDITOR,
-  Roles.HR,
-  Roles.STAFF,
-];
-
-const EDITOR_PATHS = [
-  "/dashboard/hero",
-  "/dashboard/home-about",
-  "/dashboard/about",
-  "/dashboard/contact",
-  "/dashboard/cta",
-  "/dashboard/stats",
-  "/dashboard/services",
-  "/dashboard/portfolio",
-  "/dashboard/demo-sites",
-  "/dashboard/brands",
-  "/dashboard/blogs",
-  "/dashboard/testimonials",
-];
-
-export const DASHBOARD_ACCESS: Record<string, string[]> = {
-  [Roles.SUPER_ADMIN]: ["/dashboard"],
-  // ADMIN: everything except user management (enforced strictly on the API).
-  [Roles.ADMIN]: [
-    "/dashboard",
-    ...EDITOR_PATHS,
-    "/dashboard/company-profile",
-    "/dashboard/careers",
-    "/dashboard/applicants",
-    "/dashboard/pricing",
-    "/dashboard/courses",
-    "/dashboard/tutors",
-    "/dashboard/students",
-    "/dashboard/course-inquiries",
-    "/dashboard/inbox",
-    "/dashboard/audit-requests",
-  ],
-  [Roles.EDITOR]: EDITOR_PATHS,
-  [Roles.HR]: [
-    "/dashboard/blogs",
-    "/dashboard/careers",
-    "/dashboard/applicants",
-  ],
-  [Roles.STAFF]: ["/dashboard/inbox", "/dashboard/audit-requests"],
+/** Dashboard path → permission key required to access it. */
+export const PATH_PERMISSIONS: Record<string, string> = {
+  "/dashboard": "overview",
+  "/dashboard/inbox": "inbox",
+  "/dashboard/audit-requests": "audit-requests",
+  "/dashboard/company-profile": "company-profile",
+  "/dashboard/hero": "content",
+  "/dashboard/home-about": "content",
+  "/dashboard/about": "content",
+  "/dashboard/contact": "content",
+  "/dashboard/cta": "content",
+  "/dashboard/stats": "content",
+  "/dashboard/services": "services",
+  "/dashboard/portfolio": "portfolio",
+  "/dashboard/demo-sites": "demo-sites",
+  "/dashboard/brands": "brands",
+  "/dashboard/blogs": "blogs",
+  "/dashboard/testimonials": "testimonials",
+  "/dashboard/careers": "careers",
+  "/dashboard/applicants": "applicants",
+  "/dashboard/pricing": "pricing",
+  "/dashboard/courses": "courses",
+  "/dashboard/tutors": "courses",
+  "/dashboard/students": "courses",
+  "/dashboard/course-inquiries": "courses",
+  "/dashboard/users": "users",
 };
 
-export const isRoleAllowed = (role?: string | null): boolean =>
-  !!role && LOGIN_ROLES.includes(role);
+/** Fallback when the API does not return permissions (old backend). */
+const DEFAULT_ROLE_PERMISSIONS: Record<string, string[]> = {
+  SUPERADMIN: Object.values(PATH_PERMISSIONS),
+  ADMIN: Object.values(PATH_PERMISSIONS).filter((k) => k !== "users"),
+  EDITOR: [
+    "content",
+    "services",
+    "portfolio",
+    "demo-sites",
+    "brands",
+    "blogs",
+    "testimonials",
+  ],
+  HR: ["blogs", "careers", "applicants"],
+  STAFF: ["inbox", "audit-requests"],
+};
 
-export const allowedPaths = (role?: string | null): string[] =>
-  (role && DASHBOARD_ACCESS[role]) || [];
+export const effectivePermissions = (
+  role?: string | null,
+  permissions?: string[] | null
+): string[] => {
+  if (role === Roles.SUPER_ADMIN) return Object.values(PATH_PERMISSIONS);
+  if (permissions && permissions.length > 0) return permissions;
+  return (role && DEFAULT_ROLE_PERMISSIONS[role]) || [];
+};
+
+export const isRoleAllowed = (
+  role?: string | null,
+  permissions?: string[] | null
+): boolean => effectivePermissions(role, permissions).length > 0;
 
 export const canAccessPath = (
   role: string | null | undefined,
-  path: string
+  path: string,
+  permissions?: string[] | null
 ): boolean => {
-  const paths = allowedPaths(role);
-  if (paths.length === 0) return false;
-
-  const isSuperAdmin = role === Roles.SUPER_ADMIN;
-  return paths.some((allowed) => {
-    if (allowed === "/dashboard") {
-      return isSuperAdmin
-        ? path === "/dashboard" || path.startsWith("/dashboard/")
-        : path === "/dashboard";
-    }
-    return path === allowed || path.startsWith(`${allowed}/`);
-  });
+  if (role === Roles.SUPER_ADMIN) return true;
+  const granted = effectivePermissions(role, permissions);
+  const entry = Object.entries(PATH_PERMISSIONS)
+    .filter(([prefix]) => path === prefix || path.startsWith(`${prefix}/`))
+    .sort((a, b) => b[0].length - a[0].length)[0];
+  if (!entry) return false;
+  return granted.includes(entry[1]);
 };
 
-export const allowedHomePath = (role?: string | null): string =>
-  allowedPaths(role)[0] || "/admin";
+export const allowedHomePath = (
+  role?: string | null,
+  permissions?: string[] | null
+): string => {
+  const granted = effectivePermissions(role, permissions);
+  const first = Object.entries(PATH_PERMISSIONS).find(([, key]) =>
+    granted.includes(key)
+  );
+  return first ? first[0] : "/admin";
+};
