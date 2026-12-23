@@ -128,7 +128,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   if (isChecking) return <Loading />;
 
   return (
-    <main className="grid grid-cols-12 bg-[#f6f7fb] relative">
+    <main className="grid grid-cols-12 bg-[#F6F8FC] relative">
       <Toaster position="bottom-right" reverseOrder={false} />
       <aside className="col-span-2 hidden h-screen overflow-y-auto border-r border-zinc-200 bg-white sticky top-0 lg:block">
         {/* company logo */}
@@ -148,8 +148,21 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
         </div>
 
         {/* sidebar menu items */}
-        <div className="p-3">
+        <div className="flex min-h-[calc(100vh-4rem)] flex-col p-3">
           <Sidebar role={role} permissions={permissions} />
+          <div className="mt-auto flex items-center gap-3 rounded-2xl bg-[#F1F5FF] p-3">
+            <span className="grid h-9 w-9 flex-none place-items-center rounded-[10px] bg-[#FFE4E6] text-sm font-bold uppercase text-primarymain">
+              {(profile?.name || role || "?").charAt(0)}
+            </span>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold text-[#0F172A]">
+                {profile?.name || "—"}
+              </p>
+              <p className="truncate text-xs text-slate-500">
+                {profile?.email || role || ""}
+              </p>
+            </div>
+          </div>
         </div>
       </aside>
 

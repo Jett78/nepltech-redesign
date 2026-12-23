@@ -211,22 +211,19 @@ const Sidebar = ({ role, permissions }: SidebarProps) => {
                     router.push(item.path);
                   }
                 }}
-                className={`group flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 transition-all ${
+                className={`relative flex w-full cursor-pointer items-center gap-3 rounded-[10px] px-3 py-2.5 transition-colors ${
                   isActive
-                    ? "bg-[#0B2E5C] text-white"
-                    : "text-zinc-600 hover:bg-secondarymain/5 hover:text-[#0B2E5C]"
+                    ? "bg-[#EAF0FF] font-semibold text-[#0B2E5C] before:absolute before:left-0 before:top-1/2 before:h-5 before:w-[3px] before:-translate-y-1/2 before:rounded-full before:bg-primarymain"
+                    : "text-slate-600 hover:bg-slate-100 hover:text-[#0B2E5C]"
                 }`}
               >
-                <span
-                  className={`grid h-8 w-8 flex-none place-items-center rounded-lg transition-colors ${
-                    isActive
-                      ? "bg-white/15 text-white"
-                      : "bg-secondarymain/10 text-secondarymain group-hover:bg-secondarymain/15"
-                  }`}
-                >
-                  <Icon icon={item.icon} width="18" height="18" />
-                </span>
-                <h2 className="text-[13px] font-semibold">{item.title}</h2>
+                <Icon
+                  icon={item.icon}
+                  width="19"
+                  height="19"
+                  className={`flex-none ${isActive ? "text-[#0B2E5C]" : "text-slate-500"}`}
+                />
+                <h2 className="text-sm font-medium">{item.title}</h2>
 
                 <div className="flex gap-1 items-center justify-end w-fit ml-auto">
                   {hasChildren && (
@@ -253,17 +250,17 @@ const Sidebar = ({ role, permissions }: SidebarProps) => {
                     <Link
                       href={child.path}
                       key={childIndex}
-                      className={`flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 transition-colors ${
+                      className={`flex w-full cursor-pointer items-center gap-2.5 rounded-[10px] px-2.5 py-2 transition-colors ${
                         isPathActive(child.path)
-                          ? "bg-secondarymain/10 font-semibold text-[#0B2E5C]"
-                          : "text-zinc-600 hover:bg-secondarymain/5 hover:text-[#0B2E5C]"
+                          ? "bg-[#EAF0FF] font-semibold text-[#0B2E5C]"
+                          : "text-slate-600 hover:bg-slate-100 hover:text-[#0B2E5C]"
                       }`}
                     >
                       <Icon
                         icon={child.icon}
                         width="17"
                         height="17"
-                        className="flex-none text-secondarymain"
+                        className="flex-none text-slate-500"
                       />
                       <div className="flex justify-between w-full items-center">
                         <span className="text-[13px] font-medium">
