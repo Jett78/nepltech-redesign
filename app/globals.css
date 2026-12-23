@@ -23,7 +23,10 @@
 body {
   font-family: var(--font-geist-sans), "Geist", sans-serif;
   background-color: #FBFAF6;
-
+  /* Decorative offset borders (-right-4 etc.) must not create a
+     horizontal scrollbar / shift content to the edge. clip (not
+     hidden) keeps position: sticky working. */
+  overflow-x: clip;
 }
 
 /* Dark theme — public site only. The .dark class is set by next-themes,
