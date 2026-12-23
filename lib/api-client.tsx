@@ -26,6 +26,18 @@ export async function apiClient(
 
   if (!res.ok) {
     const errorData = await res.json().catch(() => ({}));
+    // Deleted/deactivated accounts get 401 on their next request —
+    // log them out immediately instead of leaving a dead session.
+    if (
+      res.status === 401 &&
+      token &&
+      typeof window !== "undefined" &&
+      window.location.pathname.startsWith("/dashboard")
+    ) {
+      document.cookie = "token=; path=/; max-age=0";
+      document.cookie = "role=; path=/; max-age=0";
+      window.location.href = "/admin";
+    }
     throw new Error(
       errorData.message ||
         errorData.error ||
