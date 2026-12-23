@@ -25,6 +25,10 @@ const UsersPage = () => {
     role: "EDITOR",
   });
   const [creating, setCreating] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<ManagedUser | null>(null);
+  const [resetTarget, setResetTarget] = useState<ManagedUser | null>(null);
+  const [resetPassword, setResetPassword] = useState("");
+  const [busy, setBusy] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -88,32 +92,39 @@ const UsersPage = () => {
     }
   };
 
-  const handleResetPassword = async (user: ManagedUser) => {
-    const password = window.prompt(
-      `New password for ${user.name} (${user.email}) — minimum 6 characters`
-    );
-    if (!password) return;
+  const handleResetPassword = async () => {
+    if (!resetTarget) return;
+    setBusy(true);
     try {
-      await userService.updateUser(user.id, { password });
-      toast.success(`Password reset for ${user.name}`);
+      await userService.updateUser(resetTarget.id, {
+        password: resetPassword,
+      });
+      toast.success(`Password reset for ${resetTarget.name}`);
+      setResetTarget(null);
+      setResetPassword("");
     } catch (error) {
       toast.error(
         error instanceof Error ? error.message : "Failed to reset password"
       );
+    } finally {
+      setBusy(false);
     }
   };
 
-  const handleDelete = async (user: ManagedUser) => {
-    if (!window.confirm(`Delete ${user.name} (${user.email}) permanently?`))
-      return;
+  const handleDelete = async () => {
+    if (!deleteTarget) return;
+    setBusy(true);
     try {
-      await userService.deleteUser(user.id);
-      toast.success(`${user.name} deleted`);
+      await userService.deleteUser(deleteTarget.id);
+      toast.success(`${deleteTarget.name} deleted`);
+      setDeleteTarget(null);
       await load();
     } catch (error) {
       toast.error(
         error instanceof Error ? error.message : "Failed to delete user"
       );
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -240,7 +251,7 @@ const UsersPage = () => {
                     <td className="px-6 py-3.5">
                       <div className="flex justify-end gap-2">
                         <button
-                          onClick={() => handleResetPassword(user)}
+                          onClick={() => setResetTarget(user)}
                           className="rounded-md border border-zinc-300 px-3 py-1.5 text-xs font-semibold text-zinc-700 transition-colors hover:border-secondarymain hover:text-secondarymain"
                         >
                           Reset Password
@@ -252,7 +263,7 @@ const UsersPage = () => {
                           {user.isActive ? "Deactivate" : "Activate"}
                         </button>
                         <button
-                          onClick={() => handleDelete(user)}
+                          onClick={() => setDeleteTarget(user)}
                           className="rounded-md border border-zinc-300 px-3 py-1.5 text-xs font-semibold text-primarymain transition-colors hover:border-primarymain hover:bg-primarymain hover:text-white"
                         >
                           Delete
@@ -266,6 +277,83 @@ const UsersPage = () => {
           </div>
         )}
       </div>
+
+      {deleteTarget && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
+          <div className="w-full max-w-sm rounded-xl bg-white p-6">
+            <h3 className="text-base font-extrabold text-[#0B2E5C]">
+              Delete user?
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-500">
+              <span className="font-semibold text-gray-800">
+                {deleteTarget.name}
+              </span>{" "}
+              ({deleteTarget.email}) will be permanently deleted and will no
+              longer be able to sign in. This cannot be undone.
+            </p>
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                onClick={() => setDeleteTarget(null)}
+                disabled={busy}
+                className="rounded-md border border-zinc-300 px-4 py-2 text-sm font-semibold text-zinc-700 transition-colors hover:bg-zinc-100 disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleDelete}
+                disabled={busy}
+                className="rounded-md bg-primarymain px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#b51722] disabled:opacity-50"
+              >
+                {busy ? "Deleting…" : "Delete User"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {resetTarget && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
+          <div className="w-full max-w-sm rounded-xl bg-white p-6">
+            <h3 className="text-base font-extrabold text-[#0B2E5C]">
+              Reset password
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-500">
+              Set a new password for{" "}
+              <span className="font-semibold text-gray-800">
+                {resetTarget.name}
+              </span>{" "}
+              ({resetTarget.email}).
+            </p>
+            <input
+              className={`${inputClass} mt-4`}
+              type="text"
+              placeholder="New password (min 6 characters)"
+              value={resetPassword}
+              onChange={(e) => setResetPassword(e.target.value)}
+              autoFocus
+            />
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                onClick={() => {
+                  setResetTarget(null);
+                  setResetPassword("");
+                }}
+                disabled={busy}
+                className="rounded-md border border-zinc-300 px-4 py-2 text-sm font-semibold text-zinc-700 transition-colors hover:bg-zinc-100 disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleResetPassword}
+                disabled={busy || resetPassword.length < 6}
+                className="rounded-md bg-secondarymain px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primarymain disabled:opacity-50"
+              >
+                {busy ? "Saving…" : "Reset Password"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
