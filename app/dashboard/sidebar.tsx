@@ -206,7 +206,7 @@ const Sidebar = ({ role, permissions }: SidebarProps) => {
               <button
                 onClick={() => {
                   if (hasChildren) {
-                    setOpenDropdown(isDropdownOpen ? null : item.title);
+                    setOpenDropdown(isDropdownOpen ? "__none__" : item.title);
                   } else if (item.path) {
                     router.push(item.path);
                   }
