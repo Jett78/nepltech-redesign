@@ -36,6 +36,7 @@ export async function apiClient(
     ) {
       document.cookie = "token=; path=/; max-age=0";
       document.cookie = "role=; path=/; max-age=0";
+      document.cookie = "permissions=; path=/; max-age=0";
       window.location.href = "/admin";
     }
     throw new Error(

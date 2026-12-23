@@ -97,6 +97,7 @@ const Sidebar = ({ role, permissions }: SidebarProps) => {
   const handleLogout = () => {
     Cookies.remove("token");
     Cookies.remove("role");
+    Cookies.remove("permissions");
     router.push("/admin");
   };
 
