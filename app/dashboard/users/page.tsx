@@ -29,6 +29,7 @@ const UsersPage = () => {
   const [resetTarget, setResetTarget] = useState<ManagedUser | null>(null);
   const [resetPassword, setResetPassword] = useState("");
   const [busy, setBusy] = useState(false);
+  const [showRoleInfo, setShowRoleInfo] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -131,7 +132,19 @@ const UsersPage = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-extrabold text-[#0B2E5C]">Users & Roles</h1>
+        <div className="flex items-center gap-2">
+          <h1 className="text-xl font-extrabold text-[#0B2E5C]">
+            Users & Roles
+          </h1>
+          <button
+            onClick={() => setShowRoleInfo(true)}
+            aria-label="Role access information"
+            title="What can each role access?"
+            className="grid h-6 w-6 place-items-center rounded-full bg-secondarymain/10 text-[13px] font-extrabold text-secondarymain transition-colors hover:bg-secondarymain hover:text-white"
+          >
+            i
+          </button>
+        </div>
         <p className="mt-1 text-sm text-zinc-500">
           Create dashboard users and control what each role can access. No
           seeding needed — new users can sign in immediately.
@@ -277,6 +290,42 @@ const UsersPage = () => {
           </div>
         )}
       </div>
+
+      {showRoleInfo && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
+          <div className="w-full max-w-md rounded-xl bg-white p-6">
+            <h3 className="text-base font-extrabold text-[#0B2E5C]">
+              Role Access
+            </h3>
+            <p className="mt-1 text-sm text-zinc-500">
+              What each role can see and do in the dashboard.
+            </p>
+            <div className="mt-4 space-y-3">
+              {Object.entries(ROLE_DESCRIPTIONS).map(([role, description]) => (
+                <div
+                  key={role}
+                  className="rounded-lg border border-zinc-200 px-4 py-3"
+                >
+                  <span className="rounded-full bg-secondarymain/10 px-2.5 py-0.5 text-[11px] font-extrabold tracking-wide text-[#0B2E5C]">
+                    {role}
+                  </span>
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-zinc-600">
+                    {description}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-5 flex justify-end">
+              <button
+                onClick={() => setShowRoleInfo(false)}
+                className="rounded-md bg-secondarymain px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primarymain"
+              >
+                Got it
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {deleteTarget && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
