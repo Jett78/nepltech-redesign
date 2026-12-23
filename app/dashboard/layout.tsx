@@ -22,7 +22,12 @@ type AdminLayoutProps = {
 type UserDetailsResponse = {
   success: boolean;
   message?: string;
-  data?: { roles?: { name: string }[]; permissions?: string[] };
+  data?: {
+    name?: string;
+    email?: string;
+    roles?: { name: string }[];
+    permissions?: string[];
+  };
 };
 
 const getRoleNames = (roles?: { name: string }[]): string[] =>
@@ -37,6 +42,10 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   const [isChecking, setIsChecking] = useState(true);
   const [role, setRole] = useState<string | null>(null);
   const [permissions, setPermissions] = useState<string[] | null>(null);
+  const [profile, setProfile] = useState<{
+    name?: string;
+    email?: string;
+  } | null>(null);
 
   useEffect(() => {
     const checkUser = async () => {
@@ -68,6 +77,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
 
         setRole(userRole);
         setPermissions(userPermissions);
+        setProfile({ name: res.data?.name, email: res.data?.email });
 
         if (!canAccessPath(userRole, pathname, userPermissions)) {
           setIsChecking(false);
@@ -172,9 +182,22 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
           <h2 className="text-sm font-bold tracking-wide text-[#0B2E5C]">
             Admin Dashboard
           </h2>
-          <span className="ml-auto hidden rounded-full bg-secondarymain/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0B2E5C] sm:inline-block">
-            {role}
-          </span>
+          <div className="ml-auto flex items-center gap-3">
+            <div className="hidden text-right sm:block">
+              <p className="text-sm font-bold leading-tight text-gray-800">
+                {profile?.name || "—"}
+              </p>
+              <p className="text-xs leading-tight text-zinc-500">
+                {profile?.email || ""}
+              </p>
+            </div>
+            <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-secondarymain text-sm font-extrabold uppercase text-white">
+              {(profile?.name || role || "?").charAt(0)}
+            </span>
+            <span className="hidden rounded-full bg-secondarymain/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0B2E5C] md:inline-block">
+              {role}
+            </span>
+          </div>
         </div>
 
         {/* main content */}
