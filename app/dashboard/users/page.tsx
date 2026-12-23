@@ -29,6 +29,7 @@ const UsersPage = () => {
   const [editRole, setEditRole] = useState<ManagedRole | null>(null);
   const [editPermissions, setEditPermissions] = useState<string[]>([]);
   const [deleteRoleTarget, setDeleteRoleTarget] = useState<ManagedRole | null>(null);
+  const [toggleTarget, setToggleTarget] = useState<ManagedUser | null>(null);
   const [loading, setLoading] = useState(true);
   const [form, setForm] = useState({
     name: "",
@@ -92,17 +93,26 @@ const UsersPage = () => {
     }
   };
 
-  const handleToggleActive = async (user: ManagedUser) => {
+  const handleToggleActive = async () => {
+    if (!toggleTarget) return;
+    setBusy(true);
     try {
-      await userService.updateUser(user.id, { isActive: !user.isActive });
+      await userService.updateUser(toggleTarget.id, {
+        isActive: !toggleTarget.isActive,
+      });
       toast.success(
-        user.isActive ? `${user.name} deactivated` : `${user.name} activated`
+        toggleTarget.isActive
+          ? `${toggleTarget.name} deactivated`
+          : `${toggleTarget.name} activated`
       );
+      setToggleTarget(null);
       await load();
     } catch (error) {
       toast.error(
         error instanceof Error ? error.message : "Failed to update user"
       );
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -365,7 +375,7 @@ const UsersPage = () => {
                           Reset Password
                         </button>
                         <button
-                          onClick={() => handleToggleActive(user)}
+                          onClick={() => setToggleTarget(user)}
                           className="rounded-md border border-zinc-300 px-3 py-1.5 text-xs font-semibold text-zinc-700 transition-colors hover:border-secondarymain hover:text-secondarymain"
                         >
                           {user.isActive ? "Deactivate" : "Activate"}
@@ -517,6 +527,49 @@ const UsersPage = () => {
                 className="rounded-md bg-primarymain px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#b51722] disabled:opacity-50"
               >
                 {busy ? "Deleting…" : "Delete Role"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {toggleTarget && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
+          <div className="w-full max-w-sm rounded-xl bg-white p-6">
+            <h3 className="text-base font-extrabold text-[#0B2E5C]">
+              {toggleTarget.isActive ? "Deactivate user?" : "Activate user?"}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-500">
+              <span className="font-semibold text-gray-800">
+                {toggleTarget.name}
+              </span>{" "}
+              ({toggleTarget.email}){" "}
+              {toggleTarget.isActive
+                ? "will no longer be able to sign in or use the dashboard until reactivated."
+                : "will be able to sign in and use the dashboard again."}
+            </p>
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                onClick={() => setToggleTarget(null)}
+                disabled={busy}
+                className="rounded-md border border-zinc-300 px-4 py-2 text-sm font-semibold text-zinc-700 transition-colors hover:bg-zinc-100 disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleToggleActive}
+                disabled={busy}
+                className={`rounded-md px-4 py-2 text-sm font-semibold text-white transition-colors disabled:opacity-50 ${
+                  toggleTarget.isActive
+                    ? "bg-primarymain hover:bg-[#b51722]"
+                    : "bg-secondarymain hover:bg-primarymain"
+                }`}
+              >
+                {busy
+                  ? "Saving…"
+                  : toggleTarget.isActive
+                    ? "Deactivate"
+                    : "Activate"}
               </button>
             </div>
           </div>
