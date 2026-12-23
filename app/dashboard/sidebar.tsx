@@ -44,6 +44,7 @@ type NavChild = {
 };
 
 type NavItem = {
+  group?: string;
   title: string;
   path?: string;
   icon: string;
@@ -101,9 +102,22 @@ const Sidebar = ({ role }: SidebarProps) => {
 
   const navitems: NavItem[] = [
     {
+      group: "Main",
       title: "Overview",
       path: "/dashboard",
       icon: "/icons/overview.png",
+    },
+    {
+
+      title: "Inbox",
+      path: "/dashboard/inbox",
+      icon: "/icons/gmail.png",
+      count: unreadCount ?? 0,
+    },
+    {
+      title: "Audit Requests",
+      path: "/dashboard/audit-requests",
+      icon: "/icons/audit.png",
     },
     {
       title: "Company Profile",
@@ -111,6 +125,7 @@ const Sidebar = ({ role }: SidebarProps) => {
       icon: "/icons/company.png",
     },
     {
+      group: "Website",
       title: "Content",
       icon: "/icons/content.png",
       children: [
@@ -147,6 +162,7 @@ const Sidebar = ({ role }: SidebarProps) => {
       ],
     },
     {
+      group: "Business",
       title: "Careers",
       path: "/dashboard/careers",
       icon: "/icons/career.png",
@@ -219,17 +235,6 @@ const Sidebar = ({ role }: SidebarProps) => {
       path: "/dashboard/testimonials",
       icon: "/icons/testimonial.png",
     },
-    {
-      title: "Inbox",
-      path: "/dashboard/inbox",
-      icon: "/icons/gmail.png",
-      count: unreadCount ?? 0,
-    },
-    {
-      title: "Audit Requests",
-      path: "/dashboard/audit-requests",
-      icon: "/icons/audit.png",
-    },
   ];
   
   const visibleNavItems = navitems
@@ -257,6 +262,11 @@ const Sidebar = ({ role }: SidebarProps) => {
 
           return (
             <div key={index}>
+              {item.group && (
+                <p className="px-2.5 pb-1.5 pt-4 text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-400 first:pt-1">
+                  {item.group}
+                </p>
+              )}
               <button
                 onClick={() => {
                   if (hasChildren) {
@@ -271,7 +281,7 @@ const Sidebar = ({ role }: SidebarProps) => {
                     : "text-zinc-600 hover:bg-zinc-100 hover:text-[#0B2E5C]"
                 } flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 transition-colors`}
               >
-                <div className="flex-none rounded-full bg-white p-1">
+                <div className="flex-none">
                   <Image
                     src={item.icon}
                     alt={item.title}
@@ -313,7 +323,7 @@ const Sidebar = ({ role }: SidebarProps) => {
                           : "text-zinc-600 hover:bg-zinc-100 hover:text-[#0B2E5C]"
                       } flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 transition-colors`}
                     >
-                      <div className="flex-none rounded-full bg-white p-1">
+                      <div className="flex-none">
                         {" "}
                         <Image
                           src={child.icon}
