@@ -20,7 +20,7 @@ import { useForm } from "react-hook-form";
 import Image from "next/image";
 import toast, { Toaster } from "react-hot-toast";
 import { AuthService } from "@/services/auth-service";
-import { isRoleAllowed } from "@/constants/roles";
+import { allowedHomePath, isRoleAllowed } from "@/constants/roles";
 
 const setCookie = (name: string, value: string) => {
   document.cookie = `${name}=${value}; Path=/; Secure; SameSite=Lax; Max-Age=86400`;
@@ -33,7 +33,7 @@ const AdminLogin = () => {
     formState: { isSubmitting },
   } = useForm();
   const [showPassword, setShowPassword] = useState(false);
-  const [redirect, setRedirect] = useState(false);
+  const [redirect, setRedirect] = useState<string | null>(null);
 
   const onSubmit = async (data: any) => {// eslint-disable-line @typescript-eslint/no-explicit-any
     const { email, password } = data;
@@ -49,7 +49,7 @@ const AdminLogin = () => {
           if (isRoleAllowed(role, response.data.permissions)) {
             setCookie("token", token);
             setCookie("role", role);
-            setRedirect(true);
+            setRedirect(allowedHomePath(role, response.data.permissions));
             toast.success("Login Success");
           } else {
             toast.error(
@@ -70,7 +70,7 @@ const AdminLogin = () => {
 
   useEffect(() => {
     if (redirect) {
-      window.location.href = "/dashboard";
+      window.location.href = redirect;
     }
   }, [redirect]);
   const formSchema = z.object({

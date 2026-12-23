@@ -70,7 +70,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
         setPermissions(userPermissions);
 
         if (!canAccessPath(userRole, pathname, userPermissions)) {
-          toast.error("You are not authorized to view this page");
+          setIsChecking(false);
           router.replace(allowedHomePath(userRole, userPermissions));
           return;
         }
