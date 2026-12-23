@@ -1,7 +1,6 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@iconify/react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import React, { useState } from "react";
@@ -105,59 +104,64 @@ const Sidebar = ({ role }: SidebarProps) => {
       group: "Main",
       title: "Overview",
       path: "/dashboard",
-      icon: "/icons/overview.png",
+      icon: "solar:widget-5-bold",
     },
     {
 
       title: "Inbox",
       path: "/dashboard/inbox",
-      icon: "/icons/gmail.png",
+      icon: "solar:inbox-bold",
       count: unreadCount ?? 0,
     },
     {
       title: "Audit Requests",
       path: "/dashboard/audit-requests",
-      icon: "/icons/audit.png",
+      icon: "solar:clipboard-check-bold",
     },
     {
       title: "Company Profile",
       path: "/dashboard/company-profile",
-      icon: "/icons/company.png",
+      icon: "solar:buildings-bold",
+    },
+    {
+      title: "Users & Roles",
+      path: "/dashboard/users",
+      icon: "solar:users-group-two-rounded-bold",
     },
     {
       group: "Website",
       title: "Content",
-      icon: "/icons/content.png",
+      icon: "solar:documents-bold",
       children: [
         {
           title: "Homepage Hero",
           path: "/dashboard/hero",
-          icon: "/icons/hero.png",
+          icon: "solar:home-bold",
         },
         {
           title: "Homepage About",
           path: "/dashboard/home-about",
-          icon: "/icons/home-about.png",
+          icon: "solar:users-group-rounded-bold",
         },
         {
           title: "About Page",
           path: "/dashboard/about",
-          icon: "/icons/about.png",
+          icon: "solar:info-circle-bold",
         },
         {
           title: "Contact Page",
           path: "/dashboard/contact",
-          icon: "/icons/contact-page.png",
+          icon: "solar:phone-bold",
         },
         {
           title: "CTA",
           path: "/dashboard/cta",
-          icon: "/icons/cta.png",
+          icon: "solar:megaphone-bold",
         },
         {
           title: "Count Stats",
           path: "/dashboard/stats",
-          icon: "/icons/stats.png",
+          icon: "solar:chart-bold",
         },
       ],
     },
@@ -165,46 +169,46 @@ const Sidebar = ({ role }: SidebarProps) => {
       group: "Business",
       title: "Careers",
       path: "/dashboard/careers",
-      icon: "/icons/career.png",
+      icon: "solar:case-bold",
       count: applicantCount ?? 0,
     },
     {
       title: "Packages",
       path: "/dashboard/pricing",
-      icon: "/icons/price.png",
+      icon: "solar:tag-price-bold",
     },
     {
       title: "Services",
       path: "/dashboard/services",
-      icon: "/icons/portfolio.png",
+      icon: "solar:settings-bold",
     },
     {
       title: "Courses",
-      icon: "/icons/course.png",
+      icon: "solar:square-academic-cap-bold",
       count: studentCount ?? 0,
 
       children: [
         {
           title: "Courses",
           path: "/dashboard/courses",
-          icon: "/icons/course.png",
+          icon: "solar:book-bold",
         },
 
         {
           title: "Tutors",
           path: "/dashboard/tutors",
-          icon: "/icons/tutor.png",
+          icon: "solar:user-speak-bold",
         },
         {
           title: "Students",
           path: "/dashboard/students",
-          icon: "/icons/student.png",
+          icon: "solar:user-id-bold",
           count: studentCount ?? 0,
         },
         {
           title: "Course Inquiries",
           path: "/dashboard/course-inquiries",
-          icon: "/icons/query.png",
+          icon: "solar:question-circle-bold",
           count: inquiryCount ?? 0,
         },
       ],
@@ -213,27 +217,27 @@ const Sidebar = ({ role }: SidebarProps) => {
     {
       title: "Portfolio",
       path: "/dashboard/portfolio",
-      icon: "/icons/portfolio.png",
+      icon: "solar:gallery-wide-bold",
     },
     {
       title: "Demo Sites",
       path: "/dashboard/demo-sites",
-      icon: "/icons/portfolio.png",
+      icon: "solar:monitor-bold",
     },
     {
       title: "Brands",
       path: "/dashboard/brands",
-      icon: "/icons/brand.png",
+      icon: "solar:medal-ribbons-star-bold",
     },
     {
       title: "Blogs",
       path: "/dashboard/blogs",
-      icon: "/icons/blog.png",
+      icon: "solar:notebook-bold",
     },
     {
       title: "Testimonials",
       path: "/dashboard/testimonials",
-      icon: "/icons/testimonial.png",
+      icon: "solar:chat-round-like-bold",
     },
   ];
   
@@ -281,15 +285,12 @@ const Sidebar = ({ role }: SidebarProps) => {
                     : "text-zinc-600 hover:bg-zinc-100 hover:text-[#0B2E5C]"
                 } flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 transition-colors`}
               >
-                <div className="flex-none">
-                  <Image
-                    src={item.icon}
-                    alt={item.title}
-                    width={1000}
-                    height={1000}
-                    className="h-5 w-5"
-                  />
-                </div>
+                <Icon
+                  icon={item.icon}
+                  width="20"
+                  height="20"
+                  className="flex-none text-secondarymain"
+                />
                 <h2 className="text-[13px] font-semibold">{item.title}</h2>
 
                 <div className="flex gap-1 items-center justify-end w-fit ml-auto">
@@ -323,16 +324,12 @@ const Sidebar = ({ role }: SidebarProps) => {
                           : "text-zinc-600 hover:bg-zinc-100 hover:text-[#0B2E5C]"
                       } flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 transition-colors`}
                     >
-                      <div className="flex-none">
-                        {" "}
-                        <Image
-                          src={child.icon}
-                          alt={child.title}
-                          width={1000}
-                          height={1000}
-                          className="h-5 w-5"
-                        />
-                      </div>
+                      <Icon
+                        icon={child.icon}
+                        width="20"
+                        height="20"
+                        className="flex-none text-secondarymain"
+                      />
                       <div className="flex justify-between w-full items-center">
                         <span className="text-[13px] font-medium">
                           {child.title}

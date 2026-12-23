@@ -6,6 +6,12 @@ export const API_ROUTES = {
   USER: {
     USER_DETAILS: withBase("/auth/user-details"),
   },
+  USERS: {
+    LIST: withBase("/users"),
+    CREATE: withBase("/users"),
+    UPDATE: withBase("/users"),
+    DELETE: withBase("/users"),
+  },
   AUTH: {
     SUPERADMIN_LOGIN: withBase("/auth/login"),
     SEND_FORGOT_PASSWORD_LINK: withBase("/auth/forget-password-email-otp"),

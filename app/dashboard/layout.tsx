@@ -111,8 +111,17 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
       <aside className="col-span-2 hidden h-fit min-h-screen border-r border-zinc-200 bg-white sticky top-0 lg:block">
         {/* company logo */}
         <div className="flex h-16 items-center border-b border-zinc-200 px-5">
-          <Link href="/" className="text-[15px] font-extrabold text-[#0B2E5C]">
-            Nepal Tech <span className="text-primarymain">Innovations</span>
+          <Link href="/" className="flex items-center gap-2.5">
+            <Image
+              src="/logo/logo.png"
+              alt="Nepal Tech Innovations"
+              width={36}
+              height={36}
+              className="h-9 w-9 object-contain"
+            />
+            <span className="text-sm font-bold text-gray-800">
+              Nepal Tech Innovations
+            </span>
           </Link>
         </div>
 
