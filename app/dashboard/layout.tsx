@@ -192,19 +192,19 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
           <h2 className="text-sm font-bold tracking-wide text-gray-900">
             Admin Dashboard
           </h2>
-          <div className="ml-auto flex items-center gap-3">
-            <div className="hidden text-right sm:block">
-              <p className="text-sm font-bold leading-tight text-gray-800">
+          <div className="ml-auto flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white py-1.5 pl-1.5 pr-3">
+            <span className="grid h-9 w-9 flex-none place-items-center rounded-[10px] bg-[#FFE4E6] text-sm font-bold uppercase text-primarymain">
+              {(profile?.name || role || "?").charAt(0)}
+            </span>
+            <div className="hidden sm:block">
+              <p className="text-[13px] font-semibold leading-tight text-gray-900">
                 {profile?.name || "—"}
               </p>
-              <p className="text-xs leading-tight text-zinc-500">
+              <p className="text-xs leading-tight text-slate-500">
                 {profile?.email || ""}
               </p>
             </div>
-            <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-secondarymain text-sm font-extrabold uppercase text-white">
-              {(profile?.name || role || "?").charAt(0)}
-            </span>
-            <span className="hidden rounded-full bg-secondarymain/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-gray-900 md:inline-block">
+            <span className="hidden rounded-full bg-zinc-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-600 md:inline-block">
               {role}
             </span>
           </div>
