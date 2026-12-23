@@ -182,7 +182,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
       </div>
 
       <section className="!overflow-y-scroll lg:col-span-10 col-span-full">
-        <div className="flex fixed w-full items-center gap-3 border-b border-zinc-200 bg-white px-4 py-3 lg:w-[calc(100%-16.666667%)]">
+        <div className="flex fixed z-40 w-full items-center gap-3 border-b border-zinc-200 bg-white px-4 py-3 lg:w-[calc(100%-16.666667%)]">
           <span
             className="lg:hidden block"
             onClick={() => setOpenSidebar(!openSidebar)}
