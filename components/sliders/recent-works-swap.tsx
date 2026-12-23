@@ -24,7 +24,7 @@ const RecentWorksSwap = ({ portfolio }: { portfolio: Portfolio[] }) => {
     <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-6">
       {/* Left — heading and copy */}
       <div className="text-center lg:text-left">
-        <span className="rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-secondarymain">
+        <span className="rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-[#0B2E5C]">
           Our Portfolio
         </span>
         <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-gray-800 sm:text-4xl">

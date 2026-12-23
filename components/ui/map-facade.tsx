@@ -36,7 +36,7 @@ const MapFacade = ({
     <button
       type="button"
       onClick={() => setLoaded(true)}
-      aria-label={`Load map: ${title}`}
+      aria-label={`Load Map — ${title}`}
       className={`group relative grid place-items-center overflow-hidden bg-secondarymain/5 ${className ?? ""}`}
     >
       <span

@@ -49,7 +49,7 @@ const AboutUs = () => {
         transition={{ duration: 0.5, ease: "easeOut" }}
         viewport={{ once: true, amount: 0.3 }}
       >
-        <span className="inline-block rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-secondarymain">
+        <span className="inline-block rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-[#0B2E5C]">
           About Us
         </span>
         <h2 className="text-3xl font-extrabold leading-[1.2] tracking-tight text-gray-800 sm:text-4xl">

@@ -6,7 +6,7 @@ const Services = () => {
     <section id="next-section" className="bg-[#F4F8FE] py-16 md:py-20">
       <div className="mx-4 max-w-7xl xl:mx-auto">
         <div className="flex flex-col items-center justify-center text-center">
-          <span className="rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-secondarymain">
+          <span className="rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-[#0B2E5C]">
             Our Services
           </span>
           <h2 className="mt-5 text-center text-3xl font-extrabold tracking-tight text-gray-800 sm:text-4xl">

@@ -77,7 +77,7 @@ const CompanyStory = ({ content }: { content: AboutPageContent }) => {
       {/* Who we are */}
       <section className="mx-4 grid max-w-7xl items-center gap-12 md:grid-cols-2 xl:mx-auto">
         <motion.div {...fadeUp} className="space-y-5">
-          <span className="inline-block rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-secondarymain">
+          <span className="inline-block rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-[#0B2E5C]">
             {content.whoBadge}
           </span>
           <h2 className="text-3xl font-extrabold leading-[1.2] tracking-tight text-gray-800 sm:text-4xl">
@@ -190,7 +190,7 @@ const CompanyStory = ({ content }: { content: AboutPageContent }) => {
       {/* Core values */}
       <section className="mx-4 max-w-7xl xl:mx-auto">
         <motion.div {...fadeUp}>
-          <span className="inline-block rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-secondarymain">
+          <span className="inline-block rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-[#0B2E5C]">
             {content.valuesBadge}
           </span>
           <h2 className="mt-5 text-3xl font-extrabold text-gray-800 sm:text-4xl">
