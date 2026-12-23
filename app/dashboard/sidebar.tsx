@@ -132,114 +132,36 @@ const Sidebar = ({ role, permissions }: SidebarProps) => {
     },
     {
       group: "Website",
-      title: "Content",
+      title: "Website Content",
       icon: "solar:documents-bold",
       children: [
-        {
-          title: "Homepage Hero",
-          path: "/dashboard/hero",
-          icon: "solar:home-bold",
-        },
-        {
-          title: "Homepage About",
-          path: "/dashboard/home-about",
-          icon: "solar:users-group-rounded-bold",
-        },
-        {
-          title: "About Page",
-          path: "/dashboard/about",
-          icon: "solar:info-circle-bold",
-        },
-        {
-          title: "Contact Page",
-          path: "/dashboard/contact",
-          icon: "solar:phone-bold",
-        },
-        {
-          title: "CTA",
-          path: "/dashboard/cta",
-          icon: "solar:megaphone-bold",
-        },
-        {
-          title: "Count Stats",
-          path: "/dashboard/stats",
-          icon: "solar:chart-bold",
-        },
+        { title: "Homepage Hero", path: "/dashboard/hero", icon: "solar:home-bold" },
+        { title: "Homepage About", path: "/dashboard/home-about", icon: "solar:users-group-rounded-bold" },
+        { title: "About Page", path: "/dashboard/about", icon: "solar:info-circle-bold" },
+        { title: "Contact Page", path: "/dashboard/contact", icon: "solar:phone-bold" },
+        { title: "CTA", path: "/dashboard/cta", icon: "solar:megaphone-bold" },
+        { title: "Count Stats", path: "/dashboard/stats", icon: "solar:chart-bold" },
+        { title: "Services", path: "/dashboard/services", icon: "solar:settings-bold" },
+        { title: "Portfolio", path: "/dashboard/portfolio", icon: "solar:gallery-wide-bold" },
+        { title: "Demo Sites", path: "/dashboard/demo-sites", icon: "solar:monitor-bold" },
+        { title: "Brands", path: "/dashboard/brands", icon: "solar:medal-ribbons-star-bold" },
+        { title: "Blogs", path: "/dashboard/blogs", icon: "solar:notebook-bold" },
+        { title: "Testimonials", path: "/dashboard/testimonials", icon: "solar:chat-round-like-bold" },
       ],
     },
     {
       group: "Business",
-      title: "Careers",
-      path: "/dashboard/careers",
+      title: "Business",
       icon: "solar:case-bold",
       count: applicantCount ?? 0,
-    },
-    {
-      title: "Packages",
-      path: "/dashboard/pricing",
-      icon: "solar:tag-price-bold",
-    },
-    {
-      title: "Services",
-      path: "/dashboard/services",
-      icon: "solar:settings-bold",
-    },
-    {
-      title: "Courses",
-      icon: "solar:square-academic-cap-bold",
-      count: studentCount ?? 0,
-
       children: [
-        {
-          title: "Courses",
-          path: "/dashboard/courses",
-          icon: "solar:book-bold",
-        },
-
-        {
-          title: "Tutors",
-          path: "/dashboard/tutors",
-          icon: "solar:user-speak-bold",
-        },
-        {
-          title: "Students",
-          path: "/dashboard/students",
-          icon: "solar:user-id-bold",
-          count: studentCount ?? 0,
-        },
-        {
-          title: "Course Inquiries",
-          path: "/dashboard/course-inquiries",
-          icon: "solar:question-circle-bold",
-          count: inquiryCount ?? 0,
-        },
+        { title: "Careers", path: "/dashboard/careers", icon: "solar:case-bold", count: applicantCount ?? 0 },
+        { title: "Packages", path: "/dashboard/pricing", icon: "solar:tag-price-bold" },
+        { title: "Courses", path: "/dashboard/courses", icon: "solar:book-bold" },
+        { title: "Tutors", path: "/dashboard/tutors", icon: "solar:user-speak-bold" },
+        { title: "Students", path: "/dashboard/students", icon: "solar:user-id-bold", count: studentCount ?? 0 },
+        { title: "Course Inquiries", path: "/dashboard/course-inquiries", icon: "solar:question-circle-bold", count: inquiryCount ?? 0 },
       ],
-    },
-
-    {
-      title: "Portfolio",
-      path: "/dashboard/portfolio",
-      icon: "solar:gallery-wide-bold",
-    },
-    {
-      title: "Demo Sites",
-      path: "/dashboard/demo-sites",
-      icon: "solar:monitor-bold",
-    },
-    {
-      title: "Brands",
-      path: "/dashboard/brands",
-      icon: "solar:medal-ribbons-star-bold",
-    },
-    {
-      title: "Blogs",
-      path: "/dashboard/blogs",
-      icon: "solar:notebook-bold",
-    },
-    {
-      title: "Testimonials",
-      path: "/dashboard/testimonials",
-      icon: "solar:chat-round-like-bold",
     },
   ];
   
@@ -263,8 +185,13 @@ const Sidebar = ({ role, permissions }: SidebarProps) => {
         {visibleNavItems.map((item, index) => {
           const children = item.children ?? [];
           const hasChildren = children.length > 0;
-          const isActive = isPathActive(item.path);
-          const isDropdownOpen = openDropdown === item.title;
+          const isActive =
+            isPathActive(item.path) ||
+            children.some((child) => isPathActive(child.path));
+          const isDropdownOpen =
+            openDropdown === item.title ||
+            (openDropdown === null &&
+              children.some((child) => isPathActive(child.path)));
 
           return (
             <div key={index}>
