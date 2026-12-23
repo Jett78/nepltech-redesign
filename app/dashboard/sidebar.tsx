@@ -259,7 +259,7 @@ const Sidebar = ({ role, permissions }: SidebarProps) => {
 
   return (
     <main>
-      <nav className="mb-8 space-y-1">
+      <nav className="mb-6 space-y-1">
         {visibleNavItems.map((item, index) => {
           const children = item.children ?? [];
           const hasChildren = children.length > 0;
@@ -269,9 +269,12 @@ const Sidebar = ({ role, permissions }: SidebarProps) => {
           return (
             <div key={index}>
               {item.group && (
-                <p className="px-2.5 pb-1.5 pt-4 text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-400 first:pt-1">
-                  {item.group}
-                </p>
+                <div className="flex items-center gap-2 px-2.5 pb-2 pt-5 first:pt-1">
+                  <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-zinc-400">
+                    {item.group}
+                  </p>
+                  <span className="h-px flex-1 bg-zinc-100" />
+                </div>
               )}
               <button
                 onClick={() => {
@@ -281,18 +284,21 @@ const Sidebar = ({ role, permissions }: SidebarProps) => {
                     router.push(item.path);
                   }
                 }}
-                className={`${
+                className={`group flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 transition-all ${
                   isActive
-                    ? "bg-secondarymain/10 text-[#0B2E5C]"
-                    : "text-zinc-600 hover:bg-zinc-100 hover:text-[#0B2E5C]"
-                } flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 transition-colors`}
+                    ? "bg-[#0B2E5C] text-white"
+                    : "text-zinc-600 hover:bg-secondarymain/5 hover:text-[#0B2E5C]"
+                }`}
               >
-                <Icon
-                  icon={item.icon}
-                  width="20"
-                  height="20"
-                  className="flex-none text-secondarymain"
-                />
+                <span
+                  className={`grid h-8 w-8 flex-none place-items-center rounded-lg transition-colors ${
+                    isActive
+                      ? "bg-white/15 text-white"
+                      : "bg-secondarymain/10 text-secondarymain group-hover:bg-secondarymain/15"
+                  }`}
+                >
+                  <Icon icon={item.icon} width="18" height="18" />
+                </span>
                 <h2 className="text-[13px] font-semibold">{item.title}</h2>
 
                 <div className="flex gap-1 items-center justify-end w-fit ml-auto">
@@ -315,21 +321,21 @@ const Sidebar = ({ role, permissions }: SidebarProps) => {
 
               {/* Dropdown children */}
               {hasChildren && isDropdownOpen && (
-                <div className="ml-5 mt-1 space-y-1 border-l border-zinc-200 pl-3">
+                <div className="ml-[26px] mt-1 space-y-0.5 border-l border-zinc-200 pl-3">
                   {children.map((child, childIndex) => (
                     <Link
                       href={child.path}
                       key={childIndex}
-                      className={`${
+                      className={`flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 transition-colors ${
                         isPathActive(child.path)
-                          ? "bg-secondarymain/10 text-[#0B2E5C]"
-                          : "text-zinc-600 hover:bg-zinc-100 hover:text-[#0B2E5C]"
-                      } flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 transition-colors`}
+                          ? "bg-secondarymain/10 font-semibold text-[#0B2E5C]"
+                          : "text-zinc-600 hover:bg-secondarymain/5 hover:text-[#0B2E5C]"
+                      }`}
                     >
                       <Icon
                         icon={child.icon}
-                        width="20"
-                        height="20"
+                        width="17"
+                        height="17"
                         className="flex-none text-secondarymain"
                       />
                       <div className="flex justify-between w-full items-center">
@@ -353,7 +359,7 @@ const Sidebar = ({ role, permissions }: SidebarProps) => {
 
       <button
         onClick={handleLogout}
-        className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-zinc-200 px-3 py-2.5 text-[13px] font-semibold text-zinc-700 transition-colors hover:border-primarymain hover:bg-primarymain hover:text-white"
+        className="flex w-full cursor-pointer items-center gap-3 rounded-xl border border-zinc-200 px-3 py-2.5 text-[13px] font-semibold text-zinc-700 transition-colors hover:border-primarymain hover:bg-primarymain hover:text-white"
       >
         <Icon icon="ic:round-logout" width="18" height="18" />
         Logout
