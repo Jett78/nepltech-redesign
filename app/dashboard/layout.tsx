@@ -147,19 +147,6 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
         {/* sidebar menu items */}
         <div className="flex min-h-[calc(100vh-4rem)] flex-col p-3">
           <Sidebar role={role} permissions={permissions} />
-          <div className="mt-auto flex items-center gap-3 rounded-2xl bg-[#F1F5FF] p-3">
-            <span className="grid h-8 w-8 flex-none place-items-center rounded-lg bg-[#FFE4E6] text-sm font-bold uppercase text-primarymain">
-              {(profile?.name || role || "?").charAt(0)}
-            </span>
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-[#0F172A]">
-                {profile?.name || "—"}
-              </p>
-              <p className="truncate text-xs text-slate-500">
-                {profile?.email || role || ""}
-              </p>
-            </div>
-          </div>
         </div>
       </aside>
 
