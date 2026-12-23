@@ -269,7 +269,7 @@ const UsersPage = () => {
 
       <form
         onSubmit={handleCreate}
-        className="rounded-2xl border border-zinc-200 bg-white p-6"
+        className="rounded-2xl border border-zinc-200 bg-white p-4"
       >
         <h2 className="mb-4 text-[15px] font-bold text-gray-900">
           Create User
@@ -324,28 +324,28 @@ const UsersPage = () => {
       </form>
 
       <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white">
-        <div className="border-b border-zinc-100 px-6 py-4">
+        <div className="border-b border-zinc-100 px-4 py-4">
           <h2 className="text-[15px] font-bold text-gray-900">
             All Users ({users.length})
           </h2>
         </div>
         {loading ? (
-          <p className="px-6 py-8 text-sm text-zinc-500">Loading users…</p>
+          <p className="px-4 py-8 text-sm text-zinc-500">Loading users…</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="text-left text-[11px] uppercase tracking-wider text-zinc-400">
-                  <th className="px-6 py-3 font-bold">User</th>
+                  <th className="px-4 py-3 font-bold">User</th>
                   <th className="px-3 py-3 font-bold">Role</th>
                   <th className="px-3 py-3 font-bold">Status</th>
-                  <th className="px-6 py-3 text-right font-bold">Actions</th>
+                  <th className="px-4 py-3 text-right font-bold">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {users.map((user) => (
                   <tr key={user.id} className="border-t border-zinc-100">
-                    <td className="px-6 py-3.5">
+                    <td className="px-4 py-3.5">
                       <div className="font-semibold text-gray-800">
                         {user.name}
                       </div>
@@ -385,7 +385,7 @@ const UsersPage = () => {
                         {user.isActive ? "ACTIVE" : "INACTIVE"}
                       </span>
                     </td>
-                    <td className="px-6 py-3.5">
+                    <td className="px-4 py-3.5">
                       {user.roles[0] === "SUPERADMIN" ? (
                         <span className="block text-right text-xs text-zinc-400">
                           —
@@ -421,7 +421,7 @@ const UsersPage = () => {
         )}
       </div>
 
-      <div className="rounded-2xl border border-zinc-200 bg-white p-6">
+      <div className="rounded-2xl border border-zinc-200 bg-white p-4">
         <h2 className="text-[15px] font-bold text-gray-900">Roles</h2>
         <p className="mt-1 text-sm text-zinc-500">
           Choose exactly which sections each role can access. Changes apply
@@ -463,7 +463,7 @@ const UsersPage = () => {
 
       {editRole && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white p-6">
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white p-4">
             <h3 className="text-base font-extrabold text-gray-900">
               Edit access — {editRole.name}
             </h3>
@@ -495,7 +495,7 @@ const UsersPage = () => {
 
       {deleteRoleTarget && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
-          <div className="w-full max-w-sm rounded-xl bg-white p-6">
+          <div className="w-full max-w-sm rounded-xl bg-white p-4">
             <h3 className="text-base font-extrabold text-gray-900">
               Delete role?
             </h3>
@@ -528,7 +528,7 @@ const UsersPage = () => {
 
       {toggleTarget && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
-          <div className="w-full max-w-sm rounded-xl bg-white p-6">
+          <div className="w-full max-w-sm rounded-xl bg-white p-4">
             <h3 className="text-base font-extrabold text-gray-900">
               {toggleTarget.isActive ? "Deactivate user?" : "Activate user?"}
             </h3>
@@ -571,7 +571,7 @@ const UsersPage = () => {
 
       {roleChange && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
-          <div className="w-full max-w-sm rounded-xl bg-white p-6">
+          <div className="w-full max-w-sm rounded-xl bg-white p-4">
             <h3 className="text-base font-extrabold text-gray-900">
               Change role?
             </h3>
@@ -611,7 +611,7 @@ const UsersPage = () => {
 
       {showRoleInfo && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
-          <div className="w-full max-w-md rounded-xl bg-white p-6">
+          <div className="w-full max-w-md rounded-xl bg-white p-4">
             <h3 className="text-base font-extrabold text-gray-900">
               Role Access
             </h3>
@@ -647,7 +647,7 @@ const UsersPage = () => {
 
       {deleteTarget && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
-          <div className="w-full max-w-sm rounded-xl bg-white p-6">
+          <div className="w-full max-w-sm rounded-xl bg-white p-4">
             <h3 className="text-base font-extrabold text-gray-900">
               Delete user?
             </h3>
@@ -680,7 +680,7 @@ const UsersPage = () => {
 
       {resetTarget && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
-          <div className="w-full max-w-sm rounded-xl bg-white p-6">
+          <div className="w-full max-w-sm rounded-xl bg-white p-4">
             <h3 className="text-base font-extrabold text-gray-900">
               Reset password
             </h3>

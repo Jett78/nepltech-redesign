@@ -158,7 +158,7 @@ const ApplicantsPage = () => {
                           )}
                         </AlertDialogDescription>
                       </AlertDialogHeader>
-                      <AlertDialogCancel className="bg-primarymain hover:bg-primarymain/90 hover:text-white w-fit px-6 text-white">
+                      <AlertDialogCancel className="bg-primarymain hover:bg-primarymain/90 hover:text-white w-fit px-4 text-white">
                         Close
                       </AlertDialogCancel>
                     </AlertDialogContent>

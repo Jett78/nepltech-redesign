@@ -311,7 +311,7 @@ const CourseAdd = () => {
 
       <form
         onSubmit={handleSubmit}
-        className="bg-white p-6 space-y-8 border  border-zinc-200 rounded-md mt-10"
+        className="bg-white p-4 space-y-8 border  border-zinc-200 rounded-md mt-10"
       >
         <section className="grid md:grid-cols-4 md:gap-8 gap-4">
           <div className="space-y-3">

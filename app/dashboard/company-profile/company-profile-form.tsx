@@ -88,7 +88,7 @@ const CompanyProfileForm = ({
       <div className="mt-4" />
 
       <form onSubmit={handleSubmit} className="space-y-8">
-        <section className="space-y-6 rounded-2xl border border-zinc-200 bg-white p-6">
+        <section className="space-y-6 rounded-2xl border border-zinc-200 bg-white p-4">
           <SectionHeader
             icon={<Building2 className="h-5 w-5" />}
             title="Company Information"
@@ -186,7 +186,7 @@ const CompanyProfileForm = ({
           </div>
         </section>
 
-        <section className="space-y-6 rounded-2xl border border-zinc-200 bg-white p-6">
+        <section className="space-y-6 rounded-2xl border border-zinc-200 bg-white p-4">
           <SectionHeader
             icon={<Share2 className="h-5 w-5" />}
             title="Social Media"
@@ -246,7 +246,7 @@ const CompanyProfileForm = ({
           </div>
         </section>
 
-        <section className="space-y-6 rounded-2xl border border-zinc-200 bg-white p-6">
+        <section className="space-y-6 rounded-2xl border border-zinc-200 bg-white p-4">
           <SectionHeader
             icon={<Images className="h-5 w-5" />}
             title="Logos"

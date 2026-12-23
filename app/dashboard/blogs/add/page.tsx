@@ -92,7 +92,7 @@ const BlogsAdd = () => {
       <BreadCrumbs path="blogs" page="Add" />
       <form
         onSubmit={handleSubmit}
-        className="bg-white md:p-6 p-4 space-y-8 rounded-md mt-10"
+        className="bg-white md:p-4 p-4 space-y-8 rounded-md mt-10"
       >
         <div className="space-y-3">
           <Label>Blog Title</Label>

@@ -61,7 +61,7 @@ const PricingAccessCard = () => {
   };
 
   return (
-    <section className="bg-white rounded-md border border-zinc-200 p-6 mb-6">
+    <section className="bg-white rounded-md border border-zinc-200 p-4 mb-6">
       <h3 className="text-sm font-semibold text-gray-900">
         Pricing Page Access
       </h3>

@@ -148,7 +148,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
         <div className="flex min-h-[calc(100vh-4rem)] flex-col p-3">
           <Sidebar role={role} permissions={permissions} />
           <div className="mt-auto flex items-center gap-3 rounded-2xl bg-[#F1F5FF] p-3">
-            <span className="grid h-9 w-9 flex-none place-items-center rounded-[10px] bg-[#FFE4E6] text-sm font-bold uppercase text-primarymain">
+            <span className="grid h-8 w-8 flex-none place-items-center rounded-lg bg-[#FFE4E6] text-sm font-bold uppercase text-primarymain">
               {(profile?.name || role || "?").charAt(0)}
             </span>
             <div className="min-w-0">
@@ -182,7 +182,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
       </div>
 
       <section className="!overflow-y-scroll lg:col-span-10 col-span-full">
-        <div className="flex fixed z-40 w-full items-center gap-3 border-b border-zinc-200 bg-white px-4 py-3 lg:w-[calc(100%-16.666667%)]">
+        <div className="flex fixed z-40 w-full items-center gap-3 border-b border-zinc-200 bg-white px-4 py-2 lg:w-[calc(100%-16.666667%)]">
           <span
             className="lg:hidden block"
             onClick={() => setOpenSidebar(!openSidebar)}
@@ -193,7 +193,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
             Admin Dashboard
           </h2>
           <div className="ml-auto flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white py-1.5 pl-1.5 pr-3">
-            <span className="grid h-9 w-9 flex-none place-items-center rounded-[10px] bg-[#FFE4E6] text-sm font-bold uppercase text-primarymain">
+            <span className="grid h-8 w-8 flex-none place-items-center rounded-lg bg-[#FFE4E6] text-sm font-bold uppercase text-primarymain">
               {(profile?.name || role || "?").charAt(0)}
             </span>
             <div className="hidden sm:block">
@@ -211,7 +211,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
         </div>
 
         {/* main content */}
-        <div className="p-4 mt-16">{children}</div>
+        <div className="p-4 mt-14">{children}</div>
       </section>
     </main>
   );

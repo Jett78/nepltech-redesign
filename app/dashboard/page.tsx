@@ -88,7 +88,7 @@ const DashboardOverview = async () => {
 
   return (
     <div>
-      <div className="mb-6 rounded-3xl bg-gradient-to-br from-[#0B2E5C] to-[#164B9F] p-6 text-white sm:p-8">
+      <div className="mb-6 rounded-3xl bg-gradient-to-br from-[#0B2E5C] to-[#164B9F] p-4 text-white sm:p-8">
         <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/70">
           Nepal Tech Innovations
         </p>
@@ -121,7 +121,7 @@ const DashboardOverview = async () => {
         {stats.map((item) => {
           const card = (
             <div
-              className="h-full rounded-2xl border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300"
+              className="h-full rounded-2xl border border-zinc-200 bg-white p-4 transition-colors hover:border-zinc-300"
             >
               <div className="flex items-start justify-between">
                 <h2 className="text-2xl font-bold text-gray-900">
@@ -152,13 +152,13 @@ const DashboardOverview = async () => {
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <div className="overflow-x-hidden rounded-2xl border border-zinc-200 bg-white p-5">
+        <div className="overflow-x-hidden rounded-2xl border border-zinc-200 bg-white p-4">
           <h2 className="mb-4 text-[15px] font-bold text-gray-900">
             Views — Last 7 Days
           </h2>
           <SimpleBarChart data={countValues?.viewsLast7Days ?? []} />
         </div>
-        <div className="overflow-x-hidden rounded-2xl border border-zinc-200 bg-white p-5">
+        <div className="overflow-x-hidden rounded-2xl border border-zinc-200 bg-white p-4">
           <h2 className="mb-4 text-[15px] font-bold text-gray-900">
             Visitors by Country
           </h2>
@@ -167,7 +167,7 @@ const DashboardOverview = async () => {
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
-        <div className="rounded-2xl border border-zinc-200 bg-white p-5">
+        <div className="rounded-2xl border border-zinc-200 bg-white p-4">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-[15px] font-bold text-gray-900">
               Recent Inbox
@@ -207,7 +207,7 @@ const DashboardOverview = async () => {
           )}
         </div>
 
-        <div className="rounded-2xl border border-zinc-200 bg-white p-5">
+        <div className="rounded-2xl border border-zinc-200 bg-white p-4">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-[15px] font-bold text-gray-900">
               Recent Audit Requests
@@ -245,7 +245,7 @@ const DashboardOverview = async () => {
           )}
         </div>
 
-        <div className="rounded-2xl border border-zinc-200 bg-white p-5">
+        <div className="rounded-2xl border border-zinc-200 bg-white p-4">
           <h2 className="mb-3 text-[15px] font-bold text-gray-900">
             Top Pages
           </h2>
