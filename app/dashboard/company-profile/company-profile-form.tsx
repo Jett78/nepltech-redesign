@@ -85,18 +85,7 @@ const CompanyProfileForm = ({
   return (
     <div>
       <BreadCrumbs path="company-profile" page="Profile" />
-      <div className="mt-4 mb-6 flex items-center gap-3">
-        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-secondarymain text-white">
-          <Building2 className="h-5 w-5" />
-        </span>
-        <div>
-          <h2 className="text-lg font-bold text-zinc-800">Company Profile</h2>
-          <p className="text-sm text-zinc-500">
-            Manage your company information. These details appear across the
-            whole website — footer, contact page and buttons.
-          </p>
-        </div>
-      </div>
+      <div className="mt-4" />
 
       <form onSubmit={handleSubmit} className="space-y-8">
         <section className="space-y-6 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
