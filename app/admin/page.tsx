@@ -33,7 +33,6 @@ const AdminLogin = () => {
     formState: { isSubmitting },
   } = useForm();
   const [showPassword, setShowPassword] = useState(false);
-  const [redirect, setRedirect] = useState<string | null>(null);
 
   const onSubmit = async (data: any) => {// eslint-disable-line @typescript-eslint/no-explicit-any
     const { email, password } = data;
@@ -49,8 +48,11 @@ const AdminLogin = () => {
           if (isRoleAllowed(role, response.data.permissions)) {
             setCookie("token", token);
             setCookie("role", role);
-            setRedirect(allowedHomePath(role, response.data.permissions));
             toast.success("Login Success");
+            window.location.href = allowedHomePath(
+              role,
+              response.data.permissions
+            );
           } else {
             toast.error(
               `Access denied: "${role || "no role assigned"}" has no dashboard access. Contact the administrator.`
@@ -68,11 +70,6 @@ const AdminLogin = () => {
     }
   };
 
-  useEffect(() => {
-    if (redirect) {
-      window.location.href = redirect;
-    }
-  }, [redirect]);
   const formSchema = z.object({
     email: z
       .string()
