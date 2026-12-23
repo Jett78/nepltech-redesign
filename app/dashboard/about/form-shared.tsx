@@ -12,7 +12,7 @@ export const textareaClass =
 
 /** Standard dashboard form card, same as pricing/services add pages. */
 export const formCardClass =
-  "mt-6 space-y-8 rounded-xl border border-zinc-200 bg-white p-6";
+  "mt-6 space-y-8 rounded-2xl border border-zinc-200 bg-white p-6";
 
 export const SectionHeader = ({
   title,

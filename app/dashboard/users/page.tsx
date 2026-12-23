@@ -269,7 +269,7 @@ const UsersPage = () => {
 
       <form
         onSubmit={handleCreate}
-        className="rounded-xl border border-zinc-200 bg-white p-6"
+        className="rounded-2xl border border-zinc-200 bg-white p-6"
       >
         <h2 className="mb-4 text-[15px] font-bold text-gray-900">
           Create User
@@ -323,7 +323,7 @@ const UsersPage = () => {
         </p>
       </form>
 
-      <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
+      <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white">
         <div className="border-b border-zinc-100 px-6 py-4">
           <h2 className="text-[15px] font-bold text-gray-900">
             All Users ({users.length})
@@ -421,7 +421,7 @@ const UsersPage = () => {
         )}
       </div>
 
-      <div className="rounded-xl border border-zinc-200 bg-white p-6">
+      <div className="rounded-2xl border border-zinc-200 bg-white p-6">
         <h2 className="text-[15px] font-bold text-gray-900">Roles</h2>
         <p className="mt-1 text-sm text-zinc-500">
           Choose exactly which sections each role can access. Changes apply

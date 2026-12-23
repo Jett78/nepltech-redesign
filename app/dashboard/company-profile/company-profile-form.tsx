@@ -30,7 +30,7 @@ const SectionHeader = ({
       {icon}
     </span>
     <div>
-      <h3 className="text-sm font-bold text-zinc-800">{title}</h3>
+      <h3 className="text-sm font-bold text-gray-900">{title}</h3>
       <p className="text-xs text-zinc-400">{hint}</p>
     </div>
   </div>
@@ -88,7 +88,7 @@ const CompanyProfileForm = ({
       <div className="mt-4" />
 
       <form onSubmit={handleSubmit} className="space-y-8">
-        <section className="space-y-6 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
+        <section className="space-y-6 rounded-2xl border border-zinc-200 bg-white p-6">
           <SectionHeader
             icon={<Building2 className="h-5 w-5" />}
             title="Company Information"
@@ -173,7 +173,7 @@ const CompanyProfileForm = ({
                   <MapPin className="h-3.5 w-3.5 text-primarymain" />
                   Live preview — this is how the map appears on the website
                 </p>
-                <div className="overflow-hidden rounded-xl border border-zinc-200">
+                <div className="overflow-hidden rounded-2xl border border-zinc-200">
                   <iframe
                     src={mapSrc}
                     title="Google Map preview"
@@ -186,7 +186,7 @@ const CompanyProfileForm = ({
           </div>
         </section>
 
-        <section className="space-y-6 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
+        <section className="space-y-6 rounded-2xl border border-zinc-200 bg-white p-6">
           <SectionHeader
             icon={<Share2 className="h-5 w-5" />}
             title="Social Media"
@@ -246,7 +246,7 @@ const CompanyProfileForm = ({
           </div>
         </section>
 
-        <section className="space-y-6 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
+        <section className="space-y-6 rounded-2xl border border-zinc-200 bg-white p-6">
           <SectionHeader
             icon={<Images className="h-5 w-5" />}
             title="Logos"
