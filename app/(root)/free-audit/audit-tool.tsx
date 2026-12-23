@@ -188,14 +188,6 @@ const AuditTool = () => {
               <p className="text-xs text-zinc-400">
                 Homepage responded in {(result.responseMs / 1000).toFixed(1)}s
               </p>
-              <button
-                type="button"
-                onClick={() => downloadAuditPdf(result, pageSpeed)}
-                className="inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-secondarymain px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primarymain"
-              >
-                <Download className="h-4 w-4" />
-                Download PDF Report
-              </button>
             </div>
           </div>
 
@@ -256,6 +248,18 @@ const AuditTool = () => {
                 )}
               </>
             )}
+          </div>
+
+          <div className="flex justify-center">
+            <button
+              type="button"
+              onClick={() => downloadAuditPdf(result, pageSpeed)}
+              disabled={psiLoading}
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-secondarymain px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primarymain disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <Download className="h-4 w-4" />
+              {psiLoading ? "Preparing report…" : "Download PDF Report"}
+            </button>
           </div>
 
           {submitted ? (

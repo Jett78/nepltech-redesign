@@ -18,7 +18,7 @@ const page = async () => {
 
   return (
     <CoursePageWrapper>
-      <div className="lg:mt-32 mt-26 md:space-y-20 space-y-10">
+      <div className="lg:mt-32 mt-36 md:space-y-20 space-y-10">
         <div className="max-w-7xl xl:mx-auto mx-4">
           <div className="pt-4 text-center">
             <span className="inline-flex items-center gap-2 rounded-full bg-secondarymain/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-secondarymain">

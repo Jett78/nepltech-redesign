@@ -79,7 +79,7 @@ const page = async () => {
   const rest = blogs.slice(1);
 
   return (
-    <main className=" mt-32">
+    <main className="lg:mt-32 mt-36">
       <section className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Page header */}
         <div className="pt-4 text-center">
@@ -87,7 +87,7 @@ const page = async () => {
             <span className="h-1.5 w-1.5 rounded-full bg-primarymain" />
             Our Blogs
           </span>
-          <h1 className="mt-5 text-3xl font-extrabold text-gray-800 sm:text-4xl">
+          <h1 className="mt-5 text-3xl font-extrabold text-[#0B2E5C] sm:text-4xl">
             Trending Tech Blogs
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-lighttext">

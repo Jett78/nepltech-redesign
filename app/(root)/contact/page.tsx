@@ -56,7 +56,7 @@ export const metadata = {
 const page = async () => {
   const content = await getAboutPage();
   return (
-    <div className="lg:mt-32  mt-26  max-w-7xl xl:mx-auto mx-4">
+    <div className="lg:mt-32 mt-36 max-w-7xl xl:mx-auto mx-4">
       <div className="mt-12">
         <ContactInfo content={content} />
       </div>

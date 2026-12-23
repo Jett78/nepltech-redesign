@@ -13,14 +13,15 @@ export const metadata = {
 const FreeAuditPage = () => {
   return (
     <div className="lg:mt-32 mt-36 max-w-5xl xl:mx-auto mx-4 mb-16">
-      <div className="text-center space-y-3">
-        <span className="inline-block rounded-full bg-secondarymain/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.22em] text-secondarymain">
+      <div className="pt-4 text-center">
+        <span className="inline-flex items-center gap-2 rounded-full bg-secondarymain/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-secondarymain">
+          <span className="h-1.5 w-1.5 rounded-full bg-primarymain" />
           Free Website Audit
         </span>
-        <h1 className="md:text-4xl text-3xl font-extrabold text-gray-800">
+        <h1 className="mt-5 text-3xl font-extrabold text-[#0B2E5C] sm:text-4xl">
           How Healthy Is Your Website?
         </h1>
-        <p className="text-sm text-zinc-500 max-w-2xl mx-auto">
+        <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-lighttext">
           Enter your website URL and get an instant score covering SEO basics,
           mobile setup, structured data and AI search visibility. Then request
           the full report — our team reviews it manually, free.

@@ -301,7 +301,7 @@ const page = async () => {
   };
 
   return (
-    <main className="mt-32">
+    <main className="lg:mt-32 mt-36">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }}
@@ -313,7 +313,7 @@ const page = async () => {
             <span className="h-1.5 w-1.5 rounded-full bg-primarymain" />
             What We Do
           </span>
-          <h1 className="mt-5 text-3xl font-extrabold text-gray-800 sm:text-4xl">
+          <h1 className="mt-5 text-3xl font-extrabold text-[#0B2E5C] sm:text-4xl">
             Our Services
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-lighttext">
