@@ -192,7 +192,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
           >
             <Icon icon="pajamas:hamburger" width="16" height="16" />
           </span>
-          <h2 className="text-sm font-bold tracking-wide text-[#0B2E5C]">
+          <h2 className="text-sm font-bold tracking-wide text-gray-900">
             Admin Dashboard
           </h2>
           <div className="ml-auto flex items-center gap-3">
@@ -207,7 +207,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
             <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-secondarymain text-sm font-extrabold uppercase text-white">
               {(profile?.name || role || "?").charAt(0)}
             </span>
-            <span className="hidden rounded-full bg-secondarymain/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0B2E5C] md:inline-block">
+            <span className="hidden rounded-full bg-secondarymain/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-gray-900 md:inline-block">
               {role}
             </span>
           </div>

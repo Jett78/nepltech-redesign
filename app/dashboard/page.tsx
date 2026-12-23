@@ -124,7 +124,7 @@ const DashboardOverview = async () => {
               className="h-full rounded-2xl border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300"
             >
               <div className="flex items-start justify-between">
-                <h2 className="text-3xl font-extrabold text-[#0B2E5C]">
+                <h2 className="text-3xl font-extrabold text-gray-900">
                   {item.num}
                 </h2>
                 <span className="rounded-lg bg-zinc-100 p-2 text-zinc-500">
@@ -153,13 +153,13 @@ const DashboardOverview = async () => {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <div className="overflow-x-hidden rounded-2xl border border-zinc-200 bg-white p-5">
-          <h2 className="mb-4 text-[15px] font-bold text-[#0B2E5C]">
+          <h2 className="mb-4 text-[15px] font-bold text-gray-900">
             Views — Last 7 Days
           </h2>
           <SimpleBarChart data={countValues?.viewsLast7Days ?? []} />
         </div>
         <div className="overflow-x-hidden rounded-2xl border border-zinc-200 bg-white p-5">
-          <h2 className="mb-4 text-[15px] font-bold text-[#0B2E5C]">
+          <h2 className="mb-4 text-[15px] font-bold text-gray-900">
             Visitors by Country
           </h2>
           <SimpleBarChart data={viewsByCountry} />
@@ -169,12 +169,12 @@ const DashboardOverview = async () => {
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         <div className="rounded-2xl border border-zinc-200 bg-white p-5">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-[15px] font-bold text-[#0B2E5C]">
+            <h2 className="text-[15px] font-bold text-gray-900">
               Recent Inbox
             </h2>
             <Link
               href="/dashboard/inbox"
-              className="text-xs font-semibold text-zinc-500 hover:text-[#0B2E5C]"
+              className="text-xs font-semibold text-zinc-500 hover:text-gray-900"
             >
               View all
             </Link>
@@ -209,12 +209,12 @@ const DashboardOverview = async () => {
 
         <div className="rounded-2xl border border-zinc-200 bg-white p-5">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-[15px] font-bold text-[#0B2E5C]">
+            <h2 className="text-[15px] font-bold text-gray-900">
               Recent Audit Requests
             </h2>
             <Link
               href="/dashboard/audit-requests"
-              className="text-xs font-semibold text-zinc-500 hover:text-[#0B2E5C]"
+              className="text-xs font-semibold text-zinc-500 hover:text-gray-900"
             >
               View all
             </Link>
@@ -225,7 +225,7 @@ const DashboardOverview = async () => {
             <ul className="space-y-3">
               {countValues.recentAuditRequests!.map((item) => (
                 <li key={item.id} className="flex items-center gap-2.5">
-                  <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-zinc-100 text-xs font-bold text-[#0B2E5C]">
+                  <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-zinc-100 text-xs font-bold text-gray-900">
                     {item.score ?? "—"}
                   </span>
                   <div className="min-w-0 flex-1">
@@ -246,7 +246,7 @@ const DashboardOverview = async () => {
         </div>
 
         <div className="rounded-2xl border border-zinc-200 bg-white p-5">
-          <h2 className="mb-3 text-[15px] font-bold text-[#0B2E5C]">
+          <h2 className="mb-3 text-[15px] font-bold text-gray-900">
             Top Pages
           </h2>
           {(countValues?.topPages ?? []).length === 0 ? (

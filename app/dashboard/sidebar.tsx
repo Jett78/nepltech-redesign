@@ -211,19 +211,19 @@ const Sidebar = ({ role, permissions }: SidebarProps) => {
                     router.push(item.path);
                   }
                 }}
-                className={`relative flex w-full cursor-pointer items-center gap-3 rounded-[10px] px-3 py-2.5 transition-colors ${
+                className={`relative flex w-full cursor-pointer items-center gap-3 rounded-[10px] px-3 py-2 transition-colors ${
                   isActive
-                    ? "bg-[#EAF0FF] font-semibold text-[#0B2E5C] before:absolute before:left-0 before:top-1/2 before:h-5 before:w-[3px] before:-translate-y-1/2 before:rounded-full before:bg-primarymain"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-[#0B2E5C]"
+                    ? "bg-[#EAF0FF] font-medium text-gray-900 before:absolute before:left-0 before:top-1/2 before:h-5 before:w-[3px] before:-translate-y-1/2 before:rounded-full before:bg-primarymain"
+                    : "text-slate-600 hover:bg-slate-100 hover:text-gray-900"
                 }`}
               >
                 <Icon
                   icon={item.icon}
-                  width="19"
-                  height="19"
-                  className={`flex-none ${isActive ? "text-[#0B2E5C]" : "text-slate-500"}`}
+                  width="17"
+                  height="17"
+                  className={`flex-none ${isActive ? "text-gray-900" : "text-slate-500"}`}
                 />
-                <h2 className="text-sm font-medium">{item.title}</h2>
+                <h2 className="text-[13px] font-normal">{item.title}</h2>
 
                 <div className="flex gap-1 items-center justify-end w-fit ml-auto">
                   {hasChildren && (
@@ -252,8 +252,8 @@ const Sidebar = ({ role, permissions }: SidebarProps) => {
                       key={childIndex}
                       className={`flex w-full cursor-pointer items-center gap-2.5 rounded-[10px] px-2.5 py-2 transition-colors ${
                         isPathActive(child.path)
-                          ? "bg-[#EAF0FF] font-semibold text-[#0B2E5C]"
-                          : "text-slate-600 hover:bg-slate-100 hover:text-[#0B2E5C]"
+                          ? "bg-[#EAF0FF] font-semibold text-gray-900"
+                          : "text-slate-600 hover:bg-slate-100 hover:text-gray-900"
                       }`}
                     >
                       <Icon
