@@ -55,6 +55,8 @@ const StickyScroll = ({ blocks }: { blocks: StickyScrollBlock[] }) => {
                     width={1200}
                     height={900}
                     alt={block.imageAlt}
+                    sizes="(max-width: 1024px) 100vw, 600px"
+                    priority={index === 0}
                     className="h-full w-full object-cover"
                   />
                 </motion.div>
@@ -119,6 +121,7 @@ const StickyScroll = ({ blocks }: { blocks: StickyScrollBlock[] }) => {
                   height={700}
                   alt={block.imageAlt}
                   sizes="(max-width: 1024px) 100vw, 600px"
+                  priority={index === 0}
                   className="h-60 w-full object-cover sm:h-72"
                 />
                 <span className="absolute bottom-4 left-4">{block.chip}</span>

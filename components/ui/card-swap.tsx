@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   Children,
   ComponentPropsWithoutRef,
@@ -233,8 +234,14 @@ const ItemCard = ({ item }: { item: CardSwapItem }) => (
       )}
       {item.image && (
         <div className="card-swap-media">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={item.image} alt={item.alt ?? item.title ?? ""} draggable={false} />
+          <Image
+            src={item.image}
+            alt={item.alt ?? item.title ?? ""}
+            width={920}
+            height={680}
+            sizes="(max-width: 768px) 90vw, 460px"
+            draggable={false}
+          />
         </div>
       )}
     </div>
