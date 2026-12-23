@@ -2,7 +2,8 @@
 import React, { useState } from "react";
 import { auditService } from "@/services/audit-service";
 import { AuditResult, PageSpeedResult } from "@/types/audit";
-import { AlertTriangle, CheckCircle2, Loader, Search, XCircle } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Download, Loader, Search, XCircle } from "lucide-react";
+import { downloadAuditPdf } from "./audit-pdf";
 import toast from "react-hot-toast";
 
 const inputClass =
@@ -187,6 +188,14 @@ const AuditTool = () => {
               <p className="text-xs text-zinc-400">
                 Homepage responded in {(result.responseMs / 1000).toFixed(1)}s
               </p>
+              <button
+                type="button"
+                onClick={() => downloadAuditPdf(result, pageSpeed)}
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-secondarymain px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primarymain"
+              >
+                <Download className="h-4 w-4" />
+                Download PDF Report
+              </button>
             </div>
           </div>
 
