@@ -248,7 +248,7 @@ const Sidebar = ({ role }: SidebarProps) => {
 
   return (
     <main>
-      <nav className="space-y-2 mb-8">
+      <nav className="mb-8 space-y-1">
         {visibleNavItems.map((item, index) => {
           const children = item.children ?? [];
           const hasChildren = children.length > 0;
@@ -265,11 +265,13 @@ const Sidebar = ({ role }: SidebarProps) => {
                     router.push(item.path);
                   }
                 }}
-                className={` ${
-                  isActive ? "bg-blue-400    text-white " : "hover:bg-zinc-100 "
-                } flex w-full items-center rounded-md gap-2 p-2 cursor-pointer`}
+                className={`${
+                  isActive
+                    ? "bg-white/15 text-white"
+                    : "text-blue-100 hover:bg-white/10 hover:text-white"
+                } flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 transition-colors`}
               >
-                <div className="bg-white p-1 rounded-full">
+                <div className="flex-none rounded-full bg-white p-1">
                   <Image
                     src={item.icon}
                     alt={item.title}
@@ -278,7 +280,7 @@ const Sidebar = ({ role }: SidebarProps) => {
                     className="h-5 w-5"
                   />
                 </div>
-                <h2 className="text-xs font-medium">{item.title}</h2>
+                <h2 className="text-[13px] font-semibold">{item.title}</h2>
 
                 <div className="flex gap-1 items-center justify-end w-fit ml-auto">
                   {hasChildren && (
@@ -291,7 +293,7 @@ const Sidebar = ({ role }: SidebarProps) => {
                   )}
 
                   {(item.count ?? 0) > 0 && (
-                    <span className=" text-xs font-medium bg-primarymain leading-6 rounded-full text-white   h-6 w-6 ">
+                    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primarymain px-1 text-[11px] font-bold text-white">
                       {item.count}
                     </span>
                   )}
@@ -300,18 +302,18 @@ const Sidebar = ({ role }: SidebarProps) => {
 
               {/* Dropdown children */}
               {hasChildren && isDropdownOpen && (
-                <div className="ml-8 space-y-2">
+                <div className="ml-5 mt-1 space-y-1 border-l border-white/15 pl-3">
                   {children.map((child, childIndex) => (
                     <Link
                       href={child.path}
                       key={childIndex}
-                      className={` ${
+                      className={`${
                         isPathActive(child.path)
-                          ? "bg-blue-400    text-white "
-                          : "hover:bg-zinc-100 "
-                      } flex w-full  items-center rounded-md gap-2 p-2 cursor-pointer`}
+                          ? "bg-white/15 text-white"
+                          : "text-blue-100 hover:bg-white/10 hover:text-white"
+                      } flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 transition-colors`}
                     >
-                      <div className="bg-white p-1 rounded-full">
+                      <div className="flex-none rounded-full bg-white p-1">
                         {" "}
                         <Image
                           src={child.icon}
@@ -322,11 +324,11 @@ const Sidebar = ({ role }: SidebarProps) => {
                         />
                       </div>
                       <div className="flex justify-between w-full items-center">
-                        <span className="text-xs font-medium">
+                        <span className="text-[13px] font-medium">
                           {child.title}
                         </span>
                         {(child.count ?? 0) > 0 && (
-                          <span className=" text-xs font-medium bg-primarymain flex justify-center items-center rounded-full text-white   h-6 w-6 ">
+                          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primarymain px-1 text-[11px] font-bold text-white">
                             {child.count}
                           </span>
                         )}
@@ -340,10 +342,13 @@ const Sidebar = ({ role }: SidebarProps) => {
         })}
       </nav>
 
-      <Button onClick={handleLogout} className="bg-primarymain">
-        <Icon icon="ic:round-logout" width="24" height="24" />
+      <button
+        onClick={handleLogout}
+        className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-white/20 px-3 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-primarymain hover:border-primarymain"
+      >
+        <Icon icon="ic:round-logout" width="18" height="18" />
         Logout
-      </Button>
+      </button>
     </main>
   );
 };

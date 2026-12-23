@@ -244,7 +244,7 @@ const AboutForm = ({
           </div>
 
           <div className="grid md:grid-cols-2 md:gap-8 gap-4">
-            <div className="space-y-5 rounded-md border border-primarymain/20 p-4">
+            <div className="space-y-5 rounded-md border border-zinc-200 p-4">
               <div className="space-y-3">
                 <Label>Mission Title</Label>
                 <Input
@@ -307,7 +307,7 @@ const AboutForm = ({
               </div>
             </div>
 
-            <div className="space-y-5 rounded-md border border-primarymain/20 p-4">
+            <div className="space-y-5 rounded-md border border-zinc-200 p-4">
               <div className="space-y-3">
                 <Label className="flex items-center gap-2">
                   <Eye className="h-4 w-4" /> Vision Title
@@ -361,7 +361,7 @@ const AboutForm = ({
             {formData.coreValues.map((value, index) => (
               <div
                 key={index}
-                className="space-y-3 rounded-md border border-primarymain/20 p-4"
+                className="space-y-3 rounded-md border border-zinc-200 p-4"
               >
                 <div className="flex items-center gap-3">
                   <div className="flex-1 space-y-2">

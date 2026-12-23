@@ -56,37 +56,40 @@ const DashboardOverview = async () => {
     },
   ];
 
+  const accents = [
+    "border-t-secondarymain",
+    "border-t-primarymain",
+    "border-t-secondarymain",
+    "border-t-[#16a34a]",
+  ];
+
   return (
     <div>
-      <div className="grid lg:grid-cols-4 grid-cols-2  gap-4 ">
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {overviewdata.map((item, index) => (
           <div
             key={index}
-            className={`${
-              index === 0
-                ? "bg-blue-400/80"
-                : index === 1
-                ? "bg-orange-400/80"
-                : index === 2
-                ? "bg-green-400/80"
-                : "bg-rose-400/80"
-            }  md:p-4 p-2 rounded-md`}
+            className={`rounded-xl border border-zinc-200 border-t-[3px] bg-white p-5 ${accents[index]}`}
           >
-            <div className="flex justify-between pointer-events-none">
-              <h2 className="sm:text-sm text-xs font-semibold text-white">
-                {item.title}
+            <div className="flex items-start justify-between">
+              <h2 className="text-3xl font-extrabold text-[#0B2E5C]">
+                {item.num}
               </h2>
-              <Image src={item.icon} alt={item.title} width={34} height={34} />
+              <span className="rounded-full bg-secondarymain/10 p-2">
+                <Image src={item.icon} alt={item.title} width={22} height={22} />
+              </span>
             </div>
-
-            <h2 className="md:text-xl text-lg font-bold mt-6  pointer-events-none text-white">
-              {item.num}
-            </h2>
+            <p className="mt-1 text-[13px] font-medium text-zinc-500">
+              {item.title}
+            </p>
           </div>
         ))}
       </div>
 
-      <div className="w-full overflow-x-hidden p-4 bg-white rounded-md mt-6 border">
+      <div className="mt-6 w-full overflow-x-hidden rounded-xl border border-zinc-200 bg-white p-5">
+        <h2 className="mb-4 text-[15px] font-bold text-[#0B2E5C]">
+          Visitors by Country
+        </h2>
         <SimpleBarChart data={viewsByCountry} />
       </div>
     </div>

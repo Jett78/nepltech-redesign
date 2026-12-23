@@ -106,24 +106,18 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   if (isChecking) return <Loading />;
 
   return (
-    <main className="grid grid-cols-12 bg-zinc-50/50 relative">
+    <main className="grid grid-cols-12 bg-[#f6f7fb] relative">
       <Toaster position="bottom-right" reverseOrder={false} />
-      <aside className="bg-white border-r col-span-2 lg:block hidden h-fit min-h-screen sticky top-0">
+      <aside className="bg-gradient-to-b from-[#0B2E5C] to-secondarymain col-span-2 lg:block hidden h-fit min-h-screen sticky top-0">
         {/* company logo */}
-        <div className="h-15 bg-zinc-50  border-b flex justify-center items-center">
-          <Link href="/">
-            <Image
-              src="/logo/logo.png"
-              alt="logo"
-              width={1000}
-              height={1000}
-              className="w-40 h-10 object-contain"
-            />
+        <div className="flex h-16 items-center border-b border-white/10 px-5">
+          <Link href="/" className="text-[15px] font-extrabold text-white">
+            Nepal Tech <span className="text-[#ff6b74]">Innovations</span>
           </Link>
         </div>
 
         {/* sidebar menu items */}
-        <div className="space-y-1 p-2">
+        <div className="p-3">
           <Sidebar role={role} />
         </div>
       </aside>
@@ -133,7 +127,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
         <div
           className={`${
             openSidebar ? "translate-x-0" : "-translate-x-full"
-          } ease-in-out duration-300 fixed z-[8] top-0 bg-white p-2 pt-6  h-screen overflow-y-scroll w-60 left-0 `}
+          } ease-in-out duration-300 fixed z-[8] top-0 bg-gradient-to-b from-[#0B2E5C] to-secondarymain p-3 pt-6 h-screen overflow-y-scroll w-64 left-0 `}
         >
           <Sidebar role={role} />
         </div>
@@ -147,20 +141,23 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
       </div>
 
       <section className="!overflow-y-scroll lg:col-span-10 col-span-full">
-        <div className="flex fixed w-full  items-center gap-2 bg-white shadow-xs  px-4 py-5">
+        <div className="flex fixed w-full items-center gap-3 border-b border-zinc-200 bg-white px-5 py-4 lg:w-[calc(100%-16.666667%)]">
           <span
             className="lg:hidden block"
             onClick={() => setOpenSidebar(!openSidebar)}
           >
             <Icon icon="pajamas:hamburger" width="16" height="16" />
           </span>
-          <h2 className=" text-sm  font-semibold  tracking-wide  ">
+          <h2 className="text-sm font-bold tracking-wide text-[#0B2E5C]">
             Admin Dashboard
           </h2>
+          <span className="ml-auto hidden rounded-full bg-secondarymain/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0B2E5C] sm:inline-block">
+            {role}
+          </span>
         </div>
 
         {/* main content */}
-        <div className="p-4 mt-14 ">{children}</div>
+        <div className="p-5 mt-16">{children}</div>
       </section>
     </main>
   );
