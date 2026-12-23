@@ -1,6 +1,7 @@
 "use client";
 import React, { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import BreadCrumbs from "@/components/ui/bread-crumb";
 import {
   ManagedRole,
   ManagedUser,
@@ -246,25 +247,17 @@ const UsersPage = () => {
   );
 
   return (
-    <div className="space-y-6">
-      <div>
-        <div className="flex items-center gap-2">
-          <h1 className="text-xl font-extrabold text-gray-900">
-            Users & Roles
-          </h1>
-          <button
-            onClick={() => setShowRoleInfo(true)}
-            aria-label="Role access information"
-            title="What can each role access?"
-            className="grid h-6 w-6 place-items-center rounded-full bg-secondarymain/10 text-[13px] font-extrabold text-secondarymain transition-colors hover:bg-secondarymain hover:text-white"
-          >
-            i
-          </button>
-        </div>
-        <p className="mt-1 text-sm text-zinc-500">
-          Create dashboard users and control what each role can access. No
-          seeding needed — new users can sign in immediately.
-        </p>
+    <div className="space-y-4">
+      <div className="flex items-center justify-between">
+        <BreadCrumbs path="users" page="Users & Roles" />
+        <button
+          onClick={() => setShowRoleInfo(true)}
+          aria-label="Role access information"
+          title="What can each role access?"
+          className="grid h-6 w-6 place-items-center rounded-full bg-zinc-100 text-[13px] font-bold text-zinc-600 transition-colors hover:bg-zinc-200"
+        >
+          i
+        </button>
       </div>
 
       <form
