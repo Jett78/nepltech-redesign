@@ -52,6 +52,7 @@ const DEFAULT_ROLE_PERMISSIONS: Record<string, string[]> = {
   ],
   HR: ["blogs", "careers", "applicants"],
   STAFF: ["inbox", "audit-requests"],
+  SALES: ["overview", "inbox", "audit-requests", "pricing"],
 };
 
 export const effectivePermissions = (

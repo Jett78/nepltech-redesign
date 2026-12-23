@@ -17,6 +17,7 @@ const ROLE_DESCRIPTIONS: Record<string, string> = {
   EDITOR: "Website content: hero, about, services, portfolio, blogs",
   HR: "Blogs, careers and applicants",
   STAFF: "Inbox and audit requests",
+  SALES: "Overview, inbox, audit requests and packages/pricing",
 };
 
 const UsersPage = () => {
@@ -30,6 +31,10 @@ const UsersPage = () => {
   const [editPermissions, setEditPermissions] = useState<string[]>([]);
   const [deleteRoleTarget, setDeleteRoleTarget] = useState<ManagedRole | null>(null);
   const [toggleTarget, setToggleTarget] = useState<ManagedUser | null>(null);
+  const [roleChange, setRoleChange] = useState<{
+    user: ManagedUser;
+    role: string;
+  } | null>(null);
   const [loading, setLoading] = useState(true);
   const [form, setForm] = useState({
     name: "",
@@ -80,16 +85,22 @@ const UsersPage = () => {
     }
   };
 
-  const handleRoleChange = async (user: ManagedUser, role: string) => {
+  const handleRoleChange = async () => {
+    if (!roleChange) return;
+    setBusy(true);
     try {
-      await userService.updateUser(user.id, { role });
-      toast.success(`${user.name} is now ${role}`);
+      await userService.updateUser(roleChange.user.id, {
+        role: roleChange.role,
+      });
+      toast.success(`${roleChange.user.name} is now ${roleChange.role}`);
+      setRoleChange(null);
       await load();
     } catch (error) {
       toast.error(
         error instanceof Error ? error.message : "Failed to change role"
       );
-      await load();
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -345,7 +356,7 @@ const UsersPage = () => {
                         className="rounded-md border border-zinc-300 bg-white px-2 py-1.5 text-[13px] font-semibold text-[#0B2E5C] outline-none focus:border-secondarymain"
                         value={user.roles[0] ?? ""}
                         onChange={(e) =>
-                          handleRoleChange(user, e.target.value)
+                          setRoleChange({ user, role: e.target.value })
                         }
                       >
                         {roles.map((role) => (
@@ -399,8 +410,8 @@ const UsersPage = () => {
       <div className="rounded-xl border border-zinc-200 bg-white p-6">
         <h2 className="text-[15px] font-bold text-[#0B2E5C]">Roles</h2>
         <p className="mt-1 text-sm text-zinc-500">
-          Create custom roles and choose exactly which sections they can
-          access. Changes apply on the user&apos;s next page load.
+          Choose exactly which sections each role can access. Changes apply
+          on the user&apos;s next page load.
         </p>
         <div className="mt-4 space-y-3">
           {roles.map((role) => (
@@ -429,43 +440,11 @@ const UsersPage = () => {
                     Edit Access
                   </button>
                 )}
-                {!role.isSystem && (
-                  <button
-                    onClick={() => setDeleteRoleTarget(role)}
-                    className="rounded-md border border-zinc-300 px-3 py-1.5 text-xs font-semibold text-primarymain transition-colors hover:border-primarymain hover:bg-primarymain hover:text-white"
-                  >
-                    Delete
-                  </button>
-                )}
               </span>
             </div>
           ))}
         </div>
 
-        <form onSubmit={handleCreateRole} className="mt-6 border-t border-zinc-100 pt-5">
-          <h3 className="mb-3 text-sm font-bold text-[#0B2E5C]">
-            Create Custom Role
-          </h3>
-          <input
-            className={`${inputClass} mb-3 max-w-xs`}
-            placeholder="Role name (e.g. SALES)"
-            value={roleForm.name}
-            onChange={(e) => setRoleForm({ ...roleForm, name: e.target.value })}
-            required
-          />
-          {permissionCheckboxes(roleForm.permissions, (key) =>
-            togglePermission(roleForm.permissions, key, (next) =>
-              setRoleForm({ ...roleForm, permissions: next })
-            )
-          )}
-          <button
-            type="submit"
-            disabled={busy}
-            className="mt-4 rounded-md bg-secondarymain px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primarymain disabled:opacity-50"
-          >
-            Create Role
-          </button>
-        </form>
       </div>
 
       {editRole && (
@@ -570,6 +549,46 @@ const UsersPage = () => {
                   : toggleTarget.isActive
                     ? "Deactivate"
                     : "Activate"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {roleChange && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
+          <div className="w-full max-w-sm rounded-xl bg-white p-6">
+            <h3 className="text-base font-extrabold text-[#0B2E5C]">
+              Change role?
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-500">
+              <span className="font-semibold text-gray-800">
+                {roleChange.user.name}
+              </span>{" "}
+              will move from{" "}
+              <span className="font-semibold text-gray-800">
+                {roleChange.user.roles[0]}
+              </span>{" "}
+              to{" "}
+              <span className="font-semibold text-gray-800">
+                {roleChange.role}
+              </span>
+              . Their dashboard access changes immediately.
+            </p>
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                onClick={() => setRoleChange(null)}
+                disabled={busy}
+                className="rounded-md border border-zinc-300 px-4 py-2 text-sm font-semibold text-zinc-700 transition-colors hover:bg-zinc-100 disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleRoleChange}
+                disabled={busy}
+                className="rounded-md bg-secondarymain px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primarymain disabled:opacity-50"
+              >
+                {busy ? "Saving…" : "Change Role"}
               </button>
             </div>
           </div>
