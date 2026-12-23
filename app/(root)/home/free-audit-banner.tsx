@@ -22,7 +22,7 @@ const FreeAuditBanner = () => {
         </div>
         <Link
           href="/free-audit"
-          className="flex-none rounded-md bg-white px-6 py-3 text-sm font-semibold text-secondarymain transition-colors hover:bg-primarymain hover:text-white"
+          className="quote-btn flex-none rounded-md bg-white px-6 py-3 text-sm font-semibold text-secondarymain transition-colors hover:bg-primarymain hover:text-white dark:bg-white dark:text-secondarymain"
         >
           Audit My Website
         </Link>
