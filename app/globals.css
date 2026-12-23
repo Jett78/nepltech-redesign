@@ -194,6 +194,12 @@ body {
   background-color: #ffffff;
   color: #164b9f;
 }
+
+/* Quote/audit pill hover stays brand red in dark theme, same as light. */
+.dark .public-site a.quote-btn:hover {
+  background-color: #d71f2b;
+  color: #ffffff;
+}
 /* The pricing details modal is portaled to <body>, outside .public-site,
    so it needs its own dark rules. */
 .dark .pricing-modal {
