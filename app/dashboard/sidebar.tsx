@@ -267,8 +267,8 @@ const Sidebar = ({ role }: SidebarProps) => {
                 }}
                 className={`${
                   isActive
-                    ? "bg-white/15 text-white"
-                    : "text-blue-100 hover:bg-white/10 hover:text-white"
+                    ? "bg-secondarymain/10 text-[#0B2E5C]"
+                    : "text-zinc-600 hover:bg-zinc-100 hover:text-[#0B2E5C]"
                 } flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 transition-colors`}
               >
                 <div className="flex-none rounded-full bg-white p-1">
@@ -302,15 +302,15 @@ const Sidebar = ({ role }: SidebarProps) => {
 
               {/* Dropdown children */}
               {hasChildren && isDropdownOpen && (
-                <div className="ml-5 mt-1 space-y-1 border-l border-white/15 pl-3">
+                <div className="ml-5 mt-1 space-y-1 border-l border-zinc-200 pl-3">
                   {children.map((child, childIndex) => (
                     <Link
                       href={child.path}
                       key={childIndex}
                       className={`${
                         isPathActive(child.path)
-                          ? "bg-white/15 text-white"
-                          : "text-blue-100 hover:bg-white/10 hover:text-white"
+                          ? "bg-secondarymain/10 text-[#0B2E5C]"
+                          : "text-zinc-600 hover:bg-zinc-100 hover:text-[#0B2E5C]"
                       } flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 transition-colors`}
                     >
                       <div className="flex-none rounded-full bg-white p-1">
@@ -344,7 +344,7 @@ const Sidebar = ({ role }: SidebarProps) => {
 
       <button
         onClick={handleLogout}
-        className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-white/20 px-3 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-primarymain hover:border-primarymain"
+        className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-zinc-200 px-3 py-2.5 text-[13px] font-semibold text-zinc-700 transition-colors hover:border-primarymain hover:bg-primarymain hover:text-white"
       >
         <Icon icon="ic:round-logout" width="18" height="18" />
         Logout

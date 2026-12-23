@@ -108,11 +108,11 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   return (
     <main className="grid grid-cols-12 bg-[#f6f7fb] relative">
       <Toaster position="bottom-right" reverseOrder={false} />
-      <aside className="bg-gradient-to-b from-[#0B2E5C] to-secondarymain col-span-2 lg:block hidden h-fit min-h-screen sticky top-0">
+      <aside className="col-span-2 hidden h-fit min-h-screen border-r border-zinc-200 bg-white sticky top-0 lg:block">
         {/* company logo */}
-        <div className="flex h-16 items-center border-b border-white/10 px-5">
-          <Link href="/" className="text-[15px] font-extrabold text-white">
-            Nepal Tech <span className="text-[#ff6b74]">Innovations</span>
+        <div className="flex h-16 items-center border-b border-zinc-200 px-5">
+          <Link href="/" className="text-[15px] font-extrabold text-[#0B2E5C]">
+            Nepal Tech <span className="text-primarymain">Innovations</span>
           </Link>
         </div>
 
@@ -127,7 +127,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
         <div
           className={`${
             openSidebar ? "translate-x-0" : "-translate-x-full"
-          } ease-in-out duration-300 fixed z-[8] top-0 bg-gradient-to-b from-[#0B2E5C] to-secondarymain p-3 pt-6 h-screen overflow-y-scroll w-64 left-0 `}
+          } ease-in-out duration-300 fixed z-[8] top-0 border-r border-zinc-200 bg-white p-3 pt-6 h-screen overflow-y-scroll w-64 left-0 `}
         >
           <Sidebar role={role} />
         </div>
