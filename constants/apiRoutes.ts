@@ -133,6 +133,7 @@ export const API_ROUTES = {
   ANALYTICS: {
     FETCH_COUNT_VALUES: withBase("/analytics/fetch-count-values"),
     FETCH_ANALYTICS: withBase("/analytics/fetch-analytics"),
+    RECORD_VIEW: withBase("/analytics/record-view"),
   },
 
   SITE_SETTING: {

@@ -1,6 +1,7 @@
 import { GeistSans } from "geist/font/sans";
 import Script from "next/script";
 import "./globals.css";
+import ViewTracker from "@/components/view-tracker";
 import { PricingFormProvider } from "@/context/pricingFormContext";
 import PricingForm from "./(root)/authpricing/pricing-form";
 import { getRawSiteSetting } from "@/lib/site-setting";
@@ -117,7 +118,10 @@ export default function RootLayout({
             style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>
-        <PricingFormProvider>{children}</PricingFormProvider>
+        <PricingFormProvider>
+          <ViewTracker />
+          {children}
+        </PricingFormProvider>
       </body>
     </html>
   );

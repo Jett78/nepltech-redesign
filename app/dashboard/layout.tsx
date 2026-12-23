@@ -130,7 +130,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   return (
     <main className="grid grid-cols-12 bg-[#f6f7fb] relative">
       <Toaster position="bottom-right" reverseOrder={false} />
-      <aside className="col-span-2 hidden h-fit min-h-screen border-r border-zinc-200 bg-white sticky top-0 lg:block">
+      <aside className="col-span-2 hidden h-screen overflow-y-auto border-r border-zinc-200 bg-white sticky top-0 lg:block">
         {/* company logo */}
         <div className="flex h-16 items-center border-b border-zinc-200 px-5">
           <Link href="/" className="flex items-center gap-2.5">
