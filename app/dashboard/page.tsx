@@ -124,7 +124,7 @@ const DashboardOverview = async () => {
               className="h-full rounded-2xl border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300"
             >
               <div className="flex items-start justify-between">
-                <h2 className="text-3xl font-extrabold text-gray-900">
+                <h2 className="text-2xl font-bold text-gray-900">
                   {item.num}
                 </h2>
                 <span className="rounded-lg bg-zinc-100 p-2 text-zinc-500">
