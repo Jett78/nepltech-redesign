@@ -10,6 +10,7 @@ import { Icon } from "@iconify/react";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import MapFacade from "@/components/ui/map-facade";
 
 const Footer = async () => {
   const setting = await getSiteSetting();
@@ -193,13 +194,12 @@ const Footer = async () => {
               <span className="h-1 w-8 rounded-full bg-primarymain" />
               <span className="h-1 w-3 rounded-full bg-zinc-300" />
             </span>
-            <iframe
+            <MapFacade
               title="Nepal Tech Innovations location map"
-              name="google-map"
               src={mapEmbedSrc(setting.googleMap)}
-              loading="lazy"
+              address={setting.address}
               className="mt-6 h-64 w-full rounded-2xl border border-zinc-200 lg:h-[calc(100%-3.5rem)] lg:min-h-64"
-            ></iframe>
+            />
           </div>
         </section>
       </div>

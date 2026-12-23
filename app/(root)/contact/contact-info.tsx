@@ -6,6 +6,7 @@ import ContactForm from "./contact-form";
 import { motion } from "framer-motion";
 import { useSiteSetting } from "@/lib/use-site-setting";
 import { mapEmbedSrc, telHref } from "@/constants/site-defaults";
+import MapFacade from "@/components/ui/map-facade";
 import { AboutPageContent } from "@/types/about-page";
 
 const ContactInfo = ({ content }: { content: AboutPageContent }) => {
@@ -99,13 +100,12 @@ const ContactInfo = ({ content }: { content: AboutPageContent }) => {
       </section>
 
       <div>
-        <iframe
-          name="google-map"
+        <MapFacade
+          title="Nepal Tech Innovations location map"
           src={mapEmbedSrc(setting.googleMap)}
-          loading="lazy"
-          height="full"
+          address={setting.address}
           className="w-full md:h-[70vh] h-[50vh] mx-auto rounded-lg shadow-md"
-        ></iframe>
+        />
       </div>
     </main>
   );
