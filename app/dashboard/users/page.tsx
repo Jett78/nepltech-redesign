@@ -328,11 +328,13 @@ const UsersPage = () => {
             value={form.role}
             onChange={(e) => setForm({ ...form, role: e.target.value })}
           >
-            {roles.map((role) => (
-              <option key={role.id} value={role.name}>
-                {role.name}
-              </option>
-            ))}
+            {roles
+              .filter((role) => role.name !== "CUSTOMER")
+              .map((role) => (
+                <option key={role.id} value={role.name}>
+                  {role.name}
+                </option>
+              ))}
           </select>
           <button
             type="submit"
@@ -389,11 +391,7 @@ const UsersPage = () => {
                         }
                       >
                         {roles
-                          .filter(
-                            (role) =>
-                              role.name !== "SUPERADMIN" ||
-                              user.roles[0] === "SUPERADMIN"
-                          )
+                          .filter((role) => role.name !== "CUSTOMER")
                           .map((role) => (
                             <option key={role.id} value={role.name}>
                               {role.name}
