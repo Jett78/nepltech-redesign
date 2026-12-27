@@ -1,5 +1,6 @@
 "use client";
 import React, { useCallback, useEffect, useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import toast from "react-hot-toast";
 import BreadCrumbs from "@/components/ui/bread-crumb";
 import {
@@ -23,6 +24,8 @@ const ROLE_DESCRIPTIONS: Record<string, string> = {
 
 const UsersPage = () => {
   const [users, setUsers] = useState<ManagedUser[]>([]);
+  const [showCreatePassword, setShowCreatePassword] = useState(false);
+  const [showResetPassword, setShowResetPassword] = useState(false);
   const [roles, setRoles] = useState<ManagedRole[]>([]);
   const [permissionOptions, setPermissionOptions] = useState<
     PermissionOption[]
@@ -283,15 +286,29 @@ const UsersPage = () => {
             onChange={(e) => setForm({ ...form, email: e.target.value })}
             required
           />
-          <input
-            className={inputClass}
-            type="text"
-            placeholder="Temporary password"
-            value={form.password}
-            onChange={(e) => setForm({ ...form, password: e.target.value })}
-            required
-            minLength={6}
-          />
+          <div className="relative">
+            <input
+              className={`${inputClass} pr-10`}
+              type={showCreatePassword ? "text" : "password"}
+              placeholder="Temporary password"
+              value={form.password}
+              onChange={(e) => setForm({ ...form, password: e.target.value })}
+              required
+              minLength={6}
+            />
+            <button
+              type="button"
+              onClick={() => setShowCreatePassword((v) => !v)}
+              aria-label={showCreatePassword ? "Hide password" : "Show password"}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 transition-colors hover:text-zinc-700"
+            >
+              {showCreatePassword ? (
+                <EyeOff className="h-4 w-4" />
+              ) : (
+                <Eye className="h-4 w-4" />
+              )}
+            </button>
+          </div>
           <select
             className={inputClass}
             value={form.role}
@@ -684,14 +701,28 @@ const UsersPage = () => {
               </span>{" "}
               ({resetTarget.email}).
             </p>
-            <input
-              className={`${inputClass} mt-4`}
-              type="text"
-              placeholder="New password (min 6 characters)"
-              value={resetPassword}
-              onChange={(e) => setResetPassword(e.target.value)}
-              autoFocus
-            />
+            <div className="relative mt-4">
+              <input
+                className={`${inputClass} pr-10`}
+                type={showResetPassword ? "text" : "password"}
+                placeholder="New password (min 6 characters)"
+                value={resetPassword}
+                onChange={(e) => setResetPassword(e.target.value)}
+                autoFocus
+              />
+              <button
+                type="button"
+                onClick={() => setShowResetPassword((v) => !v)}
+                aria-label={showResetPassword ? "Hide password" : "Show password"}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 transition-colors hover:text-zinc-700"
+              >
+                {showResetPassword ? (
+                  <EyeOff className="h-4 w-4" />
+                ) : (
+                  <Eye className="h-4 w-4" />
+                )}
+              </button>
+            </div>
             <div className="mt-5 flex justify-end gap-2">
               <button
                 onClick={() => {
