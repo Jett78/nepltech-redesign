@@ -60,7 +60,9 @@ export const effectivePermissions = (
   permissions?: string[] | null
 ): string[] => {
   if (role === Roles.SUPER_ADMIN) return Object.values(PATH_PERMISSIONS);
-  if (permissions && permissions.length > 0) return permissions;
+  // An array from the API is authoritative — even empty (all access
+  // removed). Only fall back to defaults when API sent nothing.
+  if (Array.isArray(permissions)) return permissions;
   return (role && DEFAULT_ROLE_PERMISSIONS[role]) || [];
 };
 

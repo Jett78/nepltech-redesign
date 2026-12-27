@@ -77,6 +77,12 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
 
         setRole(userRole);
         setPermissions(userPermissions);
+        if (Array.isArray(userPermissions)) {
+          Cookies.set("permissions", JSON.stringify(userPermissions), {
+            expires: 7,
+            sameSite: "lax",
+          });
+        }
         setProfile({ name: res.data?.name, email: res.data?.email });
 
         if (!canAccessPath(userRole, pathname, userPermissions)) {
