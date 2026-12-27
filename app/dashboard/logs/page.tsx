@@ -13,6 +13,7 @@ interface AuditLog {
   method: string;
   path: string;
   statusCode: number;
+  details?: string | null;
   createdAt: string;
 }
 
@@ -56,10 +57,13 @@ function readableAction(log: AuditLog): string {
   const match = SECTION_LABELS.find(([re]) => re.test(log.path));
   if (match) {
     const label = match[1];
-    if (label === "role access") return "Changed role access";
+    const name = log.details?.trim();
+    if (label === "role access")
+      return name ? `Changed role access of ${name}` : "Changed role access";
     if (label === "company profile") return "Updated company profile";
     if (label === "website content") return "Updated website content";
     if (label === "pricing page access") return "Updated pricing page access";
+    if (name) return `${verb} ${label.replace(/^an? /, "")} ${name}`;
     return `${verb} ${label}`;
   }
   // Fallback: strip ids/uuids from the stored action
