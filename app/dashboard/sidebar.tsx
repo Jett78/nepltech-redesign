@@ -86,6 +86,8 @@ const Sidebar = ({ role, permissions }: SidebarProps) => {
     enabled: canSee("/dashboard/course-inquiries"),
   });
 
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+
   const handleLogout = () => {
     Cookies.remove("token");
     Cookies.remove("role");
@@ -279,12 +281,37 @@ const Sidebar = ({ role, permissions }: SidebarProps) => {
       </nav>
 
       <button
-        onClick={handleLogout}
+        onClick={() => setShowLogoutConfirm(true)}
         className="flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-zinc-200 px-3 py-2.5 text-[13px] font-semibold text-zinc-700 transition-colors hover:border-primarymain hover:bg-primarymain hover:text-white"
       >
         <Icon icon="ic:round-logout" width="18" height="18" />
         Logout
       </button>
+
+      {showLogoutConfirm && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
+          <div className="w-full max-w-sm rounded-2xl bg-white p-5">
+            <h3 className="text-base font-bold text-gray-900">Log out?</h3>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-500">
+              Are you sure you want to log out of the dashboard?
+            </p>
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                onClick={() => setShowLogoutConfirm(false)}
+                className="rounded-md border border-zinc-300 px-4 py-2 text-sm font-semibold text-zinc-700 transition-colors hover:bg-zinc-100"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleLogout}
+                className="rounded-md bg-primarymain px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-secondarymain"
+              >
+                Log out
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 };
