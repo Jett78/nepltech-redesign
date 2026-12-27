@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { OverviewSkeleton } from "@/components/dashboard-skeletons";
+import Loading from "../loading";
 import React, { useEffect, useState } from "react";
 import Sidebar from "./sidebar";
 import QueryProvider from "@/components/query-provider";
@@ -132,7 +132,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
     setOpenSidebar(false);
   }, [pathname]);
 
-  if (isChecking) return <div className="p-4"><OverviewSkeleton /></div>;
+  if (isChecking) return <Loading />;
 
   return (
     <QueryProvider>
