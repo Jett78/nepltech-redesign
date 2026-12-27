@@ -5,6 +5,9 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Eye, EyeOff } from "lucide-react";
 import toast from "react-hot-toast";
 import BreadCrumbs from "@/components/ui/bread-crumb";
+import { apiClient } from "@/lib/api-client";
+import { API_ROUTES } from "@/constants/apiRoutes";
+import Cookies from "js-cookie";
 import {
   ManagedRole,
   ManagedUser,
@@ -31,6 +34,17 @@ const UsersPage = () => {
     queryFn: () => userService.listUsers(),
   });
   const users: ManagedUser[] = usersData?.users ?? [];
+  const { data: meData } = useQuery({
+    queryKey: ["me"],
+    queryFn: () =>
+      apiClient(API_ROUTES.USER.USER_DETAILS, {
+        token: Cookies.get("token") || "",
+      }) as Promise<{ data?: { id?: string; email?: string } }>,
+  });
+  const myId = meData?.data?.id;
+  const myEmail = meData?.data?.email;
+  const isSelf = (user: ManagedUser) =>
+    (myId && user.id === myId) || (myEmail && user.email === myEmail);
   const [showCreatePassword, setShowCreatePassword] = useState(false);
   const [showResetPassword, setShowResetPassword] = useState(false);
   const roles: ManagedRole[] = usersData?.roles ?? [];
@@ -362,7 +376,7 @@ const UsersPage = () => {
                       <div className="text-xs text-zinc-500">{user.email}</div>
                     </td>
                     <td className="px-3 py-3.5">
-                      {user.roles[0] === "SUPERADMIN" ? (
+                      {user.roles[0] === "SUPERADMIN" && isSelf(user) ? (
                         <span className="rounded-full bg-secondarymain/10 px-2.5 py-1 text-[11px] font-extrabold tracking-wide text-gray-900">
                           SUPERADMIN
                         </span>
@@ -375,7 +389,11 @@ const UsersPage = () => {
                         }
                       >
                         {roles
-                          .filter((role) => role.name !== "SUPERADMIN")
+                          .filter(
+                            (role) =>
+                              role.name !== "SUPERADMIN" ||
+                              user.roles[0] === "SUPERADMIN"
+                          )
                           .map((role) => (
                             <option key={role.id} value={role.name}>
                               {role.name}
@@ -396,9 +414,9 @@ const UsersPage = () => {
                       </span>
                     </td>
                     <td className="px-4 py-3.5">
-                      {user.roles[0] === "SUPERADMIN" ? (
-                        <span className="block text-right text-xs text-zinc-400">
-                          —
+                      {isSelf(user) ? (
+                        <span className="block text-right text-xs font-semibold text-zinc-400">
+                          You
                         </span>
                       ) : (
                       <div className="flex justify-end gap-2">
