@@ -4,6 +4,7 @@ import { Icon } from "@iconify/react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import React, { useState } from "react";
+import { createPortal } from "react-dom";
 import Cookies from "js-cookie";
 import { contactService } from "@/services/inbox-service";
 import { useQuery } from "@tanstack/react-query";
@@ -288,7 +289,8 @@ const Sidebar = ({ role, permissions }: SidebarProps) => {
         Logout
       </button>
 
-      {showLogoutConfirm && (
+      {showLogoutConfirm &&
+        createPortal(
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
           <div className="w-full max-w-sm rounded-2xl bg-white p-5">
             <h3 className="text-base font-bold text-gray-900">Log out?</h3>
@@ -310,8 +312,9 @@ const Sidebar = ({ role, permissions }: SidebarProps) => {
               </button>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+        document.body
+        )}
     </main>
   );
 };
