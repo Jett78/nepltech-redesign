@@ -1,25 +1,26 @@
+"use client";
 import SimpleBarChart from "@/components/analysis";
-import { MESSAGES } from "@/constants/messages";
+import { useQuery } from "@tanstack/react-query";
 import { analyticsService } from "@/services/analyticsService";
 import { Analytics, CountValue } from "@/types/analytics";
 import { Icon } from "@iconify/react";
 import Link from "next/link";
 
-const DashboardOverview = async () => {
-  let countValues: CountValue;
-  let viewsByCountry: { name: string; views: number }[] = [];
-
-  try {
-    countValues = await analyticsService.fetchCountValues();
-    const viewsResponse = await analyticsService.fetchAnalytics();
-    viewsByCountry = viewsResponse.map((item: Analytics) => ({
-      name: item.country,
-      views: item._count.country,
-    }));
-  } catch (error) {
-    console.error(MESSAGES.ANALYTICS.ERROR, error);
-    countValues = { inbox: 0, portfolio: 0, career: 0, brand: 0 };
-  }
+const DashboardOverview = () => {
+  const { data: countValues } = useQuery<CountValue>({
+    queryKey: ["overview-counts"],
+    queryFn: () => analyticsService.fetchCountValues(),
+  });
+  const { data: viewsByCountry = [] } = useQuery({
+    queryKey: ["overview-views-by-country"],
+    queryFn: async () => {
+      const viewsResponse = await analyticsService.fetchAnalytics();
+      return viewsResponse.map((item: Analytics) => ({
+        name: item.country,
+        views: item._count.country,
+      }));
+    },
+  });
 
   const stats = [
     {
@@ -183,7 +184,7 @@ const DashboardOverview = async () => {
             <p className="text-sm text-zinc-500">No messages yet.</p>
           ) : (
             <ul className="space-y-3">
-              {countValues.recentInbox!.map((item) => (
+              {countValues!.recentInbox!.map((item) => (
                 <li key={item.id} className="flex items-center gap-2.5">
                   <span
                     className={`h-2 w-2 flex-none rounded-full ${
@@ -223,7 +224,7 @@ const DashboardOverview = async () => {
             <p className="text-sm text-zinc-500">No audit requests yet.</p>
           ) : (
             <ul className="space-y-3">
-              {countValues.recentAuditRequests!.map((item) => (
+              {countValues!.recentAuditRequests!.map((item) => (
                 <li key={item.id} className="flex items-center gap-2.5">
                   <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-zinc-100 text-xs font-bold text-gray-900">
                     {item.score ?? "—"}
@@ -253,7 +254,7 @@ const DashboardOverview = async () => {
             <p className="text-sm text-zinc-500">No page views recorded yet.</p>
           ) : (
             <ul className="space-y-3">
-              {countValues.topPages!.map((page) => (
+              {countValues!.topPages!.map((page) => (
                 <li key={page.path} className="flex items-center gap-2.5">
                   <p className="min-w-0 flex-1 truncate text-sm font-medium text-gray-800">
                     {page.path}

@@ -1,11 +1,19 @@
+"use client";
 import React from "react";
+import { useQuery } from "@tanstack/react-query";
 import { getAboutPage } from "@/lib/about-page";
 import AboutForm from "./about-form";
 
-const AboutPage = async () => {
-  const content = await getAboutPage();
+const AboutPage = () => {
+  const { data, isLoading } = useQuery({
+    queryKey: ["about-page"],
+    queryFn: () => getAboutPage(),
+  });
 
-  return <AboutForm initialContent={content} />;
+  if (isLoading || !data)
+    return <p className="text-sm text-zinc-500">Loading…</p>;
+
+  return <AboutForm initialContent={data} />;
 };
 
 export default AboutPage;

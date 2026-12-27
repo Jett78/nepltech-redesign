@@ -1,22 +1,19 @@
+"use client";
 import { Button } from "@/components/ui/button";
+import { useQuery } from "@tanstack/react-query";
 import { Icon } from "@iconify/react";
 import React from "react";
 import Link from "next/link";
 import { Career } from "@/types/career";
 import { careerService } from "@/services/career-service";
-import { MESSAGES } from "@/constants/messages";
 import NoData from "../no-data";
 import DashboardCareerCard from "@/components/cards/dashboard-cards/dashboard-career.card";
 
-const page = async () => {
-  let jobs: Career[] = [];
-
-  try {
-    jobs = await careerService.fetchAllCareer();
-  } catch (error) {
-    console.error(MESSAGES.CAREER.ERROR, error);
-    jobs = [];
-  }
+const page = () => {
+  const { data: jobs = [], isLoading } = useQuery<Career[]>({
+    queryKey: ["careers"],
+    queryFn: () => careerService.fetchAllCareer(),
+  });
 
   return (
     <div>
@@ -32,7 +29,9 @@ const page = async () => {
       </div>
 
       {/* Cards Layout */}
-      {jobs.length > 0 ? (
+      {isLoading ? (
+        <p className="text-sm text-zinc-500">Loading…</p>
+      ) : jobs.length > 0 ? (
         <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
           {jobs.map((job) => (
             <DashboardCareerCard key={job.id} job={job} />

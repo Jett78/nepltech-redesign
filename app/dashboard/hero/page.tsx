@@ -1,11 +1,19 @@
+"use client";
 import React from "react";
+import { useQuery } from "@tanstack/react-query";
 import { getAboutPage } from "@/lib/about-page";
 import HeroContentForm from "./hero-form";
 
-const HeroContentPage = async () => {
-  const content = await getAboutPage();
+const HeroContentPage = () => {
+  const { data, isLoading } = useQuery({
+    queryKey: ["about-page"],
+    queryFn: () => getAboutPage(),
+  });
 
-  return <HeroContentForm initialContent={content} />;
+  if (isLoading || !data)
+    return <p className="text-sm text-zinc-500">Loading…</p>;
+
+  return <HeroContentForm initialContent={data} />;
 };
 
 export default HeroContentPage;

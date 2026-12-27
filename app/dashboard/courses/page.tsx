@@ -1,22 +1,19 @@
+"use client";
 import { Button } from "@/components/ui/button";
+import { useQuery } from "@tanstack/react-query";
 import { Icon } from "@iconify/react";
 import React from "react";
 import Link from "next/link";
-import { MESSAGES } from "@/constants/messages";
 import NoData from "../no-data";
 import { Course } from "@/types/course";
 import { courseService } from "@/services/course-service";
 import DashboardCourseCard from "@/components/cards/dashboard-cards/dashboard-course-card";
 
-const page = async () => {
-  let courses: Course[] = [];
-
-  try {
-    courses = await courseService.fetchAllCourse();
-  } catch (error) {
-    console.error(MESSAGES.COURSE.ERROR, error);
-    courses = [];
-  }
+const page = () => {
+  const { data: courses = [], isLoading } = useQuery<Course[]>({
+    queryKey: ["courses"],
+    queryFn: () => courseService.fetchAllCourse(),
+  });
 
   return (
     <div>
@@ -32,7 +29,9 @@ const page = async () => {
       </div>
 
       {/* Cards Layout */}
-      {courses.length > 0 ? (
+      {isLoading ? (
+        <p className="text-sm text-zinc-500">Loading…</p>
+      ) : courses.length > 0 ? (
         <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
           {courses.map((course) => (
             <DashboardCourseCard key={course.id} course={course} />

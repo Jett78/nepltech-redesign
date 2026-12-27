@@ -1,21 +1,19 @@
+"use client";
 import { Button } from "@/components/ui/button";
+import { useQuery } from "@tanstack/react-query";
 import { Icon } from "@iconify/react";
 import React from "react";
 import Link from "next/link";
 import NoData from "../no-data";
-import { MESSAGES } from "@/constants/messages";
 import { tutorService } from "@/services/tutorService";
 import { Tutor } from "@/types/tutor";
 import DashboardTutorCard from "@/components/cards/dashboard-cards/dashboard-tutor-card";
 
-const page = async () => {
-  let tutor: Tutor[] = [];
-  try {
-    tutor = await tutorService.fetchAllTutor();
-  } catch (error) {
-    console.error(MESSAGES.TUTOR.ERROR, error);
-    tutor = [];
-  }
+const page = () => {
+  const { data: tutor = [], isLoading } = useQuery<Tutor[]>({
+    queryKey: ["tutors"],
+    queryFn: () => tutorService.fetchAllTutor(),
+  });
 
   return (
     <div>
@@ -30,7 +28,9 @@ const page = async () => {
         </Link>
       </div>
 
-      {tutor.length > 0 ? (
+      {isLoading ? (
+        <p className="text-sm text-zinc-500">Loading…</p>
+      ) : tutor.length > 0 ? (
         <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
           {tutor.map((tutor) => (
             <DashboardTutorCard key={tutor.id} tutor={tutor} />

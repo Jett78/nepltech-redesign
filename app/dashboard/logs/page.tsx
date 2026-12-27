@@ -1,5 +1,6 @@
 "use client";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import BreadCrumbs from "@/components/ui/bread-crumb";
 import { API_ROUTES } from "@/constants/apiRoutes";
 import Cookies from "js-cookie";
@@ -85,40 +86,37 @@ function formatTime(iso: string): string {
 }
 
 export default function LogsPage() {
-  const [logs, setLogs] = useState<AuditLog[]>([]);
-  const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const limit = 50;
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    try {
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedSearch(search.trim()), 400);
+    return () => clearTimeout(t);
+  }, [search]);
+
+  const { data, isLoading: loading } = useQuery({
+    queryKey: ["logs", page, debouncedSearch],
+    queryFn: async () => {
       const params = new URLSearchParams({
         page: String(page),
         limit: String(limit),
       });
-      if (search.trim()) params.set("search", search.trim());
+      if (debouncedSearch) params.set("search", debouncedSearch);
       const res = await fetch(`${API_ROUTES.LOGS}?${params}`, {
         headers: { Authorization: `Bearer ${Cookies.get("token") || ""}` },
       });
-      const data = await res.json();
-      if (data.success) {
-        setLogs(data.logs);
-        setTotal(data.total);
-      }
-    } catch {
-      // keep previous list
-    } finally {
-      setLoading(false);
-    }
-  }, [page, search]);
-
-  useEffect(() => {
-    const t = setTimeout(load, search ? 400 : 0);
-    return () => clearTimeout(t);
-  }, [load, search]);
+      const json = await res.json();
+      return {
+        logs: (json.success ? json.logs : []) as AuditLog[],
+        total: (json.success ? json.total : 0) as number,
+      };
+    },
+    placeholderData: (previous) => previous,
+  });
+  const logs = data?.logs ?? [];
+  const total = data?.total ?? 0;
 
   const totalPages = Math.max(1, Math.ceil(total / limit));
 

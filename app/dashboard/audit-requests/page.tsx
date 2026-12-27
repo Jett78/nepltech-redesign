@@ -20,7 +20,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
-import useSWR from "swr";
+import { useQuery } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { auditService } from "@/services/audit-service";
 import { AuditRequest } from "@/types/audit";
@@ -37,10 +37,14 @@ const statusBadge = (status: string) =>
       : "bg-secondarymain/10 text-secondarymain";
 
 const AuditRequestsPage = () => {
-  const { data, isLoading, mutate } = useSWR<AuditRequest[]>(
-    "auditRequests",
-    () => auditService.fetchAllAuditRequests()
-  );
+  const {
+    data,
+    isLoading,
+    refetch: mutate,
+  } = useQuery<AuditRequest[]>({
+    queryKey: ["audit-requests"],
+    queryFn: () => auditService.fetchAllAuditRequests(),
+  });
 
   const handleStatusChange = async (id: string, status: string) => {
     try {

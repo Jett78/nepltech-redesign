@@ -1,5 +1,6 @@
 "use client";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Eye, EyeOff } from "lucide-react";
 import toast from "react-hot-toast";
 import BreadCrumbs from "@/components/ui/bread-crumb";
@@ -23,13 +24,17 @@ const ROLE_DESCRIPTIONS: Record<string, string> = {
 };
 
 const UsersPage = () => {
-  const [users, setUsers] = useState<ManagedUser[]>([]);
+  const queryClient = useQueryClient();
+  const { data: usersData, isLoading: loading, error: usersError } = useQuery({
+    queryKey: ["users"],
+    queryFn: () => userService.listUsers(),
+  });
+  const users: ManagedUser[] = usersData?.users ?? [];
   const [showCreatePassword, setShowCreatePassword] = useState(false);
   const [showResetPassword, setShowResetPassword] = useState(false);
-  const [roles, setRoles] = useState<ManagedRole[]>([]);
-  const [permissionOptions, setPermissionOptions] = useState<
-    PermissionOption[]
-  >([]);
+  const roles: ManagedRole[] = usersData?.roles ?? [];
+  const permissionOptions: PermissionOption[] =
+    usersData?.permissions ?? [];
   const [roleForm, setRoleForm] = useState({ name: "", permissions: [] as string[] });
   const [editRole, setEditRole] = useState<ManagedRole | null>(null);
   const [editPermissions, setEditPermissions] = useState<string[]>([]);
@@ -39,7 +44,6 @@ const UsersPage = () => {
     user: ManagedUser;
     role: string;
   } | null>(null);
-  const [loading, setLoading] = useState(true);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -53,24 +57,19 @@ const UsersPage = () => {
   const [busy, setBusy] = useState(false);
   const [showRoleInfo, setShowRoleInfo] = useState(false);
 
-  const load = useCallback(async () => {
-    try {
-      const data = await userService.listUsers();
-      setUsers(data.users);
-      setRoles(data.roles);
-      setPermissionOptions(data.permissions ?? []);
-    } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to load users"
-      );
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const load = async () => {
+    await queryClient.invalidateQueries({ queryKey: ["users"] });
+  };
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (usersError) {
+      toast.error(
+        usersError instanceof Error
+          ? usersError.message
+          : "Failed to load users"
+      );
+    }
+  }, [usersError]);
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();

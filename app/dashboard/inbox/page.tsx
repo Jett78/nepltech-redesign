@@ -25,14 +25,14 @@ import toast from "react-hot-toast";
 import { Label } from "@/components/ui/label";
 import Loading from "@/app/loading";
 import { MESSAGES } from "@/constants/messages";
-import useSWR from "swr";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { contactService } from "@/services/inbox-service";
 import NoData from "../no-data";
 import DashboardPagination from "@/components/dashboard-pagination";
 import { useEffect } from "react";
-import { mutate as globalMutate } from "swr";
 
 const ContactInbox = () => {
+  const queryClient = useQueryClient();
   const [selectedContact, setSelectedContact] = useState<Contact | null>(null);
 
   const [page, setPage] = useState(1);
@@ -47,7 +47,7 @@ const ContactInbox = () => {
 
   useEffect(() => {
     contactService.markRead().then(() => {
-      globalMutate("contactUnreadCount");
+      queryClient.invalidateQueries({ queryKey: ["contactUnreadCount"] });
       mutate();
     });
   }, []);
@@ -56,9 +56,10 @@ const ContactInbox = () => {
     data: inbox,
     error,
     isLoading,
-    mutate,
-  } = useSWR(["contactInbox", page], fetchInbox, {
-    revalidateOnFocus: true,
+    refetch: mutate,
+  } = useQuery({
+    queryKey: ["inbox", page],
+    queryFn: fetchInbox,
   });
 
   const handleDelete = async (id: string) => {

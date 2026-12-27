@@ -1,11 +1,12 @@
+"use client";
 import { Button } from "@/components/ui/button";
+import { useQuery } from "@tanstack/react-query";
 import { Icon } from "@iconify/react";
 import React from "react";
 import Link from "next/link";
 import { Brand } from "@/types/brand";
 import { brandService } from "@/services/brand-service";
 import NoData from "../no-data";
-import { MESSAGES } from "@/constants/messages";
 import BrandTable from "@/components/tables/brand-table";
 import {
   Table,
@@ -15,14 +16,11 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-const page = async () => {
-  let brand: Brand[] = [];
-  try {
-    brand = await brandService.fetchAllBrand();
-  } catch (error) {
-    console.error(MESSAGES.BRAND.ERROR, error);
-    brand = [];
-  }
+const page = () => {
+  const { data: brand = [], isLoading } = useQuery<Brand[]>({
+    queryKey: ["brands"],
+    queryFn: () => brandService.fetchAllBrand(),
+  });
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
@@ -35,7 +33,9 @@ const page = async () => {
         </Link>
       </div>
 
-      {brand.length > 0 ? (
+      {isLoading ? (
+        <p className="text-sm text-zinc-500">Loading…</p>
+      ) : brand.length > 0 ? (
         <Table>
           <TableHeader>
             <TableRow>

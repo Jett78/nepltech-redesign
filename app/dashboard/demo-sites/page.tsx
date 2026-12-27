@@ -1,4 +1,6 @@
+"use client";
 import { Button } from "@/components/ui/button";
+import { useQuery } from "@tanstack/react-query";
 import { Icon } from "@iconify/react";
 import Link from "next/link";
 import React from "react";
@@ -11,18 +13,14 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { MESSAGES } from "@/constants/messages";
 import NoData from "../no-data";
 import DemoSiteTable from "@/components/tables/demo-site-table";
 
-const DemoSitePage = async () => {
-  let demoSites: DemoSite[] = [];
-  try {
-    demoSites = await demoSiteService.fetchAllDemoSite();
-  } catch (error) {
-    console.error(MESSAGES.DEMO_SITES.ERROR, error);
-    demoSites = [];
-  }
+const DemoSitePage = () => {
+  const { data: demoSites = [], isLoading } = useQuery<DemoSite[]>({
+    queryKey: ["demo-sites"],
+    queryFn: () => demoSiteService.fetchAllDemoSite(),
+  });
 
   return (
     <div>
@@ -37,7 +35,9 @@ const DemoSitePage = async () => {
         </Link>
       </div>
 
-      {demoSites.length > 0 ? (
+      {isLoading ? (
+        <p className="text-sm text-zinc-500">Loading…</p>
+      ) : demoSites.length > 0 ? (
         <Table>
           <TableHeader>
             <TableRow>

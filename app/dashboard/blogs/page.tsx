@@ -1,21 +1,18 @@
+"use client";
 import { Button } from "@/components/ui/button";
+import { useQuery } from "@tanstack/react-query";
 import { Icon } from "@iconify/react";
 import Link from "next/link";
 import { blogService } from "@/services/blog-service";
 import { Blog } from "@/types/blogs";
 import NoData from "../no-data";
-import { MESSAGES } from "@/constants/messages";
 import DashboardBlogCard from "@/components/cards/dashboard-cards/dashboard-blog-card";
 
-const Page = async () => {
-  let blogs: Blog[] = [];
-
-  try {
-    blogs = await blogService.fetchAllBlogs();
-  } catch (error) {
-    console.error(MESSAGES.BLOG.ERROR, error);
-    blogs = [];
-  }
+const Page = () => {
+  const { data: blogs = [], isLoading } = useQuery<Blog[]>({
+    queryKey: ["blogs"],
+    queryFn: () => blogService.fetchAllBlogs(),
+  });
 
   return (
     <div>
@@ -30,7 +27,9 @@ const Page = async () => {
         </Link>
       </div>
 
-      {blogs.length > 0 ? (
+      {isLoading ? (
+        <p className="text-sm text-zinc-500">Loading…</p>
+      ) : blogs.length > 0 ? (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {blogs.map((blog) => (
             <DashboardBlogCard blog={blog} key={blog.id} />

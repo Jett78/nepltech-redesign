@@ -1,4 +1,6 @@
+"use client";
 import { Button } from "@/components/ui/button";
+import { useQuery } from "@tanstack/react-query";
 import { Icon } from "@iconify/react";
 import Link from "next/link";
 import React from "react";
@@ -11,18 +13,14 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { MESSAGES } from "@/constants/messages";
 import NoData from "../no-data";
 import ServiceTable from "@/components/tables/service-table";
 
-const ServicesPage = async () => {
-  let services: ServiceItem[] = [];
-  try {
-    services = await serviceService.fetchAllServices();
-  } catch (error) {
-    console.error(MESSAGES.SERVICES.ERROR, error);
-    services = [];
-  }
+const ServicesPage = () => {
+  const { data: services = [], isLoading } = useQuery<ServiceItem[]>({
+    queryKey: ["services"],
+    queryFn: () => serviceService.fetchAllServices(),
+  });
 
   return (
     <div>
@@ -37,7 +35,9 @@ const ServicesPage = async () => {
         </Link>
       </div>
 
-      {services.length > 0 ? (
+      {isLoading ? (
+        <p className="text-sm text-zinc-500">Loading…</p>
+      ) : services.length > 0 ? (
         <Table>
           <TableHeader>
             <TableRow>

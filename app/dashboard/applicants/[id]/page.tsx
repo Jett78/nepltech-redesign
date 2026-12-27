@@ -26,9 +26,10 @@ import { useParams } from "next/navigation";
 import { Answers, Applicant } from "@/types/career";
 import Link from "next/link";
 import moment from "moment";
-import { mutate as globalMutate } from "swr";
+import { useQueryClient } from "@tanstack/react-query";
 
 const ApplicantsPage = () => {
+  const queryClient = useQueryClient();
   const params = useParams();
   const id = params.id as string;
   const [loading, setLoading] = useState(false);
@@ -38,7 +39,7 @@ const ApplicantsPage = () => {
 
   useEffect(() => {
     careerService.markRead().then(() => {
-      globalMutate("applicantUnreadCount");
+      queryClient.invalidateQueries({ queryKey: ["applicantUnreadCount"] });
     });
   }, []);
 

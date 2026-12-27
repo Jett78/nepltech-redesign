@@ -1,23 +1,20 @@
+"use client";
 import { Button } from "@/components/ui/button";
+import { useQuery } from "@tanstack/react-query";
 import { Icon } from "@iconify/react";
 import React from "react";
 import Link from "next/link";
 import { pricingService } from "@/services/pricing-service";
 import { Pricing } from "@/types/pricing";
 import NoData from "../no-data";
-import { MESSAGES } from "@/constants/messages";
 import DashboardPackageCard from "@/components/cards/dashboard-cards/dashboard-package-card";
 import PricingAccessCard from "./pricing-access-card";
 
-const page = async () => {
-  let pricing: Pricing[] = [];
-
-  try {
-    pricing = await pricingService.fetchAllPackages();
-  } catch (error) {
-    console.error(MESSAGES.PACKAGE.ERROR, error);
-    pricing = [];
-  }
+const page = () => {
+  const { data: pricing = [], isLoading } = useQuery<Pricing[]>({
+    queryKey: ["pricing"],
+    queryFn: () => pricingService.fetchAllPackages(),
+  });
 
   return (
     <div>
@@ -34,7 +31,9 @@ const page = async () => {
 
       <PricingAccessCard />
 
-      {pricing.length > 0 ? (
+      {isLoading ? (
+        <p className="text-sm text-zinc-500">Loading…</p>
+      ) : pricing.length > 0 ? (
         <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
           {pricing.map((pkg) => (
             <DashboardPackageCard key={pkg.id} pkg={pkg} />

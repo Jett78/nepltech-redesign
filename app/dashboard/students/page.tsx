@@ -23,15 +23,15 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { Label } from "@/components/ui/label";
 import Loading from "@/app/loading";
-import useSWR from "swr";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import NoData from "../no-data";
 import DashboardPagination from "@/components/dashboard-pagination";
 import { courseService } from "@/services/course-service";
 import { Student } from "@/types/course";
 import moment from "moment";
-import { mutate as globalMutate } from "swr";
 
 const Students = () => {
+  const queryClient = useQueryClient();
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -43,7 +43,7 @@ const Students = () => {
 
   useEffect(() => {
     courseService.markRead().then(() => {
-      globalMutate("studentUnreadCount");
+      queryClient.invalidateQueries({ queryKey: ["studentUnreadCount"] });
       mutate();
     });
   }, []);
@@ -52,9 +52,10 @@ const Students = () => {
     data: students,
     error,
     isLoading,
-    mutate,
-  } = useSWR(["student", page], fetchStudent, {
-    revalidateOnFocus: true,
+    refetch: mutate,
+  } = useQuery({
+    queryKey: ["students", page],
+    queryFn: fetchStudent,
   });
 
   const handleDelete = async (id: string) => {

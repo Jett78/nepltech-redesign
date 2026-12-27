@@ -23,10 +23,9 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 import { Label } from "@/components/ui/label";
 import Loading from "@/app/loading";
-import useSWR from "swr";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import NoData from "../no-data";
 import { useEffect } from "react";
-import { mutate as globalMutate } from "swr";
 import { courseService } from "@/services/course-service";
 
 type CourseInquiryProps = {
@@ -37,6 +36,7 @@ type CourseInquiryProps = {
 };
 
 const CourseInquiry = () => {
+  const queryClient = useQueryClient();
   const [selectedInquiry, setSelectedInquiry] =
     useState<CourseInquiryProps | null>(null);
 
@@ -48,7 +48,7 @@ const CourseInquiry = () => {
 
   useEffect(() => {
     courseService.markInquiryRead().then(() => {
-      globalMutate("inquiryUnreadCount");
+      queryClient.invalidateQueries({ queryKey: ["inquiryUnreadCount"] });
       mutate();
     });
   }, []);
@@ -57,9 +57,10 @@ const CourseInquiry = () => {
     data: inquiry,
     error,
     isLoading,
-    mutate,
-  } = useSWR(["inquiryInbox"], fetchInquiry, {
-    revalidateOnFocus: true,
+    refetch: mutate,
+  } = useQuery({
+    queryKey: ["course-inquiries"],
+    queryFn: fetchInquiry,
   });
 
   const handleDelete = async (id: string) => {

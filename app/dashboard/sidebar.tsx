@@ -6,7 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import React, { useState } from "react";
 import Cookies from "js-cookie";
 import { contactService } from "@/services/inbox-service";
-import useSWR from "swr";
+import { useQuery } from "@tanstack/react-query";
 import { courseService } from "@/services/course-service";
 import { careerService } from "@/services/career-service";
 import { canAccessPath } from "@/constants/roles";
@@ -65,34 +65,26 @@ const Sidebar = ({ role, permissions }: SidebarProps) => {
     return pathname.startsWith(path);
   };
 
-  const { data: unreadCount } = useSWR(
-    canSee("/dashboard/inbox") ? "contactUnreadCount" : null,
-    fetchCount,
-    {
-      revalidateOnFocus: true,
-    }
-  );
-  const { data: studentCount } = useSWR(
-    canSee("/dashboard/courses") ? "studentUnreadCount" : null,
-    fetchCount,
-    {
-      revalidateOnFocus: true,
-    }
-  );
-  const { data: applicantCount } = useSWR(
-    canSee("/dashboard/applicants") ? "applicantUnreadCount" : null,
-    fetchCount,
-    {
-      revalidateOnFocus: true,
-    }
-  );
-  const { data: inquiryCount } = useSWR(
-    canSee("/dashboard/course-inquiries") ? "inquiryUnreadCount" : null,
-    fetchCount,
-    {
-      revalidateOnFocus: true,
-    }
-  );
+  const { data: unreadCount } = useQuery({
+    queryKey: ["contactUnreadCount"],
+    queryFn: () => fetchCount("contactUnreadCount"),
+    enabled: canSee("/dashboard/inbox"),
+  });
+  const { data: studentCount } = useQuery({
+    queryKey: ["studentUnreadCount"],
+    queryFn: () => fetchCount("studentUnreadCount"),
+    enabled: canSee("/dashboard/courses"),
+  });
+  const { data: applicantCount } = useQuery({
+    queryKey: ["applicantUnreadCount"],
+    queryFn: () => fetchCount("applicantUnreadCount"),
+    enabled: canSee("/dashboard/applicants"),
+  });
+  const { data: inquiryCount } = useQuery({
+    queryKey: ["inquiryUnreadCount"],
+    queryFn: () => fetchCount("inquiryUnreadCount"),
+    enabled: canSee("/dashboard/course-inquiries"),
+  });
 
   const handleLogout = () => {
     Cookies.remove("token");

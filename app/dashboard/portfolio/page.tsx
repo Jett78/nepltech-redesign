@@ -1,4 +1,6 @@
+"use client";
 import { Button } from "@/components/ui/button";
+import { useQuery } from "@tanstack/react-query";
 import { Icon } from "@iconify/react";
 import Link from "next/link";
 import React from "react";
@@ -11,18 +13,14 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { MESSAGES } from "@/constants/messages";
 import NoData from "../no-data";
 import PortfolioTable from "@/components/tables/portfolio-table";
 
-const PortfolioPage = async () => {
-  let portfolio: Portfolio[] = [];
-  try {
-    portfolio = await portfolioService.fetchAllPortfolio();
-  } catch (error) {
-    console.error(MESSAGES.PORTFOLIO.ERROR, error);
-    portfolio = [];
-  }
+const PortfolioPage = () => {
+  const { data: portfolio = [], isLoading } = useQuery<Portfolio[]>({
+    queryKey: ["portfolio"],
+    queryFn: () => portfolioService.fetchAllPortfolio(),
+  });
 
   return (
     <div>
@@ -37,7 +35,9 @@ const PortfolioPage = async () => {
         </Link>
       </div>
 
-      {portfolio.length > 0 ? (
+      {isLoading ? (
+        <p className="text-sm text-zinc-500">Loading…</p>
+      ) : portfolio.length > 0 ? (
         <Table>
           <TableHeader>
             <TableRow>

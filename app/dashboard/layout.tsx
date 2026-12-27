@@ -2,6 +2,7 @@
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import Sidebar from "./sidebar";
+import QueryProvider from "@/components/query-provider";
 import { usePathname, useRouter } from "next/navigation";
 import { Icon } from "@iconify/react";
 import toast, { Toaster } from "react-hot-toast";
@@ -134,6 +135,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   if (isChecking) return <Loading />;
 
   return (
+    <QueryProvider>
     <main className="grid grid-cols-12 bg-[#F6F8FC] relative">
       <Toaster position="bottom-right" reverseOrder={false} />
       <aside className="col-span-2 hidden h-screen overflow-y-auto border-r border-zinc-200 bg-white sticky top-0 lg:block">
@@ -207,6 +209,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
         <div className="p-4 mt-14">{children}</div>
       </section>
     </main>
+    </QueryProvider>
   );
 };
 
