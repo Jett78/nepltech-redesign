@@ -131,6 +131,11 @@ const Sidebar = ({ role, permissions }: SidebarProps) => {
       icon: "solar:users-group-two-rounded-bold",
     },
     {
+      title: "Activity Logs",
+      path: "/dashboard/logs",
+      icon: "solar:history-bold",
+    },
+    {
       group: "Website",
       title: "Website Content",
       icon: "solar:documents-bold",

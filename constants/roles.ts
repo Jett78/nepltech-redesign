@@ -1,7 +1,6 @@
 export const Roles = {
   SUPER_ADMIN: "SUPERADMIN",
   ADMIN: "ADMIN",
-  CUSTOMER: "CUSTOMER",
   STAFF: "STAFF",
   EDITOR: "EDITOR",
   HR: "HR",
@@ -35,6 +34,7 @@ export const PATH_PERMISSIONS: Record<string, string> = {
   "/dashboard/students": "courses",
   "/dashboard/course-inquiries": "courses",
   "/dashboard/users": "users",
+  "/dashboard/logs": "logs",
 };
 
 /** Fallback when the API does not return permissions (old backend). */

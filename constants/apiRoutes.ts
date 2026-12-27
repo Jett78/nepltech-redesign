@@ -135,6 +135,9 @@ export const API_ROUTES = {
     FETCH_ANALYTICS: withBase("/analytics/fetch-analytics"),
     RECORD_VIEW: withBase("/analytics/record-view"),
   },
+  LOGS: withBase("/logs"),
+  ANALYTICS_EXTRA: {
+  },
 
   SITE_SETTING: {
     FETCH_SITE_SETTING: withBase("/site-setting/fetch-site-setting"),
