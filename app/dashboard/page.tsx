@@ -45,11 +45,11 @@ const DashboardOverview = () => {
       icon: "solar:clipboard-check-bold",
     },
     {
-      title: "Applicants",
-      num: countValues?.applicants ?? 0,
+      title: "Courses",
+      num: countValues?.courses ?? 0,
       sub: `${countValues?.career ?? 0} open careers`,
-      href: "/dashboard/applicants",
-      icon: "solar:case-bold",
+      href: "/dashboard/courses",
+      icon: "solar:square-academic-cap-bold",
     },
     {
       title: "Portfolio",

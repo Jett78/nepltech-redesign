@@ -11,6 +11,7 @@ export interface CountValue {
   auditRequests?: number;
   newAuditRequests?: number;
   applicants?: number;
+  courses?: number;
   users?: number;
   totalViews?: number;
   viewsToday?: number;
