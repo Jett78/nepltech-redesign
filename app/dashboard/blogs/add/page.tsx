@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -15,6 +16,7 @@ import BreadCrumbs from "@/components/ui/bread-crumb";
 
 const BlogsAdd = () => {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     title: "",
@@ -77,6 +79,7 @@ const BlogsAdd = () => {
 
       await blogService.createBlog(formData);
       toast.success(MESSAGES.BLOG.CREATE_SUCCESS);
+      queryClient.invalidateQueries();
       router.push("/dashboard/blogs");
     } catch (error) {
       if (error instanceof Error) {

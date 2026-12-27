@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -13,6 +14,7 @@ import { Loader } from "lucide-react";
 
 const BrandsAdd = () => {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     title: "",
@@ -69,6 +71,7 @@ const BrandsAdd = () => {
 
       await brandService.createBrand(formData);
       toast.success(MESSAGES.BRAND.CREATE_SUCCESS);
+      queryClient.invalidateQueries();
       router.push("/dashboard/brands");
     } catch (error) {
       if (error instanceof Error) {

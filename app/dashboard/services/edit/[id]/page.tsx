@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -19,6 +20,7 @@ const ServiceEdit = () => {
   const params = useParams();
   const id = params.id as string;
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [loading, setLoading] = useState(false);
   const [serviceImage, setServiceImage] = useState("");
   const [subServices, setSubServices] = useState<SubService[]>([]);
@@ -95,6 +97,7 @@ const ServiceEdit = () => {
         subServices: subServices.filter((s) => s.name.trim()),
       });
       toast.success(MESSAGES.SERVICES.UPDATE_SUCCESS);
+      queryClient.invalidateQueries();
       router.push("/dashboard/services");
     } catch (error) {
       if (error instanceof Error) {

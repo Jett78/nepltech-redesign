@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 
 import {
   Select,
@@ -25,6 +26,7 @@ const PortfolioEdit = () => {
   const params = useParams();
   const id = params.id as string;
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [loading, setLoading] = useState(false);
   const [portfolioImage, setPortfolioImage] = useState("");
 
@@ -118,6 +120,7 @@ const PortfolioEdit = () => {
 
       await portfolioService.updatePortfolio(formData);
       toast.success(MESSAGES.PORTFOLIO.UPDATE_SUCCESS);
+      queryClient.invalidateQueries();
       router.push("/dashboard/portfolio");
     } catch (error) {
       if (error instanceof Error) {

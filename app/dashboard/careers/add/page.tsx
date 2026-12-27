@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   Select,
   SelectContent,
@@ -22,6 +23,7 @@ import FeatureList from "@/components/ui/feature-list";
 
 const CareersAdd = () => {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     title: "",
@@ -114,6 +116,7 @@ const CareersAdd = () => {
 
       await careerService.createCareer(payload);
       toast.success(MESSAGES.CAREER.CREATE_SUCCESS);
+      queryClient.invalidateQueries();
       router.push("/dashboard/careers");
     } catch (error) {
       if (error instanceof Error) {

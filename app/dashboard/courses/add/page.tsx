@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   Select,
   SelectContent,
@@ -41,6 +42,7 @@ const CourseAdd = () => {
   const [newTopic, setNewTopic] = useState("");
 
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     title: "",
@@ -223,6 +225,7 @@ const CourseAdd = () => {
 
       await courseService.createCourse(payload);
       toast.success(MESSAGES.COURSE.CREATE_SUCCESS);
+      queryClient.invalidateQueries();
       router.push("/dashboard/courses");
     } catch (error) {
       if (error instanceof Error) {

@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -23,11 +24,12 @@ import { Course } from "@/types/course";
 
 const DashboardCourseCard = ({ course }: { course: Course }) => {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const handleDelete = async () => {
     try {
       await courseService.deleteCourse(course?.id || "");
       toast.success(MESSAGES.COURSE.DELETE_SUCCESS);
-      router.refresh();
+      queryClient.invalidateQueries({ queryKey: ["courses"] });
     } catch (error) {
       if (error instanceof Error) toast.error(error.message);
     }

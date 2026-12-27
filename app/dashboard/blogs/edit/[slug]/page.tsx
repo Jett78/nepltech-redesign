@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -18,6 +19,7 @@ const BlogsUpdate = () => {
   const params = useParams();
   const slug = params.slug as string;
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [blogImage, setBlogImage] = useState("");
 
   const [loading, setLoading] = useState(false);
@@ -72,6 +74,7 @@ const BlogsUpdate = () => {
 
       await blogService.updateBlog(formData);
       toast.success(MESSAGES.BLOG.UPDATE_SUCCESS);
+      queryClient.invalidateQueries();
       router.push("/dashboard/blogs");
     } catch (error) {
       if (error instanceof Error) {

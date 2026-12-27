@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -16,6 +17,7 @@ const TestimonialsEdit = () => {
   const params = useParams();
   const id = params.id as string;
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [testimonialImage, setTestimonialImage] = useState("");
 
   const [loading, setLoading] = useState(false);
@@ -107,6 +109,7 @@ const TestimonialsEdit = () => {
 
       await testimonialService.updateTestimonial(formData);
       toast.success(MESSAGES.TESTIMONIAL.UPDATE_SUCCESS);
+      queryClient.invalidateQueries();
       router.push("/dashboard/testimonials");
     } catch (error) {
       if (error instanceof Error) {

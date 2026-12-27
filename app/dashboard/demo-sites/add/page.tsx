@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   Select,
   SelectContent,
@@ -20,6 +21,7 @@ import S3UploadForm from "@/lib/s3-upload";
 
 const DemoSiteAdd = () => {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     title: "",
@@ -88,6 +90,7 @@ const DemoSiteAdd = () => {
 
       await demoSiteService.createDemoSite(formData);
       toast.success(MESSAGES.DEMO_SITES.CREATE_SUCCESS);
+      queryClient.invalidateQueries();
       router.push("/dashboard/demo-sites");
     } catch (error) {
       if (error instanceof Error) {

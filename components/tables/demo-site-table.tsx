@@ -1,5 +1,6 @@
 "use client";
 import { DemoSite } from "@/types/demo-site";
+import { useQueryClient } from "@tanstack/react-query";
 import React from "react";
 import { TableRow, TableCell } from "@/components/ui/table";
 import Image from "next/image";
@@ -25,12 +26,13 @@ import { Icon } from "@iconify/react";
 
 const DemoSiteTable = ({ site }: { site: DemoSite }) => {
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   const handleDelete = async () => {
     try {
       await demoSiteService.deleteDemoSite(site?.id || "");
       toast.success(MESSAGES.DEMO_SITES.DELETE_SUCCESS);
-      router.refresh();
+      queryClient.invalidateQueries({ queryKey: ["demo-sites"] });
     } catch (error) {
       if (error instanceof Error) toast.error(error.message);
     }

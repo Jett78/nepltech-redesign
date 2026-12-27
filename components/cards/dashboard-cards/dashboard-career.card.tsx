@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -25,11 +26,12 @@ import { MESSAGES } from "@/constants/messages";
 
 const DashboardCareerCard = ({ job }: { job: Career }) => {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const handleDelete = async () => {
     try {
       await careerService.deleteCareer(job?.id || "");
       toast.success(MESSAGES.CAREER.DELETE_SUCCESS);
-      router.refresh();
+      queryClient.invalidateQueries({ queryKey: ["careers"] });
     } catch (error) {
       if (error instanceof Error) toast.error(error.message);
     }

@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 
 import {
   Select,
@@ -25,6 +26,7 @@ const DemoSiteEdit = () => {
   const params = useParams();
   const id = params.id as string;
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [loading, setLoading] = useState(false);
   const [demoSiteImage, setDemoSiteImage] = useState("");
 
@@ -124,6 +126,7 @@ const DemoSiteEdit = () => {
 
       await demoSiteService.updateDemoSite(formData);
       toast.success(MESSAGES.DEMO_SITES.UPDATE_SUCCESS);
+      queryClient.invalidateQueries();
       router.push("/dashboard/demo-sites");
     } catch (error) {
       if (error instanceof Error) {

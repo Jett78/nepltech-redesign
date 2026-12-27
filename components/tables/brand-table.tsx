@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { TableRow, TableCell } from "@/components/ui/table";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
@@ -25,12 +26,13 @@ import { brandService } from "@/services/brand-service";
 
 const BrandTable = ({ brand }: { brand: Brand }) => {
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   const handleDelete = async () => {
     try {
       await brandService.deleteBrand(brand?.id || "");
       toast.success(MESSAGES.BRAND.DELETE_SUCCESS);
-      router.refresh();
+      queryClient.invalidateQueries({ queryKey: ["brands"] });
     } catch (error) {
       if (error instanceof Error) toast.error(error.message);
     }

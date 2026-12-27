@@ -1,5 +1,6 @@
 "use client";
 import { Icon } from "@iconify/react";
+import { useQueryClient } from "@tanstack/react-query";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
@@ -23,11 +24,12 @@ import { Badge } from "@/components/ui/badge";
 
 const DashboardBlogCard = ({ blog }: { blog: Blog }) => {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const handleDelete = async () => {
     try {
       await blogService.deleteBlog(blog?.id || "randomUUid");
       toast.success(MESSAGES.BLOG.DELETE_SUCCESS);
-      router.refresh();
+      queryClient.invalidateQueries({ queryKey: ["blogs"] });
     } catch (error) {
       if (error instanceof Error) {
         toast.error(error.message);

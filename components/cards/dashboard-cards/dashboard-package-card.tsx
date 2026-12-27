@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -28,11 +29,12 @@ type Props = {
 
 const DashboardPackageCard = ({ pkg }: Props) => {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const handleDelete = async () => {
     try {
       await pricingService.deletePackage(pkg?.id || "");
       toast.success(MESSAGES.PACKAGE.DELETE_SUCCESS);
-      router.refresh();
+      queryClient.invalidateQueries({ queryKey: ["pricing"] });
     } catch (error) {
       if (error instanceof Error) toast.error(error.message);
     }

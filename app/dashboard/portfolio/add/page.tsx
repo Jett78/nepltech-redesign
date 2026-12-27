@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   Select,
   SelectContent,
@@ -20,6 +21,7 @@ import S3UploadForm from "@/lib/s3-upload";
 
 const PortfolioAdd = () => {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     title: "",
@@ -84,6 +86,7 @@ const PortfolioAdd = () => {
 
       await portfolioService.createPortfolio(formData);
       toast.success(MESSAGES.PORTFOLIO.CREATE_SUCCESS);
+      queryClient.invalidateQueries();
       router.push("/dashboard/portfolio");
     } catch (error) {
       if (error instanceof Error) {

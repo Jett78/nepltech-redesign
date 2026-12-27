@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -13,6 +14,7 @@ import { tutorService } from "@/services/tutorService";
 
 const TutorAdd = () => {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -83,6 +85,7 @@ const TutorAdd = () => {
 
       await tutorService.createTutor(formData);
       toast.success(MESSAGES.TUTOR.CREATE_SUCCESS);
+      queryClient.invalidateQueries();
       router.push("/dashboard/tutors");
     } catch (error) {
       if (error instanceof Error) {

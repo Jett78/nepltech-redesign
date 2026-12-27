@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -13,6 +14,7 @@ import { Loader } from "lucide-react";
 
 const TestimonialsAdd = () => {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -82,6 +84,7 @@ const TestimonialsAdd = () => {
 
       await testimonialService.createTestimonial(formData);
       toast.success(MESSAGES.TESTIMONIAL.CREATE_SUCCESS);
+      queryClient.invalidateQueries();
       router.push("/dashboard/testimonials");
     } catch (error) {
       if (error instanceof Error) {

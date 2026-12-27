@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
@@ -28,12 +29,13 @@ type Props = {
 
 const DashboardPortfolioCard = ({ portfolio }: Props) => {
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   const handleDelete = async () => {
     try {
       await portfolioService.deletePortfolio(portfolio?.id || "");
       toast.success(MESSAGES.PORTFOLIO.DELETE_SUCCESS);
-      router.refresh();
+      queryClient.invalidateQueries({ queryKey: ["portfolio"] });
     } catch (error) {
       if (error instanceof Error) toast.error(error.message);
     }

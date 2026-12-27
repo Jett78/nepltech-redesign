@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -25,6 +26,7 @@ const PricingEdit = () => {
   const params = useParams();
   const id = params.id as string;
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     id: "",
@@ -154,6 +156,7 @@ const PricingEdit = () => {
 
       await pricingService.updatePackage(payload);
       toast.success(MESSAGES.PACKAGE.UPDATE_SUCCESS);
+      queryClient.invalidateQueries();
       router.push("/dashboard/pricing");
     } catch (error) {
       if (error instanceof Error) {

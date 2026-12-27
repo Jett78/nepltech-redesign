@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -15,6 +16,7 @@ import { SubService } from "@/types/service";
 
 const ServiceAdd = () => {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [loading, setLoading] = useState(false);
   const [subServices, setSubServices] = useState<SubService[]>([]);
   const [formData, setFormData] = useState({
@@ -69,6 +71,7 @@ const ServiceAdd = () => {
           formData.sortOrder === "" ? undefined : Number(formData.sortOrder),
       });
       toast.success(MESSAGES.SERVICES.CREATE_SUCCESS);
+      queryClient.invalidateQueries();
       router.push("/dashboard/services");
     } catch (error) {
       if (error instanceof Error) {
