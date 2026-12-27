@@ -23,6 +23,63 @@ const METHOD_STYLES: Record<string, string> = {
   DELETE: "bg-red-50 text-red-700",
 };
 
+
+const SECTION_LABELS: [RegExp, string][] = [
+  [/^\/v1\/users\/roles\//, "role access"],
+  [/^\/v1\/users\//, "a user"],
+  [/^\/v1\/users$/, "a user"],
+  [/^\/v1\/blog/, "a blog"],
+  [/^\/v1\/services/, "a service"],
+  [/^\/v1\/portfolio/, "a portfolio item"],
+  [/^\/v1\/demo-sites/, "a demo site"],
+  [/^\/v1\/brand/, "a brand"],
+  [/^\/v1\/testimonial/, "a testimonial"],
+  [/^\/v1\/career/, "a career opening"],
+  [/^\/v1\/pricing-access/, "pricing page access"],
+  [/^\/v1\/pricing/, "a pricing package"],
+  [/^\/v1\/course/, "a course"],
+  [/^\/v1\/tutor/, "a tutor"],
+  [/^\/v1\/contact/, "an inbox message"],
+  [/^\/v1\/audit-requests/, "an audit request"],
+  [/^\/v1\/site-setting/, "company profile"],
+  [/^\/v1\/about-page/, "website content"],
+  [/^\/v1\/upload/, "an image"],
+];
+
+function readableAction(log: AuditLog): string {
+  const verb =
+    log.method === "POST"
+      ? "Created"
+      : log.method === "DELETE"
+        ? "Deleted"
+        : "Updated";
+  const match = SECTION_LABELS.find(([re]) => re.test(log.path));
+  if (match) {
+    const label = match[1];
+    if (label === "role access") return "Changed role access";
+    if (label === "company profile") return "Updated company profile";
+    if (label === "website content") return "Updated website content";
+    if (label === "pricing page access") return "Updated pricing page access";
+    return `${verb} ${label}`;
+  }
+  // Fallback: strip ids/uuids from the stored action
+  return log.action
+    .replace(/[0-9a-f]{8}-[0-9a-f-]{27,}/gi, "")
+    .replace(/\/+$/, "")
+    .trim();
+}
+
+function formatTime(iso: string): string {
+  const d = new Date(iso);
+  return d.toLocaleString("en-GB", {
+    day: "numeric",
+    month: "short",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  });
+}
+
 export default function LogsPage() {
   const [logs, setLogs] = useState<AuditLog[]>([]);
   const [total, setTotal] = useState(0);
@@ -110,16 +167,22 @@ export default function LogsPage() {
                     >
                       {log.method}
                     </span>
-                    <span className="text-gray-900">{log.action}</span>
+                    <span className="text-gray-900">{readableAction(log)}</span>
                     <p className="mt-0.5 text-xs text-zinc-400">{log.path}</p>
                   </td>
                   <td className="px-4 py-3">
-                    <span className={log.statusCode < 400 ? "text-emerald-600" : "text-red-600"}>
-                      {log.statusCode}
+                    <span
+                      className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                        log.statusCode < 400
+                          ? "bg-emerald-50 text-emerald-700"
+                          : "bg-red-50 text-red-700"
+                      }`}
+                    >
+                      {log.statusCode < 400 ? "Success" : "Failed"}
                     </span>
                   </td>
                   <td className="whitespace-nowrap px-4 py-3 text-zinc-500">
-                    {new Date(log.createdAt).toLocaleString()}
+                    {formatTime(log.createdAt)}
                   </td>
                 </tr>
               ))}
