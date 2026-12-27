@@ -1,5 +1,6 @@
 "use client";
 import { Icon } from "@iconify/react";
+import { FormSkeleton } from "@/components/dashboard-skeletons";
 import React, { useEffect, useState } from "react";
 import {
   AlertDialog,
@@ -20,7 +21,6 @@ import {
 } from "@/components/ui/table";
 import NoData from "../../no-data";
 import toast from "react-hot-toast";
-import Loading from "@/app/loading";
 import { careerService } from "@/services/career-service";
 import { useParams } from "next/navigation";
 import { Answers, Applicant } from "@/types/career";
@@ -60,7 +60,7 @@ const ApplicantsPage = () => {
     fetchApplicant();
   }, [id]);
 
-  if (loading) return <Loading />;
+  if (loading) return <FormSkeleton />;
 
   return (
     <div>

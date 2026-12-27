@@ -1,5 +1,6 @@
 "use client";
 import { Button } from "@/components/ui/button";
+import { TableSkeleton } from "@/components/dashboard-skeletons";
 import { useQuery } from "@tanstack/react-query";
 import { Icon } from "@iconify/react";
 import React from "react";
@@ -34,7 +35,7 @@ const page = () => {
       </div>
 
       {isLoading ? (
-        <p className="text-sm text-zinc-500">Loading…</p>
+        <TableSkeleton />
       ) : brand.length > 0 ? (
         <Table>
           <TableHeader>

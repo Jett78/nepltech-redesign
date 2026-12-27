@@ -1,5 +1,6 @@
 "use client";
 import { Icon } from "@iconify/react";
+import { TableSkeleton } from "@/components/dashboard-skeletons";
 import {
   Table,
   TableBody,
@@ -23,7 +24,6 @@ import { useState } from "react";
 import { Contact } from "@/types/contact";
 import toast from "react-hot-toast";
 import { Label } from "@/components/ui/label";
-import Loading from "@/app/loading";
 import { MESSAGES } from "@/constants/messages";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { contactService } from "@/services/inbox-service";
@@ -74,7 +74,7 @@ const ContactInbox = () => {
     }
   };
 
-  if (isLoading) return <Loading />;
+  if (isLoading) return <TableSkeleton />;
 
   if (error) {
     return <NoData />;

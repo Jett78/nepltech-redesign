@@ -195,13 +195,16 @@ export default function LogsPage() {
                   </td>
                 </tr>
               )}
-              {loading && (
-                <tr>
-                  <td colSpan={5} className="px-4 py-10 text-center text-zinc-500">
-                    Loading…
-                  </td>
-                </tr>
-              )}
+              {loading &&
+                Array.from({ length: 6 }).map((_, i) => (
+                  <tr key={i} className="border-b border-zinc-50">
+                    {Array.from({ length: 5 }).map((_, c) => (
+                      <td key={c} className="px-4 py-3">
+                        <div className="h-3.5 w-2/3 animate-pulse rounded bg-zinc-200" />
+                      </td>
+                    ))}
+                  </tr>
+                ))}
             </tbody>
           </table>
         </div>

@@ -1,5 +1,6 @@
 "use client";
 import { Button } from "@/components/ui/button";
+import { CardGridSkeleton } from "@/components/dashboard-skeletons";
 import { useQuery } from "@tanstack/react-query";
 import { Icon } from "@iconify/react";
 import React from "react";
@@ -29,7 +30,7 @@ const page = () => {
       </div>
 
       {isLoading ? (
-        <p className="text-sm text-zinc-500">Loading…</p>
+        <CardGridSkeleton />
       ) : tutor.length > 0 ? (
         <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
           {tutor.map((tutor) => (

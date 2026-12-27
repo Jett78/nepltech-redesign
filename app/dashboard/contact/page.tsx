@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import { FormSkeleton } from "@/components/dashboard-skeletons";
 import { useQuery } from "@tanstack/react-query";
 import { getAboutPage } from "@/lib/about-page";
 import ContactContentForm from "./contact-form";
@@ -11,7 +12,7 @@ const ContactContentPage = () => {
   });
 
   if (isLoading || !data)
-    return <p className="text-sm text-zinc-500">Loading…</p>;
+    return <FormSkeleton />;
 
   return <ContactContentForm initialContent={data} />;
 };

@@ -1,12 +1,12 @@
 "use client";
 import Image from "next/image";
+import { OverviewSkeleton } from "@/components/dashboard-skeletons";
 import React, { useEffect, useState } from "react";
 import Sidebar from "./sidebar";
 import QueryProvider from "@/components/query-provider";
 import { usePathname, useRouter } from "next/navigation";
 import { Icon } from "@iconify/react";
 import toast, { Toaster } from "react-hot-toast";
-import Loading from "../loading";
 import { apiClient } from "@/lib/api-client";
 import { API_ROUTES } from "@/constants/apiRoutes";
 import {
@@ -132,7 +132,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
     setOpenSidebar(false);
   }, [pathname]);
 
-  if (isChecking) return <Loading />;
+  if (isChecking) return <div className="p-4"><OverviewSkeleton /></div>;
 
   return (
     <QueryProvider>

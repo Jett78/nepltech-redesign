@@ -1,5 +1,6 @@
 "use client";
 import SimpleBarChart from "@/components/analysis";
+import { OverviewSkeleton } from "@/components/dashboard-skeletons";
 import { useQuery } from "@tanstack/react-query";
 import { analyticsService } from "@/services/analyticsService";
 import { Analytics, CountValue } from "@/types/analytics";
@@ -7,7 +8,7 @@ import { Icon } from "@iconify/react";
 import Link from "next/link";
 
 const DashboardOverview = () => {
-  const { data: countValues } = useQuery<CountValue>({
+  const { data: countValues, isLoading: countsLoading } = useQuery<CountValue>({
     queryKey: ["overview-counts"],
     queryFn: () => analyticsService.fetchCountValues(),
   });
@@ -82,6 +83,8 @@ const DashboardOverview = () => {
       day: "numeric",
       month: "short",
     });
+
+  if (countsLoading) return <OverviewSkeleton />;
 
   const hour = new Date().getHours();
   const greeting =

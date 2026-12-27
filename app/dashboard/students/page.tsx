@@ -1,5 +1,6 @@
 "use client";
 import { Icon } from "@iconify/react";
+import { TableSkeleton } from "@/components/dashboard-skeletons";
 import {
   Table,
   TableBody,
@@ -22,7 +23,6 @@ import {
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { Label } from "@/components/ui/label";
-import Loading from "@/app/loading";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import NoData from "../no-data";
 import DashboardPagination from "@/components/dashboard-pagination";
@@ -70,7 +70,7 @@ const Students = () => {
     }
   };
 
-  if (isLoading) return <Loading />;
+  if (isLoading) return <TableSkeleton />;
 
   if (error) {
     return <NoData />;

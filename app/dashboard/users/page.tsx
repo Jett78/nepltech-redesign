@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
+import { TableSkeleton } from "@/components/dashboard-skeletons";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Eye, EyeOff } from "lucide-react";
 import toast from "react-hot-toast";
@@ -339,7 +340,7 @@ const UsersPage = () => {
           </h2>
         </div>
         {loading ? (
-          <p className="px-4 py-8 text-sm text-zinc-500">Loading users…</p>
+          <div className="p-4"><TableSkeleton rows={4} cols={4} /></div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">

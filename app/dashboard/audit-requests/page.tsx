@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import { TableSkeleton } from "@/components/dashboard-skeletons";
 import {
   Table,
   TableBody,
@@ -25,7 +26,6 @@ import toast from "react-hot-toast";
 import { auditService } from "@/services/audit-service";
 import { AuditRequest } from "@/types/audit";
 import NoData from "../no-data";
-import Loading from "@/app/loading";
 
 const STATUSES = ["NEW", "CONTACTED", "DONE"] as const;
 
@@ -66,7 +66,7 @@ const AuditRequestsPage = () => {
     }
   };
 
-  if (isLoading) return <Loading />;
+  if (isLoading) return <TableSkeleton />;
 
   const requests = data ?? [];
 

@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import { FormSkeleton } from "@/components/dashboard-skeletons";
 import { useQuery } from "@tanstack/react-query";
 import { getSiteSetting } from "@/lib/site-setting";
 import CompanyProfileForm from "./company-profile-form";
@@ -11,7 +12,7 @@ const CompanyProfilePage = () => {
   });
 
   if (isLoading || !data)
-    return <p className="text-sm text-zinc-500">Loading…</p>;
+    return <FormSkeleton />;
 
   return <CompanyProfileForm initialSetting={data} />;
 };
